@@ -1,0 +1,356 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Manrope:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Manrope", sans-serif;
+  --font-display: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-sub: "Outfit", "Inter", sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --color-primary-bg: #e2d7c5;
+  --color-brand-black: #0d0d0d;
+  --color-brand-charcoal: #111111;
+  --color-brand-gray: #777777;
+  --color-brand-white: #ffffff;
+  --color-brand-taupe: #6b5b4b;
+}
+
+/* Custom Base Styles */
+@layer base {
+  body {
+    background-color: #0d0d0d;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Custom Utilities for Premium Apple-like & Booking.com style feel */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.glass-panel-dark {
+  background: rgba(17, 17, 17, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.shadow-premium {
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03), 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+.shadow-premium-hover {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.shadow-premium-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 40px rgba(107, 91, 75, 0.12), 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+/* Scrollbars & Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(120, 100, 80, 0.55) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(120, 100, 80, 0.55);
+  border-radius: 999px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(120, 100, 80, 0.8);
+}
+
+@media (max-width: 768px) {
+  * {
+    scrollbar-width: none !important;
+  }
+  ::-webkit-scrollbar {
+    display: none !important;
+    width: 0px !important;
+    background: transparent !important;
+  }
+}
+
+/* Custom keyframes for lighting rays */
+@keyframes light-rays {
+  0% {
+    opacity: 0.15;
+    transform: rotate(-5deg) scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: rotate(5deg) scale(1.05);
+  }
+  100% {
+    opacity: 0.15;
+    transform: rotate(-5deg) scale(1);
+  }
+}
+
+.animate-light-rays {
+  animation: light-rays 12s ease-in-out infinite alternate;
+}
+
+/* About Page Feature Alignment & Footer Safety Styles */
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.feature-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.feature-title {
+  margin: 0;
+  line-height: 1.2;
+}
+
+.footer-copyright {
+  padding-left: 24px;
+  padding-right: 24px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* Blog Storytelling Ambient Coorg Diorama Motion (GPU-composited) */
+@keyframes coorg-mist-drift {
+  0% {
+    transform: translate3d(-4%, 0, 0);
+    opacity: 0.56;
+  }
+  50% {
+    transform: translate3d(4%, -1.5%, 0);
+    opacity: 0.78;
+  }
+  100% {
+    transform: translate3d(-4%, 0, 0);
+    opacity: 0.56;
+  }
+}
+
+@keyframes coorg-flag-flutter {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) skewX(0deg);
+  }
+  50% {
+    transform: translate3d(2px, -2px, 0) skewX(1.2deg);
+  }
+}
+
+@keyframes coorg-leaf-sway {
+  0%, 100% {
+    transform: rotate(-1.2deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
+@keyframes coorg-motes-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.24;
+  }
+  50% {
+    transform: translate3d(4px, -10px, 0);
+    opacity: 0.45;
+  }
+}
+
+@keyframes coorg-scroll-pulse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.92;
+  }
+  50% {
+    transform: translate3d(0, 5px, 0);
+    opacity: 0.5;
+  }
+}
+
+@keyframes coorg-water-flow {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -112;
+  }
+}
+
+@keyframes coorg-water-fall {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -72;
+  }
+}
+
+@keyframes coorg-sun-breathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes coorg-sunbeam-drift {
+  0%, 100% {
+    transform: translate3d(-1.5%, 0, 0) rotate(-1deg);
+  }
+  50% {
+    transform: translate3d(2%, 0, 0) rotate(1.2deg);
+  }
+}
+
+.coorg-mist-drift {
+  animation: coorg-mist-drift 18s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.coorg-flag-flutter {
+  animation: coorg-flag-flutter 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.coorg-leaf-sway {
+  animation: coorg-leaf-sway 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+.coorg-leaf-sway-delayed {
+  animation: coorg-leaf-sway 8.5s ease-in-out 1.4s infinite;
+  will-change: transform;
+}
+
+.coorg-motes-float {
+  animation: coorg-motes-float 9s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.coorg-scroll-pulse {
+  animation: coorg-scroll-pulse 2.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.coorg-water-flow {
+  animation: coorg-water-flow 3.8s linear infinite;
+}
+
+.coorg-water-fall {
+  animation: coorg-water-fall 1.45s linear infinite;
+}
+
+.coorg-sun-breathe {
+  animation: coorg-sun-breathe 8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.coorg-sunbeam-drift {
+  animation: coorg-sunbeam-drift 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes coorg-canopy-sway-left {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-1.1deg);
+  }
+  33% {
+    transform: translate3d(4px, -2px, 0) rotate(0.9deg);
+  }
+  66% {
+    transform: translate3d(2px, 2px, 0) rotate(-0.4deg);
+  }
+}
+
+@keyframes coorg-canopy-sway-right {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(1.1deg);
+  }
+  37% {
+    transform: translate3d(-4px, 2px, 0) rotate(-0.85deg);
+  }
+  72% {
+    transform: translate3d(-2px, -2px, 0) rotate(0.5deg);
+  }
+}
+
+.coorg-canopy-sway-left {
+  animation: coorg-canopy-sway-left 8.8s ease-in-out infinite;
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.coorg-canopy-sway-right {
+  animation: coorg-canopy-sway-right 9.6s ease-in-out 0.9s infinite;
+  transform-origin: right center;
+  will-change: transform;
+}
+
+/* Per-destination responsive artwork composition (zero-CLS CSS variables) */
+.coorg-scene-art-img {
+  object-position: var(--art-pos-desktop, 50% 55%);
+  transform: scale(1.09);
+  transform-origin: center center;
+}
+
+@media (max-width: 767px) {
+  .coorg-scene-art-img {
+    object-position: var(--art-pos-mobile, 50% 60%);
+    transform: translate3d(0, var(--art-shift-y-mobile, -4%), 0) scale(var(--art-scale-mobile, 1.18));
+    transform-origin: center center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coorg-mist-drift,
+  .coorg-flag-flutter,
+  .coorg-leaf-sway,
+  .coorg-leaf-sway-delayed,
+  .coorg-motes-float,
+  .coorg-scroll-pulse,
+  .coorg-water-flow,
+  .coorg-water-fall,
+  .coorg-sun-breathe,
+  .coorg-sunbeam-drift,
+  .coorg-canopy-sway-left,
+  .coorg-canopy-sway-right {
+    animation: none !important;
+  }
+}
+
