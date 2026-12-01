@@ -105,8 +105,8 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
     highlights: [
       { label: 'Settlement Origin', value: 'Lugsung Samdupling (1961) & Dickyi Larsoe (1969)' },
       { label: 'Distance from Kushalnagar', value: '6 km (approx. 12–15 mins drive)' },
-      { label: 'Main Complexes', value: 'Namdroling Monastery, Zangdok Palri, Sera Jey & Sera Mey' },
-      { label: 'Best Visiting Window', value: '8:30 AM – 11:30 AM or 3:30 PM – 5:30 PM' }
+      { label: 'Namdroling Hours & Entry', value: '7:00 AM – 7:00 PM · Free entry' },
+      { label: 'Best Visiting Window', value: '8:30 AM – 11:30 AM or 3:30 PM – 6:00 PM' }
     ],
     relatedSlugs: [
       'namdroling-monastery-golden-temple-guide',
@@ -198,7 +198,7 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
         id: 'ceremonies-and-etiquette',
         heading: 'Timings, Prayer Sessions and Visitor Etiquette',
         paragraphs: [
-          'Namdroling Monastery generally welcomes visitors daily between 9:00 AM and 6:00 PM with free entry and regulated outer parking just outside the entrance gate. While timings can shift slightly during major monastic observances such as Losar (Tibetan New Year), morning and afternoon viewing hours remain consistent throughout the year.',
+          'Namdroling Monastery (Golden Temple) welcomes visitors daily from 7:00 AM to 7:00 PM with free entry and regulated outer parking just outside the entrance gate. While prayer hall access can pause briefly during major monastic observances such as Losar (Tibetan New Year), visiting hours remain consistent throughout the year.',
           'Understanding what happens inside the sanctum deepens appreciation: rows of monks sit facing each other across the center aisle reciting liturgical texts punctuated by deep ceremonial long horns (dungchen), cymbals, and hand bells. Sit calmly along the perimeter or remain near the open hall floor well clear of active monk passages.'
         ],
         bullets: [
@@ -224,7 +224,7 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
       }
     ],
     highlights: [
-      { label: 'Visitor Entry', value: 'Free entry (open daily, approx. 9:00 AM – 6:00 PM)' },
+      { label: 'Visiting Hours & Entry', value: '7:00 AM – 7:00 PM daily · Entry fee: Free' },
       { label: 'Founded', value: 'July 31, 1963 by Kyabje Penor Rinpoche' },
       { label: 'Key Structures', value: 'Padmasambhava Buddhist Vihara (1999) & Zangdok Palri (2004)' },
       { label: 'Drive from Kushalnagar', value: '6 km (12 mins along level highway & camp road)' }
@@ -251,8 +251,8 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
         a: 'No. Entry into Namdroling Monastery is free for all visitors, with minimal regulated parking outside the outer courtyard.'
       },
       {
-        q: 'What are the best hours to witness monks chanting at Namdroling?',
-        a: 'Early morning (9:00 AM – 10:30 AM) offers the quietest atmosphere, while afternoon prayer assemblies typically take place around 1:00 PM. Always observe quietly from visitor zones.'
+        q: 'What are the visiting hours and best times to witness monks chanting at Namdroling?',
+        a: 'Namdroling Monastery is open from 7:00 AM to 7:00 PM with free entry. Morning hours (8:00 AM – 10:30 AM) offer the quietest atmosphere, while afternoon prayer assemblies typically take place around 1:00 PM. Always observe quietly from visitor zones.'
       },
       {
         q: 'Is photography allowed inside the Golden Temple?',
@@ -373,7 +373,7 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
         heading: '1. Namdroling Monastery (Golden Temple) & Bylakuppe',
         paragraphs: [
           'Located 6 km east of Kushalnagar, Bylakuppe is home to one of India’s oldest Tibetan settlements (established in 1961) and Namdroling Monastery. Inside the towering Padmasambhava Buddhist Vihara stand gilded 60-foot Buddha Shakyamuni and 58-foot Guru Padmasambhava and Amitayus statues surrounded by vivid Tibetan murals.',
-          'Allow 90 minutes to explore both the main Golden Temple and the Zangdok Palri Temple before browsing nearby Tibetan craft markets or stopping for hot momos and thukpa.'
+          'Visiting hours are 7:00 AM – 7:00 PM daily and entry is free. Allow 90 minutes to explore both the main Golden Temple and the Zangdok Palri Temple before browsing nearby Tibetan craft markets or stopping for hot momos and thukpa.'
         ],
         image: {
           src: '/images/places/gold.jpeg',
@@ -385,34 +385,34 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
         id: 'dubare-elephant-camp',
         heading: '2. Dubare Elephant Camp on the Cauvery',
         paragraphs: [
-          'Roughly 14 km southwest of Kushalnagar lies Dubare, a riverside conservation forest operated along the banks of the River Cauvery. Mornings between 9:00 AM and 11:00 AM are the key window: visitors cross the river (by boat in higher water or shallow walkway in dry months) to observe Asian elephants bathed and cared for by trained mahouts.',
-          'Afterward, calm still-water river rafting stretches run depending on monsoon and post-monsoon river depth.'
+          'Roughly 14 km southwest of Kushalnagar lies Dubare, a riverside conservation forest operated along the banks of the River Cauvery. Dubare runs two fixed daily sessions: a morning session from 9:00 AM – 11:00 AM and an evening session from 4:00 PM – 5:30 PM. Entry is ₹170 per person on weekdays and ₹275 per person on weekends.',
+          'Visitors cross the river (by boat in higher water or shallow walkway in dry months) to observe Asian elephants cared for by trained mahouts, and calm river rafting stretches operate seasonally depending on water levels.'
         ],
         image: {
           src: '/images/places/dubare.jpeg',
           alt: 'Asian elephants and mahouts along the riverside compound at Dubare Elephant Camp',
-          caption: 'Morning observation hours at Dubare offer close educational context on elephant care.'
+          caption: 'Morning (9:00 AM – 11:00 AM) and evening (4:00 PM – 5:30 PM) sessions at Dubare offer close educational context on elephant care.'
         }
       },
       {
         id: 'kaveri-nisargadhama',
-        heading: '3. Kaveri Nisargadhama Forest Island',
+        heading: '3. Cauvery Nisargadhama Forest Island',
         paragraphs: [
-          'Only 4 km from Kushalnagar, Kaveri Nisargadhama is a 64-acre ecological park formed where the Cauvery splits into gentle river channels. Visitors cross a long rope-and-steel hanging bridge into tall bamboo groves, teak stands, a small spotted-deer enclosure, and shaded tree-top viewing decks.',
-          'Because tall bamboo cools the interior pathways naturally, Nisargadhama makes an easy afternoon walk even on warmer summer days.'
+          'Only 4 km from Kushalnagar, Cauvery Nisargadhama is a 64-acre ecological park formed where the Cauvery splits into gentle river channels. Visitors cross a long rope-and-steel hanging bridge into tall bamboo groves, teak stands, a small spotted-deer enclosure, and shaded tree-top viewing decks.',
+          'Visiting hours are 9:00 AM – 5:00 PM, with entry at ₹60 per person on weekdays and ₹80 per person on weekends. Because tall bamboo cools the interior pathways naturally, Nisargadhama makes an easy afternoon walk even on warmer days.'
         ]
       },
       {
         id: 'harangi-and-chiklihole',
-        heading: '4. Harangi Dam & Chiklihole Reservoir',
+        heading: '4. Harangi Dam, Harangi Elephant Camp & Chiklihole Dam',
         paragraphs: [
-          'Nine kilometers north of Kushalnagar sits Harangi Dam, a sweeping masonry structure across the Harangi tributary flanked by manicured parks and tree-lined walks. When monsoon inflows peak between July and September, opened spillway gates create dramatic white cascades.',
-          'Further west toward Siddapur lies Chiklihole Reservoir—a quieter, semi-circular weir surrounded by forest edges with virtually no commercial stalls, prized by photographers and couples seeking calm late-afternoon views.'
+          'Nine kilometers north of Kushalnagar sits Harangi Dam, a sweeping masonry structure across the Harangi tributary flanked by manicured parks and tree-lined walks. Harangi Dam is open from 9:00 AM – 7:30 PM with an entry fee of ₹30 per person, and features a musical fountain show from 7:00 PM – 7:30 PM. Nearby Harangi Elephant Camp charges ₹80 per person and operates a morning session listed as 9:00 AM – 11:00 PM (confirm morning closing time locally—likely 11:00 AM) and an evening session from 4:00 PM – 5:30 PM.',
+          'Further west toward Siddapur lies Chiklihole Dam—a quieter, semi-circular reservoir surrounded by forest edges with virtually no commercial stalls. Visiting hours are 9:00 AM – 5:00 PM and entry is free, making it ideal for a peaceful afternoon stop before 5:00 PM.'
         ],
         image: {
           src: '/images/places/harangi.jpeg',
           alt: 'Harangi Dam masonry spillway and landscaped garden lawns near Kushalnagar',
-          caption: 'Harangi Dam combines quiet reservoir vistas with a shaded public park below the wall.'
+          caption: 'Harangi Dam is open 9:00 AM – 7:30 PM (₹30/person), culminating in the 7:00 PM – 7:30 PM musical fountain.'
         }
       },
       {
@@ -426,22 +426,23 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
         id: 'sample-eastern-sequence',
         heading: '6. How to Sequence Kushalnagar Attractions Without Backtracking',
         paragraphs: [
-          'Because these five attractions form a compact arc around Kushalnagar, a simple clockwise rhythm saves hours of cross-town driving:'
+          'Because these eastern Coorg attractions form a compact arc around Kushalnagar, a simple clockwise rhythm respects every closing time and saves hours of cross-town driving:'
         ],
         bullets: [
-          'Early Morning (8:30 AM): Start at Dubare Elephant Camp for the 9:00–11:00 AM elephant care & riverbank window before midday sun builds.',
-          'Late Morning & Lunch (11:30 AM – 2:00 PM): Drive east to Namdroling Monastery (Golden Temple) and stop at a nearby Bylakuppe Tibetan kitchen for momos and thukpa.',
-          'Afternoon Shade (2:30 PM – 4:00 PM): Walk the cool bamboo groves and hanging bridge of Kaveri Nisargadhama.',
-          'Golden Hour (4:30 PM – 5:45 PM): Choose either Chiklihole Reservoir for silent woodland spillway views or Harangi Dam & Tree Park before returning to your resort for pool time and an evening campfire.'
+          'Morning Session (9:00 AM – 11:00 AM): Start at Dubare Elephant Camp (₹170/person weekdays; ₹275/person weekends) or Harangi Elephant Camp (₹80/person) for morning elephant viewing before midday sun builds.',
+          'Late Morning & Lunch (11:30 AM – 2:00 PM): Drive east to Namdroling Monastery / Golden Temple (7:00 AM – 7:00 PM; Free entry) and stop at a nearby Bylakuppe Tibetan kitchen for momos and thukpa.',
+          'Afternoon Shade (2:15 PM – 4:45 PM): Walk the cool bamboo groves of Cauvery Nisargadhama (9:00 AM – 5:00 PM; ₹60 weekdays / ₹80 weekends) or visit Chiklihole Dam (9:00 AM – 5:00 PM; Free entry) well before its 5:00 PM closing.',
+          'Evening Finale (5:30 PM – 7:30 PM): Finish at Harangi Dam (open until 7:30 PM; ₹30/person) to catch the 7:00 PM – 7:30 PM musical fountain before returning to your resort for dinner.'
         ]
       }
     ],
     highlights: [
-      { label: 'Kaveri Nisargadhama', value: '4 km (8 mins drive)' },
-      { label: 'Namdroling Golden Temple', value: '6 km (12 mins drive)' },
-      { label: 'Harangi Dam & Tree Park', value: '9 km (15 mins drive)' },
-      { label: 'Dubare Elephant Camp', value: '14 km (20 mins drive)' },
-      { label: 'Chiklihole Reservoir', value: '16 km (22 mins drive)' }
+      { label: 'Namdroling Golden Temple', value: '7:00 AM – 7:00 PM • Free (6 km)' },
+      { label: 'Cauvery Nisargadhama', value: '9:00 AM – 5:00 PM • ₹60 Wkday / ₹80 Wkend (4 km)' },
+      { label: 'Dubare Elephant Camp', value: '9:00–11:00 AM & 4:00–5:30 PM • ₹170 / ₹275 (14 km)' },
+      { label: 'Harangi Dam & Fountain', value: '9:00 AM – 7:30 PM • ₹30 • Fountain 7:00–7:30 PM (9 km)' },
+      { label: 'Harangi Elephant Camp', value: 'Morning 9:00 AM – 11:00 PM (confirm if 11:00 AM) • Evg 4:00–5:30 PM • ₹80' },
+      { label: 'Chiklihole Dam', value: '9:00 AM – 5:00 PM • Free (16 km)' }
     ],
     relatedSlugs: [
       'things-to-do-in-kushalnagar',
@@ -462,7 +463,7 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
     faqs: [
       {
         q: 'Can you cover all Kushalnagar tourist places in a single day?',
-        a: 'You can comfortably visit 3 to 4 highlights in one day—for example Dubare Elephant Camp at 8:30 AM, Namdroling Monastery and Tibetan lunch midday, Kaveri Nisargadhama in the afternoon, and Chiklihole or Harangi Dam around sunset.'
+        a: 'You can comfortably visit 3 to 4 highlights in one day—for example Dubare Elephant Camp (9:00 AM – 11:00 AM), Namdroling Monastery (7:00 AM – 7:00 PM, Free) and Tibetan lunch midday, Cauvery Nisargadhama or Chiklihole Dam before 5:00 PM, and Harangi Dam until its 7:00 PM – 7:30 PM musical fountain.'
       },
       {
         q: 'Are Kushalnagar roads steep or difficult for first-time hill drivers?',
@@ -509,14 +510,14 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
         id: 'late-afternoon-and-evening',
         heading: 'Late Afternoon & Evening: Reservoirs, Poolside Leisure & Campfires',
         paragraphs: [
-          'Around 4:30 PM, take a scenic drive along quiet forest roads to Chiklihole Reservoir or walk the breezy embankment at Harangi Dam before sunset. Back at your resort, cool off in an outdoor swimming pool, join family members for indoor board games, or gather around a warm evening campfire under open country skies.'
+          'Between 3:15 PM and 4:45 PM, take a scenic drive along quiet forest roads to Chiklihole Reservoir (open 9:00 AM – 5:00 PM, Free entry) before its 5:00 PM closing time—or spend early evening walking the breezy embankment at Harangi Dam (open 9:00 AM – 7:30 PM, ₹30/person) and stay for the 7:00 PM – 7:30 PM musical fountain. Back at your resort, cool off in an outdoor swimming pool, join family members for indoor board games, or gather around a warm evening campfire under open country skies.'
         ]
       }
     ],
     highlights: [
-      { label: 'Top Cultural Stop', value: 'Namdroling Monastery & Tibetan handicraft arcades' },
-      { label: 'Top Quiet Sunset', value: 'Chiklihole Reservoir or Harangi Dam embankment' },
-      { label: 'Evening Activity', value: 'Resort swimming pool, rain dance & wood campfire' }
+      { label: 'Top Cultural Stop', value: 'Namdroling Monastery (7:00 AM – 7:00 PM, Free) & craft arcades' },
+      { label: 'Evening Attraction', value: 'Harangi Dam (open till 7:30 PM; musical fountain 7:00 PM – 7:30 PM)' },
+      { label: 'Quiet Afternoon Stop', value: 'Chiklihole Dam (9:00 AM – 5:00 PM, Free)' }
     ],
     relatedSlugs: [
       'kushalnagar-tourist-places',
@@ -537,7 +538,7 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
     faqs: [
       {
         q: 'What can you do in Kushalnagar in the evening?',
-        a: 'Public parks like Harangi Dam close by dusk, so evenings in Kushalnagar revolve around relaxed Tibetan or Kodava dinners, local sweet/coffee shopping in town, or resort campfires and family games.'
+        a: 'Harangi Dam remains open until 7:30 PM (₹30/person) with a musical fountain from 7:00 PM – 7:30 PM, and Namdroling Monastery stays open until 7:00 PM (Free). Afterward, evenings in Kushalnagar revolve around relaxed Tibetan or Kodava dinners, local coffee shopping in town, or resort campfires and family games.'
       },
       {
         q: 'Is Kushalnagar good for birdwatching or nature photography?',
@@ -576,14 +577,14 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
         id: 'ten-minute-radius',
         heading: 'Within 10–15 Minutes: Kaveri Nisargadhama & Harangi Dam',
         paragraphs: [
-          'Heading west back across the Kushalnagar bridge takes you directly to Kaveri Nisargadhama (about 10 km / 15 minutes from Namdroling), an easy shaded bamboo island walk across a hanging bridge. Slightly north lies Harangi Dam and its forested tree park (about 20 minutes from Bylakuppe).'
+          'Heading west back across the Kushalnagar bridge takes you directly to Kaveri Nisargadhama (about 10 km / 15 minutes from Namdroling; open 9:00 AM – 5:00 PM; ₹60/person weekdays, ₹80/person weekends), an easy shaded bamboo island walk across a hanging bridge. Slightly north lies Harangi Dam (open 9:00 AM – 7:30 PM, ₹30/person, musical fountain 7:00 PM – 7:30 PM) and nearby Harangi Elephant Camp (₹80/person).'
         ]
       },
       {
         id: 'twenty-five-minute-radius',
         heading: 'Within 25 Minutes: Dubare Elephant Camp & Chiklihole',
         paragraphs: [
-          'If you start at Dubare Elephant Camp early (8:30 AM) and continue to Namdroling Monastery around 11:00 AM, or reverse the loop with Dubare afternoon rafting and Chiklihole sunset views, you cover eastern Coorg smoothly with zero hairpin turns.'
+          'Start with Dubare Elephant Camp’s morning session (9:00 AM – 11:00 AM; ₹170/person weekdays, ₹275/person weekends) and continue to Namdroling Monastery (7:00 AM – 7:00 PM, Free) around 11:30 AM—or visit Namdroling and Chiklihole Reservoir (9:00 AM – 5:00 PM, Free) earlier and catch Dubare’s evening session (4:00 PM – 5:30 PM) with zero hairpin turns.'
         ]
       }
     ],
@@ -636,10 +637,10 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
     sections: [
       {
         id: 'why-morning-timing-matters',
-        heading: 'Daily Schedule: Why Reaching by 8:30 AM Matters',
+        heading: 'Daily Sessions & Entry Fees: Morning (9:00–11:00 AM) & Evening (4:00–5:30 PM)',
         paragraphs: [
-          'The camp’s primary morning interaction window typically runs from roughly 9:00 AM to 11:00 AM. During these hours, resident mahouts guide elephants into the Cauvery shallows for scrubbing and bathing, followed by veterinary checks and prepared morning rations.',
-          'An afternoon session also runs roughly between 4:30 PM and 5:30 PM, though morning remains far better for family photography, cooler river breezes, and calmer ticket queues. Arriving by 8:30 AM at the parking riverbank gives you ample time to board early crossings.'
+          'Dubare Elephant Camp operates in two scheduled sessions: a Morning session from 9:00 AM – 11:00 AM and an Evening session from 4:00 PM – 5:30 PM. Entry fee is ₹170/person on weekdays and ₹275/person on weekends.',
+          'During the morning session, resident mahouts guide elephants into the Cauvery shallows for scrubbing and bathing, followed by veterinary checks and prepared rations. Arriving by 8:30 AM (or 3:30 PM for the evening session) at the parking riverbank gives you comfortable buffer time for river crossing queues.'
         ]
       },
       {
@@ -665,10 +666,10 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
       }
     ],
     highlights: [
-      { label: 'Morning Observation Window', value: 'Approx. 9:00 AM – 11:00 AM (arrive 8:30 AM)' },
-      { label: 'Evening Slot', value: 'Approx. 4:30 PM – 5:30 PM' },
-      { label: 'Distance from Kushalnagar', value: '14 km (approx. 20–25 mins drive)' },
-      { label: 'What to Wear', value: 'Slip-resistant sandals & quick-dry cotton clothes' }
+      { label: 'Morning Session', value: '9:00 AM – 11:00 AM (arrive ~8:30 AM for crossing)' },
+      { label: 'Evening Session', value: '4:00 PM – 5:30 PM' },
+      { label: 'Entry Fee', value: '₹170/person (Weekdays) · ₹275/person (Weekends)' },
+      { label: 'Distance from Kushalnagar', value: '14 km (approx. 20–25 mins drive)' }
     ],
     relatedSlugs: [
       'kushalnagar-tourist-places',
@@ -728,7 +729,7 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
         id: 'timings-and-practical-tips',
         heading: 'Timings, Accessibility & River Safety Rules',
         paragraphs: [
-          'Nisargadhama typically opens daily from 9:00 AM to 5:00 PM with modest entry fees at the main bridge gate. Because dense bamboo blocks overhead glare, it works superbly between 11:30 AM and 4:00 PM when unshaded attractions feel warm.'
+          'Cauvery Nisargadhama is open daily from 9:00 AM – 5:00 PM. Entry fee is ₹60/person on weekdays and ₹80/person on weekends at the main bridge gate. Because dense bamboo blocks overhead glare, it works superbly between 11:30 AM and 4:00 PM when unshaded attractions feel warm.'
         ],
         bullets: [
           'Swimming Prohibited: Deep, unpredictable currents flow beside submerged rocks along the island banks—observe signage and never enter the river.',
@@ -738,8 +739,8 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
       }
     ],
     highlights: [
-      { label: 'Island Size', value: '64 acres formed by River Cauvery' },
-      { label: 'Visiting Hours', value: 'Approx. 9:00 AM – 5:00 PM daily' },
+      { label: 'Visiting Hours', value: '9:00 AM – 5:00 PM' },
+      { label: 'Entry Fee', value: '₹60/person (Weekdays) · ₹80/person (Weekends)' },
       { label: 'Distance from Kushalnagar', value: '4 km (approx. 8 mins drive)' },
       { label: 'Accessibility', value: 'Flat walking paths; suitable for families & seniors' }
     ],
@@ -785,16 +786,18 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
       },
       {
         id: 'tree-park-and-timings',
-        heading: 'Harangi Tree Park, Timings & Nearby Pairing',
+        heading: 'Harangi Dam Timings, Entry Fee, Musical Fountain & Harangi Elephant Camp',
         paragraphs: [
-          'Adjacent to the dam gardens sits the Harangi Tree Park maintained with winding footpaths, native timber species, play swings for younger visitors, and shaded benches. Plan your visit between 8:00 AM and 11:00 AM or 4:00 PM and 5:30 PM, and pair Harangi easily with Namdroling Monastery (15–20 minutes away) or Kaveri Nisargadhama.'
+          'Harangi Dam visiting hours are 9:00 AM – 7:30 PM with an entry fee of ₹30/person. Adjacent to the dam gardens sits the Harangi Tree Park maintained with winding footpaths, native timber species, play swings for younger visitors, and shaded benches. If you visit in the evening, stay for the Harangi Dam musical fountain from 7:00 PM – 7:30 PM.',
+          'Travellers in the Harangi area can also pair their visit with nearby Harangi Elephant Camp, which charges an entry fee of ₹80/person and operates a Morning session (9:00 AM – 11:00 PM [end time pending confirmation — likely 11:00 AM; confirm locally before visiting]) and an Evening session (4:00 PM – 5:30 PM).'
         ]
       }
     ],
     highlights: [
-      { label: 'Distance from Kushalnagar', value: '9 km (approx. 15 mins drive)' },
-      { label: 'Best Months for Crest Gates', value: 'July – September (monsoon dependent)' },
-      { label: 'Ideal Visit Duration', value: '45 – 60 minutes' }
+      { label: 'Visiting Hours', value: '9:00 AM – 7:30 PM' },
+      { label: 'Entry Fee', value: '₹30/person' },
+      { label: 'Musical Fountain', value: '7:00 PM – 7:30 PM' },
+      { label: 'Nearby: Harangi Elephant Camp', value: 'Morning: 9:00 AM – 11:00 PM [confirm end time] · Evening: 4:00 PM – 5:30 PM · ₹80/person' }
     ],
     relatedSlugs: [
       'kushalnagar-tourist-places',
@@ -802,11 +805,11 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
       'bylakuppe-tibetan-settlement-guide',
       'best-time-to-visit-coorg'
     ],
-    conclusion: 'Whether you arrive to witness monsoon crest-gate discharges or enjoy quiet winter reservoir views, Harangi Dam slots naturally into any morning route starting from Kushalnagar.',
+    conclusion: 'Whether you arrive to witness monsoon crest-gate discharges, enjoy quiet winter reservoir views, or stay for the 7:00 PM – 7:30 PM musical fountain, Harangi Dam slots naturally into any route starting from Kushalnagar.',
     faqs: [
       {
         q: 'Is Harangi Dam suitable for senior citizens and families with strollers?',
-        a: 'Yes. The main garden paths and viewing embankment are broad and relatively gentle compared to steep waterfall trails around Madikeri.'
+        a: 'Yes. The main garden paths and viewing embankment are broad and relatively gentle compared to steep waterfall trails around Madikeri, and the evening musical fountain (7:00 PM – 7:30 PM) is easy for families to enjoy together.'
       }
     ],
     structuredType: 'Article'
@@ -833,7 +836,7 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
         id: 'what-makes-chiklihole-special',
         heading: 'Why Travelers Love Chiklihole’s Simplicity',
         paragraphs: [
-          'Chiklihole has no ticket booth, loud speaker music, or commercial stalls. Birdsong from adjoining teak and bamboo woodlands, cool wind drifting across the water, and peaceful views toward distant hills define the atmosphere. Late afternoon—roughly 4:00 PM to 5:45 PM—brings golden light across the curved masonry wall.'
+          'Chiklihole Dam is open from 9:00 AM – 5:00 PM with free entry and no loud speaker music or commercial stalls. Birdsong from adjoining teak and bamboo woodlands, cool wind drifting across the water, and peaceful views toward distant hills define the atmosphere. Mid-to-late afternoon—roughly 3:00 PM to 4:45 PM—brings soft light across the curved masonry wall while giving you plenty of time to exit before the 5:00 PM closing time.'
         ]
       },
       {
@@ -844,15 +847,16 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
         ],
         bullets: [
           'Zero Shops or Restrooms: Carry drinking water, snacks, and return all waste with you.',
-          'Approach Road: The final stretch turns onto narrow rural forest road—drive carefully in daylight and leave before complete dark.',
+          'Approach Road & Closing Time: The final stretch turns onto a narrow rural forest road—drive carefully and plan to leave before the 5:00 PM closing time.',
           'Stay Off the Wet Rim: Rocks and mossy concrete near the spillway become very slick during rainy months; stick to dry embankment edges.'
         ]
       }
     ],
     highlights: [
+      { label: 'Visiting Hours', value: '9:00 AM – 5:00 PM' },
+      { label: 'Entry Fee', value: 'Free' },
       { label: 'Distance from Kushalnagar', value: 'Approx. 11–16 km (20 mins drive via Dubare/Nanjarayapatna)' },
-      { label: 'Entry Fee', value: 'Free public access' },
-      { label: 'Best Time of Day', value: '4:00 PM – 5:45 PM (calm sunset light)' }
+      { label: 'Best Time of Day', value: '3:00 PM – 4:45 PM (depart before 5:00 PM closing)' }
     ],
     relatedSlugs: [
       'dubare-elephant-camp-guide',

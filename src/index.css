@@ -322,6 +322,12 @@ html {
   will-change: transform;
 }
 
+.coorg-scene-paused .coorg-canopy-sway-left,
+.coorg-scene-paused .coorg-canopy-sway-right,
+.coorg-scene-paused .coorg-scroll-pulse {
+  animation-play-state: paused !important;
+}
+
 /* Per-destination responsive artwork composition (zero-CLS CSS variables) */
 .coorg-scene-art-img {
   object-position: var(--art-pos-desktop, 50% 55%);
@@ -334,6 +340,19 @@ html {
     object-position: var(--art-pos-mobile, 50% 60%);
     transform: translate3d(0, var(--art-shift-y-mobile, -4%), 0) scale(var(--art-scale-mobile, 1.18));
     transform-origin: center center;
+  }
+
+  .coorg-scene-art-img.coorg-dest-art-img {
+    object-fit: cover;
+    object-position: var(--art-pos-mobile, 50% 50%);
+    transform: none;
+  }
+
+  .coorg-canopy-sway-left,
+  .coorg-canopy-sway-right,
+  .coorg-scroll-pulse {
+    animation: none !important;
+    will-change: auto !important;
   }
 }
 

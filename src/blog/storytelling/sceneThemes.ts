@@ -121,7 +121,7 @@ export const SCENE_PALETTES: Record<CoorgSceneId, ScenePalette> = {
     imageAlt:
       'Hand-painted botanical gouache illustration of Namdroling Monastery (Golden Temple) in Bylakuppe near Kushalnagar framed by Tibetan prayer flags',
     focalPosition: '36% 52%',
-    mobileFraming: { focalX: 28, focalY: 60, scale: 1.18, shiftY: -4 },
+    mobileFraming: { focalX: 27, focalY: 50, scale: 1, shiftY: 0 },
     motion: {
       panX: [20, -10],
       panY: [10, -12],
@@ -147,7 +147,7 @@ export const SCENE_PALETTES: Record<CoorgSceneId, ScenePalette> = {
     imageAlt:
       'Hand-painted botanical gouache illustration of Cauvery Nisargadhama showing its wooden hanging bridge, dense bamboo groves, and flowing River Cauvery',
     focalPosition: '46% 58%',
-    mobileFraming: { focalX: 22, focalY: 72, scale: 1.22, shiftY: -6 },
+    mobileFraming: { focalX: 25, focalY: 50, scale: 1, shiftY: 0 },
     motion: {
       panX: [-12, 14],
       panY: [14, -14],
@@ -171,7 +171,7 @@ export const SCENE_PALETTES: Record<CoorgSceneId, ScenePalette> = {
     imageAlt:
       'Hand-painted botanical gouache illustration of Dubare Elephant Camp with Asian elephants along the forested riverbank of the Cauvery',
     focalPosition: '44% 58%',
-    mobileFraming: { focalX: 33, focalY: 76, scale: 1.3, shiftY: -10 },
+    mobileFraming: { focalX: 34, focalY: 50, scale: 1, shiftY: 0 },
     motion: {
       panX: [-18, 16],
       panY: [12, -10],
@@ -195,7 +195,7 @@ export const SCENE_PALETTES: Record<CoorgSceneId, ScenePalette> = {
     imageAlt:
       'Hand-painted botanical gouache illustration of Harangi Dam near Kushalnagar with green terraced embankments, calm backwaters, and foaming spillway gates',
     focalPosition: '58% 58%',
-    mobileFraming: { focalX: 70, focalY: 74, scale: 1.3, shiftY: -10 },
+    mobileFraming: { focalX: 68, focalY: 50, scale: 1, shiftY: 0 },
     motion: {
       panX: [-20, 14],
       panY: [16, -12],
@@ -223,7 +223,7 @@ export const SCENE_PALETTES: Record<CoorgSceneId, ScenePalette> = {
     imageAlt:
       'Hand-painted botanical gouache illustration of Chiklihole Reservoir featuring its curved semicircular stone spillway and quiet forest backwaters',
     focalPosition: '58% 60%',
-    mobileFraming: { focalX: 63, focalY: 76, scale: 1.28, shiftY: -9 },
+    mobileFraming: { focalX: 62, focalY: 50, scale: 1, shiftY: 0 },
     motion: {
       panX: [16, -14],
       panY: [10, -14],
@@ -251,7 +251,7 @@ export const SCENE_PALETTES: Record<CoorgSceneId, ScenePalette> = {
     imageAlt:
       'Hand-painted botanical gouache illustration of Abbey Falls cascading down dark granite rocks into a misty gorge surrounded by coffee and cardamom plants',
     focalPosition: '60% 54%',
-    mobileFraming: { focalX: 62, focalY: 56, scale: 1.18, shiftY: -4 },
+    mobileFraming: { focalX: 60, focalY: 50, scale: 1, shiftY: 0 },
     motion: {
       panX: [-10, 10],
       panY: [-20, 18],
@@ -278,7 +278,7 @@ export const SCENE_PALETTES: Record<CoorgSceneId, ScenePalette> = {
     imageAlt:
       'Hand-painted botanical gouache illustration of Raja’s Seat viewing pavilion in Madikeri with its arched white mantapa, diamond-lattice parapet, hilltop garden lawn, and misty Western Ghats backdrop',
     focalPosition: '36% 54%',
-    mobileFraming: { focalX: 31, focalY: 56, scale: 1.18, shiftY: -3 },
+    mobileFraming: { focalX: 32, focalY: 50, scale: 1, shiftY: 0 },
     motion: {
       panX: [-16, 16],
       panY: [10, -12],
@@ -304,7 +304,7 @@ export const SCENE_PALETTES: Record<CoorgSceneId, ScenePalette> = {
     imageAlt:
       'Hand-painted botanical gouache illustration of Mandalpatti Viewpoint with emerald shola ridges rising above a sea of drifting valley clouds',
     focalPosition: '56% 52%',
-    mobileFraming: { focalX: 60, focalY: 62, scale: 1.24, shiftY: -6 },
+    mobileFraming: { focalX: 58, focalY: 50, scale: 1, shiftY: 0 },
     motion: {
       panX: [12, -16],
       panY: [22, -16],
@@ -329,7 +329,7 @@ export const SCENE_PALETTES: Record<CoorgSceneId, ScenePalette> = {
     imageAlt:
       'Hand-painted botanical gouache illustration of Sri Bhagandeshwara Temple in Bhagamandala near Talacauvery showing its carved golden Kerala-style wooden gable roof, tiered terracotta-and-white tower, stone courtyard, and misty Brahmagiri hills',
     focalPosition: '48% 54%',
-    mobileFraming: { focalX: 48, focalY: 60, scale: 1.2, shiftY: -5 },
+    mobileFraming: { focalX: 50, focalY: 50, scale: 1, shiftY: 0 },
     motion: {
       panX: [-12, 14],
       panY: [20, -14],
@@ -353,7 +353,7 @@ export const SCENE_PALETTES: Record<CoorgSceneId, ScenePalette> = {
     imageAlt:
       'Hand-painted botanical gouache illustration of Omkareshwara Temple in Madikeri featuring its central golden-domed Kalyani water pavilion, stone causeway, red-striped temple wall, terracotta-tiled sanctum, and calm reflective tank',
     focalPosition: '50% 54%',
-    mobileFraming: { focalX: 44, focalY: 58, scale: 1.18, shiftY: -4 },
+    mobileFraming: { focalX: 46, focalY: 50, scale: 1, shiftY: 0 },
     motion: {
       panX: [0, 0],
       panY: [14, -12],

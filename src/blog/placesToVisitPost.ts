@@ -136,7 +136,8 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
             sceneId: 'golden-temple',
             sceneSubtitle: 'Golden Temple · Bylakuppe, Kushalnagar',
             name: 'Namdroling Monastery (Golden Temple)',
-            tagline: 'Gilded Tibetan roofs, fluttering prayer flags, and calm monastic courtyards.',
+            tagline:
+              'Explore the magnificent Tibetan Buddhist monastery, known for its intricate architecture, golden statues and peaceful surroundings.',
             summary:
               'Located in Bylakuppe—one of the largest Tibetan settlements in India—Namdroling Monastery feels worlds apart from the usual hill-station circuit. Founded in 1963, its Padmasambhava Buddhist Vihara (popularly called the Golden Temple) houses towering 40-to-60-foot gilded statues of Buddha Shakyamuni, Guru Padmasambhava, and Buddha Amitayus surrounded by hand-painted murals.',
             whyVisit:
@@ -149,11 +150,15 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
               caption: 'Morning sunlight across the gilded roofs of Namdroling Monastery in Bylakuppe.',
             },
             details: {
-              location: 'Bylakuppe, near Kushalnagar (Eastern Coorg)',
-              distance: 'Approx. 6 km from Kushalnagar',
-              distanceMadikeri: 'Approx. 36 km east of Madikeri',
+              location: 'Bylakuppe, near Kushalnagar, Eastern Coorg',
+              distance: 'Approximately 6 km from Kushalnagar',
+              distanceMadikeri: 'Approximately 36 km east of Madikeri',
               duration: '1.5 to 2 hours',
-              bestTime: '8:30–10:30 AM or 4:00–5:30 PM; pleasant year-round',
+              bestTime: '8:30 AM – 10:30 AM or 4:00 PM – 6:00 PM (within 7:00 AM – 7:00 PM visiting hours); pleasant year-round',
+              visitingHours: '7:00 AM – 7:00 PM',
+              entryFee: 'Free',
+              quickTimingFee: '7:00 AM – 7:00 PM · Free',
+              mapsQuery: 'Namdroling Monastery (Golden Temple), Bylakuppe, Karnataka',
             },
             tip: 'Dress modestly with shoulders and knees covered, remove footwear outside the prayer halls, keep phones on silent, and save 45 minutes for momos or thukpa at a neighbourhood Tibetan café nearby.',
             layout: 'wide',
@@ -164,7 +169,8 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
             sceneId: 'nisargadhama-river',
             sceneSubtitle: 'River Island & Bamboo Grove · Kushalnagar',
             name: 'Cauvery Nisargadhama',
-            tagline: 'A 64-acre bamboo river island reached across a swaying hanging bridge.',
+            tagline:
+              'Discover a peaceful river island surrounded by bamboo groves, natural greenery and scenic walking paths.',
             summary:
               'Formed where the River Cauvery splits into two gentle channels just west of Kushalnagar, Cauvery Nisargadhama is a lush ecological park blanketed in towering bamboo groves, teak trees, and sandalwood foliage. Entering across the wooden hanging footbridge above the flowing river sets the tone immediately.',
             whyVisit:
@@ -178,10 +184,17 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
             },
             details: {
               location: 'Along NH 275, near Kushalnagar',
-              distance: 'Approx. 4 km west of Kushalnagar',
-              distanceMadikeri: 'Approx. 27 km east of Madikeri',
+              distance: 'Approximately 4 km west of Kushalnagar',
+              distanceMadikeri: 'Approximately 27 km east of Madikeri',
               duration: '1 to 1.5 hours',
-              bestTime: 'Late morning to mid-afternoon (11:30 AM – 3:30 PM); year-round, though river levels rise in July–August',
+              bestTime: '11:30 AM – 3:30 PM for cool bamboo shade (within 9:00 AM – 5:00 PM visiting hours); year-round, though river levels rise in July–August',
+              visitingHours: '9:00 AM – 5:00 PM',
+              entryFees: [
+                { label: 'Weekdays', value: '₹60 per person' },
+                { label: 'Weekends', value: '₹80 per person' },
+              ],
+              quickTimingFee: '9:00 AM – 5:00 PM · Weekdays ₹60 / Weekends ₹80',
+              mapsQuery: 'Cauvery Nisargadhama, Kushalnagar, Karnataka',
             },
             tip: 'Keep food tucked inside zipped bags around resident monkeys, wear comfortable walking shoes, and observe river safety signs rather than stepping into fast currents.',
             layout: 'split-left',
@@ -192,7 +205,8 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
             sceneId: 'dubare-elephants',
             sceneSubtitle: 'Riverbank Sanctuary · Kushalnagar',
             name: 'Dubare Elephant Camp',
-            tagline: 'Forested Cauvery riverbanks and morning elephant care routines.',
+            tagline:
+              'Visit a tranquil forest sanctuary along the River Cauvery to observe scheduled elephant care routines beside lush riverbanks.',
             summary:
               'Managed by the Karnataka Forest Department on a forested bend of the River Cauvery, Dubare Elephant Camp is home to camp elephants cared for by experienced local mahouts. Visitors cross the shallow river—by small motorboat when water levels are higher, or on foot across smooth river stones in drier months—to reach the shaded forest sanctuary.',
             whyVisit:
@@ -205,13 +219,23 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
               caption: 'Arriving before 8:30 AM gives you the calmest views along the Dubare riverbank.',
             },
             details: {
-              location: 'Nanjarayapatna / Dubare forest belt',
-              distance: 'Approx. 14 km from Kushalnagar',
-              distanceMadikeri: 'Approx. 30 km southeast of Madikeri',
+              location: 'Nanjarayapatna, Dubare Forest Belt, Eastern Coorg',
+              distance: 'Approximately 14 km from Kushalnagar',
+              distanceMadikeri: 'Approximately 30 km southeast of Madikeri',
               duration: '2 to 2.5 hours',
-              bestTime: '8:15–10:30 AM for morning routines; October to May is smoothest (heavy July–August floods can pause crossings)',
+              bestTime: 'Morning session (9:00 AM – 11:00 AM) or evening session (4:00 PM – 5:30 PM); October to May is smoothest (heavy July–August floods can pause crossings)',
+              sessions: [
+                { label: 'Morning session', time: '9:00 AM – 11:00 AM' },
+                { label: 'Evening session', time: '4:00 PM – 5:30 PM' },
+              ],
+              entryFees: [
+                { label: 'Weekdays', value: '₹170 per person' },
+                { label: 'Weekends', value: '₹275 per person' },
+              ],
+              quickTimingFee: '9:00 AM – 11:00 AM & 4:00 PM – 5:30 PM · Weekdays ₹170 / Weekends ₹275',
+              mapsQuery: 'Dubare Elephant Camp, Kushalnagar, Karnataka',
             },
-            tip: 'Wear water-friendly sandals with good grip for river pebbles, carry a small towel, and always respect forest-department viewing boundaries around the elephants.',
+            tip: 'Arrive 15–30 minutes before your chosen session (9:00 AM – 11:00 AM or 4:00 PM – 5:30 PM) for river crossing queues, wear water-friendly sandals with good grip, carry a small towel, and respect forest-department boundaries.',
             layout: 'split-right',
           },
           {
@@ -220,7 +244,8 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
             sceneId: 'harangi-dam',
             sceneSubtitle: 'Reservoir & Woodland · Kushalnagar',
             name: 'Harangi Dam & Tree Park',
-            tagline: 'Expansive backwaters, leafy woodland trails, and monsoon spillway curtains.',
+            tagline:
+              'Enjoy expansive reservoir backwaters, shaded woodland walking trails and seasonal spillway cascades near Kushalnagar.',
             summary:
               'Built across the Harangi tributary of the Cauvery near Hudgur village, Harangi Dam stretches across a wide green valley backed by low forested hills. Beside the reservoir lies a pleasant landscaped garden and shaded Tree Park where locals and travellers stroll in the cool breeze.',
             whyVisit:
@@ -233,13 +258,21 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
               caption: 'Wide reservoir views and cool afternoon breezes at Harangi Dam.',
             },
             details: {
-              location: 'Hudgur village area, near Kushalnagar',
-              distance: 'Approx. 9 km northwest of Kushalnagar',
-              distanceMadikeri: 'Approx. 35 km northeast of Madikeri',
+              location: 'Hudgur Village, near Kushalnagar',
+              distance: 'Approximately 9 km northwest of Kushalnagar',
+              distanceMadikeri: 'Approximately 35 km northeast of Madikeri',
               duration: '1 to 1.5 hours',
-              bestTime: 'Early morning or 4:00–5:30 PM; July to December for active spillway water flow',
+              bestTime: 'Morning (9:00 AM – 11:00 AM) or evening (5:30 PM – 7:30 PM) for the 7:00 PM – 7:30 PM musical fountain; July to December for active spillway flow',
+              visitingHours: '9:00 AM – 7:30 PM',
+              entryFee: '₹30 per person',
+              specialAttraction: {
+                label: 'Musical Fountain',
+                time: '7:00 PM – 7:30 PM',
+              },
+              quickTimingFee: '9:00 AM – 7:30 PM · ₹30 per person · Fountain 7:00 PM – 7:30 PM',
+              mapsQuery: 'Harangi Dam, Hudgur, Kushalnagar, Karnataka',
             },
-            tip: 'Combine Harangi Dam with the adjacent Tree Park in the late afternoon—children have room to stretch their legs and seniors can enjoy seated viewpoints without steep climbs.',
+            tip: 'Visit Harangi Dam and the adjacent Tree Park in the early evening to catch the 7:00 PM – 7:30 PM musical fountain—and consider pairing it with nearby Harangi Elephant Camp (₹80 per person) on the same Kushalnagar loop.',
             layout: 'split-left',
           },
           {
@@ -248,7 +281,8 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
             sceneId: 'chiklihole-reservoir',
             sceneSubtitle: 'Semicircular Spillway · Kushalnagar',
             name: 'Chiklihole Reservoir',
-            tagline: 'A serene, crowd-free forest reservoir famed for its curved stone spillway.',
+            tagline:
+              'Experience a calm forest reservoir known for its distinctive semicircular stone spillway and crowd-free lakeside views.',
             summary:
               'Tucked along the quiet fringe of the Dubare reserve forest between Kushalnagar and Siddapur, Chiklihole Reservoir is one of Eastern Coorg’s loveliest peaceful retreats. Instead of straight concrete gates, its distinctive semicircular masonry spillway sends overflowing water down in a graceful curved sheet surrounded by emerald hills.',
             whyVisit:
@@ -261,13 +295,17 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
               caption: 'Chiklihole’s curved spillway and quiet forest reflections in the late afternoon.',
             },
             details: {
-              location: 'Between Kushalnagar and Siddapur (Dubare edge)',
-              distance: 'Approx. 14–16 km from Kushalnagar',
-              distanceMadikeri: 'Approx. 28 km southeast of Madikeri',
+              location: 'Between Kushalnagar and Siddapur, Eastern Coorg',
+              distance: 'Approximately 14–16 km from Kushalnagar',
+              distanceMadikeri: 'Approximately 28 km southeast of Madikeri',
               duration: '45 to 60 minutes',
-              bestTime: '4:00–5:30 PM; July to November for the curved spillway overflow (water recedes by late summer)',
+              bestTime: '3:00 PM – 4:45 PM (within 9:00 AM – 5:00 PM visiting hours); July to November for the curved spillway overflow (water recedes by late summer)',
+              visitingHours: '9:00 AM – 5:00 PM',
+              entryFee: 'Free',
+              quickTimingFee: '9:00 AM – 5:00 PM · Free',
+              mapsQuery: 'Chiklihole Reservoir, Kushalnagar, Karnataka',
             },
-            tip: 'There are no shops or restrooms on-site—bring drinking water, stay well clear of slippery mossy spillway edges, and depart before dusk.',
+            tip: 'Entry is free, and there are no shops or restrooms on-site—bring drinking water, stay well clear of slippery mossy spillway edges, and plan to depart cleanly before the 5:00 PM closing time.',
             layout: 'split-right',
           },
         ],
@@ -297,7 +335,8 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
             sceneId: 'abbey-falls',
             sceneSubtitle: 'Coffee Gorge Waterfall · Madikeri',
             name: 'Abbey Falls',
-            tagline: 'A 70-foot waterfall plunging through private coffee and spice plantations.',
+            tagline:
+              'Walk through fragrant coffee and spice estates to view a 70-foot waterfall plunging through dark granite rocks.',
             summary:
               'Just outside Madikeri, Abbey Falls drops roughly 70 feet down dark granite boulders into a cool, spray-filled gorge framed by coffee bushes, black pepper vines, and cardamom groves. A sturdy hanging viewing bridge spans the stream right opposite the cascade.',
             whyVisit:
@@ -310,11 +349,12 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
               caption: 'Abbey Falls surges strongest between July and December after the Western Ghats rains.',
             },
             details: {
-              location: 'Near Madikeri (Central Coorg)',
-              distance: 'Approx. 37 km from Kushalnagar',
-              distanceMadikeri: 'Approx. 8 km from Madikeri',
+              location: 'Near Madikeri, Central Coorg',
+              distance: 'Approximately 37 km from Kushalnagar',
+              distanceMadikeri: 'Approximately 8 km from Madikeri',
               duration: '45 to 60 minutes',
               bestTime: 'Morning or early afternoon; July to December for full cascade (lighter flow in April–May)',
+              mapsQuery: 'Abbey Falls, Madikeri, Karnataka',
             },
             tip: 'Expect around 150–200 concrete steps down and back up—wear grip footwear, pace the climb with older travellers, and note that bathing or climbing onto wet boulders is prohibited.',
             layout: 'wide',
@@ -325,7 +365,8 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
             sceneId: 'rajas-seat',
             sceneSubtitle: 'Hilltop Sunset Garden · Madikeri',
             name: 'Raja’s Seat',
-            tagline: 'Kodagu’s classic cliffside garden overlooking layered Western Ghats valleys.',
+            tagline:
+              'Admire panoramic views of layered Western Ghats valleys from Kodagu’s historic hilltop garden pavilion in Madikeri.',
             summary:
               'Historically favoured by the kings of Kodagu for evening views, Raja’s Seat sits on a high ridge in Madikeri with terraced flower beds, a brick-and-mortar pavilion, and wide panoramas dropping toward green valley roads below.',
             whyVisit:
@@ -338,11 +379,12 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
               caption: 'Golden-hour light or crisp sunrise mist makes Raja’s Seat worth timing carefully.',
             },
             details: {
-              location: 'Central Madikeri',
-              distance: 'Approx. 31 km west of Kushalnagar',
-              distanceMadikeri: 'Approx. 1 km from Madikeri centre',
+              location: 'Central Madikeri, Coorg',
+              distance: 'Approximately 31 km west of Kushalnagar',
+              distanceMadikeri: 'Approximately 1 km from Madikeri town centre',
               duration: '45 to 75 minutes',
               bestTime: 'Sunrise (6:00–7:30 AM) or sunset (4:45–6:15 PM); October to May for clearest views',
+              mapsQuery: "Raja's Seat, Madikeri, Karnataka",
             },
             tip: 'Weekend evenings draw large crowds—arrive 45 minutes before sunset, or visit at sunrise if you prefer quiet mist over the valley.',
             layout: 'split-left',
@@ -353,7 +395,8 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
             sceneId: 'mandalpatti-peak',
             sceneSubtitle: 'Cloud-Swept Shola Ridges · Pushpagiri',
             name: 'Mandalpatti Viewpoint',
-            tagline: 'A rugged 4x4 jeep climb into open mountain grasslands above the clouds.',
+            tagline:
+              'Ascend scenic 4x4 jeep trails to misty mountain grasslands overlooking the sweeping shola ridges of the Pushpagiri range.',
             summary:
               'Perched at roughly 1,600 metres on the edge of Pushpagiri Reserve Forest north of Madikeri, Mandalpatti trades shaded plantation canopy for sweeping 360-degree emerald shola hills where fast-moving clouds drift right across the trail.',
             whyVisit:
@@ -366,11 +409,12 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
               caption: 'Clear morning skies at Mandalpatti before afternoon mist blankets the ridge.',
             },
             details: {
-              location: 'Pushpagiri border, north of Madikeri',
-              distance: 'Approx. 48–50 km from Kushalnagar',
-              distanceMadikeri: 'Approx. 18–20 km north of Madikeri',
+              location: 'Pushpagiri Forest Border, North of Madikeri',
+              distance: 'Approximately 48–50 km from Kushalnagar',
+              distanceMadikeri: 'Approximately 18–20 km north of Madikeri',
               duration: '2.5 to 3 hours round-trip including jeep ride',
               bestTime: 'Early morning (6:30–10:30 AM); October to March (often closed or fogged out in heavy July–August rain)',
+              mapsQuery: 'Mandalpatti Viewpoint, Madikeri, Karnataka',
             },
             tip: 'The jeep track is steep and bumpy—skip it during heavy monsoon alerts, or if travelling with infants, expectant mothers, or anyone sensitive to rough rides. Carry a light windcheater.',
             layout: 'split-right',
@@ -381,7 +425,8 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
             sceneId: 'talacauvery-hills',
             sceneSubtitle: 'Sacred Source of River Cauvery · Brahmagiri',
             name: 'Talacauvery & Bhagamandala',
-            tagline: 'The revered hilltop origin of the Cauvery and a tranquil riverside temple.',
+            tagline:
+              'Visit the sacred hilltop origin of the River Cauvery on Brahmagiri Hill and the peaceful riverside temple at Triveni Sangama.',
             summary:
               'High on the mist-veiled slopes of Brahmagiri Hill sits Talacauvery, revered as the sacred birthplace of the River Cauvery. Pilgrims pause by the small square Brahmakundike spring tank while stone steps climb higher to a breezy mountain ridge viewpoint. Eight kilometres below lies Bhagamandala, where three rivers meet beside the copper-roofed Sri Bhagandeshwara Temple.',
             whyVisit:
@@ -390,10 +435,11 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
               'Drive southwest from Madikeri via Cherambane to Bhagamandala (~36 km) and continue 8 km uphill to Talacauvery (~44 km from Madikeri; ~74 km from Kushalnagar). Best planned on a 3- or 4-day trip.',
             details: {
               location: 'Brahmagiri Hills, Western Coorg',
-              distance: 'Approx. 74 km west of Kushalnagar',
-              distanceMadikeri: 'Approx. 44 km southwest of Madikeri',
+              distance: 'Approximately 74 km west of Kushalnagar',
+              distanceMadikeri: 'Approximately 44 km southwest of Madikeri',
               duration: '2.5 to 3 hours combined (plus driving time)',
               bestTime: 'Morning hours; October to March for clear mountain panoramas (heavy fog in monsoon)',
+              mapsQuery: 'Talacauvery, Bhagamandala, Karnataka',
             },
             tip: 'Follow modest temple dress guidelines, check local temple midday timings, and allow half a day rather than squeezing Talacauvery into an already packed Madikeri day.',
             layout: 'editorial',
@@ -404,7 +450,8 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
             sceneId: 'omkareshwara-temple',
             sceneSubtitle: '1820 Indo-Islamic & Kodava Shrine · Madikeri',
             name: 'Omkareshwara Temple, Madikeri',
-            tagline: 'A serene 1820 Shiva shrine uniting a central dome, four corner minarets, terracotta verandahs, and a tranquil fish-filled tank.',
+            tagline:
+              'Step inside an 1820 Shiva shrine uniting a central golden dome, four corner minarets, terracotta courtyards and a tranquil temple tank.',
             summary:
               'Built in 1820 by King Lingarajendra II, Omkareshwara Temple is one of the most architecturally distinctive monuments in Karnataka. Dedicated to Lord Shiva, the sanctuary blends classic Kodava and Kerala terracotta-tiled roof courtyards with an Indo-Islamic central dome, four delicate corner minarets, and ornate copper-framed entrance details.',
             whyVisit:
@@ -412,11 +459,12 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
             howToReach:
               'Located right inside Madikeri town, roughly 1 km from the Madikeri bus stand and Raja’s Seat (~31 km west of Kushalnagar via NH 275). Pairs effortlessly with Madikeri Fort and Raja’s Seat on your Madikeri day.',
             details: {
-              location: 'Central Madikeri (Kodagu)',
-              distance: 'Approx. 31 km west of Kushalnagar',
-              distanceMadikeri: 'Approx. 1 km from Madikeri centre',
+              location: 'Central Madikeri, Kodagu',
+              distance: 'Approximately 31 km west of Kushalnagar',
+              distanceMadikeri: 'Approximately 1 km from Madikeri town centre',
               duration: '30 to 45 minutes',
               bestTime: 'Morning (6:30–11:30 AM) or early evening (5:00–7:30 PM); pleasant year-round',
+              mapsQuery: 'Omkareshwara Temple, Madikeri, Karnataka',
             },
             tip: 'Omkareshwara Temple typically closes during midday hours (around 12:00 PM to 5:00 PM). Dress modestly, remove footwear at the entrance counter, and pair it right before sunset at nearby Raja’s Seat.',
             layout: 'editorial',
@@ -501,7 +549,7 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
               region: '1-Day Coorg Trip · Realistic Single-Zone Scope',
               title: 'Choose Either Eastern Coorg OR Central Madikeri (Not Both)',
               stops: [
-                'Option A (Kushalnagar Loop): Dubare Elephant Camp → Namdroling Monastery → Cauvery Nisargadhama → Harangi Dam or Chiklihole',
+                'Option A (Kushalnagar Loop): Dubare Elephant Camp (9:00 AM – 11:00 AM morning session) → Namdroling Monastery (open 7:00 AM – 7:00 PM, Free) & lunch → Cauvery Nisargadhama (open 9:00 AM – 5:00 PM) → Chiklihole Dam (before 5:00 PM) OR Harangi Dam (open till 7:30 PM, musical fountain 7:00 PM – 7:30 PM)',
                 'Option B (Madikeri Loop): Abbey Falls → Omkareshwara Temple → Madikeri Fort → Raja’s Seat',
               ],
               note: 'One day is not enough to cover all of Coorg comfortably. Attempting Kushalnagar, Madikeri, Mandalpatti, and Talacauvery in a single day creates an exhausting, rushed schedule—focus on one geographical cluster instead.',
@@ -511,19 +559,19 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
               region: '2-Day Coorg Itinerary · Classic Weekend Balance',
               title: 'Day 1 Eastern Coorg (Kushalnagar) + Day 2 Madikeri Highlights',
               stops: [
-                'Day 1: Dubare Elephant Camp (morning) → Namdroling Monastery & Bylakuppe lunch → Cauvery Nisargadhama → Chiklihole or Harangi Dam',
+                'Day 1: Dubare Elephant Camp (9:00 AM – 11:00 AM session) → Namdroling Monastery (7:00 AM – 7:00 PM) & Bylakuppe lunch → Cauvery Nisargadhama (9:00 AM – 5:00 PM) → Chiklihole Dam (finish by 5:00 PM) or Harangi Dam evening (musical fountain 7:00 PM – 7:30 PM)',
                 'Day 2: Early drive to Madikeri (~30 km) → Abbey Falls → Omkareshwara Temple → Raja’s Seat (late afternoon)',
               ],
-              note: 'Ideal for weekend travellers from Bengaluru or Mysuru. Skip Mandalpatti on a relaxed family weekend, or substitute it early on Day 2 morning if clear skies and 4x4 views are your top priority.',
+              note: 'Ideal for weekend travellers from Bengaluru or Mysuru. If arriving late morning on Day 1, visit Golden Temple and Nisargadhama first and catch Dubare’s evening session (4:00 PM – 5:30 PM) instead. Skip Mandalpatti on a relaxed family weekend, or substitute it early on Day 2 morning if 4x4 views are your top priority.',
               distanceNote: 'Smooth arrival in Kushalnagar on Day 1; single ~30 km west-and-back excursion on Day 2.',
             },
             {
               region: '3-Day Coorg Itinerary · Complete Essential Circuit',
               title: 'Eastern Coorg + Madikeri + Talacauvery OR Mandalpatti & North Coorg',
               stops: [
-                'Day 1: Kushalnagar circuit (Dubare, Golden Temple, Nisargadhama, Harangi/Chiklihole)',
+                'Day 1: Kushalnagar circuit (Dubare 9:00–11:00 AM session, Golden Temple, Nisargadhama before 5:00 PM, Harangi Dam musical fountain 7:00–7:30 PM or Chiklihole Dam before 5:00 PM)',
                 'Day 2: Madikeri & hills (Mandalpatti early morning, Abbey Falls, Omkareshwara Temple, Raja’s Seat)',
-                'Day 3: Dedicated southwest excursion to Bhagamandala & Talacauvery (OR north to Honnamana Kere & Mallalli Falls)',
+                'Day 3: Dedicated southwest excursion to Bhagamandala & Talacauvery (OR north to Honnamana Kere & Mallalli Falls, plus optional Harangi Elephant Camp on your Kushalnagar return)',
               ],
               note: 'Three days is the most rewarding pace for first-time travellers: you experience riverbanks, Tibetan heritage, coffee-gorge waterfalls, cloud ridges, and either the sacred Brahmagiri highlands or quiet Somwarpet hills without rushing.',
               distanceNote: 'Talacauvery sits ~74 km southwest of Kushalnagar (~44 km from Madikeri); allow 5–6 hours round-trip.',
@@ -532,7 +580,7 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
               region: '4-Day Coorg Itinerary · Unhurried District Exploration',
               title: 'Add Southern Coorg Wildlife, Estates & Restful Resort Time',
               stops: [
-                'Days 1–3: Eastern Coorg, Madikeri highlights, and Talacauvery / Bhagamandala',
+                'Days 1–3: Eastern Coorg (including Dubare, Golden Temple, Nisargadhama, Chiklihole Dam before 5:00 PM, Harangi Dam 7:00–7:30 PM musical fountain & Harangi Elephant Camp), Madikeri highlights, and Talacauvery / Bhagamandala',
                 'Day 4: Official Nagarhole Tiger Reserve safari & Iruppu Falls (OR a slow coffee-estate morning and poolside afternoon in Kushalnagar)',
               ],
               note: 'Four days lets you stay settled at one Kushalnagar base while spacing out longer scenic drives with unhurried village mornings, coffee tasting, and poolside downtime.',
@@ -660,7 +708,7 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
       },
       {
         q: 'Which are the best places to visit near Kushalnagar?',
-        a: 'Five major Coorg attractions sit within roughly 4 to 16 km of Kushalnagar on gentle roads: Cauvery Nisargadhama (~4 km), Namdroling Monastery / Golden Temple in Bylakuppe (~6 km), Harangi Dam & Tree Park (~9 km), Dubare Elephant Camp (~14 km), and Chiklihole Reservoir (~14–16 km).',
+        a: 'Key Eastern Coorg attractions sit within roughly 4 to 16 km of Kushalnagar on gentle roads: Cauvery Nisargadhama (~4 km; 9:00 AM – 5:00 PM; ₹60 weekdays / ₹80 weekends), Namdroling Monastery / Golden Temple in Bylakuppe (~6 km; 7:00 AM – 7:00 PM; Free), Harangi Dam & Tree Park (~9 km; 9:00 AM – 7:30 PM; ₹30 per person; musical fountain 7:00 PM – 7:30 PM) alongside nearby Harangi Elephant Camp (₹80 per person), Dubare Elephant Camp (~14 km; 9:00 AM – 11:00 AM & 4:00 PM – 5:30 PM; ₹170 weekdays / ₹275 weekends), and Chiklihole Reservoir (~14–16 km; 9:00 AM – 5:00 PM; Free).',
       },
       {
         q: 'What are the best tourist places in Madikeri?',
@@ -668,7 +716,7 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
       },
       {
         q: 'Is Coorg suitable for a 2-day trip?',
-        a: 'Yes, Coorg works very well for a 2-day trip if you group sights by region. Spend Day 1 around Kushalnagar (Dubare Elephant Camp, Golden Temple, Cauvery Nisargadhama, and Chiklihole or Harangi Dam) and Day 2 in Madikeri (Abbey Falls, Omkareshwara Temple, and Raja’s Seat). Save distant spots like Talacauvery or Iruppu Falls for a longer stay.',
+        a: 'Yes, Coorg works very well for a 2-day trip if you group sights by region. Spend Day 1 around Kushalnagar (Dubare Elephant Camp morning session 9:00 AM – 11:00 AM, Golden Temple, Cauvery Nisargadhama before 5:00 PM, and Chiklihole Dam before 5:00 PM or Harangi Dam with its 7:00 PM – 7:30 PM musical fountain) and Day 2 in Madikeri (Abbey Falls, Omkareshwara Temple, and Raja’s Seat). Save distant spots like Talacauvery or Iruppu Falls for a longer stay.',
       },
       {
         q: 'What is the best time to visit Coorg?',
@@ -676,7 +724,7 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
       },
       {
         q: 'Can I visit Golden Temple, Dubare and Nisargadhama in one day?',
-        a: 'Yes—these three Eastern Coorg attractions pair very comfortably in a single day. Start early at Dubare Elephant Camp (around 8:15–10:30 AM), drive to Namdroling Monastery (Golden Temple) and Bylakuppe for a Tibetan lunch, and visit shaded Cauvery Nisargadhama in the afternoon, with optional time left for Harangi Dam or Chiklihole Reservoir.',
+        a: 'Yes—these three Eastern Coorg attractions pair very comfortably in a single day. Start with Dubare Elephant Camp’s morning session (9:00 AM – 11:00 AM; ₹170 per person weekdays, ₹275 per person weekends—or opt for the 4:00 PM – 5:30 PM evening session), visit Namdroling Monastery (7:00 AM – 7:00 PM, Free) with a Tibetan lunch in Bylakuppe, and stroll shaded Cauvery Nisargadhama (9:00 AM – 5:00 PM; ₹60 weekdays / ₹80 weekends), leaving optional evening time for Harangi Dam’s 7:00 PM – 7:30 PM musical fountain (₹30 per person) or Chiklihole Dam before 5:00 PM (Free).',
       },
       {
         q: 'How far is Kushalnagar from Madikeri?',

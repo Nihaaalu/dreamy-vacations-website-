@@ -1,11 +1,14 @@
 import { motion } from 'motion/react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Phone, MapPin, MessageSquare, Compass, Copy, Check, ExternalLink, Sparkles, ArrowRight } from 'lucide-react';
 import { useState } from 'react';
+import { getWhatsAppEnquiryUrl } from '../lib/whatsapp';
 
 const GOOGLE_MAPS_URL = 'https://maps.app.goo.gl/4BtwEt1ggcWm6x5v9';
 
 export default function Contact() {
+  const { pathname } = useLocation();
+  const whatsappEnquireUrl = getWhatsAppEnquiryUrl(pathname);
   const [copied, setCopied] = useState(false);
 
   const address = `#51/5, Behind Chikkathur Govt School, Chikkathur Village, Kushalnagar, Kudumangalore, Karnataka 571232`;
@@ -81,7 +84,7 @@ export default function Contact() {
               <p className="font-mono text-base font-semibold text-emerald-400 pt-1">+91 99029 60484</p>
             </div>
             <a 
-              href="https://wa.me/919902960484?text=Hello%20Dreamy%20Vacations,%20I'd%20like%20to%20know%20more%20about%20staying%20with%20you."
+              href={whatsappEnquireUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full py-3.5 px-8 bg-emerald-700 hover:bg-emerald-800 text-white font-sub font-semibold text-[11px] tracking-[0.18em] uppercase rounded-full shadow-md transition-all duration-300 ease-out text-center block"

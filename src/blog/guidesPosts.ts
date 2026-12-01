@@ -89,10 +89,10 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
           {
             heading: 'Kushalnagar & Bylakuppe Cluster (Flat Drives, 4–16 km Apart)',
             bullets: [
-              'Namdroling Monastery (Golden Temple) & Bylakuppe Tibetan Markets: Monumental 60-ft and 58-ft gilded statues, vibrant murals, Tibetan kitchens, and craft shops (6 km east of Kushalnagar).',
-              'Kaveri Nisargadhama: Shaded 64-acre Cauvery river island reached across a swaying suspension bridge, with bamboo trails and deer enclosures (4 km from Kushalnagar).',
-              'Dubare Elephant Camp: Conservation riverbank camp offering morning 9:00–11:00 AM mahout bathing & care observation and seasonal still-water rafting (14 km from Kushalnagar).',
-              'Harangi Dam & Chiklihole Reservoir: Masonry dams offering landscaped tree-park lawns, monsoon spillway cascades, and quiet sunset stillness along forest borders (9–16 km from Kushalnagar).'
+              'Namdroling Monastery (Golden Temple) & Bylakuppe Tibetan Markets: Monumental 60-ft and 58-ft gilded statues, vibrant murals, Tibetan kitchens, and craft shops (6 km east of Kushalnagar; 7:00 AM – 7:00 PM; Free).',
+              'Cauvery Nisargadhama: Shaded 64-acre Cauvery river island reached across a swaying suspension bridge, with bamboo trails and deer enclosures (4 km from Kushalnagar; 9:00 AM – 5:00 PM; ₹60/person weekdays, ₹80/person weekends).',
+              'Dubare Elephant Camp: Conservation riverbank camp with morning (9:00 AM – 11:00 AM) and evening (4:00 PM – 5:30 PM) sessions (14 km from Kushalnagar; ₹170/person weekdays, ₹275/person weekends).',
+              'Harangi Dam, Harangi Elephant Camp & Chiklihole Dam: Harangi Dam (9 km; 9:00 AM – 7:30 PM; ₹30/person; musical fountain 7:00 PM – 7:30 PM), nearby Harangi Elephant Camp (₹80/person; Morning 9:00 AM – 11:00 PM [confirm end time] & Evening 4:00 PM – 5:30 PM), and quiet Chiklihole Dam (16 km; 9:00 AM – 5:00 PM; Free).'
             ]
           },
           {
@@ -726,9 +726,9 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
         heading: 'Five Steps to Lock Your Coorg Itinerary',
         bullets: [
           '1. Pick Trip Length Honestly: 1 day = Kushalnagar & Bylakuppe only; 2 days = Eastern Coorg + Madikeri loop; 3 days = adds relaxed resort/countryside day; 4 days = adds Talacauvery & Bhagamandala.',
-          '2. Anchor Time-Sensitive Mornings First: Dubare elephant bathing (9:00–11:00 AM) and Mandalpatti jeep sunrise/mist views (6:00–10:30 AM) belong at the start of separate mornings.',
+          '2. Anchor Time-Sensitive Sessions First: Dubare Elephant Camp sessions (Morning: 9:00 AM – 11:00 AM; Evening: 4:00 PM – 5:30 PM) and Mandalpatti jeep sunrise/mist views (6:00–10:30 AM) belong at the start of separate mornings.',
           '3. Keep One Accommodation Base for 1–3 Nights: Packing mid-holiday burns 3+ hours. Kushalnagar sits flat by the highway entry while keeping Madikeri 45 minutes west.',
-          '4. Save Shaded & Sunset Stops for Late Day: Pair warm afternoons with Kaveri Nisargadhama or poolside leisure, and finish at Chiklihole Reservoir or Raja’s Seat.',
+          '4. Respect Closing Hours & Evening Highlights: Visit Cauvery Nisargadhama and Chiklihole Dam within their 9:00 AM – 5:00 PM window, Namdroling Monastery within 7:00 AM – 7:00 PM, and save Harangi Dam (9:00 AM – 7:30 PM) for its 7:00 PM – 7:30 PM musical fountain.',
           '5. Confirm Seasonal Adjustments: Check monsoon river/jeep advisories between June and August before locking water rafting or mountain trails.'
         ]
       },

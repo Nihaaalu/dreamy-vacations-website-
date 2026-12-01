@@ -1,12 +1,15 @@
-import { useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { memo, useRef } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { useScroll, useTransform, useReducedMotion } from 'motion/react';
 import { ArrowRight, MapPin, Phone, Maximize2, Image as ImageIcon } from 'lucide-react';
 import CoorgDioramaArt from './CoorgDioramaArt';
 import type { BlogPost } from '../types';
+import { useIsMobile, useSceneViewport } from './useViewportPerf';
+import { getWhatsAppEnquiryUrl } from '../../lib/whatsapp';
 
 export interface FinaleGalleryPhoto {
   src: string;
+  mobileWebp?: string;
   alt: string;
   caption: string;
   label: string;
@@ -15,26 +18,26 @@ export interface FinaleGalleryPhoto {
 export const DREAMY_FINALE_PHOTOS: FinaleGalleryPhoto[] = [
   {
     src: '/images/rooms/df1/df1.jpeg',
+    mobileWebp: '/images/blog-scenes/finale-df1-480.webp',
     alt: 'Spacious family accommodation room at Dreamy Vacations near Kushalnagar in Coorg',
     caption: 'Spacious family accommodation at Dreamy Vacations in Chikkathur Village near Kushalnagar.',
     label: 'Dreamy Vacations · Family Room',
   },
   {
     src: '/images/gallery/unnamed (1).webp',
+    mobileWebp: '/images/blog-scenes/finale-pool-480.webp',
     alt: 'Dreamy Vacations resort property and swimming pool surroundings in Eastern Coorg',
     caption: 'Peaceful village grounds and poolside space for families and groups in Eastern Coorg.',
     label: 'Dreamy Vacations · Property & Pool',
   },
   {
     src: '/images/gallery/unnamed (3).webp',
+    mobileWebp: '/images/blog-scenes/finale-courtyard-480.webp',
     alt: 'Outdoor leisure courtyard and green setting at Dreamy Vacations near Kushalnagar',
     caption: 'Relaxed open-air setting in Chikkathur Village, minutes from Kushalnagar’s major sights.',
     label: 'Dreamy Vacations · Courtyard',
   },
 ];
-
-const WHATSAPP_ENQUIRY_URL =
-  'https://wa.me/919902960484?text=Hello%20Dreamy%20Vacations%2C%20I%20would%20like%20to%20enquire%20about%20room%20availability.';
 
 interface DreamyBaseFinaleProps {
   stayRecommendation?: BlogPost['stayRecommendation'];
@@ -48,13 +51,17 @@ interface DreamyBaseFinaleProps {
  * Kushalnagar resort scene with verified real property photographs, honest
  * Eastern Coorg context, room category links, and direct booking / enquiry CTA.
  */
-export default function DreamyBaseFinale({
+const DreamyBaseFinale = memo(function DreamyBaseFinale({
   stayRecommendation,
   onOpenPhoto,
   flagshipRecommendation = false,
 }: DreamyBaseFinaleProps) {
+  const { pathname } = useLocation();
+  const whatsappEnquiryUrl = getWhatsAppEnquiryUrl(pathname);
   const prefersReducedMotion = useReducedMotion();
+  const isMobile = useIsMobile();
   const stageRef = useRef<HTMLDivElement>(null);
+  const { isActive, shouldLoad } = useSceneViewport(stageRef, false);
 
   const { scrollYProgress } = useScroll({
     target: stageRef,
@@ -65,6 +72,8 @@ export default function DreamyBaseFinale({
   const frontY = useTransform(scrollYProgress, [0, 1], [10, -16]);
   const zoomScale = useTransform(scrollYProgress, [0, 1], [1.0, 1.06]);
   const foliageSpread = useTransform(scrollYProgress, [0.1, 0.75], [0, 52]);
+
+  const useDesktopScroll = !isMobile && !prefersReducedMotion;
 
   const heading = flagshipRecommendation
     ? 'Where to Stay in Coorg? Discover Dreamy Vacations, Kushalnagar'
@@ -88,19 +97,23 @@ export default function DreamyBaseFinale({
       >
         <CoorgDioramaArt
           scene="dreamy-base"
-          backY={prefersReducedMotion ? undefined : backY}
-          frontY={prefersReducedMotion ? undefined : frontY}
-          zoomScale={prefersReducedMotion ? undefined : zoomScale}
-          foliageSpread={prefersReducedMotion ? undefined : foliageSpread}
-          atmosphereProgress={prefersReducedMotion ? undefined : scrollYProgress}
+          backY={useDesktopScroll ? backY : undefined}
+          frontY={useDesktopScroll ? frontY : undefined}
+          zoomScale={useDesktopScroll ? zoomScale : undefined}
+          foliageSpread={useDesktopScroll ? foliageSpread : undefined}
+          atmosphereProgress={useDesktopScroll ? scrollYProgress : undefined}
+          isActive={isActive}
+          shouldLoad={shouldLoad}
+          isMobile={isMobile}
         />
 
         <div
           aria-hidden="true"
           className="absolute inset-0 z-[7] pointer-events-none"
           style={{
-            background:
-              'radial-gradient(ellipse 68% 40% at 50% 24%, rgba(251,246,234,0.84) 0%, rgba(251,246,234,0.4) 54%, rgba(251,246,234,0) 86%)',
+            background: isMobile
+              ? 'linear-gradient(180deg, rgba(250,244,232,0.94) 0%, rgba(250,244,232,0.72) 48%, rgba(250,244,232,0) 82%)'
+              : 'radial-gradient(ellipse 68% 40% at 50% 24%, rgba(251,246,234,0.84) 0%, rgba(251,246,234,0.4) 54%, rgba(251,246,234,0) 86%)',
           }}
         />
 
@@ -114,16 +127,16 @@ export default function DreamyBaseFinale({
           }}
         />
 
-        <div className="relative z-20 px-4 sm:px-10 pt-12 sm:pt-20 text-center max-w-3xl mx-auto space-y-2">
-          <span className="text-[11px] font-sub font-semibold tracking-[0.2em] sm:tracking-[0.24em] uppercase text-[#1c452f] block">
+        <div className="relative z-20 px-4 sm:px-10 pt-14 sm:pt-20 text-center max-w-3xl mx-auto space-y-2">
+          <span className="text-[11px] font-sub font-semibold tracking-[0.18em] sm:tracking-[0.24em] uppercase text-[#153d27] sm:text-[#1c452f] block">
             Dreamy Vacations · Kushalnagar, Coorg
           </span>
           <h2
             id="dreamy-base-finale-heading"
-            className="text-2xl sm:text-5xl font-display font-bold text-[#1e140c] leading-[1.08]"
+            className="text-[clamp(1.375rem,5.2vw,1.875rem)] sm:text-5xl font-display font-bold text-[#140d07] sm:text-[#1e140c] leading-[1.1]"
             style={{
               textWrap: 'balance',
-              textShadow: '0 1px 18px rgba(251, 246, 234, 0.94)',
+              textShadow: isMobile ? undefined : '0 1px 18px rgba(251, 246, 234, 0.94)',
             }}
           >
             {heading}
@@ -142,7 +155,7 @@ export default function DreamyBaseFinale({
 
       {/* Property Overview + Real Verified Photography */}
       <div className="max-w-5xl mx-auto px-4 sm:px-8 -mt-5 sm:-mt-6 relative z-20">
-        <div className="rounded-2xl sm:rounded-[26px] border border-[#cdbda2] bg-[#fbf8f1] p-4 sm:p-8 lg:p-10 shadow-[0_14px_40px_rgba(35,24,16,0.08)] space-y-5 sm:space-y-7">
+        <div className="rounded-2xl sm:rounded-[26px] border border-[#cdbda2] bg-[#fbf8f1] p-4 sm:p-8 lg:p-10 shadow-[0_8px_24px_rgba(35,24,16,0.06)] sm:shadow-[0_14px_40px_rgba(35,24,16,0.08)] space-y-5 sm:space-y-7">
           <p className="text-base sm:text-[17px] text-[#443326] font-normal leading-[1.8] max-w-[68ch]">
             {description}
           </p>
@@ -157,15 +170,24 @@ export default function DreamyBaseFinale({
                 aria-label={`View full photograph: ${photo.label}`}
                 className="group relative aspect-[4/3] rounded-xl overflow-hidden border border-[#d6c7ae] bg-[#efe5d4] text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1f4a33]"
               >
-                <img
-                  src={photo.src}
-                  alt={photo.alt}
-                  width={640}
-                  height={480}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
+                <picture className="block w-full h-full">
+                  {photo.mobileWebp && (
+                    <source
+                      media="(max-width: 767px)"
+                      type="image/webp"
+                      srcSet={photo.mobileWebp}
+                    />
+                  )}
+                  <img
+                    src={photo.src}
+                    alt={photo.alt}
+                    width={640}
+                    height={480}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover sm:group-hover:scale-105 transition-transform duration-500"
+                  />
+                </picture>
                 <div className="absolute inset-0 bg-gradient-to-t from-[#1a130d]/80 via-transparent to-transparent" />
                 <div className="absolute bottom-2.5 inset-x-3 flex items-center justify-between gap-2">
                   <span className="text-[11px] font-sans font-medium text-[#fbf7ee] leading-snug">
@@ -232,7 +254,7 @@ export default function DreamyBaseFinale({
                 </Link>
 
                 <a
-                  href={WHATSAPP_ENQUIRY_URL}
+                  href={whatsappEnquiryUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[46px] px-5 py-2.5 rounded-lg border border-[#1f4a33]/35 bg-[#eef4ef] hover:bg-[#e2ece4] text-[#173927] text-xs sm:text-sm font-sub font-semibold tracking-[0.12em] uppercase transition-colors"
@@ -243,7 +265,7 @@ export default function DreamyBaseFinale({
               </>
             ) : (
               <a
-                href={WHATSAPP_ENQUIRY_URL}
+                href={whatsappEnquiryUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[44px] px-5 sm:px-6 py-3 rounded-lg bg-[#1f4a33] hover:bg-[#173927] text-[#fbf8f1] text-xs sm:text-sm font-sub font-semibold tracking-[0.14em] uppercase transition-colors shadow-sm"
@@ -302,4 +324,6 @@ export default function DreamyBaseFinale({
       </div>
     </section>
   );
-}
+});
+
+export default DreamyBaseFinale;

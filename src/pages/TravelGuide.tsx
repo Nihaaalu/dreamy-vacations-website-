@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useParams, Link, useNavigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   ArrowLeft, ArrowRight, Clock, MapPin, Navigation, 
@@ -190,9 +190,7 @@ const RELATED_ARTICLES = [
   { name: 'Bylakuppe & Tibetan Settlement Guide', path: '/blog/bylakuppe-tibetan-settlement-guide' },
   { name: '3-Day Coorg Itinerary', path: '/blog/3-day-coorg-itinerary' }
 ];
-
-const WHATSAPP_ENQUIRE_URL =
-  'https://wa.me/919902960484?text=Hello%20Dreamy%20Vacations%2C%20I%20would%20like%20to%20enquire%20about%20room%20availability.';
+import { getWhatsAppEnquiryUrl } from '../lib/whatsapp';
 
 interface PremiumBookingCardProps {
   label: string;
@@ -242,6 +240,8 @@ function PremiumBookingCard({ label, title, description, buttonText, targetPath 
 
 export default function TravelGuide() {
   const { slug } = useParams<{ slug: string }>();
+  const { pathname } = useLocation();
+  const whatsappEnquireUrl = getWhatsAppEnquiryUrl(pathname);
   const navigate = useNavigate();
   const [activeSection, setActiveSection] = useState<string>('');
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(null);
@@ -681,7 +681,7 @@ export default function TravelGuide() {
         title="A Central Hub for Your Whole Family"
         description="Stay in one peaceful resort rather than changing hotels. Enjoy 12-minute access to the Golden Temple, 15 minutes to Nisargadhama, and 20 minutes to Dubare Elephants."
         buttonText="ENQUIRE NOW"
-        externalUrl={WHATSAPP_ENQUIRE_URL}
+        externalUrl={whatsappEnquireUrl}
       />
       <section className="bg-[#0a0a0a] border-y border-white/5 py-12 sm:py-20" id="guide-itinerary">
         <div className="max-w-3xl mx-auto px-6">
@@ -903,7 +903,7 @@ export default function TravelGuide() {
         title="Your Perfect Coorg Base Awaits"
         description="Spend your days exploring pristine reservoirs and misty peaks, and your afternoons relaxing by our luxury outdoor swimming pool with your family."
         buttonText="ENQUIRE NOW"
-        externalUrl={WHATSAPP_ENQUIRE_URL}
+        externalUrl={whatsappEnquireUrl}
       />
       <section className="bg-[#0a0a0a] border-y border-white/5 py-12 sm:py-20" id="guide-comparison">
         <div className="max-w-3xl mx-auto px-6">
@@ -1071,7 +1071,7 @@ export default function TravelGuide() {
         title="Make the Smarter Base Choice"
         description="Bypassing Madikeri's heavy traffic gridlocks ensures a peaceful, restorative Coorg getaway. Enquire about your stay at Dreamy Vacations in Kushalnagar today."
         buttonText="ENQUIRE NOW"
-        externalUrl={WHATSAPP_ENQUIRE_URL}
+        externalUrl={whatsappEnquireUrl}
       />
 
       {/* EXPERT ACCORDION FAQ SECTION */}

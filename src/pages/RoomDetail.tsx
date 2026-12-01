@@ -1,10 +1,8 @@
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useLocation } from 'react-router-dom';
 import { ArrowLeft, Check, Users, ShieldAlert, Sparkles, MapPin, Compass, AlertCircle, MessageSquare, Phone } from 'lucide-react';
 import { ROOMS } from '../data';
 import DynamicRoomGallery from '../components/DynamicRoomGallery';
-
-const WHATSAPP_ENQUIRE_URL =
-  'https://wa.me/919902960484?text=Hello%20Dreamy%20Vacations%2C%20I%20would%20like%20to%20enquire%20about%20room%20availability.';
+import { getWhatsAppEnquiryUrl } from '../lib/whatsapp';
 
 interface RoomDetailProps {
   onOpenBooking?: (roomName: string) => void;
@@ -12,6 +10,8 @@ interface RoomDetailProps {
 
 export default function RoomDetail({}: RoomDetailProps) {
   const { id } = useParams<{ id: string }>();
+  const { pathname } = useLocation();
+  const whatsappEnquireUrl = getWhatsAppEnquiryUrl(pathname);
 
   // Find the exact room matching the id (robust fallback to handle -room suffix differences)
   const room = ROOMS.find(r => {
@@ -158,7 +158,7 @@ export default function RoomDetail({}: RoomDetailProps) {
               {/* Enquiry CTA Section */}
               <div className="space-y-3">
                 <a
-                  href={WHATSAPP_ENQUIRE_URL}
+                  href={whatsappEnquireUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full h-12 bg-[#6b5b4b] hover:bg-[#85725f] text-white text-[11px] font-sub font-semibold tracking-[0.15em] uppercase rounded-xl transition-all duration-300 ease-out cursor-pointer text-center flex items-center justify-center gap-2"

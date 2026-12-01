@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import { memo, type CSSProperties } from 'react';
 import { motion, useMotionValue, useReducedMotion, useTransform, type MotionValue } from 'motion/react';
 import { SCENE_PALETTES, type CoorgSceneId } from './sceneThemes';
 import LivingSceneCanvas from './LivingSceneCanvas';
@@ -21,18 +21,26 @@ interface CoorgDioramaArtProps {
   compact?: boolean;
   /** Hero images load eagerly with high fetchPriority for fast LCP */
   isHero?: boolean;
-  /** Prioritize first destination scene image for immediate reveal */
+  /** Prioritize first scene image when needed */
   priority?: boolean;
+  /** Pause offscreen CSS & canvas animations when scene is outside viewport */
+  isActive?: boolean;
+  /** Defer decoding far offscreen high-resolution images until near viewport */
+  shouldLoad?: boolean;
+  /** Simplified light rendering path on <768px mobile devices */
+  isMobile?: boolean;
+  /** Subtle viewport entrance state on mobile */
+  hasEntered?: boolean;
 }
 
 /**
  * Full-bleed hand-painted botanical gouache Coorg landscape layered with:
- * 1. Per-destination responsive mobile/desktop composition + scroll-driven camera pan/tilt/zoom
- * 2. Real HTML5 2D Canvas water currents, waterfalls, sunbeams, mist & pollen (LivingSceneCanvas)
- * 3. Scroll-progress-driven destination atmosphere (sun bloom, lifting mist, parting clouds, spray, golden glow)
- * 4. Organic wind-swaying foreground coffee-leaf & crimson-berry corner vignettes that part gently on scroll
+ * 1. Per-destination responsive mobile/desktop composition + viewport-gated motion
+ * 2. Real HTML5 2D Canvas water currents, waterfalls, sunbeams, mist & pollen (active viewport only)
+ * 3. Scroll-progress-driven destination atmosphere on desktop
+ * 4. Organic foreground coffee-leaf & crimson-berry corner vignettes (kept clear of mobile title zones)
  */
-export default function CoorgDioramaArt({
+const CoorgDioramaArt = memo(function CoorgDioramaArt({
   scene,
   backX,
   backY,
@@ -43,6 +51,10 @@ export default function CoorgDioramaArt({
   compact = false,
   isHero = false,
   priority = false,
+  isActive = true,
+  shouldLoad = true,
+  isMobile = false,
+  hasEntered = true,
 }: CoorgDioramaArtProps) {
   const prefersReducedMotion = useReducedMotion();
   const palette = SCENE_PALETTES[scene];
@@ -50,9 +62,13 @@ export default function CoorgDioramaArt({
   const fallbackProgress = useMotionValue(0.35);
   const activeProgress = atmosphereProgress ?? fallbackProgress;
   const leftSpread = useTransform(foliageSpread ?? fallbackSpread, (v) => -v);
-  const shouldEagerLoad = isHero || priority;
 
-  // Scroll-driven atmospheric choreography tailored per destination
+  const shouldEagerLoad = isHero || priority;
+  const loadPicture = shouldEagerLoad || shouldLoad || !isMobile;
+  const animateDesktopScroll = !isMobile && !prefersReducedMotion;
+  const mountCanvas = !prefersReducedMotion && (isHero || compact || isActive);
+
+  // Scroll-driven atmospheric choreography (desktop only; zero overhead on mobile)
   const sunBloomOpacity = useTransform(activeProgress, [0, 0.45, 0.85, 1], [0.18, 0.56, 0.48, 0.25]);
   const sunBloomScale = useTransform(activeProgress, [0, 1], [0.92, 1.18]);
   const mistLiftY = useTransform(activeProgress, [0, 1], [16, -32]);
@@ -72,75 +88,102 @@ export default function CoorgDioramaArt({
   } as CSSProperties;
 
   const atmosphereKind = palette.motion.atmosphere;
+  const webpBase = palette.imageSrc.endsWith('.jpg') ? palette.imageSrc.slice(0, -4) : null;
+
+  const pictureElement = loadPicture ? (
+    <picture className="block w-full h-full">
+      {webpBase && isHero && (
+        <source
+          media="(max-width: 767px)"
+          type="image/webp"
+          srcSet={`${webpBase}-640.webp 640w, ${webpBase}-800.webp 800w`}
+          sizes="100vw"
+        />
+      )}
+      {webpBase && (
+        <source
+          type="image/webp"
+          srcSet={`${webpBase}-800.webp 800w, ${webpBase}.webp 1600w`}
+          sizes={isHero ? '100vw' : '(max-width: 767px) 150vh, 100vw'}
+        />
+      )}
+      <img
+        src={palette.imageSrc}
+        alt={palette.imageAlt}
+        width={1600}
+        height={900}
+        loading={shouldEagerLoad ? 'eager' : 'lazy'}
+        fetchPriority={isHero ? 'high' : 'low'}
+        decoding={shouldEagerLoad ? 'sync' : 'async'}
+        referrerPolicy="no-referrer"
+        className={`w-full h-full object-cover coorg-scene-art-img${isHero ? '' : ' coorg-dest-art-img'}`}
+        style={artStyleVars}
+      />
+    </picture>
+  ) : null;
 
   return (
     <div
-      className="absolute inset-0 overflow-hidden select-none pointer-events-none"
+      className={`absolute inset-0 overflow-hidden select-none pointer-events-none ${
+        !isActive && !isHero && !compact ? 'coorg-scene-paused' : ''
+      }`}
       style={{ backgroundColor: palette.fallbackBg }}
       aria-hidden="true"
     >
-      {/* LAYER 1: Hand-Painted Botanical Gouache Artwork with Per-Destination Framing & Camera Parallax */}
-      <motion.div
-        className="absolute inset-0 will-change-transform"
-        style={
-          prefersReducedMotion
-            ? undefined
-            : {
-                x: backX,
-                y: backY,
-                scale: zoomScale,
-              }
-        }
-      >
-        {(() => {
-          const webpBase = palette.imageSrc.endsWith('.jpg')
-            ? palette.imageSrc.slice(0, -4)
-            : null;
-          return (
-            <picture className="block w-full h-full">
-              {webpBase && (
-                <source
-                  type="image/webp"
-                  srcSet={`${webpBase}-800.webp 800w, ${webpBase}.webp 1600w`}
-                  sizes="100vw"
-                />
-              )}
-              <img
-                src={palette.imageSrc}
-                alt={palette.imageAlt}
-                width={1600}
-                height={900}
-                loading={shouldEagerLoad ? 'eager' : 'lazy'}
-                fetchPriority={shouldEagerLoad ? 'high' : 'auto'}
-                decoding={shouldEagerLoad ? 'sync' : 'async'}
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover coorg-scene-art-img"
-                style={artStyleVars}
-              />
-            </picture>
-          );
-        })()}
-      </motion.div>
+      {/* LAYER 1: Hand-Painted Botanical Gouache Artwork */}
+      {animateDesktopScroll ? (
+        <motion.div
+          className={`absolute inset-0 ${isActive ? 'will-change-transform' : ''}`}
+          style={{
+            x: backX,
+            y: backY,
+            scale: zoomScale,
+          }}
+        >
+          {pictureElement}
+        </motion.div>
+      ) : (
+        <div
+          className={`absolute inset-0 ${
+            !isHero && !isMobile && !prefersReducedMotion
+              ? `transition-transform duration-700 ease-out ${
+                  hasEntered ? 'scale-100' : 'scale-[1.03]'
+                }`
+              : ''
+          }`}
+        >
+          {pictureElement}
+        </div>
+      )}
 
-      {/* LAYER 2: Real-Time HTML5 Canvas Living Water, Sunlight Beams, Mist & Pollen */}
-      <LivingSceneCanvas palette={palette} compact={compact} />
+      {/* LAYER 2: Real-Time HTML5 Canvas Living Water, Sunlight Beams, Mist & Pollen (active viewport only) */}
+      {mountCanvas && (
+        <LivingSceneCanvas
+          palette={palette}
+          compact={compact}
+          isMobile={isMobile}
+          preserveImageVibrancy={isMobile && !isHero}
+        />
+      )}
 
-      {/* LAYER 3: Subtle Natural Atmospheric Light & Depth Vignette */}
-      <div
-        className="absolute inset-0 z-[5]"
-        style={{
-          background: palette.warmLight
-            ? 'radial-gradient(ellipse 76% 58% at 64% 18%, rgba(255, 236, 196, 0.14) 0%, rgba(255, 236, 196, 0) 62%, rgba(24, 32, 24, 0.12) 100%)'
-            : 'radial-gradient(ellipse 76% 56% at 50% 18%, rgba(255, 250, 236, 0.12) 0%, rgba(255, 250, 236, 0) 64%, rgba(20, 34, 24, 0.1) 100%)',
-        }}
-      />
+      {/* LAYER 3: Subtle Natural Atmospheric Light & Depth Vignette (desktop & hero only; keeps mobile destination images clean and vivid) */}
+      {(!isMobile || isHero) && (
+        <div
+          className="absolute inset-0 z-[5]"
+          style={{
+            background: palette.warmLight
+              ? 'radial-gradient(ellipse 76% 58% at 64% 18%, rgba(255, 236, 196, 0.14) 0%, rgba(255, 236, 196, 0) 62%, rgba(24, 32, 24, 0.12) 100%)'
+              : 'radial-gradient(ellipse 76% 56% at 50% 18%, rgba(255, 250, 236, 0.12) 0%, rgba(255, 250, 236, 0) 64%, rgba(20, 34, 24, 0.1) 100%)',
+          }}
+        />
+      )}
 
-      {/* LAYER 3B: Per-Destination Scroll-Driven Atmospheric Veil (Sun Bloom / Lifting Mist / Parting Clouds / Spray / Golden Glow) */}
-      {!compact && !prefersReducedMotion && atmosphereProgress && (
+      {/* LAYER 3B: Per-Destination Scroll-Driven Atmospheric Veil (Desktop Only) */}
+      {!compact && animateDesktopScroll && atmosphereProgress && (
         <>
           {atmosphereKind === 'sun-bloom' && (
             <motion.div
-              className="absolute inset-0 z-[5] pointer-events-none will-change-transform"
+              className={`absolute inset-0 z-[5] pointer-events-none ${isActive ? 'will-change-transform' : ''}`}
               style={{
                 opacity: sunBloomOpacity,
                 scale: sunBloomScale,
@@ -151,7 +194,7 @@ export default function CoorgDioramaArt({
 
           {atmosphereKind === 'mist-lift' && (
             <motion.div
-              className="absolute inset-x-0 top-[36%] h-[42%] z-[5] pointer-events-none will-change-transform"
+              className={`absolute inset-x-0 top-[36%] h-[42%] z-[5] pointer-events-none ${isActive ? 'will-change-transform' : ''}`}
               style={{
                 y: mistLiftY,
                 opacity: mistLiftOpacity,
@@ -164,7 +207,7 @@ export default function CoorgDioramaArt({
           {atmosphereKind === 'cloud-part' && (
             <>
               <motion.div
-                className="absolute -left-16 top-[28%] w-[64%] h-[42%] z-[5] pointer-events-none will-change-transform"
+                className={`absolute -left-16 top-[28%] w-[64%] h-[42%] z-[5] pointer-events-none ${isActive ? 'will-change-transform' : ''}`}
                 style={{
                   x: cloudLeftX,
                   opacity: cloudOpacity,
@@ -173,7 +216,7 @@ export default function CoorgDioramaArt({
                 }}
               />
               <motion.div
-                className="absolute -right-16 top-[32%] w-[64%] h-[42%] z-[5] pointer-events-none will-change-transform"
+                className={`absolute -right-16 top-[32%] w-[64%] h-[42%] z-[5] pointer-events-none ${isActive ? 'will-change-transform' : ''}`}
                 style={{
                   x: cloudRightX,
                   opacity: cloudOpacity,
@@ -186,7 +229,7 @@ export default function CoorgDioramaArt({
 
           {atmosphereKind === 'water-spray' && (
             <motion.div
-              className="absolute inset-x-0 bottom-[12%] h-[44%] z-[5] pointer-events-none will-change-transform"
+              className={`absolute inset-x-0 bottom-[12%] h-[44%] z-[5] pointer-events-none ${isActive ? 'will-change-transform' : ''}`}
               style={{
                 y: sprayY,
                 opacity: sprayOpacity,
@@ -209,24 +252,26 @@ export default function CoorgDioramaArt({
         </>
       )}
 
-      {/* LAYER 4: Swaying Botanical Corner Canopy (parts gently outward on scroll) */}
-      {!compact && (
+      {/* LAYER 4: Swaying Botanical Corner Canopy (kept clear of mobile destination text) */}
+      {!compact && (!isMobile || isHero) && (
         <>
           <motion.div
-            className="hidden sm:block absolute -left-8 -top-6 -bottom-6 w-[190px] lg:w-[250px] z-[6] origin-left will-change-transform"
+            className={`hidden sm:block absolute -left-8 -top-6 -bottom-6 w-[190px] lg:w-[250px] z-[6] origin-left ${
+              isActive && !prefersReducedMotion ? 'will-change-transform' : ''
+            }`}
             style={
-              prefersReducedMotion
-                ? undefined
-                : {
+              animateDesktopScroll
+                ? {
                     x: foliageSpread ? leftSpread : 0,
                     y: frontY,
                   }
+                : undefined
             }
           >
             <svg
               viewBox="0 0 260 640"
               preserveAspectRatio="xMinYMid slice"
-              className="w-full h-full coorg-canopy-sway-left opacity-90 drop-shadow-[4px_8px_16px_rgba(14,26,18,0.34)]"
+              className="w-full h-full coorg-canopy-sway-left opacity-90 sm:drop-shadow-[4px_8px_16px_rgba(14,26,18,0.34)]"
             >
               <defs>
                 <linearGradient id={`lf-l1-${scene}`} x1="0" y1="0" x2="1" y2="1">
@@ -293,20 +338,22 @@ export default function CoorgDioramaArt({
           </motion.div>
 
           <motion.div
-            className="absolute -right-6 -top-6 -bottom-6 w-[132px] sm:w-[190px] lg:w-[250px] z-[6] origin-right will-change-transform"
+            className={`absolute -right-6 -top-6 -bottom-6 w-[132px] sm:w-[190px] lg:w-[250px] z-[6] origin-right ${
+              isActive && !prefersReducedMotion ? 'will-change-transform' : ''
+            }`}
             style={
-              prefersReducedMotion
-                ? undefined
-                : {
+              animateDesktopScroll
+                ? {
                     x: foliageSpread ?? 0,
                     y: frontY,
                   }
+                : undefined
             }
           >
             <svg
               viewBox="0 0 260 640"
               preserveAspectRatio="xMaxYMid slice"
-              className="w-full h-full coorg-canopy-sway-right opacity-95 drop-shadow-[-4px_8px_16px_rgba(14,26,18,0.34)]"
+              className="w-full h-full coorg-canopy-sway-right opacity-95 sm:drop-shadow-[-4px_8px_16px_rgba(14,26,18,0.34)]"
             >
               <defs>
                 <linearGradient id={`lf-r1-${scene}`} x1="1" y1="0" x2="0" y2="1">
@@ -384,4 +431,6 @@ export default function CoorgDioramaArt({
       )}
     </div>
   );
-}
+});
+
+export default CoorgDioramaArt;

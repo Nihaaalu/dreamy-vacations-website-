@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useParams, Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence, useScroll, useSpring, useReducedMotion } from 'motion/react';
 import {
   ChevronDown,
@@ -32,9 +32,8 @@ import {
   getSectionScene,
   type CoorgSceneId,
 } from '../blog/storytelling/sceneThemes';
-
-const WHATSAPP_ENQUIRY_URL =
-  'https://wa.me/919902960484?text=Hello%20Dreamy%20Vacations%2C%20I%20would%20like%20to%20enquire%20about%20room%20availability.';
+import { useIsMobile } from '../blog/storytelling/useViewportPerf';
+import { getWhatsAppEnquiryUrl } from '../lib/whatsapp';
 
 function formatEditorialDate(isoDate: string): string {
   const parsed = new Date(`${isoDate}T00:00:00`);
@@ -73,6 +72,94 @@ function getDerivedQuickSummary(post: BlogPost) {
   return null;
 }
 
+function getAttractionOpeningHours(details: BlogAttraction['details']): string[] | undefined {
+  if (details.visitingHours) {
+    return details.specialAttraction
+      ? [details.visitingHours, `${details.specialAttraction.label}: ${details.specialAttraction.time}`]
+      : [details.visitingHours];
+  }
+  if (details.sessions && details.sessions.length > 0) {
+    return details.sessions.map(
+      (s) => `${s.label.replace(/\s*session/i, '')}: ${s.time}`
+    );
+  }
+  return undefined;
+}
+
+function getAttractionEntryFee(details: BlogAttraction['details']): string[] | undefined {
+  if (details.entryFee) return [details.entryFee];
+  if (details.entryFees && details.entryFees.length > 0) {
+    return details.entryFees.map((f) => `${f.label}: ${f.value}`);
+  }
+  return undefined;
+}
+
+function getAttractionDirectionsUrl(attraction: BlogAttraction): string {
+  const query =
+    attraction.details.mapsQuery ||
+    `${attraction.name}, ${attraction.details.location}, Coorg, Karnataka`;
+  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(query)}`;
+}
+
+function ResponsivePlaceImage({
+  src,
+  alt,
+  width,
+  height,
+  sizes,
+  className,
+}: {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  sizes: string;
+  className: string;
+}) {
+  const placesMatch = src.match(/^\/images\/places\/([^/.]+)\.jpeg$/i);
+  const imgEl = (
+    <img
+      src={src}
+      alt={alt}
+      width={width}
+      height={height}
+      loading="lazy"
+      decoding="async"
+      className={className}
+    />
+  );
+
+  if (!placesMatch) return imgEl;
+  const base = placesMatch[1];
+  return (
+    <picture className="block w-full h-full">
+      <source
+        type="image/webp"
+        srcSet={`/images/places/${base}-480.webp 480w, /images/places/${base}.webp 960w`}
+        sizes={sizes}
+      />
+      {imgEl}
+    </picture>
+  );
+}
+
+function DesktopScrollProgressBar() {
+  const { scrollYProgress } = useScroll();
+  const smoothReadProgress = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 32,
+    restDelta: 0.001,
+  });
+
+  return (
+    <motion.div
+      aria-hidden="true"
+      style={{ scaleX: smoothReadProgress, transformOrigin: '0% 50%' }}
+      className="fixed top-0 inset-x-0 h-[3px] z-50 bg-gradient-to-r from-[#1f4a33] via-[#b88635] to-[#2e6b4c] pointer-events-none"
+    />
+  );
+}
+
 interface DestinationStorySectionProps {
   attraction: BlogAttraction;
   index: number;
@@ -85,7 +172,7 @@ interface DestinationStorySectionProps {
  * with progressive scroll-revealed overlays, followed directly by a spacious, readable
  * warm-parchment editorial section with full prose, photography, and visitor essentials.
  */
-function DestinationStorySection({
+const DestinationStorySection = memo(function DestinationStorySection({
   attraction,
   index,
   hasRouteAtlas,
@@ -111,6 +198,11 @@ function DestinationStorySection({
           facts={{
             location: attraction.details.location,
             distance: attraction.details.distance,
+            timingFee: attraction.details.quickTimingFee,
+            openingHours: getAttractionOpeningHours(attraction.details),
+            entryFee: getAttractionEntryFee(attraction.details),
+            directionsUrl: getAttractionDirectionsUrl(attraction),
+            directionsLabel: attraction.name,
           }}
           fullScreen
         />
@@ -196,17 +288,16 @@ function DestinationStorySection({
                       aria-label={`View real photograph of ${attraction.name}`}
                       className="group block aspect-[4/3] w-full rounded-xl overflow-hidden border border-[#d6c6ac] bg-[#efe5d4] relative cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1f4a33]"
                     >
-                      <img
+                      <ResponsivePlaceImage
                         src={attraction.image.src}
                         alt={attraction.image.alt}
                         width={800}
                         height={600}
-                        loading="lazy"
-                        decoding="async"
-                        className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
+                        sizes="(max-width: 767px) 92vw, 380px"
+                        className="w-full h-full object-cover sm:group-hover:scale-[1.04] sm:transition-transform sm:duration-500"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#1a130d]/60 via-transparent to-transparent" />
-                      <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#1a130d]/75 backdrop-blur-xs text-[11px] text-[#fbf7ee] font-medium">
+                      <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#1a130d]/85 sm:bg-[#1a130d]/75 sm:backdrop-blur-xs text-[11px] text-[#fbf7ee] font-medium">
                         <Maximize2 className="w-3 h-3 text-[#f0d8a8]" aria-hidden="true" />
                         <span>View Photo</span>
                       </span>
@@ -279,6 +370,69 @@ function DestinationStorySection({
                   </div>
                 </dl>
 
+                {(attraction.details.visitingHours ||
+                  (attraction.details.sessions && attraction.details.sessions.length > 0) ||
+                  attraction.details.entryFee ||
+                  (attraction.details.entryFees && attraction.details.entryFees.length > 0) ||
+                  attraction.details.specialAttraction) && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm">
+                    {(attraction.details.visitingHours ||
+                      (attraction.details.sessions && attraction.details.sessions.length > 0)) && (
+                      <div className="bg-[#f5eee0] border border-[#e3d7c3] rounded-xl p-3.5 space-y-1.5">
+                        <span className="text-[11px] font-sub font-semibold uppercase tracking-wider text-[#1f4a33] block">
+                          {attraction.details.sessions ? 'Session Timings' : 'Visiting Hours'}
+                        </span>
+                        {attraction.details.visitingHours && (
+                          <p className="text-[#231810] font-medium tabular-nums">
+                            {attraction.details.visitingHours}
+                          </p>
+                        )}
+                        {attraction.details.sessions && (
+                          <ul className="space-y-1 text-[#231810]">
+                            {attraction.details.sessions.map((s) => (
+                              <li key={s.label} className="tabular-nums">
+                                <span className="font-semibold">{s.label}:</span> {s.time}
+                                {s.note && (
+                                  <span className="block text-xs text-[#8a541d]">{s.note}</span>
+                                )}
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                        {attraction.details.specialAttraction && (
+                          <p className="text-xs font-medium text-[#8a541d] pt-1 border-t border-[#e3d7c3] tabular-nums">
+                            {attraction.details.specialAttraction.label}:{' '}
+                            {attraction.details.specialAttraction.time}
+                          </p>
+                        )}
+                      </div>
+                    )}
+
+                    {(attraction.details.entryFee ||
+                      (attraction.details.entryFees && attraction.details.entryFees.length > 0)) && (
+                      <div className="bg-[#f5eee0] border border-[#e3d7c3] rounded-xl p-3.5 space-y-1.5">
+                        <span className="text-[11px] font-sub font-semibold uppercase tracking-wider text-[#1f4a33] block">
+                          Entry Fee
+                        </span>
+                        {attraction.details.entryFee && (
+                          <p className="text-[#231810] font-medium tabular-nums">
+                            {attraction.details.entryFee}
+                          </p>
+                        )}
+                        {attraction.details.entryFees && (
+                          <ul className="space-y-1 text-[#231810]">
+                            {attraction.details.entryFees.map((fee) => (
+                              <li key={fee.label} className="tabular-nums">
+                                <span className="font-semibold">{fee.label}:</span> {fee.value}
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                )}
+
                 {/* Practical Local Tip */}
                 <div className="bg-[#efe6d4] border border-[#d4c3a7] rounded-xl px-4 py-3.5 space-y-1">
                   <span className="text-[11px] font-sub font-semibold tracking-[0.18em] uppercase text-[#8b551f] block">
@@ -295,11 +449,15 @@ function DestinationStorySection({
       </div>
     </article>
   );
-}
+});
 
 export default function BlogPostDetail() {
   const { slug } = useParams<{ slug: string }>();
+  const { pathname } = useLocation();
+  const whatsappEnquiryUrl = getWhatsAppEnquiryUrl(pathname);
   const prefersReducedMotion = useReducedMotion();
+  const isMobile = useIsMobile();
+  const topSentinelRef = useRef<HTMLDivElement>(null);
   const [copied, setCopied] = useState(false);
   const [tocOpenMobile, setTocOpenMobile] = useState(false);
   const [activeSectionId, setActiveSectionId] = useState<string>('');
@@ -347,23 +505,26 @@ export default function BlogPostDetail() {
   const discoverPoints = getDerivedDiscoverPoints(post);
   const quickSummary = getDerivedQuickSummary(post);
 
-  // Smooth global reading progress hairline
-  const { scrollYProgress } = useScroll();
-  const smoothReadProgress = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 32,
-    restDelta: 0.001,
-  });
-
-  // Back-to-top visibility listener
+  // Zero-listener IntersectionObserver visibility check for Back-to-Top button
   useEffect(() => {
-    const onScroll = () => {
-      setShowBackToTop(window.scrollY > 520);
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+    const sentinel = topSentinelRef.current;
+    if (!sentinel || typeof IntersectionObserver === 'undefined') {
+      const onScroll = () => setShowBackToTop(window.scrollY > 520);
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+      return () => window.removeEventListener('scroll', onScroll);
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setShowBackToTop(!entry.isIntersecting && entry.boundingClientRect.top < 0);
+      },
+      { threshold: 0 }
+    );
+
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, [slug]);
 
   // Reset scroll and UI state on article navigation
   useEffect(() => {
@@ -461,10 +622,13 @@ export default function BlogPostDetail() {
     return list;
   }, [post]);
 
-  const openPhotoBySrc = (src: string) => {
-    const idx = lightboxImages.findIndex((item) => item.src === src);
-    if (idx >= 0) setLightboxIndex(idx);
-  };
+  const openPhotoBySrc = useCallback(
+    (src: string) => {
+      const idx = lightboxImages.findIndex((item) => item.src === src);
+      if (idx >= 0) setLightboxIndex(idx);
+    },
+    [lightboxImages]
+  );
 
   // Compute chapter-level full-bleed transitions (skipped on flagship planning sections & attraction chapters)
   const sectionScenes = useMemo<(CoorgSceneId | null)[]>(() => {
@@ -518,17 +682,18 @@ export default function BlogPostDetail() {
 
   return (
     <div
-      className="min-h-screen bg-[#f6f0e4] font-sans text-[#2c2017] pb-36 sm:pb-28 overflow-x-clip"
+      className="relative min-h-screen bg-[#f6f0e4] font-sans text-[#2c2017] pb-36 sm:pb-28 overflow-x-clip"
       id="blog-detail-root"
     >
-      {/* Top Scroll Reading Progress Hairline */}
-      {!prefersReducedMotion && (
-        <motion.div
-          aria-hidden="true"
-          style={{ scaleX: smoothReadProgress, transformOrigin: '0% 50%' }}
-          className="fixed top-0 inset-x-0 h-[3px] z-50 bg-gradient-to-r from-[#1f4a33] via-[#b88635] to-[#2e6b4c] pointer-events-none"
-        />
-      )}
+      {/* 520px IntersectionObserver sentinel for Back-to-Top without scroll event churn */}
+      <div
+        ref={topSentinelRef}
+        aria-hidden="true"
+        className="absolute top-[520px] left-0 w-px h-px pointer-events-none"
+      />
+
+      {/* Desktop-Only Scroll Reading Progress Hairline */}
+      {!isMobile && !prefersReducedMotion && <DesktopScrollProgressBar />}
 
       {/* 1. Full-Screen Blended Botanical Coorg Opening Hero */}
       <OpeningPortalHero
@@ -573,10 +738,15 @@ export default function BlogPostDetail() {
                       facts={{
                         location: attraction.details.location,
                         distance: attraction.details.distance,
+                        timingFee: attraction.details.quickTimingFee,
+                        openingHours: getAttractionOpeningHours(attraction.details),
+                        entryFee: getAttractionEntryFee(attraction.details),
+                        directionsUrl: getAttractionDirectionsUrl(attraction),
+                        directionsLabel: attraction.name,
                       }}
                       fullScreen
                       seamless
-                      priority={idx === 0}
+                      priority={false}
                     />
                   </article>
                 );
@@ -785,17 +955,16 @@ export default function BlogPostDetail() {
                   aria-label={`View full photograph: ${post.heroAlt}`}
                   className="group block aspect-[16/10] w-full rounded-2xl overflow-hidden border border-[#d6c6ac] bg-[#efe5d4] relative shadow-[0_12px_34px_rgba(35,24,16,0.08)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1f4a33]"
                 >
-                  <img
+                  <ResponsivePlaceImage
                     src={post.heroImg}
                     alt={post.heroAlt}
                     width={1200}
                     height={750}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
+                    sizes="(max-width: 1023px) 94vw, 480px"
+                    className="w-full h-full object-cover sm:group-hover:scale-[1.03] sm:transition-transform sm:duration-700"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#1a130d]/55 via-transparent to-transparent" />
-                  <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1a130d]/75 backdrop-blur-xs text-xs text-[#fbf7ee] font-medium">
+                  <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1a130d]/85 sm:bg-[#1a130d]/75 sm:backdrop-blur-xs text-xs text-[#fbf7ee] font-medium">
                     <Maximize2 className="w-3.5 h-3.5 text-[#f0d8a8]" aria-hidden="true" />
                     <span>View Photo</span>
                   </span>
@@ -1513,14 +1682,13 @@ export default function BlogPostDetail() {
                     className="group bg-[#fbf8f1] border border-[#d8cab2] hover:border-[#1f4a33] rounded-2xl overflow-hidden flex flex-col justify-between transition-all shadow-xs"
                   >
                     <div className="aspect-[16/9] w-full overflow-hidden bg-[#efe5d4] relative">
-                      <img
+                      <ResponsivePlaceImage
                         src={rel.data.heroImg}
                         alt={rel.data.heroAlt}
                         width={480}
                         height={270}
-                        loading="lazy"
-                        decoding="async"
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 310px"
+                        className="w-full h-full object-cover sm:group-hover:scale-105 sm:transition-transform sm:duration-500"
                       />
                     </div>
                     <div className="p-5 flex-grow flex flex-col justify-between space-y-3">
@@ -1566,7 +1734,7 @@ export default function BlogPostDetail() {
               </p>
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <a
-                  href={WHATSAPP_ENQUIRY_URL}
+                  href={whatsappEnquiryUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[44px] px-5 sm:px-6 py-3 rounded-lg bg-[#e2c27e] hover:bg-[#edd297] text-[#1f160e] text-xs sm:text-sm font-sub font-semibold tracking-[0.14em] uppercase transition-colors"
@@ -1587,19 +1755,19 @@ export default function BlogPostDetail() {
         </div>
       </main>
 
-      {/* Back-to-Top Control (Compact 44x44 circle on mobile bottom-left; never collides with Call/Book buttons on bottom-right) */}
+      {/* Back-to-Top Control (Compact 40x40 on blog mobile matching Call/Book height; never collides with bottom-right buttons) */}
       <AnimatePresence>
         {showBackToTop && (
           <motion.button
             type="button"
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 12 }}
-            transition={{ duration: 0.2 }}
+            exit={{ opacity: 0, y: 10 }}
+            transition={{ duration: 0.18 }}
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             aria-label="Back to top"
-            className="fixed left-3 sm:left-6 z-30 min-h-[44px] min-w-[44px] px-2.5 sm:px-3.5 py-2.5 rounded-full bg-[#fbf8f1]/95 hover:bg-[#1f4a33] text-[#231810] hover:text-[#fbf8f1] border border-[#c9b79a] shadow-[0_6px_20px_rgba(35,24,16,0.18)] backdrop-blur-md inline-flex items-center justify-center gap-1.5 text-[11px] font-sub font-semibold tracking-[0.14em] uppercase transition-colors cursor-pointer"
-            style={{ bottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
+            className="fixed left-3 sm:left-6 z-30 min-h-[40px] min-w-[40px] sm:min-h-[44px] sm:min-w-[44px] px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-full bg-[#fbf8f1]/[0.96] sm:bg-[#fbf8f1]/95 sm:backdrop-blur-md hover:bg-[#1f4a33] text-[#231810] hover:text-[#fbf8f1] border border-[#c9b79a] shadow-[0_4px_12px_rgba(35,24,16,0.16)] sm:shadow-[0_6px_20px_rgba(35,24,16,0.18)] inline-flex items-center justify-center gap-1.5 text-[11px] font-sub font-semibold tracking-[0.14em] uppercase transition-colors cursor-pointer"
+            style={{ bottom: 'max(0.65rem, env(safe-area-inset-bottom))' }}
             id="btn-blog-back-to-top"
           >
             <ChevronUp className="w-4 h-4 shrink-0" aria-hidden="true" />

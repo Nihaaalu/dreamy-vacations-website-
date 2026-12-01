@@ -3,9 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { Menu, X, ArrowRight } from 'lucide-react';
 import Logo from './Logo';
-
-const WHATSAPP_BOOKING_URL =
-  'https://wa.me/919902960484?text=Hello%20Dreamy%20Vacations%2C%20I%20would%20like%20to%20enquire%20about%20room%20availability%20and%20booking.';
+import { getWhatsAppEnquiryUrl } from '../lib/whatsapp';
 
 interface NavbarProps {
   onBookNow?: () => void;
@@ -15,6 +13,7 @@ export default function Navbar({}: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const location = useLocation();
+  const whatsappBookingUrl = getWhatsAppEnquiryUrl(location.pathname);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -103,7 +102,7 @@ export default function Navbar({}: NavbarProps) {
         {/* RIGHT SIDE BUTTON (DESKTOP) */}
         <div className="hidden md:flex items-center gap-4">
           <a
-            href={WHATSAPP_BOOKING_URL}
+            href={whatsappBookingUrl}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Book now via WhatsApp"
@@ -117,7 +116,7 @@ export default function Navbar({}: NavbarProps) {
         {/* MOBILE MENU TOGGLE */}
         <div className="flex items-center md:hidden gap-3">
           <a
-            href={WHATSAPP_BOOKING_URL}
+            href={whatsappBookingUrl}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Book via WhatsApp"

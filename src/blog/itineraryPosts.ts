@@ -24,27 +24,27 @@ export const ITINERARY_POSTS: Record<string, BlogPost> = {
         heading: 'Hour-by-Hour 1-Day Kushalnagar Route',
         subsections: [
           {
-            heading: '8:30 AM – 10:45 AM: Dubare Elephant Camp (Morning Session)',
+            heading: '8:30 AM – 11:00 AM: Dubare Elephant Camp (Morning Session: 9:00 AM – 11:00 AM)',
             paragraphs: [
-              'Start on the Cauvery riverbank at Dubare (about 14 km from Kushalnagar) right around 8:30 AM to cross early and witness elephants during the morning 9:00–11:00 AM mahout bathing and care routine. Skip lengthy afternoon queues and depart by 10:45 AM.'
+              'Start on the Cauvery riverbank at Dubare (about 14 km from Kushalnagar) by 8:30 AM so you cross comfortably for the 9:00 AM – 11:00 AM morning session (entry fee: ₹170/person weekdays, ₹275/person weekends; an evening session also runs 4:00 PM – 5:30 PM).'
             ]
           },
           {
-            heading: '11:15 AM – 1:45 PM: Namdroling Monastery (Golden Temple) & Tibetan Lunch',
+            heading: '11:30 AM – 1:45 PM: Namdroling Monastery (Golden Temple) & Tibetan Lunch',
             paragraphs: [
-              'Drive northeast along flat roads to Bylakuppe (about 18 km / 25 minutes from Dubare, or 6 km from Kushalnagar). Step quietly inside the Padmasambhava Buddhist Vihara and Zangdok Palri Temple, walk the prayer gardens, browse cooperative handicraft shops, and sit down for hot momos and thukpa at The Tibet Kitchen or Kongpo Kitchen.'
+              'Drive northeast along flat roads to Bylakuppe (about 18 km / 25 minutes from Dubare, or 6 km from Kushalnagar). Namdroling Monastery is open 7:00 AM – 7:00 PM with free entry. Explore the Padmasambhava Buddhist Vihara and Zangdok Palri Temple, browse cooperative handicraft shops, and sit down for hot momos and thukpa at The Tibet Kitchen or Kongpo Kitchen.'
             ]
           },
           {
-            heading: '2:15 PM – 3:45 PM: Shaded Walk at Kaveri Nisargadhama',
+            heading: '2:15 PM – 3:45 PM: Shaded Walk at Cauvery Nisargadhama',
             paragraphs: [
-              'Head 15 minutes back west into Kaveri Nisargadhama (4 km from Kushalnagar). Walking beneath thick bamboo groves after lunch avoids midday sun while crossing the iconic hanging bridge over the Cauvery.'
+              'Head 15 minutes back west into Cauvery Nisargadhama (4 km from Kushalnagar; open 9:00 AM – 5:00 PM; entry fee ₹60/person weekdays, ₹80/person weekends). Walking beneath thick bamboo groves after lunch avoids midday sun while crossing the iconic hanging bridge over the Cauvery.'
             ]
           },
           {
-            heading: '4:15 PM – 5:45 PM: Quiet Reservoir Finale (Harangi Dam or Chiklihole)',
+            heading: '4:00 PM Onward: Chiklihole Dam (Before 5:00 PM) OR Harangi Dam & Musical Fountain (7:00 PM – 7:30 PM)',
             paragraphs: [
-              'Choose Harangi Dam & Tree Park (9 km from Kushalnagar, for landscaped riverside lawns) or Chiklihole Reservoir (16 km from Kushalnagar, for quiet semi-circular masonry spillway views along forest borders) before returning to Mysuru or checking in for the night in Kushalnagar.'
+              'If you prefer quiet woodland views, head directly to Chiklihole Dam (16 km from Kushalnagar; open 9:00 AM – 5:00 PM, Free) and finish comfortably before the 5:00 PM closing time. Alternatively, visit Harangi Dam & Tree Park (9 km from Kushalnagar; open 9:00 AM – 7:30 PM; ₹30/person) in the early evening and stay for the 7:00 PM – 7:30 PM musical fountain.'
             ]
           }
         ],
@@ -129,10 +129,10 @@ export const ITINERARY_POSTS: Record<string, BlogPost> = {
           caption: 'Day-by-Day Route Sequence, Starting-Point Distances & Visit Durations',
           headers: ['Day & Time Window', 'Attraction / Stop', 'Distance From Reference Point', 'Suggested Time'],
           rows: [
-            ['Day 1 · 8:30 AM – 10:45 AM', 'Dubare Elephant Camp (Morning Session)', '14 km from Kushalnagar (20–25 min)', '2 hours'],
-            ['Day 1 · 11:15 AM – 1:45 PM', 'Namdroling Monastery (Golden Temple) & Tibetan Lunch', '18 km from Dubare / 6 km from Kushalnagar', '2.5 hours (incl. lunch)'],
-            ['Day 1 · 2:15 PM – 3:45 PM', 'Kaveri Nisargadhama Bamboo Island', '9 km from Bylakuppe / 4 km from Kushalnagar', '1–1.5 hours'],
-            ['Day 1 · 4:15 PM – 5:45 PM', 'Harangi Dam Tree Park or Chiklihole Reservoir', '9 km (Harangi) or 16 km (Chiklihole) from Kushalnagar', '1–1.5 hours'],
+            ['Day 1 · 8:30 AM – 11:00 AM', 'Dubare Elephant Camp (Morning Session: 9:00 AM – 11:00 AM · Weekdays ₹170 / Weekends ₹275)', '14 km from Kushalnagar (20–25 min)', '2 hours'],
+            ['Day 1 · 11:30 AM – 1:45 PM', 'Namdroling Monastery (7:00 AM – 7:00 PM · Free) & Tibetan Lunch', '18 km from Dubare / 6 km from Kushalnagar', '2.5 hours (incl. lunch)'],
+            ['Day 1 · 2:15 PM – 3:45 PM', 'Cauvery Nisargadhama (9:00 AM – 5:00 PM · Weekdays ₹60 / Weekends ₹80)', '9 km from Bylakuppe / 4 km from Kushalnagar', '1–1.5 hours'],
+            ['Day 1 · 4:00 PM – 5:00 PM (or 5:30–7:30 PM)', 'Chiklihole Dam (closes 5:00 PM · Free) OR Harangi Dam (open till 7:30 PM · ₹30 · Fountain 7:00–7:30 PM)', '16 km (Chiklihole) or 9 km (Harangi) from Kushalnagar', '1–1.5 hours'],
             ['Day 2 · 6:30 AM – 10:30 AM', 'Mandalpatti Peak (via registered 4x4 jeep)', '30 km Kushalnagar to Madikeri + ~18 km to Mandalpatti gate', '3–3.5 hours (incl. jeep)'],
             ['Day 2 · 11:15 AM – 12:45 PM', 'Abbey Falls', '8 km from Madikeri town (~20 min)', '1–1.5 hours'],
             ['Day 2 · 1:00 PM – 4:15 PM', 'Kodava Lunch, Madikeri Fort & Omkareshwara Temple', 'Central Madikeri (within 2 km radius)', '2.5–3 hours'],
@@ -140,7 +140,7 @@ export const ITINERARY_POSTS: Record<string, BlogPost> = {
           ]
         },
         links: [
-          { label: '25 Best Places to Visit in Coorg', to: '/blog/places-to-visit-in-coorg' },
+          { label: 'Best Places to Visit in Coorg', to: '/blog/places-to-visit-in-coorg' },
           { label: 'Best Time to Visit Coorg', to: '/blog/best-time-to-visit-coorg' },
           { label: 'Where to Stay in Coorg', to: '/blog/where-to-stay-in-coorg' }
         ]
@@ -163,29 +163,29 @@ export const ITINERARY_POSTS: Record<string, BlogPost> = {
         },
         subsections: [
           {
-            heading: '8:30 AM – 10:45 AM: Dubare Elephant Camp (Morning River Session)',
+            heading: '8:30 AM – 11:00 AM: Dubare Elephant Camp (Morning Session: 9:00 AM – 11:00 AM)',
             paragraphs: [
-              'If observing Asian elephants along the Cauvery riverbank is on your list, arrive at Dubare (14 km from Kushalnagar) by 8:30 AM. The primary morning care and bathing window runs roughly 9:00 AM to 11:00 AM. Arriving early reduces ferry wait times when river flow requires boats; in drier winter/summer months visitors cross via shallow walking paths.',
-              'If you are arriving from Bengaluru around 10:30 AM–11:30 AM on Day 1, skip Dubare for Day 1 morning—start instead at Namdroling Monastery before lunch and move Dubare to an early morning slot if you have extra time, or enjoy a calmer afternoon at Kaveri Nisargadhama and Chiklihole.'
+              'If observing Asian elephants along the Cauvery riverbank is on your list, arrive at Dubare (14 km from Kushalnagar) by 8:30 AM for the morning session (9:00 AM – 11:00 AM; entry fee ₹170/person weekdays, ₹275/person weekends). Arriving early reduces ferry wait times when river flow requires boats; in drier months visitors cross via shallow walking paths.',
+              'If you are arriving from Bengaluru around 10:30 AM–11:30 AM on Day 1, visit Namdroling Monastery and Cauvery Nisargadhama first and catch Dubare’s evening session (4:00 PM – 5:30 PM) instead.'
             ]
           },
           {
-            heading: '11:15 AM – 1:45 PM: Namdroling Monastery (Golden Temple) & Bylakuppe Tibetan Lunch',
+            heading: '11:30 AM – 1:45 PM: Namdroling Monastery (Golden Temple) & Bylakuppe Tibetan Lunch',
             paragraphs: [
-              'Drive along level countryside lanes into Bylakuppe, India’s second-largest Tibetan settlement (6 km from Kushalnagar). Step respectfully inside the Padmasambhava Buddhist Vihara (Golden Temple) to view the towering 60-foot Buddha Shakyamuni and companion 58-foot Padmasambhava and Amitayus gilded statues, muraled walls, and Zangdok Palri Temple.',
+              'Drive along level countryside lanes into Bylakuppe, India’s second-largest Tibetan settlement (6 km from Kushalnagar). Namdroling Monastery is open 7:00 AM – 7:00 PM with free entry. Step respectfully inside the Padmasambhava Buddhist Vihara (Golden Temple) to view the towering 60-foot Buddha Shakyamuni and companion 58-foot Padmasambhava and Amitayus gilded statues, muraled walls, and Zangdok Palri Temple.',
               'Around 12:45 PM, walk out to Camp 1 or the monastery approach lanes for authentic Tibetan lunch: freshly steamed vegetable or meat momos, comforting hand-torn thenthuk noodle soup, thukpa, and tingmo steamed bread at established local kitchens such as The Tibet Kitchen, Kongpo Kitchen, or Peace Restaurant.'
             ]
           },
           {
-            heading: '2:15 PM – 3:45 PM: Shaded Stroll at Kaveri Nisargadhama',
+            heading: '2:15 PM – 3:45 PM: Shaded Stroll at Cauvery Nisargadhama',
             paragraphs: [
-              'Just 4 km west of Kushalnagar town sits Kaveri Nisargadhama, a 64-acre river island wrapped by tall bamboo groves. Visiting right after lunch works smartly because the dense bamboo canopy shades the footpaths naturally during warmer afternoon hours. Cross the hanging bridge, spot deer and rabbits with children, and take unhurried photographs along the calm river edge.'
+              'Just 4 km west of Kushalnagar town sits Cauvery Nisargadhama (open 9:00 AM – 5:00 PM; entry fee ₹60/person weekdays, ₹80/person weekends), a 64-acre river island wrapped by tall bamboo groves. Visiting right after lunch works smartly because the dense bamboo canopy shades the footpaths naturally during warmer afternoon hours.'
             ]
           },
           {
-            heading: '4:15 PM – 5:45 PM: Harangi Dam Tree Park or Chiklihole Reservoir',
+            heading: '4:00 PM – 5:00 PM (Chiklihole) OR 5:30 PM – 7:30 PM (Harangi Dam & Musical Fountain)',
             paragraphs: [
-              'Close Day 1 with one of two peaceful waterbodies depending on your mood: Harangi Dam & Tree Park (9 km from Kushalnagar) offers paved embankments, landscaped riverside gardens, and children’s play corners, while Chiklihole Reservoir (16 km from Kushalnagar) rewards couples and photographers with a quiet, uncrowded semi-circular masonry spillway framed by forest.'
+              'Close Day 1 with one of two peaceful waterbodies depending on your timing: visit Chiklihole Dam (16 km from Kushalnagar; open 9:00 AM – 5:00 PM, Free) directly after Nisargadhama so you leave cleanly before its 5:00 PM closing time—or relax first and head to Harangi Dam & Tree Park (9 km from Kushalnagar; open 9:00 AM – 7:30 PM, ₹30/person) in the early evening to enjoy the 7:00 PM – 7:30 PM musical fountain.'
             ]
           }
         ],
@@ -366,20 +366,20 @@ export const ITINERARY_POSTS: Record<string, BlogPost> = {
     sections: [
       {
         id: 'day-1-river-and-culture',
-        heading: 'Day 1: Dubare Elephant Camp, Kaveri Nisargadhama & Bylakuppe Evenings',
+        heading: 'Day 1: Dubare Elephant Camp, Cauvery Nisargadhama & Bylakuppe Evenings',
         paragraphs: [
-          'Arrive fresh or wake early in Kushalnagar for Dubare’s best morning care window: reach the riverbank (14 km from Kushalnagar) by 8:30 AM, cross the Cauvery via ferry or shallow dry-season walkway, and observe Asian elephants bathed and fed by mahouts between 9:00 AM and 11:00 AM. When post-monsoon or winter river flow allows, add a calm family still-water raft ride downstream before lunch.',
-          'Break for a relaxing midday meal in Kushalnagar town, then head barely 4 km to Kaveri Nisargadhama around 2:00 PM. Tall bamboo avenues shade the 64-acre river island naturally during warm afternoons as you stroll across the hanging bridge past spotted deer enclosures.',
-          'Round off Day 1 around 4:15 PM at Namdroling Monastery (Golden Temple) in Bylakuppe (6 km from Kushalnagar), when afternoon tour buses thin out and golden courtyard light settles quietly before an evening campfire back at your resort.'
+          'Arrive fresh or wake early in Kushalnagar for Dubare’s morning session (9:00 AM – 11:00 AM; entry ₹170/person weekdays, ₹275/person weekends): reach the riverbank (14 km from Kushalnagar) by 8:30 AM, cross the Cauvery via ferry or shallow walkway, and observe Asian elephants cared for by mahouts. (If arriving midday, Dubare also runs an evening session from 4:00 PM – 5:30 PM.)',
+          'Break for a relaxing midday meal in Kushalnagar town, then head barely 4 km to Cauvery Nisargadhama around 2:00 PM (open 9:00 AM – 5:00 PM; ₹60/person weekdays, ₹80/person weekends). Tall bamboo avenues shade the 64-acre river island naturally during warm afternoons.',
+          'Round off Day 1 between 4:15 PM and 6:30 PM at Namdroling Monastery (Golden Temple) in Bylakuppe (6 km from Kushalnagar; open 7:00 AM – 7:00 PM, Free), when afternoon tour buses thin out and golden courtyard light settles quietly before an evening campfire back at your resort.'
         ]
       },
       {
         id: 'day-2-relaxed-kushalnagar',
-        heading: 'Day 2: Slow Kushalnagar Morning, Tibetan Cuisine, Reservoirs & Resort Time',
+        heading: 'Day 2: Slow Kushalnagar Morning, Tibetan Cuisine, Reservoirs & Musical Fountain',
         paragraphs: [
-          'Day 2 intentionally slows the clock—the secret that separates restorative vacations from exhausting car marathons. After an unhurried breakfast on-site, revisit Bylakuppe’s quieter Camp 1 and Camp 4 lanes, cooperative craft arcades, or outer Sera Jey / Sera Mey courtyards respectfully without rushing.',
-          'Sit down around noon at The Tibet Kitchen, Kongpo Kitchen, or Peace Restaurant for piping-hot steamed momos, comforting hand-pulled thukpa, and butter tea before returning to your resort during peak afternoon sun. Spend 2:00 PM to 4:15 PM swimming in the outdoor pool, enjoying family rain dance sessions, or challenging kids to carrom and chess indoors.',
-          'Around 4:30 PM, take the serene countryside road toward Chiklihole Reservoir (about 16 km from Kushalnagar) or Harangi Dam Tree Park (9 km from Kushalnagar) for uncrowded golden-hour reflection beside the water, returning cleanly before dinner.'
+          'Day 2 intentionally slows the clock—the secret that separates restorative vacations from exhausting car marathons. After an unhurried breakfast on-site, revisit Bylakuppe’s quieter Camp 1 and Camp 4 lanes, cooperative craft arcades, or outer Sera Jey / Sera Mey courtyards respectfully without rushing—or stop by Harangi Elephant Camp (₹80/person; Morning: 9:00 AM – 11:00 PM [end time pending confirmation — likely 11:00 AM]; Evening: 4:00 PM – 5:30 PM).',
+          'Sit down around noon at The Tibet Kitchen, Kongpo Kitchen, or Peace Restaurant for piping-hot steamed momos, comforting hand-pulled thukpa, and butter tea before returning to your resort during peak afternoon sun. Spend 1:45 PM to 3:15 PM swimming in the outdoor pool, enjoying family rain dance sessions, or challenging kids to carrom and chess indoors.',
+          'Head out around 3:30 PM to Chiklihole Dam (about 16 km from Kushalnagar; open 9:00 AM – 5:00 PM, Free) so you enjoy uncrowded reflections well before the 5:00 PM closing time—or spend early evening at Harangi Dam & Tree Park (9 km from Kushalnagar; open 9:00 AM – 7:30 PM, ₹30/person) and stay for the 7:00 PM – 7:30 PM musical fountain.'
         ],
         image: {
           src: '/images/gallery/unnamed (4).webp',
@@ -397,7 +397,7 @@ export const ITINERARY_POSTS: Record<string, BlogPost> = {
         ],
         links: [
           { label: '2-Day Coorg Trip Plan', to: '/blog/coorg-trip-plan-2-days' },
-          { label: '25 Best Places to Visit in Coorg', to: '/blog/places-to-visit-in-coorg' },
+          { label: 'Best Places to Visit in Coorg', to: '/blog/places-to-visit-in-coorg' },
           { label: 'Best Time to Visit Coorg', to: '/blog/best-time-to-visit-coorg' }
         ]
       },
@@ -410,8 +410,8 @@ export const ITINERARY_POSTS: Record<string, BlogPost> = {
       }
     ],
     highlights: [
-      { label: 'Day 1', value: 'Dubare (AM), Nisargadhama, Golden Temple' },
-      { label: 'Day 2', value: 'Relaxed Tibetan market/food, resort pool, Chiklihole / Harangi sunset' },
+      { label: 'Day 1', value: 'Dubare (9:00–11:00 AM), Nisargadhama (before 5:00 PM), Golden Temple (open till 7:00 PM)' },
+      { label: 'Day 2', value: 'Tibetan food, resort pool, Chiklihole (before 5:00 PM) or Harangi Dam (7:00–7:30 PM fountain)' },
       { label: 'Day 3', value: 'Mandalpatti Peak, Abbey Falls, Madikeri Fort & Raja’s Seat' }
     ],
     relatedSlugs: [
@@ -435,7 +435,7 @@ export const ITINERARY_POSTS: Record<string, BlogPost> = {
     faqs: [
       {
         q: 'Should Day 2 stay completely inside Kushalnagar?',
-        a: 'Yes! Keeping Day 2 local within 10–25 minutes of your resort prevents travel burnout and lets you enjoy Tibetan cuisine, Chiklihole sunset views, and pool leisure.'
+        a: 'Yes! Keeping Day 2 local within 10–25 minutes of your resort prevents travel burnout and lets you enjoy Tibetan cuisine, Chiklihole Dam before 5:00 PM or Harangi Dam’s 7:00 PM – 7:30 PM musical fountain, and pool leisure.'
       },
       {
         q: 'When should we drive back to Bangalore if Sunday is Day 3?',
@@ -469,7 +469,7 @@ export const ITINERARY_POSTS: Record<string, BlogPost> = {
           {
             heading: 'Days 1 & 2: Eastern Coorg Gateway (Kushalnagar & Bylakuppe)',
             paragraphs: [
-              'Spend Day 1 at Dubare Elephant Camp (14 km from Kushalnagar), Kaveri Nisargadhama (4 km), and Chiklihole Reservoir (16 km), and dedicate Day 2 to Namdroling Monastery (6 km), Bylakuppe Tibetan food and handicrafts, Harangi Dam (9 km), and peaceful resort leisure.'
+              'Spend Day 1 at Dubare Elephant Camp (14 km from Kushalnagar; 9:00 AM – 11:00 AM morning session or 4:00 PM – 5:30 PM evening session; ₹170/person weekdays, ₹275/person weekends), Cauvery Nisargadhama (4 km; 9:00 AM – 5:00 PM; ₹60/person weekdays, ₹80/person weekends), and Chiklihole Dam before 5:00 PM (16 km; 9:00 AM – 5:00 PM, Free). Dedicate Day 2 to Namdroling Monastery (6 km; 7:00 AM – 7:00 PM, Free), Bylakuppe Tibetan food and handicrafts, optional Harangi Elephant Camp (₹80/person), and an evening visit to Harangi Dam (9 km; 9:00 AM – 7:30 PM, ₹30/person) for the 7:00 PM – 7:30 PM musical fountain.'
             ]
           },
           {
@@ -544,7 +544,7 @@ export const ITINERARY_POSTS: Record<string, BlogPost> = {
         heading: 'Friday Night to Sunday Afternoon Flow',
         bullets: [
           'Friday Evening: Leave Bengaluru/Mysuru early afternoon, arrive smoothly along NH 275 in Kushalnagar before late night, unwind by a campfire.',
-          'Saturday Morning–Evening: Dubare Elephant Camp at 8:30 AM, Namdroling Monastery & Tibetan lunch at noon, Kaveri Nisargadhama or Chiklihole sunset, followed by evening swimming pool & dinner.',
+          'Saturday Morning–Evening: Dubare Elephant Camp (9:00 AM – 11:00 AM morning session; ₹170/person weekdays, ₹275/person weekends), Namdroling Monastery (7:00 AM – 7:00 PM, Free) & Tibetan lunch, Cauvery Nisargadhama or Chiklihole Dam before 5:00 PM, and optional Harangi Dam musical fountain (7:00 PM – 7:30 PM; ₹30/person).',
           'Sunday Morning–Afternoon: Early 6:30 AM drive to Mandalpatti Peak & Abbey Falls, Madikeri lunch, then smooth afternoon descent back east via Kushalnagar.'
         ],
         links: [
@@ -596,10 +596,10 @@ export const ITINERARY_POSTS: Record<string, BlogPost> = {
         id: 'comfort-first-attractions',
         heading: 'Accessible Sights Every Age Group Enjoys',
         bullets: [
-          'Kaveri Nisargadhama (4 km from Kushalnagar): Flat shaded footpaths, spotted deer enclosures, and gentle Cauvery views suitable for both strollers and unhurried walking.',
-          'Namdroling Monastery / Golden Temple (6 km from Kushalnagar): Wide level courtyards, peaceful temple interiors, and clean nearby Tibetan/South Indian dining.',
-          'Harangi Dam & Tree Park (9 km from Kushalnagar): Paved dam viewing gardens with shaded benches and simple children’s swings.',
-          'Dubare Elephant Camp (14 km from Kushalnagar): High excitement for kids watching morning elephant bathing; note the brief riverboat transfer and sandy slope.'
+          'Cauvery Nisargadhama (4 km from Kushalnagar; 9:00 AM – 5:00 PM; ₹60 weekdays / ₹80 weekends): Flat shaded footpaths, spotted deer enclosures, and gentle Cauvery views suitable for both strollers and unhurried walking.',
+          'Namdroling Monastery / Golden Temple (6 km from Kushalnagar; 7:00 AM – 7:00 PM; Free): Wide level courtyards, peaceful temple interiors, and clean nearby Tibetan/South Indian dining.',
+          'Harangi Dam & Tree Park (9 km from Kushalnagar; 9:00 AM – 7:30 PM; ₹30/person): Paved dam viewing gardens with shaded benches, children’s swings, and an evening musical fountain from 7:00 PM – 7:30 PM.',
+          'Dubare Elephant Camp (14 km from Kushalnagar; Morning 9:00 AM – 11:00 AM & Evening 4:00 PM – 5:30 PM; ₹170 weekdays / ₹275 weekends): High excitement for kids watching elephants along the Cauvery riverbank.'
         ]
       },
       {
@@ -722,15 +722,15 @@ export const ITINERARY_POSTS: Record<string, BlogPost> = {
         id: 'quiet-scenic-spots',
         heading: 'Serene, Unhurried Experiences for Couples',
         bullets: [
-          'Chiklihole Reservoir at 4:30 PM: Zero noisy stalls, forest-edged calm, and golden light over the semi-circular weir.',
-          'Early Namdroling Courtyard & Tibetan Tea: Arriving before 9:30 AM reveals monastic stillness accompanied only by distant prayer horns and wind.',
-          'Raja’s Seat & Coffee Estate Lanes: Pair an afternoon coffee walk around Madikeri or Siddapur with sunset watching across misty western valleys.',
-          'Quiet Balcony & Evening Campfire Hours: Enjoy private morning tea on a garden balcony before returning for calm evening campfires.'
+          'Chiklihole Dam in the Late Afternoon (3:15 PM – 4:45 PM): Open 9:00 AM – 5:00 PM with free entry—zero noisy stalls, forest-edged calm, and soft afternoon light over the semi-circular weir before closing.',
+          'Early Namdroling Courtyard & Tibetan Tea (Open 7:00 AM – 7:00 PM, Free): Arriving before 9:30 AM reveals monastic stillness accompanied only by distant prayer horns and wind.',
+          'Harangi Dam Evening & Musical Fountain (Open 9:00 AM – 7:30 PM, ₹30/person): Walk the breezy reservoir embankment at dusk and stay for the 7:00 PM – 7:30 PM musical fountain.',
+          'Raja’s Seat & Coffee Estate Lanes: Pair an afternoon coffee walk around Madikeri or Siddapur with sunset watching across misty western valleys, then return for quiet evening campfires.'
         ]
       }
     ],
     highlights: [
-      { label: 'Top Quiet Escape', value: 'Chiklihole Reservoir late afternoon' },
+      { label: 'Top Quiet Escape', value: 'Chiklihole Dam (9:00 AM – 5:00 PM, Free) & Harangi Dam musical fountain (7:00–7:30 PM)' },
       { label: 'Room Choice', value: 'Deluxe Family Room with private pool/garden balcony' }
     ],
     relatedSlugs: [

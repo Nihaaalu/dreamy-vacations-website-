@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { memo, useEffect, useMemo, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import {
   Compass,
@@ -21,6 +21,7 @@ interface JourneyStop {
   regionKey: 'eastern' | 'western' | 'southern';
   regionLabel: string;
   distanceTag: string;
+  timingFee?: string;
   /** Compact desktop East-to-West SVG route marker coordinates (viewBox 0 0 980 144) */
   mapX: number;
   mapY: number;
@@ -37,6 +38,7 @@ export const COORG_JOURNEY_STOPS: JourneyStop[] = [
     regionKey: 'eastern',
     regionLabel: 'Eastern Coorg',
     distanceTag: '~6 km',
+    timingFee: '7:00 AM – 7:00 PM · Free',
     mapX: 118,
     mapY: 86,
     labelDy: -22,
@@ -50,6 +52,7 @@ export const COORG_JOURNEY_STOPS: JourneyStop[] = [
     regionKey: 'eastern',
     regionLabel: 'Eastern Coorg',
     distanceTag: '~4 km',
+    timingFee: '9:00 AM – 5:00 PM · Weekdays ₹60 / Weekends ₹80',
     mapX: 202,
     mapY: 70,
     labelDy: 29,
@@ -63,6 +66,7 @@ export const COORG_JOURNEY_STOPS: JourneyStop[] = [
     regionKey: 'eastern',
     regionLabel: 'Eastern Coorg',
     distanceTag: '~14 km',
+    timingFee: '9:00–11:00 AM & 4:00–5:30 PM · Weekdays ₹170 / Weekends ₹275',
     mapX: 286,
     mapY: 92,
     labelDy: -22,
@@ -76,6 +80,7 @@ export const COORG_JOURNEY_STOPS: JourneyStop[] = [
     regionKey: 'eastern',
     regionLabel: 'Eastern Coorg',
     distanceTag: '~9 km',
+    timingFee: '9:00 AM – 7:30 PM · ₹30 · Fountain 7:00–7:30 PM',
     mapX: 370,
     mapY: 66,
     labelDy: 29,
@@ -89,6 +94,7 @@ export const COORG_JOURNEY_STOPS: JourneyStop[] = [
     regionKey: 'eastern',
     regionLabel: 'Eastern Coorg',
     distanceTag: '~15 km',
+    timingFee: '9:00 AM – 5:00 PM · Free',
     mapX: 454,
     mapY: 82,
     labelDy: -22,
@@ -172,7 +178,7 @@ interface CoorgJourneyMapProps {
  *   by default, expanding cleanly on tap to reveal all 10 numbered stops.
  * - Immediately followed by Full-Screen Scene 01 (Namdroling Monastery).
  */
-export default function CoorgJourneyMap({ activeSectionId }: CoorgJourneyMapProps) {
+const CoorgJourneyMap = memo(function CoorgJourneyMap({ activeSectionId }: CoorgJourneyMapProps) {
   const prefersReducedMotion = useReducedMotion();
   const [selectedId, setSelectedId] = useState<string>(COORG_JOURNEY_STOPS[0].id);
   const [mobileListOpen, setMobileListOpen] = useState(false);
@@ -443,7 +449,7 @@ export default function CoorgJourneyMap({ activeSectionId }: CoorgJourneyMapProp
 
           {/* Sleek Single-Line Destination Navigation Control Bar */}
           <div className="flex items-center justify-between gap-4 px-3.5 py-2 rounded-xl bg-[#fbf8f1] border border-[#ddd0b8]">
-            <div className="flex items-center gap-2.5 min-w-0 text-sm">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 min-w-0 text-sm">
               <span className="font-mono text-xs font-bold text-[#1f4a33] tabular-nums shrink-0">
                 {activeStop.number}
               </span>
@@ -453,6 +459,11 @@ export default function CoorgJourneyMap({ activeSectionId }: CoorgJourneyMapProp
               <span className="text-xs text-[#69533f] shrink-0 hidden lg:inline">
                 · {activeStop.regionLabel} · {activeStop.distanceTag}
               </span>
+              {activeStop.timingFee && (
+                <span className="text-xs font-medium text-[#1f4a33] shrink-0 hidden xl:inline tabular-nums">
+                  · {activeStop.timingFee}
+                </span>
+              )}
             </div>
 
             <div className="flex items-center gap-1.5 shrink-0">
@@ -521,6 +532,11 @@ export default function CoorgJourneyMap({ activeSectionId }: CoorgJourneyMapProp
                     <span className="block text-[11px] text-[#66503c]">
                       {activeStop.regionLabel} · {activeStop.distanceTag}
                     </span>
+                    {activeStop.timingFee && (
+                      <span className="block text-[11px] font-medium text-[#1f4a33] tabular-nums">
+                        {activeStop.timingFee}
+                      </span>
+                    )}
                   </div>
                 </div>
 
@@ -581,6 +597,11 @@ export default function CoorgJourneyMap({ activeSectionId }: CoorgJourneyMapProp
                           <span className="block text-[11px] text-[#67513d]">
                             {stop.regionLabel} · {stop.distanceTag}
                           </span>
+                          {stop.timingFee && (
+                            <span className="block text-[11px] font-medium text-[#1f4a33] tabular-nums">
+                              {stop.timingFee}
+                            </span>
+                          )}
                         </button>
 
                         {isSelected && (
@@ -669,7 +690,7 @@ export default function CoorgJourneyMap({ activeSectionId }: CoorgJourneyMapProp
             role="dialog"
             aria-modal="true"
             aria-labelledby="atlas-drawer-heading"
-            className="fixed inset-0 z-50 bg-[#14100c]/65 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-6"
+            className="fixed inset-0 z-50 bg-[#14100c]/80 sm:bg-[#14100c]/65 sm:backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-6"
             onClick={() => setDrawerOpen(false)}
           >
             <motion.div
@@ -738,6 +759,15 @@ export default function CoorgJourneyMap({ activeSectionId }: CoorgJourneyMapProp
                           >
                             {stop.regionLabel} · {stop.distanceTag}
                           </span>
+                          {stop.timingFee && (
+                            <span
+                              className={`block text-[11px] font-medium tabular-nums mt-0.5 ${
+                                isCurrent ? 'text-[#f4deab]' : 'text-[#1f4a33]'
+                              }`}
+                            >
+                              {stop.timingFee}
+                            </span>
+                          )}
                         </div>
                       </div>
                       <ArrowRight
@@ -770,4 +800,6 @@ export default function CoorgJourneyMap({ activeSectionId }: CoorgJourneyMapProp
       </AnimatePresence>
     </section>
   );
-}
+});
+
+export default CoorgJourneyMap;

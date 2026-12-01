@@ -1,19 +1,20 @@
 import { useState, useEffect, useRef } from 'react';
+import { useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   Play, Pause, X, ChevronLeft, ChevronRight, 
   ZoomIn, ZoomOut, RotateCcw, ImageIcon, Sparkles 
 } from 'lucide-react';
 import { GALLERY_ITEMS } from '../data';
-
-const WHATSAPP_ENQUIRE_URL =
-  'https://wa.me/919902960484?text=Hello%20Dreamy%20Vacations%2C%20I%20would%20like%20to%20enquire%20about%20room%20availability.';
+import { getWhatsAppEnquiryUrl } from '../lib/whatsapp';
 
 interface GalleryProps {
   onOpenBooking?: (roomName: string) => void;
 }
 
 export default function Gallery({}: GalleryProps) {
+  const { pathname } = useLocation();
+  const whatsappEnquireUrl = getWhatsAppEnquiryUrl(pathname);
   const [activeFilter, setActiveFilter] = useState<string>('all');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [isSlideshowActive, setIsSlideshowActive] = useState<boolean>(false);
@@ -316,7 +317,7 @@ export default function Gallery({}: GalleryProps) {
           </p>
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
-              href={WHATSAPP_ENQUIRE_URL}
+              href={whatsappEnquireUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto px-10 py-4.5 bg-[#6b5b4b] hover:bg-[#85725f] text-white text-[11px] font-sub font-semibold tracking-[0.18em] uppercase rounded-full shadow-lg transition-all duration-300 ease-out cursor-pointer text-center"

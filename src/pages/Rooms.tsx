@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'motion/react';
 import {
   ArrowRight,
@@ -11,9 +11,8 @@ import {
   MessageSquare,
 } from 'lucide-react';
 import { ACCOMMODATION_CATEGORIES, handleRoomImageError } from '../data';
+import { getWhatsAppEnquiryUrl } from '../lib/whatsapp';
 
-const WHATSAPP_ENQUIRE_URL =
-  'https://wa.me/919902960484?text=Hello%20Dreamy%20Vacations%2C%20I%20would%20like%20to%20enquire%20about%20room%20availability.';
 const GOOGLE_MAPS_URL = 'https://maps.app.goo.gl/4BtwEt1ggcWm6x5v9';
 
 const VERIFIED_FACILITIES = [
@@ -48,6 +47,9 @@ interface RoomsProps {
 }
 
 export default function Rooms({}: RoomsProps) {
+  const { pathname } = useLocation();
+  const whatsappEnquireUrl = getWhatsAppEnquiryUrl(pathname);
+
   return (
     <div
       className="w-full bg-[#0d0d0d] text-white font-sans py-24 min-h-screen"
@@ -168,7 +170,7 @@ export default function Rooms({}: RoomsProps) {
 
             <div className="pt-3 flex flex-wrap gap-3">
               <a
-                href={WHATSAPP_ENQUIRE_URL}
+                href={whatsappEnquireUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-5 py-3 bg-[#6b5b4b] hover:bg-[#85725f] text-white text-[11px] font-sub font-semibold tracking-[0.16em] uppercase rounded-xl transition-colors"

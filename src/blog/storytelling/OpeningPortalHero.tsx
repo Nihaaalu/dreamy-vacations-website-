@@ -1,10 +1,11 @@
-import { useRef } from 'react';
+import { memo, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useScroll, useSpring, useTransform, useReducedMotion } from 'motion/react';
 import { ChevronRight, ChevronDown, Share2, Check } from 'lucide-react';
 import type { BlogPost } from '../types';
 import { SCENE_PALETTES, type ArticleStoryConfig } from './sceneThemes';
 import CoorgDioramaArt from './CoorgDioramaArt';
+import { useIsMobile, useSceneViewport } from './useViewportPerf';
 
 interface OpeningPortalHeroProps {
   post: BlogPost;
@@ -16,14 +17,10 @@ interface OpeningPortalHeroProps {
 
 /**
  * Full-screen illustrated Coorg travel campaign opening.
- * - Typography blends organically into the warm parchment sky via feathered
- *   atmospheric gradients—no rectangular boxes, opaque cards, or pill borders.
- * - Keeps the painted cottage, terraced coffee slopes, waterfall, and flowing
- *   river completely unobstructed on both desktop and mobile.
- * - Smooth, restrained scroll parallax gently glides into the valley as the
- *   reader scrolls down into the editorial guide.
+ * - Preserves exact desktop and mobile design, copy, typography, and artwork composition.
+ * - Uses desktop-only scroll parallax so mobile renders smoothly with zero scroll-listener cost.
  */
-export default function OpeningPortalHero({
+const OpeningPortalHero = memo(function OpeningPortalHero({
   post,
   storyConfig,
   copied,
@@ -31,7 +28,9 @@ export default function OpeningPortalHero({
   formattedDate,
 }: OpeningPortalHeroProps) {
   const prefersReducedMotion = useReducedMotion();
+  const isMobile = useIsMobile();
   const runwayRef = useRef<HTMLDivElement>(null);
+  const { isActive } = useSceneViewport(runwayRef, true);
 
   const { scrollYProgress } = useScroll({
     target: runwayRef,
@@ -44,7 +43,6 @@ export default function OpeningPortalHero({
     restDelta: 0.001,
   });
 
-  // Gentle, cinematic camera motion without excessive zooming
   const backY = useTransform(smoothProgress, [0, 1], [0, -24]);
   const zoomScale = useTransform(smoothProgress, [0, 1], [1.0, 1.07]);
   const foliageSpread = useTransform(smoothProgress, [0, 0.9], [0, 76]);
@@ -53,6 +51,7 @@ export default function OpeningPortalHero({
   const titleOpacity = useTransform(smoothProgress, [0, 0.55, 0.95], [1, 0.96, 0.12]);
   const cueOpacity = useTransform(smoothProgress, [0, 0.22], [1, 0]);
 
+  const useDesktopParallax = !isMobile && !prefersReducedMotion;
   const subtitleText = post.heroSubtitle || post.metaDesc;
   const palette = SCENE_PALETTES[storyConfig.openingScene];
 
@@ -70,17 +69,18 @@ export default function OpeningPortalHero({
       aria-label="Article introduction"
     >
       <div className="relative md:sticky md:top-0 w-full min-h-[78svh] sm:min-h-[88svh] md:h-[100svh] overflow-hidden flex flex-col justify-between">
-        {/* Living Hand-Painted Botanical Gouache World + Canvas Water & Sunlight */}
         <CoorgDioramaArt
           scene={storyConfig.openingScene}
-          backY={prefersReducedMotion ? undefined : backY}
-          zoomScale={prefersReducedMotion ? undefined : zoomScale}
-          foliageSpread={prefersReducedMotion ? undefined : foliageSpread}
-          frontY={prefersReducedMotion ? undefined : frontY}
+          backY={useDesktopParallax ? backY : undefined}
+          zoomScale={useDesktopParallax ? zoomScale : undefined}
+          foliageSpread={useDesktopParallax ? foliageSpread : undefined}
+          frontY={useDesktopParallax ? frontY : undefined}
           isHero
+          isActive={isActive}
+          shouldLoad
+          isMobile={isMobile}
         />
 
-        {/* Whisper-Soft Atmospheric Sky Glow (feathered seamlessly into the painted cream sky, zero hard edges) */}
         <div
           aria-hidden="true"
           className="absolute inset-0 z-[7] pointer-events-none"
@@ -94,11 +94,10 @@ export default function OpeningPortalHero({
           }}
         />
 
-        {/* Subtle Top Utility Row: Quiet Breadcrumb + Share (clears fixed 80px Navbar) */}
         <div className="relative z-20 max-w-6xl w-full mx-auto px-4 sm:px-8 pt-22 sm:pt-28 flex items-center justify-between gap-2">
           <nav
             aria-label="Breadcrumb"
-            className="inline-flex items-center gap-1 sm:gap-1.5 text-[11px] sm:text-xs font-medium text-[#2f2217] bg-[#fbf7ee]/74 backdrop-blur-sm px-2.5 sm:px-3 py-1 rounded-full min-w-0"
+            className="inline-flex items-center gap-1 sm:gap-1.5 text-[11px] sm:text-xs font-medium text-[#2f2217] bg-[#fbf7ee]/90 sm:bg-[#fbf7ee]/74 sm:backdrop-blur-sm px-2.5 sm:px-3 py-1 rounded-full min-w-0"
           >
             <Link to="/" className="hover:text-[#1f4a33] transition-colors shrink-0">
               Home
@@ -117,7 +116,7 @@ export default function OpeningPortalHero({
             type="button"
             onClick={onShare}
             aria-label="Share this travel guide"
-            className="min-h-[38px] sm:min-h-[34px] inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fbf7ee]/74 hover:bg-[#1f4a33] text-[#2f2217] hover:text-[#fbf8f1] backdrop-blur-sm text-[11px] font-medium transition-colors cursor-pointer shrink-0"
+            className="min-h-[38px] sm:min-h-[34px] inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fbf7ee]/90 sm:bg-[#fbf7ee]/74 hover:bg-[#1f4a33] text-[#2f2217] hover:text-[#fbf8f1] sm:backdrop-blur-sm text-[11px] font-medium transition-colors cursor-pointer shrink-0"
             id="btn-blog-share"
           >
             {copied ? (
@@ -134,9 +133,8 @@ export default function OpeningPortalHero({
           </button>
         </div>
 
-        {/* Blended Editorial Title Composition — Integrated Directly into the Painted Sky */}
         <motion.div
-          style={prefersReducedMotion ? undefined : { y: titleY, opacity: titleOpacity }}
+          style={useDesktopParallax ? { y: titleY, opacity: titleOpacity } : undefined}
           className="relative z-20 max-w-6xl w-full mx-auto px-4 sm:px-10 flex-grow flex flex-col justify-start pt-4 sm:pt-7 md:pt-8"
         >
           <div className={`max-w-3xl flex flex-col space-y-2 sm:space-y-3 ${titleAlignmentClass}`}>
@@ -180,12 +178,11 @@ export default function OpeningPortalHero({
           </div>
         </motion.div>
 
-        {/* Quiet Scroll Cue (Clears mobile bottom floating Call/Book buttons cleanly) */}
         <div className="relative z-20 pb-20 sm:pb-9 flex flex-col items-center">
           <motion.a
             href="#article-start"
-            style={prefersReducedMotion ? undefined : { opacity: cueOpacity }}
-            className="min-h-[44px] sm:min-h-[38px] inline-flex flex-col items-center justify-center gap-0.5 px-4 py-1.5 rounded-full bg-[#192c20]/78 hover:bg-[#1f4a33] text-[#fbf7ee] backdrop-blur-sm transition-colors"
+            style={useDesktopParallax ? { opacity: cueOpacity } : undefined}
+            className="min-h-[44px] sm:min-h-[38px] inline-flex flex-col items-center justify-center gap-0.5 px-4 py-1.5 rounded-full bg-[#192c20]/90 sm:bg-[#192c20]/78 hover:bg-[#1f4a33] text-[#fbf7ee] sm:backdrop-blur-sm transition-colors"
           >
             <span className="text-[10px] sm:text-[11px] font-sub font-semibold tracking-[0.2em] uppercase">
               {storyConfig.scrollCue}
@@ -205,4 +202,6 @@ export default function OpeningPortalHero({
       </div>
     </header>
   );
-}
+});
+
+export default OpeningPortalHero;

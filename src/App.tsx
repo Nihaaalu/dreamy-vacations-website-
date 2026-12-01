@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, Link, useLocation } from 'react
 import Navbar from './components/Navbar';
 import SEOManager from './components/SEOManager';
 import FloatingContactButtons from './components/FloatingContactButtons';
+import { getWhatsAppEnquiryUrl } from './lib/whatsapp';
 
 // Eagerly loaded for instant initial render
 import Home from './pages/Home';
@@ -32,6 +33,9 @@ function ScrollToTop() {
 }
 
 function AppContent() {
+  const { pathname } = useLocation();
+  const whatsappSupportUrl = getWhatsAppEnquiryUrl(pathname);
+
   return (
     <div className="flex flex-col min-h-screen bg-[#0d0d0d] selection:bg-[#6b5b4b] selection:text-white text-white">
       {/* ACCESSIBLE SKIP TO CONTENT */}
@@ -139,7 +143,7 @@ function AppContent() {
                 </a>
               </li>
               <li>
-                <a href="https://wa.me/919902960484" target="_blank" rel="noopener noreferrer" className="hover:text-[#e2d7c5] transition-colors font-semibold block">
+                <a href={whatsappSupportUrl} target="_blank" rel="noopener noreferrer" className="hover:text-[#e2d7c5] transition-colors font-semibold block">
                   WhatsApp Support
                 </a>
               </li>

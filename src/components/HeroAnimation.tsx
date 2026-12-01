@@ -1,8 +1,7 @@
 import { motion } from 'motion/react';
 import { Phone } from 'lucide-react';
-
-const WHATSAPP_BOOKING_URL =
-  'https://wa.me/919902960484?text=Hello%20Dreamy%20Vacations%2C%20I%20would%20like%20to%20enquire%20about%20room%20availability%20and%20booking.';
+import { useLocation } from 'react-router-dom';
+import { getWhatsAppEnquiryUrl } from '../lib/whatsapp';
 
 function WhatsAppIcon({ className = 'w-4 h-4' }: { className?: string }) {
   return (
@@ -27,6 +26,9 @@ interface HeroAnimationProps {
 }
 
 export default function HeroAnimation({}: HeroAnimationProps) {
+  const { pathname } = useLocation();
+  const whatsappBookingUrl = getWhatsAppEnquiryUrl(pathname);
+
   return (
     <div 
       className="relative w-full h-screen overflow-hidden flex flex-col items-center justify-center text-center font-sans select-none bg-[#0d0d0d]" 
@@ -156,7 +158,7 @@ export default function HeroAnimation({}: HeroAnimationProps) {
           id="hero-book-now-container"
         >
           <a
-            href={WHATSAPP_BOOKING_URL}
+            href={whatsappBookingUrl}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Book now via WhatsApp with Dreamy Vacations"

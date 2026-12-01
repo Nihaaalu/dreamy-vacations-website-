@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   ArrowLeft,
@@ -26,9 +26,7 @@ import {
   resolveGalleryPhoto,
   handleRoomImageError,
 } from '../data';
-
-const WHATSAPP_ENQUIRE_URL =
-  'https://wa.me/919902960484?text=Hello%20Dreamy%20Vacations%2C%20I%20would%20like%20to%20enquire%20about%20room%20availability.';
+import { getWhatsAppEnquiryUrl } from '../lib/whatsapp';
 
 const df1Img = resolveRoomPhoto;
 const galleryImg = resolveGalleryPhoto;
@@ -382,7 +380,9 @@ interface RoomCategoryDetailProps {
 }
 
 export default function RoomCategoryDetail({ category }: RoomCategoryDetailProps) {
+  const { pathname } = useLocation();
   const config = CATEGORY_DATA[category];
+  const whatsappEnquireUrl = getWhatsAppEnquiryUrl(pathname || `/rooms/${category}`);
   const [activeIndex, setActiveIndex] = useState(0);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
@@ -745,7 +745,7 @@ export default function RoomCategoryDetail({ category }: RoomCategoryDetailProps
               {/* ENQUIRY CTA BUTTONS */}
               <div className="space-y-3">
                 <a
-                  href={WHATSAPP_ENQUIRE_URL}
+                  href={whatsappEnquireUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full h-12 bg-[#6b5b4b] hover:bg-[#85725f] text-white text-[11px] font-sub font-semibold tracking-[0.16em] uppercase rounded-xl transition-all duration-300 ease-out cursor-pointer text-center flex items-center justify-center gap-2"

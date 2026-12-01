@@ -6,6 +6,10 @@ interface LivingSceneCanvasProps {
   palette: ScenePalette;
   /** Compact cards use lighter particle density for instant scroll smoothness */
   compact?: boolean;
+  /** Mobile viewports cap DPR at 1, reduce particle density, and run at ~30fps */
+  isMobile?: boolean;
+  /** Keep mobile destination artwork free of sun/mist screen washes so colours stay rich and sharp */
+  preserveImageVibrancy?: boolean;
 }
 
 interface PollenMote {
@@ -66,6 +70,8 @@ interface MistPuff {
 export default function LivingSceneCanvas({
   palette,
   compact = false,
+  isMobile = false,
+  preserveImageVibrancy = false,
 }: LivingSceneCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const prefersReducedMotion = useReducedMotion();
@@ -83,8 +89,9 @@ export default function LivingSceneCanvas({
     let width = 0;
     let height = 0;
     let dpr = 1;
+    const lightweight = compact || isMobile;
 
-    const moteCount = compact ? 14 : 28;
+    const moteCount = lightweight ? 10 : 28;
     const motes: PollenMote[] = Array.from({ length: moteCount }, (_, i) => ({
       x: ((i * 73) % 100) / 100,
       y: 0.14 + ((i * 41) % 78) / 100,
@@ -101,7 +108,7 @@ export default function LivingSceneCanvas({
     palette.waterZones.forEach((zone, zoneIdx) => {
       const intensity = zone.intensity ?? 1;
       if (zone.kind === 'waterfall' || zone.kind === 'spillway') {
-        const count = Math.round((compact ? 18 : 34) * intensity);
+        const count = Math.round((lightweight ? 14 : 34) * intensity);
         for (let i = 0; i < count; i++) {
           waterfallStreaks.push({
             zoneIdx,
@@ -114,7 +121,7 @@ export default function LivingSceneCanvas({
           });
         }
       } else {
-        const count = Math.round((compact ? 14 : 26) * intensity);
+        const count = Math.round((lightweight ? 11 : 26) * intensity);
         for (let i = 0; i < count; i++) {
           riverRipples.push({
             zoneIdx,
@@ -134,7 +141,7 @@ export default function LivingSceneCanvas({
       }
     });
 
-    const mistCount = palette.cloudSea ? (compact ? 6 : 11) : compact ? 4 : 7;
+    const mistCount = palette.cloudSea ? (lightweight ? 4 : 11) : lightweight ? 3 : 7;
     const mistPuffs: MistPuff[] = Array.from({ length: mistCount }, (_, i) => ({
       x: (i / mistCount) * 1.35 - 0.18,
       y: palette.mistBandY + ((i % 3) - 1) * (palette.cloudSea ? 0.07 : 0.035),
@@ -148,7 +155,7 @@ export default function LivingSceneCanvas({
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
-      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      dpr = isMobile || rect.width < 768 ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
       width = rect.width;
       height = rect.height;
       canvas.width = Math.round(width * dpr);
@@ -169,8 +176,8 @@ export default function LivingSceneCanvas({
       if (isMobile) {
         fx = palette.mobileFraming.focalX / 100;
         fy = palette.mobileFraming.focalY / 100;
-        scale = palette.mobileFraming.scale;
-        shiftY = (palette.mobileFraming.shiftY / 100) * height;
+        scale = preserveImageVibrancy ? 1 : palette.mobileFraming.scale;
+        shiftY = preserveImageVibrancy ? 0 : (palette.mobileFraming.shiftY / 100) * height;
       } else {
         const parts = palette.focalPosition.split(/\s+/);
         fx = (parseFloat(parts[0]) || 50) / 100;
@@ -214,6 +221,11 @@ export default function LivingSceneCanvas({
         return;
       }
 
+      // Throttle mobile frames to ~30fps to preserve smooth touch scrolling
+      if ((isMobile || width < 768) && ts - lastTs < 30) {
+        return;
+      }
+
       const dt = Math.min((ts - lastTs) / 1000, 0.05);
       lastTs = ts;
       elapsed += dt;
@@ -224,7 +236,8 @@ export default function LivingSceneCanvas({
       const mapX = (nx: number) => offsetX + nx * drawW;
       const mapY = (ny: number) => offsetY + ny * drawH;
 
-      // 1. Natural Volumetric Sunlight Glow & Slow Drifting Shafts
+      // 1. Natural Volumetric Sunlight Glow & Slow Drifting Shafts (skipped when preserveImageVibrancy is enabled)
+      if (!preserveImageVibrancy) {
       const sunX = mapX(palette.sunOrigin.x);
       const sunY = mapY(palette.sunOrigin.y);
       ctx.save();
@@ -308,6 +321,7 @@ export default function LivingSceneCanvas({
         ctx.restore();
       }
       ctx.restore();
+      }
 
       // 3. Living Waterfall & Spillway Cascades + Rising Plunge Mist
       if (waterfallStreaks.length > 0) {
@@ -388,8 +402,8 @@ export default function LivingSceneCanvas({
         ctx.restore();
       }
 
-      // 5. Gentle Temple Prayer-Flag Breeze Ripple & Warm Roof Shimmer
-      if (palette.hasPrayerFlags) {
+      // 5. Gentle Temple Prayer-Flag Breeze Ripple & Warm Roof Shimmer (skipped when preserveImageVibrancy is enabled)
+      if (palette.hasPrayerFlags && !preserveImageVibrancy) {
         ctx.save();
         const shimmerAlpha = 0.13 + 0.06 * Math.sin(elapsed * 1.6);
         const flagGlow = ctx.createRadialGradient(
@@ -507,7 +521,7 @@ export default function LivingSceneCanvas({
       ro?.disconnect();
       io?.disconnect();
     };
-  }, [palette, compact, prefersReducedMotion]);
+  }, [palette, compact, isMobile, prefersReducedMotion]);
 
   if (prefersReducedMotion) return null;
 

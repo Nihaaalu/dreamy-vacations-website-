@@ -54,6 +54,13 @@ export interface BlogAttraction {
     distanceMadikeri?: string;
     duration: string;
     bestTime: string;
+    visitingHours?: string;
+    sessions?: { label: string; time: string; note?: string }[];
+    entryFee?: string;
+    entryFees?: { label: string; value: string }[];
+    specialAttraction?: { label: string; time: string };
+    quickTimingFee?: string;
+    mapsQuery?: string;
   };
   tip: string;
   layout?: 'split-left' | 'split-right' | 'wide' | 'editorial';

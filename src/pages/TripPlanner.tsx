@@ -1,11 +1,12 @@
 import { useState, useEffect } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   Calendar, Clock, Users, ShieldCheck, Compass, Share2, 
   MapPin, Printer, ArrowRight, Sparkles, CheckCircle2, ChevronRight, HelpCircle, Loader2, Phone, CalendarCheck
 } from 'lucide-react';
 import { encodeTrip, generateItinerary, ItineraryDay } from '../lib/tripHelper';
+import { getWhatsAppEnquiryUrl } from '../lib/whatsapp';
 import { jsPDF } from 'jspdf';
 
 // Places Data representing the gallery cards with correct filenames & descriptions
@@ -133,6 +134,8 @@ const preloadAllImages = async () => {
 
 export default function TripPlanner() {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const whatsappSupportUrl = getWhatsAppEnquiryUrl(pathname);
 
   const getArrivalHour = (timeStr: string): number => {
     try {
@@ -1032,7 +1035,7 @@ export default function TripPlanner() {
 
                 <div className="pt-2 border-t border-white/5 max-w-lg mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-white/40">
                   <a
-                    href="https://wa.me/919902960484"
+                    href={whatsappSupportUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hover:text-emerald-400 transition-colors inline-flex items-center gap-1"

@@ -4,11 +4,11 @@ import type { Plugin } from 'vite';
 import { BLOG_CATEGORIES, BLOG_POSTS, CANONICAL_BLOG_POSTS } from '../blogData';
 import { DEFAULT_GUIDE, GUIDES_DATA, type GuideData } from '../guidesData';
 import type { BlogPost } from './types';
+import { getWhatsAppEnquiryUrl } from '../lib/whatsapp';
 
 const SITE_ORIGIN = 'https://www.dreamyvacations.in';
 const GOOGLE_MAPS_URL = 'https://maps.app.goo.gl/4BtwEt1ggcWm6x5v9';
-const WHATSAPP_URL =
-  'https://wa.me/919902960484?text=Hello%20Dreamy%20Vacations%2C%20I%20would%20like%20to%20enquire%20about%20room%20availability.';
+const WHATSAPP_URL = getWhatsAppEnquiryUrl('/');
 
 const ORGANIZATION_SCHEMA = {
   '@type': 'Organization',
@@ -32,16 +32,16 @@ const WEBSITE_SCHEMA = {
 };
 
 const FLAGSHIP_GLANCE_ROWS = [
-  ['01. Namdroling Monastery (Golden Temple)', 'Eastern Coorg (Bylakuppe)', '~6 km', '1.5–2 hrs', 'Tibetan culture, architecture, families & seniors', 'Cauvery Nisargadhama, Harangi Dam, Bylakuppe cafés'],
-  ['02. Cauvery Nisargadhama', 'Eastern Coorg (Kushalnagar)', '~4 km', '1–1.5 hrs', 'Bamboo groves, hanging bridge, kids & midday shade', 'Golden Temple, Harangi Dam, Dubare Elephant Camp'],
-  ['03. Dubare Elephant Camp', 'Eastern Coorg (Cauvery Belt)', '~14 km', '2–2.5 hrs', 'Morning elephant observation, riverbanks & families', 'Chiklihole Reservoir, Cauvery Nisargadhama, Golden Temple'],
-  ['04. Harangi Dam & Tree Park', 'Eastern Coorg (Hudgur)', '~9 km', '1–1.5 hrs', 'Reservoir backwaters, monsoon spillways & easy walks', 'Cauvery Nisargadhama, Namdroling Monastery'],
-  ['05. Chiklihole Reservoir', 'Eastern Coorg (Dubare Edge)', '~14–16 km', '45–60 mins', 'Quiet semicircular spillway, sunset light & photography', 'Dubare Elephant Camp, Cauvery Nisargadhama'],
-  ['06. Abbey Falls', 'Madikeri & Central Coorg', '~37 km (~8 km from Madikeri)', '45–60 mins', 'Coffee-plantation waterfall & monsoon cascades', 'Omkareshwara Temple, Madikeri Fort, Raja’s Seat'],
-  ['07. Raja’s Seat', 'Madikeri & Western Hills', '~31 km (~1 km from Madikeri)', '45–75 mins', 'Golden-hour valley views, sunrise mist & easy paths', 'Omkareshwara Temple, Madikeri Fort, Abbey Falls'],
-  ['08. Mandalpatti Viewpoint', 'Madikeri & Western Highlands', '~48–50 km (~18–20 km from Madikeri)', '2.5–3 hrs (with 4x4 jeep)', '360° Pushpagiri mountain ridges & morning cloud seas', 'Abbey Falls (on the return road into Madikeri)'],
-  ['09. Talacauvery & Bhagamandala', 'Southern / Southwestern Coorg', '~74 km (~44 km from Madikeri)', '2.5–3 hrs (+ driving)', 'Sacred Cauvery origin, Triveni Sangama & hill views', 'Bhagamandala Sri Bhagandeshwara Temple & Brahmagiri ridge'],
-  ['10. Omkareshwara Temple, Madikeri', 'Madikeri Town (Central Coorg)', '~31 km (~1 km from Madikeri)', '30–45 mins', '1820 Indo-Islamic & Kodava architecture, quiet Kalyani tank', 'Madikeri Fort, Raja’s Seat, Abbey Falls'],
+  ['01. Namdroling Monastery (Golden Temple)', 'Eastern Coorg (Bylakuppe)', '~6 km (1.5–2 hrs)', '7:00 AM – 7:00 PM · Entry: Free', 'Tibetan culture, architecture, families & seniors', 'Cauvery Nisargadhama, Harangi Dam, Bylakuppe cafés'],
+  ['02. Cauvery Nisargadhama', 'Eastern Coorg (Kushalnagar)', '~4 km (1–1.5 hrs)', '9:00 AM – 5:00 PM · Entry: ₹60/person (Weekdays), ₹80/person (Weekends)', 'Bamboo groves, hanging bridge, kids & midday shade', 'Golden Temple, Harangi Dam, Dubare Elephant Camp'],
+  ['03. Dubare Elephant Camp', 'Eastern Coorg (Cauvery Belt)', '~14 km (2–2.5 hrs)', 'Morning: 9:00 AM – 11:00 AM · Evening: 4:00 PM – 5:30 PM · Entry: ₹170/person (Weekdays), ₹275/person (Weekends)', 'Scheduled elephant sessions, riverbanks & families', 'Chiklihole Reservoir, Cauvery Nisargadhama, Golden Temple'],
+  ['04. Harangi Dam & Tree Park', 'Eastern Coorg (Hudgur)', '~9 km (1–1.5 hrs)', '9:00 AM – 7:30 PM (Musical fountain: 7:00 PM – 7:30 PM) · Entry: ₹30/person', 'Reservoir backwaters, monsoon spillways & 7:00–7:30 PM musical fountain', 'Harangi Elephant Camp, Cauvery Nisargadhama, Namdroling Monastery'],
+  ['05. Chiklihole Reservoir', 'Eastern Coorg (Dubare Edge)', '~14–16 km (45–60 mins)', '9:00 AM – 5:00 PM · Entry: Free', 'Quiet semicircular spillway, late-afternoon light & photography', 'Dubare Elephant Camp, Cauvery Nisargadhama'],
+  ['06. Abbey Falls', 'Madikeri & Central Coorg', '~37 km (~8 km from Madikeri · 45–60 mins)', 'Check locally', 'Coffee-plantation waterfall & monsoon cascades', 'Omkareshwara Temple, Madikeri Fort, Raja’s Seat'],
+  ['07. Raja’s Seat', 'Madikeri & Western Hills', '~31 km (~1 km from Madikeri · 45–75 mins)', 'Check locally', 'Golden-hour valley views, sunrise mist & easy paths', 'Omkareshwara Temple, Madikeri Fort, Abbey Falls'],
+  ['08. Mandalpatti Viewpoint', 'Madikeri & Western Highlands', '~48–50 km (~18–20 km from Madikeri · 2.5–3 hrs)', 'Check locally', '360° Pushpagiri mountain ridges & morning cloud seas', 'Abbey Falls (on the return road into Madikeri)'],
+  ['09. Talacauvery & Bhagamandala', 'Southern / Southwestern Coorg', '~74 km (~44 km from Madikeri · 2.5–3 hrs)', 'Check locally', 'Sacred Cauvery origin, Triveni Sangama & hill views', 'Bhagamandala Sri Bhagandeshwara Temple & Brahmagiri ridge'],
+  ['10. Omkareshwara Temple, Madikeri', 'Madikeri Town (Central Coorg)', '~31 km (~1 km from Madikeri · 30–45 mins)', 'Check locally', '1820 Indo-Islamic & Kodava architecture, quiet Kalyani tank', 'Madikeri Fort, Raja’s Seat, Abbey Falls'],
 ];
 
 const LODGING_SCHEMA = {
@@ -550,6 +550,29 @@ function buildBlogPostHtml(slug: string, post: BlogPost, gtmBlock: string, asset
           }</dd>
               <dt>Suggested visit</dt><dd>${escapeHtml(a.details.duration)}</dd>
               <dt>Best time</dt><dd>${escapeHtml(a.details.bestTime)}</dd>
+              ${a.details.visitingHours ? `<dt>Visiting hours</dt><dd>${escapeHtml(a.details.visitingHours)}</dd>` : ''}
+              ${
+                a.details.sessions?.length
+                  ? `<dt>Activity sessions</dt><dd>${escapeHtml(
+                      a.details.sessions.map((s) => `${s.label}: ${s.time}`).join(' · ')
+                    )}</dd>`
+                  : ''
+              }
+              ${
+                a.details.specialAttraction
+                  ? `<dt>${escapeHtml(a.details.specialAttraction.label)}</dt><dd>${escapeHtml(
+                      a.details.specialAttraction.time
+                    )}</dd>`
+                  : ''
+              }
+              ${a.details.entryFee ? `<dt>Entry fee</dt><dd>${escapeHtml(a.details.entryFee)}</dd>` : ''}
+              ${
+                a.details.entryFees?.length
+                  ? `<dt>Entry fee</dt><dd>${escapeHtml(
+                      a.details.entryFees.map((f) => `${f.label}: ${f.value}`).join(' · ')
+                    )}</dd>`
+                  : ''
+              }
             </dl>
             <p><strong>Travel Tip:</strong> ${escapeHtml(a.tip)}</p>
           </article>`;
@@ -687,8 +710,8 @@ function buildBlogPostHtml(slug: string, post: BlogPost, gtmBlock: string, asset
                 <tr>
                   <th>Destination</th>
                   <th>Region</th>
-                  <th>Approx. Distance from Kushalnagar</th>
-                  <th>Approx. Visit Duration</th>
+                  <th>Approximate Distance</th>
+                  <th>Timings &amp; Entry Fee</th>
                   <th>Best For</th>
                   <th>Nearby Attractions to Combine</th>
                 </tr>
@@ -702,7 +725,11 @@ function buildBlogPostHtml(slug: string, post: BlogPost, gtmBlock: string, asset
           </section>
           <section id="eastern-coorg-overview" class="space-y-2">
             <h2>Best Places to Visit in Eastern Coorg</h2>
-            <p>For travellers approaching Kodagu from Bengaluru or Mysuru via NH 275, Eastern Coorg around Kushalnagar is the most practical starting point, with five major attractions within roughly 4 to 16 km on gentle roads.</p>
+            <p>For travellers approaching Kodagu from Bengaluru or Mysuru via NH 275, Eastern Coorg around Kushalnagar is the most practical starting point, with major attractions within roughly 4 to 16 km on gentle roads.</p>
+            <article id="guide-harangi-elephant-camp">
+              <h3>Harangi Elephant Camp</h3>
+              <p>Located near Harangi Dam in Eastern Coorg. Morning session: 9:00 AM – 11:00 PM (end time pending confirmation — likely 11:00 AM). Evening session: 4:00 PM – 5:30 PM. Entry fee: ₹80/person.</p>
+            </article>
           </section>
           <section id="madikeri-western-overview" class="space-y-2">
             <h2>Best Places to Visit in Madikeri and Western Coorg</h2>
@@ -758,7 +785,8 @@ function buildBlogPostHtml(slug: string, post: BlogPost, gtmBlock: string, asset
       </main>`;
 
   const extraHeadTags = isFlagshipPlacesGuide
-    ? `<link rel="preload" as="image" href="/images/blog-scenes/coorg-hero.webp" imagesrcset="/images/blog-scenes/coorg-hero-800.webp 800w, /images/blog-scenes/coorg-hero.webp 1600w" imagesizes="100vw" type="image/webp" fetchpriority="high" />`
+    ? `<link rel="preload" as="image" media="(max-width: 767px)" href="/images/blog-scenes/coorg-hero-640.webp" imagesrcset="/images/blog-scenes/coorg-hero-640.webp 640w, /images/blog-scenes/coorg-hero-800.webp 800w" imagesizes="100vw" type="image/webp" fetchpriority="high" />
+    <link rel="preload" as="image" media="(min-width: 768px)" href="/images/blog-scenes/coorg-hero.webp" imagesrcset="/images/blog-scenes/coorg-hero-800.webp 800w, /images/blog-scenes/coorg-hero.webp 1600w" imagesizes="100vw" type="image/webp" fetchpriority="high" />`
     : '';
 
   return renderHtmlDocument({
@@ -950,7 +978,7 @@ function buildRoomCategoryHtml(
         <section class="space-y-3">
           <h2 class="text-2xl font-display text-[#e2d7c5]">Property Facilities &amp; Location</h2>
           <p class="text-sm text-white/75">Guests enjoy our outdoor swimming pool, rain dance area, indoor games (carrom, chess, table tennis), evening campfire area (subject to weather), complimentary Wi-Fi, and free on-site parking at #51/5, Behind Chikkathur Govt School, Chikkathur Village, Kushalnagar, Kudumangalore, Karnataka 571232.</p>
-          <p class="text-sm"><a href="${WHATSAPP_URL}" class="text-[#e2d7c5] underline">Enquire Now on WhatsApp (+91 99029 60484)</a> | <a href="${GOOGLE_MAPS_URL}" class="text-[#e2d7c5] underline">Google Maps Directions</a></p>
+          <p class="text-sm"><a href="${getWhatsAppEnquiryUrl(`/rooms/${category}`)}" class="text-[#e2d7c5] underline">Enquire Now on WhatsApp (+91 99029 60484)</a> | <a href="${GOOGLE_MAPS_URL}" class="text-[#e2d7c5] underline">Google Maps Directions</a></p>
         </section>
         <section class="space-y-3">
           <h2 class="text-2xl font-display text-[#e2d7c5]">Nearby Attractions &amp; Coorg Travel Guides</h2>

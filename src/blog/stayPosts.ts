@@ -476,7 +476,7 @@ export const STAY_POSTS: Record<string, BlogPost> = {
         heading: 'Five Honest Ways to Keep Your Trip Economical',
         bullets: [
           '1. Travel Mid-Week or Shoulder Months: Weekday availability outside major long weekends keeps resort enquiries flexible and roads empty.',
-          '2. Focus on Low-Cost / Free Natural Sights: Namdroling Monastery (Golden Temple), Chiklihole Reservoir, Madikeri Fort grounds, and local countryside walks carry zero entry fee, while Kaveri Nisargadhama and Harangi charge modest municipal tickets.',
+          '2. Focus on Free & Transparently Priced Natural Sights: Namdroling Monastery / Golden Temple (7:00 AM – 7:00 PM) and Chiklihole Dam (9:00 AM – 5:00 PM) have free entry, Harangi Dam is ₹30/person (including evening access until 7:30 PM with the 7:00 PM – 7:30 PM musical fountain), Cauvery Nisargadhama is ₹60/person on weekdays (₹80/person weekends), Harangi Elephant Camp is ₹80/person, and Dubare Elephant Camp is ₹170/person on weekdays (₹275/person weekends).',
           '3. Ride KSRTC from Bengaluru or Mysuru: Express buses drop directly in Kushalnagar town, letting small groups hire local autos or a single day-cab rather than paying multi-day outstation chauffeur charges.',
           '4. Share Multi-Bed Family Suites: Friends or relatives splitting a Triple Room or Superior Deluxe Double often spend far less per traveler than booking scattered single rooms.',
           '5. Enquire Directly With Properties: Reaching out directly via phone or WhatsApp ensures clear availability details for your exact group mix and dates.'

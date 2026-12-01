@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -9,8 +10,15 @@ import {
   MapPin,
   Maximize2,
   Navigation,
+  Sparkles,
+  Ticket,
 } from 'lucide-react';
 import type { BlogAttraction } from '../types';
+
+function getPlacesWebpSrcSet(src: string): string | undefined {
+  const match = src.match(/^(\/images\/places\/[^.]+)\.jpeg$/);
+  return match ? `${match[1]}-480.webp 480w, ${match[1]}.webp 960w` : undefined;
+}
 
 export interface GuideDestinationEntry {
   attraction: BlogAttraction;
@@ -35,6 +43,8 @@ export interface GlanceRow {
   region: string;
   approxDistance: string;
   approxDuration: string;
+  timings?: string;
+  entryFee?: string;
   bestFor: string;
   nearbyToCombine: string;
 }
@@ -51,6 +61,8 @@ export const COORG_GLANCE_TABLE: GlanceRow[] = [
     region: 'Eastern Coorg (Bylakuppe)',
     approxDistance: '~6 km',
     approxDuration: '1.5–2 hrs',
+    timings: '7:00 AM – 7:00 PM',
+    entryFee: 'Free',
     bestFor: 'Tibetan culture, architecture, families & seniors',
     nearbyToCombine: 'Cauvery Nisargadhama, Harangi Dam, Bylakuppe cafés',
   },
@@ -61,6 +73,8 @@ export const COORG_GLANCE_TABLE: GlanceRow[] = [
     region: 'Eastern Coorg (Kushalnagar)',
     approxDistance: '~4 km',
     approxDuration: '1–1.5 hrs',
+    timings: '9:00 AM – 5:00 PM',
+    entryFee: '₹60 per person (Weekdays) · ₹80 per person (Weekends)',
     bestFor: 'Bamboo groves, hanging bridge, kids & midday shade',
     nearbyToCombine: 'Golden Temple, Harangi Dam, Dubare Elephant Camp',
   },
@@ -71,7 +85,9 @@ export const COORG_GLANCE_TABLE: GlanceRow[] = [
     region: 'Eastern Coorg (Cauvery Belt)',
     approxDistance: '~14 km',
     approxDuration: '2–2.5 hrs',
-    bestFor: 'Morning elephant observation, riverbanks & families',
+    timings: 'Morning: 9:00 AM – 11:00 AM · Evening: 4:00 PM – 5:30 PM',
+    entryFee: '₹170 per person (Weekdays) · ₹275 per person (Weekends)',
+    bestFor: 'Scheduled elephant sessions, riverbanks & families',
     nearbyToCombine: 'Chiklihole Reservoir, Cauvery Nisargadhama, Golden Temple',
   },
   {
@@ -81,8 +97,10 @@ export const COORG_GLANCE_TABLE: GlanceRow[] = [
     region: 'Eastern Coorg (Hudgur)',
     approxDistance: '~9 km',
     approxDuration: '1–1.5 hrs',
-    bestFor: 'Reservoir backwaters, monsoon spillways & easy walks',
-    nearbyToCombine: 'Cauvery Nisargadhama, Namdroling Monastery',
+    timings: '9:00 AM – 7:30 PM (Musical fountain: 7:00 PM – 7:30 PM)',
+    entryFee: '₹30 per person',
+    bestFor: 'Reservoir backwaters, monsoon spillways & 7:00–7:30 PM musical fountain',
+    nearbyToCombine: 'Harangi Elephant Camp, Cauvery Nisargadhama, Namdroling Monastery',
   },
   {
     id: 'chiklihole-reservoir',
@@ -91,7 +109,9 @@ export const COORG_GLANCE_TABLE: GlanceRow[] = [
     region: 'Eastern Coorg (Dubare Edge)',
     approxDistance: '~14–16 km',
     approxDuration: '45–60 mins',
-    bestFor: 'Quiet semicircular spillway, sunset light & photography',
+    timings: '9:00 AM – 5:00 PM',
+    entryFee: 'Free',
+    bestFor: 'Quiet semicircular spillway, late-afternoon light & photography',
     nearbyToCombine: 'Dubare Elephant Camp, Cauvery Nisargadhama',
   },
   {
@@ -153,9 +173,9 @@ export const COORG_GLANCE_TABLE: GlanceRow[] = [
 const VERIFIED_VISITOR_META: Record<string, VerifiedVisitorMeta> = {
   'namdroling-monastery-golden-temple': {
     visitorInfo: [
-      'Level, paved monastery courtyards make this one of the most accessible stops in Coorg for children and senior travellers.',
+      'Visiting hours are 7:00 AM – 7:00 PM with free entry; level, paved courtyards make this one of the most accessible stops in Coorg for children and senior travellers.',
       'Active monastic complex—maintain quiet respect inside prayer halls and follow posted photography and dress guidelines.',
-      'Prayer hall visiting windows can pause briefly around ritual schedules; confirm locally on arrival.',
+      'Prayer hall access can pause briefly during monastic rituals; allow unhurried time across the main courtyard and Zangdok Palri Temple.',
     ],
     relatedLink: {
       label: 'Read the Bylakuppe Tibetan Settlement Guide',
@@ -164,9 +184,9 @@ const VERIFIED_VISITOR_META: Record<string, VerifiedVisitorMeta> = {
   },
   'cauvery-nisargadhama': {
     visitorInfo: [
-      'Entry crosses a pedestrian hanging bridge over the River Cauvery into flat, tree-shaded walking loops.',
+      'Open 9:00 AM – 5:00 PM; entry fee is ₹60 per person on weekdays and ₹80 per person on weekends.',
+      'Entry crosses a pedestrian hanging bridge over the River Cauvery into flat, tree-shaded walking loops ideal during warm midday hours.',
       'River flow increases sharply during heavy monsoon months (July–August); stay behind river safety railings.',
-      'Ideal midday stop thanks to dense bamboo canopy that stays noticeably cooler than open viewpoints.',
     ],
     relatedLink: {
       label: 'Read the Cauvery Nisargadhama Guide',
@@ -175,9 +195,9 @@ const VERIFIED_VISITOR_META: Record<string, VerifiedVisitorMeta> = {
   },
   'dubare-elephant-camp': {
     visitorInfo: [
-      'Managed by the Karnataka Forest Department; morning elephant care routines are the primary scheduled window.',
+      'Operates in two scheduled sessions: Morning (9:00 AM – 11:00 AM) and Evening (4:00 PM – 5:30 PM); entry fee is ₹170 per person on weekdays and ₹275 per person on weekends.',
       'River crossing method depends on Cauvery water levels—boats operate when water is high and may pause during heavy July–August floods.',
-      'All visitor interactions and viewing distances are regulated on-site by forest staff.',
+      'Managed by the Karnataka Forest Department; all visitor interactions and viewing distances are regulated on-site by forest staff.',
     ],
     relatedLink: {
       label: 'Read the Dubare Elephant Camp Guide',
@@ -186,9 +206,9 @@ const VERIFIED_VISITOR_META: Record<string, VerifiedVisitorMeta> = {
   },
   'harangi-dam-tree-park': {
     visitorInfo: [
+      'Visiting hours are 9:00 AM – 7:30 PM with an entry fee of ₹30 per person; the musical fountain runs in the evening from 7:00 PM – 7:30 PM.',
       'Broad open viewpoints, landscaped gardens, and the adjacent Tree Park offer easy walking without steep hill climbs.',
-      'Spillway water release is seasonal—most dramatic during monsoon and post-monsoon months (July to December), calmer in late winter and summer.',
-      'Pairs naturally with Cauvery Nisargadhama or Bylakuppe on a half-day Eastern Coorg circuit.',
+      'Spillway water release is seasonal—most dramatic during monsoon and post-monsoon months (July to December); pairs easily with nearby Harangi Elephant Camp.',
     ],
     relatedLink: {
       label: 'Read the Harangi Dam Travel Guide',
@@ -197,9 +217,9 @@ const VERIFIED_VISITOR_META: Record<string, VerifiedVisitorMeta> = {
   },
   'chiklihole-reservoir': {
     visitorInfo: [
-      'Quiet, undeveloped forest-edge reservoir with no commercial shops, ticket booths, or restrooms on-site.',
+      'Visiting hours are 9:00 AM – 5:00 PM with free entry; there are no commercial shops or restrooms on-site.',
       'Water overflows the semicircular masonry spillway mainly between July and November, receding in drier summer months.',
-      'Mobile network can dip along the final forest estate lane—plan to finish your visit comfortably before dusk.',
+      'Mobile network can dip along the final forest estate lane—plan to arrive by mid-afternoon and depart cleanly before the 5:00 PM closing time.',
     ],
     relatedLink: {
       label: 'Read the Chiklihole Reservoir Guide',
@@ -278,8 +298,8 @@ const REGIONAL_CLUSTERS: RegionalClusterConfig[] = [
     eyebrow: 'Region I · Kushalnagar & Bylakuppe Belt',
     heading: 'Best Places to Visit in Eastern Coorg',
     paragraphs: [
-      'For travellers approaching Kodagu from Bengaluru or Mysuru via NH 275, Eastern Coorg around Kushalnagar is the most practical starting point. Terrain here is noticeably gentler than the steep mountain hairpins around Madikeri, and five of Coorg’s signature attractions—Namdroling Monastery (Golden Temple), Cauvery Nisargadhama, Dubare Elephant Camp, Harangi Dam & Tree Park, and Chiklihole Reservoir—all lie within roughly 4 to 16 km of town.',
-      'A sensible Eastern Coorg sequence starts early along the Cauvery riverbank at Dubare Elephant Camp (morning routines), continues to Bylakuppe for the Golden Temple and Tibetan lunch, uses shaded Cauvery Nisargadhama during the warm midday window, and ends at Harangi Dam or peaceful Chiklihole Reservoir before dusk. Because most walkways here are level and drives stay short, this cluster suits families with children, multi-generational groups, and first-time visitors.',
+      'For travellers approaching Kodagu from Bengaluru or Mysuru via NH 275, Eastern Coorg around Kushalnagar is the most practical starting point. Terrain here is noticeably gentler than the steep mountain hairpins around Madikeri, and five of Coorg’s signature attractions—Namdroling Monastery (Golden Temple), Cauvery Nisargadhama, Dubare Elephant Camp, Harangi Dam & Tree Park (plus nearby Harangi Elephant Camp), and Chiklihole Reservoir—all lie within roughly 4 to 16 km of town.',
+      'A sensible Eastern Coorg sequence starts with Dubare Elephant Camp’s morning session (9:00 AM – 11:00 AM; evening session also runs 4:00 PM – 5:30 PM), continues to Bylakuppe for the Golden Temple (7:00 AM – 7:00 PM, free entry) and Tibetan lunch, uses shaded Cauvery Nisargadhama (9:00 AM – 5:00 PM) during the warm afternoon, visits Chiklihole Reservoir before its 5:00 PM closing time, or wraps up the evening at Harangi Dam (open 9:00 AM – 7:30 PM, with its musical fountain from 7:00 PM – 7:30 PM).',
     ],
     attractionIds: [
       'namdroling-monastery-golden-temple',
@@ -341,7 +361,7 @@ const REGIONAL_CLUSTERS: RegionalClusterConfig[] = [
  * - Detailed H3 destination guides with Overview, Location, Distance, How to Reach,
  *   Best Time, Suggested Duration, Visitor Info, Tips, Photos & Internal Links.
  */
-export default function CompleteDestinationGuide({
+const CompleteDestinationGuide = memo(function CompleteDestinationGuide({
   intro,
   destinations,
   onOpenPhoto,
@@ -412,18 +432,27 @@ export default function CompleteDestinationGuide({
                 aria-label={`View full photograph of ${attraction.name}`}
                 className="group block aspect-[4/3] w-full rounded-xl overflow-hidden border border-[#d6c6ac] bg-[#efe5d4] relative cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1f4a33]"
               >
-                <img
-                  src={attraction.image.src}
-                  alt={attraction.image.alt}
-                  width={800}
-                  height={600}
-                  loading="lazy"
-                  decoding="async"
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
-                />
+                <picture className="block w-full h-full">
+                  {getPlacesWebpSrcSet(attraction.image.src) && (
+                    <source
+                      type="image/webp"
+                      srcSet={getPlacesWebpSrcSet(attraction.image.src)}
+                      sizes="(max-width: 767px) 92vw, 420px"
+                    />
+                  )}
+                  <img
+                    src={attraction.image.src}
+                    alt={attraction.image.alt}
+                    width={800}
+                    height={600}
+                    loading="lazy"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                  />
+                </picture>
                 <div className="absolute inset-0 bg-gradient-to-t from-[#1a130d]/60 via-transparent to-transparent" />
-                <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#1a130d]/75 backdrop-blur-xs text-[11px] text-[#fbf7ee] font-medium">
+                <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#1a130d]/88 sm:bg-[#1a130d]/75 sm:backdrop-blur-xs text-[11px] text-[#fbf7ee] font-medium">
                   <Maximize2 className="w-3 h-3 text-[#f0d8a8]" aria-hidden="true" />
                   <span>View Photo</span>
                 </span>
@@ -484,6 +513,79 @@ export default function CompleteDestinationGuide({
             </dd>
           </div>
         </dl>
+
+        {/* Verified Visiting Hours, Activity Sessions, Entry Fees & Special Attractions */}
+        {(attraction.details.visitingHours ||
+          (attraction.details.sessions && attraction.details.sessions.length > 0) ||
+          attraction.details.entryFee ||
+          (attraction.details.entryFees && attraction.details.entryFees.length > 0) ||
+          attraction.details.specialAttraction) && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 text-sm">
+            {(attraction.details.visitingHours ||
+              (attraction.details.sessions && attraction.details.sessions.length > 0)) && (
+              <div className="bg-[#f1e7d5] border border-[#d9c9ae] rounded-xl p-3.5 sm:p-4 space-y-2">
+                <span className="text-[11px] font-sub font-semibold uppercase tracking-wider text-[#1f4a33] flex items-center gap-1.5">
+                  <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>
+                    {attraction.details.sessions ? 'Activity Session Timings' : 'Visiting Hours'}
+                  </span>
+                </span>
+                {attraction.details.visitingHours && (
+                  <p className="text-[#231810] font-semibold tabular-nums">
+                    {attraction.details.visitingHours}
+                  </p>
+                )}
+                {attraction.details.sessions && (
+                  <ul className="space-y-1 text-[#231810]">
+                    {attraction.details.sessions.map((session) => (
+                      <li key={session.label} className="tabular-nums leading-snug">
+                        <span className="font-semibold">{session.label}:</span> {session.time}
+                        {session.note && (
+                          <span className="block text-xs text-[#8a541d] mt-0.5">
+                            {session.note}
+                          </span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {attraction.details.specialAttraction && (
+                  <div className="pt-2 mt-1 border-t border-[#d8c7ab] flex items-center gap-1.5 text-xs sm:text-[13px] font-semibold text-[#8a541d] tabular-nums">
+                    <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span>
+                      {attraction.details.specialAttraction.label}:{' '}
+                      {attraction.details.specialAttraction.time}
+                    </span>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {(attraction.details.entryFee ||
+              (attraction.details.entryFees && attraction.details.entryFees.length > 0)) && (
+              <div className="bg-[#f1e7d5] border border-[#d9c9ae] rounded-xl p-3.5 sm:p-4 space-y-2">
+                <span className="text-[11px] font-sub font-semibold uppercase tracking-wider text-[#1f4a33] flex items-center gap-1.5">
+                  <Ticket className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>Entry Fee</span>
+                </span>
+                {attraction.details.entryFee && (
+                  <p className="text-[#231810] font-semibold tabular-nums">
+                    {attraction.details.entryFee}
+                  </p>
+                )}
+                {attraction.details.entryFees && (
+                  <ul className="space-y-1 text-[#231810]">
+                    {attraction.details.entryFees.map((fee) => (
+                      <li key={fee.label} className="tabular-nums leading-snug">
+                        <span className="font-semibold">{fee.label}:</span> {fee.value}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )}
+          </div>
+        )}
 
         {/* 4. How to Reach */}
         {attraction.howToReach && (
@@ -633,7 +735,8 @@ export default function CompleteDestinationGuide({
             </h2>
             <p className="text-sm sm:text-[15.5px] text-[#4b3828] leading-[1.72] max-w-[72ch]">
               Compare region, approximate road distance from Kushalnagar, typical visit duration,
-              and sensible nearby pairings to plan each day without unnecessary backtracking.
+              latest Eastern Coorg timings and entry fees, and sensible nearby pairings to plan
+              each day without unnecessary backtracking.
             </p>
           </div>
 
@@ -642,53 +745,53 @@ export default function CompleteDestinationGuide({
             <table className="w-full text-left border-collapse text-sm">
               <caption className="sr-only">
                 Comparison of the 10 best places to visit in Coorg by region, approximate distance
-                from Kushalnagar, approximate visit duration, best traveller fit, and nearby
-                attractions to combine.
+                from Kushalnagar, approximate visit duration, visiting hours and entry fees, best
+                traveller fit, and nearby attractions to combine.
               </caption>
               <thead>
                 <tr className="border-b border-[#d6c6ac] bg-[#f1e7d5]">
                   <th
                     scope="col"
-                    className="px-4 py-3.5 text-xs font-sub uppercase tracking-wider text-[#1f4a33] font-semibold"
+                    className="px-3.5 py-3.5 text-xs font-sub uppercase tracking-wider text-[#1f4a33] font-semibold"
                   >
                     Destination
                   </th>
                   <th
                     scope="col"
-                    className="px-4 py-3.5 text-xs font-sub uppercase tracking-wider text-[#1f4a33] font-semibold"
+                    className="px-3.5 py-3.5 text-xs font-sub uppercase tracking-wider text-[#1f4a33] font-semibold"
                   >
                     Region
                   </th>
                   <th
                     scope="col"
-                    className="px-4 py-3.5 text-xs font-sub uppercase tracking-wider text-[#1f4a33] font-semibold"
+                    className="px-3.5 py-3.5 text-xs font-sub uppercase tracking-wider text-[#1f4a33] font-semibold"
                   >
-                    Approx. Distance from Kushalnagar
+                    Approximate Distance
                   </th>
                   <th
                     scope="col"
-                    className="px-4 py-3.5 text-xs font-sub uppercase tracking-wider text-[#1f4a33] font-semibold"
+                    className="px-3.5 py-3.5 text-xs font-sub uppercase tracking-wider text-[#1f4a33] font-semibold"
                   >
-                    Approx. Visit Duration
+                    Timings &amp; Entry Fee
                   </th>
                   <th
                     scope="col"
-                    className="px-4 py-3.5 text-xs font-sub uppercase tracking-wider text-[#1f4a33] font-semibold"
+                    className="px-3.5 py-3.5 text-xs font-sub uppercase tracking-wider text-[#1f4a33] font-semibold"
                   >
                     Best For
                   </th>
                   <th
                     scope="col"
-                    className="px-4 py-3.5 text-xs font-sub uppercase tracking-wider text-[#1f4a33] font-semibold"
+                    className="px-3.5 py-3.5 text-xs font-sub uppercase tracking-wider text-[#1f4a33] font-semibold"
                   >
-                    Nearby Attractions to Combine
+                    Nearby to Combine
                   </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#e5dac6]">
                 {COORG_GLANCE_TABLE.map((row) => (
                   <tr key={row.id} className="hover:bg-[#f6efe2] transition-colors">
-                    <th scope="row" className="px-4 py-3.5 align-top font-semibold text-[#231810]">
+                    <th scope="row" className="px-3.5 py-3.5 align-top font-semibold text-[#231810]">
                       <a
                         href={`#guide-${row.id}`}
                         className="hover:text-[#1f4a33] underline decoration-[#ccb99a] underline-offset-4 hover:decoration-[#1f4a33] transition-colors"
@@ -699,17 +802,31 @@ export default function CompleteDestinationGuide({
                         {row.destination}
                       </a>
                     </th>
-                    <td className="px-4 py-3.5 align-top text-[#433224]">{row.region}</td>
-                    <td className="px-4 py-3.5 align-top text-[#231810] font-medium tabular-nums">
-                      {row.approxDistance}
+                    <td className="px-3.5 py-3.5 align-top text-[#433224]">{row.region}</td>
+                    <td className="px-3.5 py-3.5 align-top text-[#231810] font-medium tabular-nums">
+                      <span>{row.approxDistance}</span>
+                      <span className="block text-xs font-normal text-[#5e4836] mt-0.5">
+                        {row.approxDuration}
+                      </span>
                     </td>
-                    <td className="px-4 py-3.5 align-top text-[#433224] tabular-nums whitespace-nowrap">
-                      {row.approxDuration}
+                    <td className="px-3.5 py-3.5 align-top text-[#231810] leading-snug tabular-nums">
+                      {row.timings || row.entryFee ? (
+                        <div className="space-y-0.5">
+                          {row.timings && <span className="block text-xs font-medium">{row.timings}</span>}
+                          {row.entryFee && (
+                            <span className="block text-xs text-[#1f4a33] font-semibold">
+                              Entry: {row.entryFee}
+                            </span>
+                          )}
+                        </div>
+                      ) : (
+                        <span className="text-xs text-[#6a5440]">Check locally</span>
+                      )}
                     </td>
-                    <td className="px-4 py-3.5 align-top text-[#433224] leading-relaxed">
+                    <td className="px-3.5 py-3.5 align-top text-[#433224] leading-relaxed">
                       {row.bestFor}
                     </td>
-                    <td className="px-4 py-3.5 align-top text-[#433224] leading-relaxed">
+                    <td className="px-3.5 py-3.5 align-top text-[#433224] leading-relaxed">
                       {row.nearbyToCombine}
                     </td>
                   </tr>
@@ -757,6 +874,26 @@ export default function CompleteDestinationGuide({
                     </dt>
                     <dd className="text-[#3d2e22] tabular-nums">{row.approxDuration}</dd>
                   </div>
+                  {row.timings && (
+                    <div className="col-span-2">
+                      <dt className="text-[10px] font-sub font-semibold uppercase tracking-wider text-[#1f4a33]">
+                        Timings
+                      </dt>
+                      <dd className="text-[#231810] font-medium tabular-nums leading-snug">
+                        {row.timings}
+                      </dd>
+                    </div>
+                  )}
+                  {row.entryFee && (
+                    <div className="col-span-2">
+                      <dt className="text-[10px] font-sub font-semibold uppercase tracking-wider text-[#1f4a33]">
+                        Entry Fee
+                      </dt>
+                      <dd className="text-[#1f4a33] font-semibold tabular-nums leading-snug">
+                        {row.entryFee}
+                      </dd>
+                    </div>
+                  )}
                   <div className="col-span-2">
                     <dt className="text-[10px] font-sub font-semibold uppercase tracking-wider text-[#1f4a33]">
                       Best For
@@ -776,8 +913,16 @@ export default function CompleteDestinationGuide({
 
           <p className="text-xs sm:text-sm text-[#634d3a] italic leading-relaxed">
             All road distances and visit durations above are approximate planning estimates and vary
-            with route selection, weekend traffic, hill fog, and seasonal monsoon weather. Please
-            verify current visiting hours and local entry guidelines before setting out.
+            with route selection, weekend traffic, hill fog, and seasonal monsoon weather. Also near
+            Harangi Dam:{' '}
+            <a
+              href="#guide-harangi-elephant-camp"
+              className="not-italic font-medium text-[#1f4a33] underline underline-offset-4 hover:text-[#122e1f]"
+            >
+              Harangi Elephant Camp
+            </a>{' '}
+            (Morning: 9:00 AM – 11:00 PM [end time pending confirmation — likely 11:00 AM]; Evening:
+            4:00 PM – 5:30 PM; Entry: ₹80 per person).
           </p>
         </section>
 
@@ -817,6 +962,64 @@ export default function CompleteDestinationGuide({
 
                 <div className="space-y-6 sm:space-y-8">
                   {entries.map((entry) => renderDestinationCard(entry))}
+
+                  {cluster.id === 'eastern-coorg-kushalnagar' && (
+                    <article
+                      id="guide-harangi-elephant-camp"
+                      aria-labelledby="guide-heading-harangi-elephant-camp"
+                      className="scroll-mt-24 bg-[#fbf8f1] border border-[#d8cab2] rounded-2xl p-4 sm:p-8 space-y-5 shadow-[0_6px_22px_rgba(35,24,16,0.04)]"
+                    >
+                      <div className="space-y-1 border-b border-[#e5dac6] pb-4">
+                        <span className="text-[11px] font-sub font-semibold tracking-[0.16em] uppercase text-[#1f4a33] block">
+                          Nearby Eastern Coorg Highlight · Kushalnagar &amp; Harangi Belt
+                        </span>
+                        <h3
+                          id="guide-heading-harangi-elephant-camp"
+                          className="text-xl sm:text-[24px] font-display font-semibold text-[#231810] leading-snug"
+                        >
+                          Harangi Elephant Camp
+                        </h3>
+                        <p className="text-sm sm:text-[15.5px] text-[#3d2e22] leading-[1.72] max-w-[68ch] pt-1">
+                          Located close to Harangi Dam in Eastern Coorg, Harangi Elephant Camp is an
+                          easy companion stop when visiting the Harangi reservoir and Kushalnagar
+                          circuit. Plan around its scheduled morning and evening camp sessions.
+                        </p>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 text-sm">
+                        <div className="bg-[#f1e7d5] border border-[#d9c9ae] rounded-xl p-3.5 sm:p-4 space-y-2">
+                          <span className="text-[11px] font-sub font-semibold uppercase tracking-wider text-[#1f4a33] flex items-center gap-1.5">
+                            <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                            <span>Activity Session Timings</span>
+                          </span>
+                          <ul className="space-y-1.5 text-[#231810]">
+                            <li className="tabular-nums leading-snug">
+                              <span className="font-semibold">Morning session:</span> 9:00 AM – 11:00 PM
+                              <span className="block text-xs text-[#8a541d] mt-0.5">
+                                Note: End time currently listed as 11:00 PM pending confirmation
+                                (likely 11:00 AM)—please confirm locally before visiting.
+                              </span>
+                            </li>
+                            <li className="tabular-nums leading-snug">
+                              <span className="font-semibold">Evening session:</span> 4:00 PM – 5:30 PM
+                            </li>
+                          </ul>
+                        </div>
+
+                        <div className="bg-[#f1e7d5] border border-[#d9c9ae] rounded-xl p-3.5 sm:p-4 space-y-2">
+                          <span className="text-[11px] font-sub font-semibold uppercase tracking-wider text-[#1f4a33] flex items-center gap-1.5">
+                            <Ticket className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                            <span>Entry Fee</span>
+                          </span>
+                          <p className="text-[#231810] font-semibold tabular-nums">₹80 per person</p>
+                          <p className="text-xs text-[#5e4836] leading-relaxed">
+                            Pairs conveniently with Harangi Dam (9:00 AM – 7:30 PM; musical fountain
+                            7:00 PM – 7:30 PM) on the same Kushalnagar loop.
+                          </p>
+                        </div>
+                      </div>
+                    </article>
+                  )}
                 </div>
 
                 {cluster.links.length > 0 && (
@@ -871,4 +1074,6 @@ export default function CompleteDestinationGuide({
       </div>
     </section>
   );
-}
+});
+
+export default CompleteDestinationGuide;
