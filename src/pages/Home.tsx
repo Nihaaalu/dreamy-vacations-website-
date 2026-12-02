@@ -7,6 +7,7 @@ import {
   Wifi, Heart, Bed
 } from 'lucide-react';
 import HeroAnimation from '../components/HeroAnimation';
+import GalleryPreviewSection from '../components/GalleryPreviewSection';
 import {
   GALLERY_ITEMS,
   ACCOMMODATION_CATEGORIES,
@@ -85,6 +86,9 @@ export default function Home({}: HomeProps) {
           Trusted by hundreds of families visiting Coorg
         </span>
       </section>
+
+      {/* 2.25 EDITORIAL GALLERY PREVIEW SECTION */}
+      <GalleryPreviewSection />
 
       {/* 2.5 EDITORIAL INTRODUCTION SECTION */}
       <section className="py-16 md:py-20 px-6 sm:px-12 lg:px-20 bg-[#0d0d0d] border-b border-white/5" id="home-intro-editorial">
