@@ -1,12 +1,50 @@
 import { useState, useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { 
   Play, Pause, X, ChevronLeft, ChevronRight, 
   ZoomIn, ZoomOut, RotateCcw, ImageIcon, Sparkles 
 } from 'lucide-react';
 import { GALLERY_ITEMS } from '../data';
 import { getWhatsAppEnquiryUrl } from '../lib/whatsapp';
+
+const globActivityImages = (import.meta as any).glob(
+  '../../images/Act/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP,AVIF}',
+  { eager: true }
+);
+
+function resolveActivityImage(filename: string, fallbackPath: string): string {
+  const target = `/${filename.toLowerCase()}`;
+  const matched = Object.entries(globActivityImages).find(([key]) =>
+    key.toLowerCase().endsWith(target)
+  );
+  if (matched) {
+    const mod = matched[1] as any;
+    return mod?.default || mod;
+  }
+  return fallbackPath;
+}
+
+const ACTIVITIES_LIST = [
+  {
+    id: 'campfire',
+    name: 'Campfire',
+    src: resolveActivityImage('campf.jpeg', '/images/Act/campf.jpeg'),
+    objectPosition: 'object-[50%_55%]',
+  },
+  {
+    id: 'rain-dance',
+    name: 'Rain Dance',
+    src: resolveActivityImage('RainD.jpeg', '/images/Act/RainD.jpeg'),
+    objectPosition: 'object-[50%_52%]',
+  },
+  {
+    id: 'indoor-games',
+    name: 'Indoor Games',
+    src: resolveActivityImage('indoorG.jpeg', '/images/Act/indoorG.jpeg'),
+    objectPosition: 'object-[50%_55%]',
+  },
+] as const;
 
 interface GalleryProps {
   onOpenBooking?: (roomName: string) => void;
@@ -15,12 +53,50 @@ interface GalleryProps {
 export default function Gallery({}: GalleryProps) {
   const { pathname } = useLocation();
   const whatsappEnquireUrl = getWhatsAppEnquiryUrl(pathname);
+  const prefersReducedMotion = useReducedMotion();
   const [activeFilter, setActiveFilter] = useState<string>('all');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [isSlideshowActive, setIsSlideshowActive] = useState<boolean>(false);
   const [zoomScale, setZoomScale] = useState<number>(1);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
   const [pinchStartDist, setPinchStartDist] = useState<number | null>(null);
+  const activitiesCarouselRef = useRef<HTMLDivElement>(null);
+  const [activeActivityIndex, setActiveActivityIndex] = useState<number>(0);
+
+  const handleActivitiesScroll = () => {
+    const container = activitiesCarouselRef.current;
+    if (!container) return;
+    const cards = Array.from(container.children) as HTMLElement[];
+    if (cards.length === 0) return;
+
+    const currentLeft = container.scrollLeft;
+    let closestIndex = 0;
+    let minDistance = Infinity;
+
+    cards.forEach((card, index) => {
+      const distance = Math.abs(card.offsetLeft - currentLeft);
+      if (distance < minDistance) {
+        minDistance = distance;
+        closestIndex = index;
+      }
+    });
+
+    setActiveActivityIndex(closestIndex);
+  };
+
+  const scrollActivitiesTo = (targetIndex: number) => {
+    const container = activitiesCarouselRef.current;
+    if (!container) return;
+    const clampedIndex = Math.max(0, Math.min(ACTIVITIES_LIST.length - 1, targetIndex));
+    const cards = Array.from(container.children) as HTMLElement[];
+    const targetCard = cards[clampedIndex];
+    if (!targetCard) return;
+
+    const maxScroll = Math.max(0, container.scrollWidth - container.clientWidth);
+    const targetLeft = Math.min(targetCard.offsetLeft, maxScroll);
+    container.scrollTo({ left: targetLeft, behavior: 'smooth' });
+    setActiveActivityIndex(clampedIndex);
+  };
 
   // Auto-play timer for slideshow
   useEffect(() => {
@@ -175,9 +251,95 @@ export default function Gallery({}: GalleryProps) {
   const nextIndex = lightboxIndex !== null ? (lightboxIndex + 1) % filteredImages.length : null;
 
   return (
-    <div className="w-full bg-[#0d0d0d] text-white font-sans py-24 min-h-screen" id="gallery-page-container">
+    <div className="w-full bg-[#0d0d0d] text-white font-sans py-24 min-h-screen overflow-x-clip" id="gallery-page-container">
       
-      {/* 1. HERO SECTION */}
+      {/* 1. ACTIVITIES SECTION */}
+      <section
+        aria-labelledby="gallery-activities-heading"
+        id="gallery-activities-section"
+        className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pt-8 sm:pt-12 pb-12 sm:pb-16 border-b border-white/10 overflow-x-clip"
+      >
+        <div className="mb-8 sm:mb-10 flex items-center justify-between gap-4">
+          <h2
+            id="gallery-activities-heading"
+            className="text-2xl sm:text-3xl md:text-4xl font-display font-light text-white tracking-[0.06em] uppercase"
+          >
+            Activities
+          </h2>
+
+          {/* Mobile Carousel Arrow Controls */}
+          <div className="flex md:hidden items-center gap-2.5 shrink-0" role="group" aria-label="Activities navigation">
+            <button
+              type="button"
+              onClick={() => scrollActivitiesTo(activeActivityIndex - 1)}
+              disabled={activeActivityIndex === 0}
+              aria-label="Previous activity"
+              id="btn-activities-prev"
+              className="w-10 h-10 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 active:bg-[#e2d7c5]/15 text-[#e2d7c5] disabled:opacity-35 disabled:pointer-events-none flex items-center justify-center transition-colors duration-200 cursor-pointer"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollActivitiesTo(activeActivityIndex + 1)}
+              disabled={activeActivityIndex === ACTIVITIES_LIST.length - 1}
+              aria-label="Next activity"
+              id="btn-activities-next"
+              className="w-10 h-10 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 active:bg-[#e2d7c5]/15 text-[#e2d7c5] disabled:opacity-35 disabled:pointer-events-none flex items-center justify-center transition-colors duration-200 cursor-pointer"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          </div>
+        </div>
+
+        <div
+          ref={activitiesCarouselRef}
+          onScroll={handleActivitiesScroll}
+          className="relative flex md:grid md:grid-cols-3 gap-4 md:gap-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-smooth touch-pan-x pb-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+          id="gallery-activities-grid"
+        >
+          {ACTIVITIES_LIST.map((activity, idx) => (
+            <motion.article
+              key={activity.id}
+              id={`activity-card-${activity.id}`}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{
+                duration: 0.5,
+                delay: prefersReducedMotion ? 0 : idx * 0.08,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              className="w-[82%] sm:w-[68%] md:w-auto shrink-0 snap-start group bg-[#121212] rounded-2xl overflow-hidden border border-white/10 hover:border-[#e2d7c5]/30 shadow-lg transition-colors duration-300"
+            >
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-zinc-950">
+                <img
+                  src={activity.src}
+                  alt={activity.name}
+                  loading="lazy"
+                  decoding="async"
+                  draggable="false"
+                  referrerPolicy="no-referrer"
+                  onContextMenu={(e) => e.preventDefault()}
+                  className={`w-full h-full object-cover ${activity.objectPosition} select-none transition-transform duration-700 ease-out group-hover:scale-105`}
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#121212]/70 via-transparent to-transparent"
+                />
+              </div>
+
+              <div className="px-5 py-4 sm:px-6 sm:py-5">
+                <h3 className="text-lg sm:text-xl font-display font-light text-[#e2d7c5] group-hover:text-white tracking-wide transition-colors duration-300">
+                  {activity.name}
+                </h3>
+              </div>
+            </motion.article>
+          ))}
+        </div>
+      </section>
+
+      {/* 2. HERO SECTION */}
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pt-12 pb-8">
         <div className="max-w-3xl space-y-5" id="gallery-hero">
           <span className="text-xs font-sub font-semibold tracking-[0.25em] text-[#e2d7c5] uppercase flex items-center gap-2">
