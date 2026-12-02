@@ -22,14 +22,35 @@ import {
 } from 'lucide-react';
 import {
   ROOMS,
-  resolveRoomPhoto,
-  resolveGalleryPhoto,
   handleRoomImageError,
 } from '../data';
+import {
+  coupleRoomImages,
+  familyRoomImages,
+  commonRoomImages,
+  type PublicRoomImageAsset,
+} from 'virtual:public-room-images';
 import { getWhatsAppEnquiryUrl } from '../lib/whatsapp';
 
-const df1Img = resolveRoomPhoto;
-const galleryImg = resolveGalleryPhoto;
+function buildCategoryPhotos(
+  primaryImages: PublicRoomImageAsset[],
+  commonImages: PublicRoomImageAsset[],
+  categoryLabel: string
+): GalleryPhotoItem[] {
+  const seen = new Set<string>();
+  const combined = [...primaryImages, ...commonImages].filter((item) => {
+    if (seen.has(item.src)) return false;
+    seen.add(item.src);
+    return true;
+  });
+
+  return combined.map((item, idx) => ({
+    src: item.src,
+    alt: `${categoryLabel} at Dreamy Vacations Coorg — Photo ${idx + 1}`,
+    caption: `${categoryLabel} · Photo ${idx + 1}`,
+    orientation: item.orientation,
+  }));
+}
 
 export type CategorySlug = 'couples' | 'families' | 'group-booking';
 
@@ -94,50 +115,7 @@ const CATEGORY_DATA: Record<CategorySlug, CategoryConfig> = {
       'Rain dance arena & indoor tabletop games',
       'Daily housekeeping & secure on-site parking',
     ],
-    photos: [
-      {
-        src: df1Img('df1.jpeg'),
-        alt: 'Double bedroom for couples with wood-panel false ceiling, desk, mirror, and wardrobe',
-        caption: 'Double Bedroom Interior',
-        orientation: 'portrait',
-      },
-      {
-        src: df1Img('604426481.jpg'),
-        alt: 'Cottage interior with open doorway overlooking green courtyard at Dreamy Vacations',
-        caption: 'Private Courtyard Doorway',
-        orientation: 'portrait',
-      },
-      {
-        src: df1Img('604426551.jpg'),
-        alt: 'Bedroom view showing window drapes, wooden TV console, and double bed',
-        caption: 'Window & TV Lounge Angle',
-        orientation: 'portrait',
-      },
-      {
-        src: df1Img('604426750.jpg'),
-        alt: 'Double bedroom interior with ambient ceiling glow lighting and wooden cabinetry',
-        caption: 'Evening Room Ambiance',
-        orientation: 'portrait',
-      },
-      {
-        src: galleryImg('unnamed (1).webp'),
-        alt: 'Outdoor cottage porch sit-out with two wooden chairs framed by bougainvillea',
-        caption: 'Private Porch Sit-Out',
-        orientation: 'landscape',
-      },
-      {
-        src: galleryImg('WhatsApp Image 2026-07-14 at 9.44.27 AM (2).jpeg'),
-        alt: 'Private black-brick resort cottage nestled beside garden palms in Kushalnagar',
-        caption: 'Private Cottage Exterior',
-        orientation: 'landscape',
-      },
-      {
-        src: galleryImg('unnamed (4).webp'),
-        alt: 'Illuminated outdoor resort swimming pool surrounded by palms at dusk',
-        caption: 'Evening Swimming Pool',
-        orientation: 'portrait',
-      },
-    ],
+    photos: buildCategoryPhotos(coupleRoomImages, commonRoomImages, 'Rooms for Couples'),
     linkedRoomsHeading: 'Available Couple Room Configurations',
     linkedRooms: [
       {
@@ -188,50 +166,7 @@ const CATEGORY_DATA: Record<CategorySlug, CategoryConfig> = {
       'Safe gated village grounds away from traffic',
       'Dedicated on-site family car parking',
     ],
-    photos: [
-      {
-        src: df1Img('604426481.jpg'),
-        alt: 'Spacious bedroom opening directly onto sunlit green resort pathways for easy family movement',
-        caption: 'Spacious Courtyard Suite',
-        orientation: 'portrait',
-      },
-      {
-        src: galleryImg('WhatsApp Image 2026-07-14 at 9.44.27 AM (3).jpeg'),
-        alt: 'Ground-level family cottages framed by palms and landscaped garden walkway in Kushalnagar',
-        caption: 'Family Cottage Walkway',
-        orientation: 'landscape',
-      },
-      {
-        src: df1Img('df1.jpeg'),
-        alt: 'Clean double bedroom with wooden false ceiling, wardrobe, mirror, and crisp linens',
-        caption: 'Wooden-Ceiling Interior',
-        orientation: 'portrait',
-      },
-      {
-        src: df1Img('604426551.jpg'),
-        alt: 'Comfortable double bedding with curtained window and wooden TV panel',
-        caption: 'Bedroom & TV Console',
-        orientation: 'portrait',
-      },
-      {
-        src: galleryImg('WhatsApp Image 2026-07-14 at 12.07.29 PM.jpeg'),
-        alt: 'Shaded outdoor veranda bench seating overlooking the resort garden',
-        caption: 'Veranda Family Sit-Out',
-        orientation: 'portrait',
-      },
-      {
-        src: galleryImg('unnamed (4).webp'),
-        alt: 'Clean outdoor swimming pool ready for families and children',
-        caption: 'Swimming Pool Area',
-        orientation: 'portrait',
-      },
-      {
-        src: galleryImg('WhatsApp Image 2026-07-14 at 12.07.22 PM.jpeg'),
-        alt: 'Indoor recreation zone with table tennis, carrom, and family dining tables',
-        caption: 'Indoor Games Hall',
-        orientation: 'portrait',
-      },
-    ],
+    photos: buildCategoryPhotos(familyRoomImages, commonRoomImages, 'Rooms for Families'),
     linkedRoomsHeading: 'Available Family Room Configurations',
     linkedRooms: [
       {
@@ -292,56 +227,7 @@ const CATEGORY_DATA: Record<CategorySlug, CategoryConfig> = {
       'High-speed fiber Wi-Fi across cottages & common zones',
       'Spacious, secure on-site parking for tourist buses & cars',
     ],
-    photos: [
-      {
-        src: df1Img('WhatsApp Image 2026-07-14 at 12.07.32 PM (4).jpeg'),
-        alt: 'Aerial view of Dreamy Vacations cottage cluster, central courtyard, and tropical palms',
-        caption: 'Cottage Cluster & Courtyard',
-        orientation: 'landscape',
-      },
-      {
-        src: df1Img('WhatsApp Image 2026-07-14 at 12.07.33 PM (2).jpeg'),
-        alt: 'Overhead aerial view of all guest cottages, dining hall, and parking area in Kushalnagar',
-        caption: 'Full Resort Grounds Layout',
-        orientation: 'landscape',
-      },
-      {
-        src: galleryImg('WhatsApp Image 2026-07-14 at 9.44.27 AM (3).jpeg'),
-        alt: 'Row of adjoining cottages along landscaped garden walkway for group stays',
-        caption: 'Adjoining Cottage Row',
-        orientation: 'landscape',
-      },
-      {
-        src: df1Img('df1.jpeg'),
-        alt: 'Clean guest cottage bedroom interior with wooden false ceiling and wardrobe',
-        caption: 'Guest Cottage Interior',
-        orientation: 'portrait',
-      },
-      {
-        src: galleryImg('WhatsApp Image 2026-07-14 at 12.07.25 PM.jpeg'),
-        alt: 'Evening group campfire gathering lit up in the central resort courtyard',
-        caption: 'Evening Courtyard Campfire',
-        orientation: 'portrait',
-      },
-      {
-        src: galleryImg('WhatsApp Image 2026-07-14 at 12.07.24 PM.jpeg'),
-        alt: 'Charcoal grill and warm fire ambiance for evening group gatherings',
-        caption: 'Outdoor Grill Setup',
-        orientation: 'portrait',
-      },
-      {
-        src: galleryImg('unnamed (3).webp'),
-        alt: 'Illuminated resort dining hall and garden walkway at night',
-        caption: 'Group Dining Hall at Dusk',
-        orientation: 'portrait',
-      },
-      {
-        src: galleryImg('WhatsApp Image 2026-07-14 at 9.44.26 AM.jpeg'),
-        alt: 'Private black-brick resort cottage exterior with red-tiled entrance pathway',
-        caption: 'Cottage Exterior & Veranda',
-        orientation: 'landscape',
-      },
-    ],
+    photos: buildCategoryPhotos(familyRoomImages, commonRoomImages, 'Group Booking'),
     linkedRoomsHeading: 'Room Units Included in Group Arrangements',
     linkedRooms: [
       {

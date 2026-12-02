@@ -11,7 +11,14 @@ import {
   MessageSquare,
 } from 'lucide-react';
 import { ACCOMMODATION_CATEGORIES, handleRoomImageError } from '../data';
+import { coupleRoomImages, familyRoomImages } from 'virtual:public-room-images';
 import { getWhatsAppEnquiryUrl } from '../lib/whatsapp';
+
+const ROOMS_OVERVIEW_THUMBNAILS: Record<'couples' | 'families' | 'group-booking', string> = {
+  couples: coupleRoomImages[0]?.src ?? '',
+  families: familyRoomImages[0]?.src ?? '',
+  'group-booking': familyRoomImages[0]?.src ?? '',
+};
 
 const GOOGLE_MAPS_URL = 'https://maps.app.goo.gl/4BtwEt1ggcWm6x5v9';
 
@@ -91,7 +98,7 @@ export default function Rooms({}: RoomsProps) {
                 aria-label={`Explore ${card.title}`}
               >
                 <img
-                  src={card.coverImage}
+                  src={ROOMS_OVERVIEW_THUMBNAILS[card.id]}
                   alt={card.coverAlt}
                   width={480}
                   height={360}
