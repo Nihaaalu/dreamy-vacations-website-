@@ -22,6 +22,13 @@ function updateOrCreateMeta(attribute: 'name' | 'property', attrValue: string, c
   element.setAttribute('content', content);
 }
 
+function removeMeta(attribute: 'name' | 'property', attrValue: string) {
+  const element = document.querySelector(`meta[${attribute}="${attrValue}"]`);
+  if (element) {
+    element.remove();
+  }
+}
+
 function updateOrCreateCanonical(url: string) {
   let link = document.querySelector('link[rel="canonical"]');
   if (!link) {
@@ -48,6 +55,14 @@ export default function SEOManager() {
     let ogImage = `${origin}/images/rooms/df1/df1.jpeg`;
     let ogImageAlt = 'Dreamy Vacations Accommodation in Kushalnagar, Coorg';
     let ogType = 'website';
+    let articleMeta: {
+      publishedTime: string;
+      modifiedTime: string;
+      section: string;
+      imageWidth: string;
+      imageHeight: string;
+    } | null = null;
+    let isFlagshipPlacesPage = false;
     let schemas: Record<string, unknown>[] = [];
 
     const organizationSchema = {
@@ -361,6 +376,7 @@ export default function SEOManager() {
 
       if (post) {
         const canonicalSlug = post.canonicalSlug || resolvedSlug;
+        isFlagshipPlacesPage = canonicalSlug === 'places-to-visit-in-coorg';
         canonical = `${origin}/blog/${canonicalSlug}`;
         title = post.seoTitle;
         description = post.metaDesc;
@@ -368,31 +384,79 @@ export default function SEOManager() {
         ogImageAlt = post.heroAlt || post.title;
         ogType = 'article';
 
-        const articleSchema = {
-          '@type': post.structuredType === 'Article' ? 'Article' : 'BlogPosting',
-          '@id': `${canonical}#article`,
-          headline: post.title,
-          description: post.metaDesc,
-          image: [ogImage],
-          datePublished: `${post.publishedDate}T08:00:00+05:30`,
-          dateModified: `${post.updatedDate}T09:00:00+05:30`,
-          inLanguage: 'en-IN',
-          articleSection: post.category,
-          keywords: [post.primaryKeyword, ...post.secondaryKeywords].join(', '),
-          author: {
-            '@type': 'Organization',
-            '@id': `${origin}/#organization`,
-            name: 'Dreamy Vacations Editorial Team',
-            url: `${origin}/`,
-          },
-          publisher: {
-            '@id': `${origin}/#organization`,
-          },
-          mainEntityOfPage: {
-            '@type': 'WebPage',
-            '@id': canonical,
-          },
-        };
+        if (isFlagshipPlacesPage) {
+          articleMeta = {
+            publishedTime: `${post.publishedDate}T08:00:00+05:30`,
+            modifiedTime: `${post.updatedDate}T09:00:00+05:30`,
+            section: post.category,
+            imageWidth: '1440',
+            imageHeight: '960',
+          };
+        }
+
+        const articleSchema = isFlagshipPlacesPage
+          ? {
+              '@type': 'BlogPosting',
+              '@id': `${canonical}#article`,
+              headline: post.title,
+              alternativeHeadline: post.heroSubtitle,
+              description: post.metaDesc,
+              image: {
+                '@type': 'ImageObject',
+                url: ogImage,
+                width: 1440,
+                height: 960,
+                caption: post.heroAlt || post.title,
+              },
+              datePublished: `${post.publishedDate}T08:00:00+05:30`,
+              dateModified: `${post.updatedDate}T09:00:00+05:30`,
+              inLanguage: 'en-IN',
+              isAccessibleForFree: true,
+              articleSection: post.category,
+              keywords: [post.primaryKeyword, ...post.secondaryKeywords].join(', '),
+              about: {
+                '@type': 'Place',
+                name: 'Coorg (Kodagu), Karnataka, India',
+              },
+              author: {
+                '@type': 'Organization',
+                '@id': `${origin}/#organization`,
+                name: 'Dreamy Vacations Editorial Team',
+                url: `${origin}/`,
+              },
+              publisher: {
+                '@id': `${origin}/#organization`,
+              },
+              mainEntityOfPage: {
+                '@type': 'WebPage',
+                '@id': canonical,
+              },
+            }
+          : {
+              '@type': post.structuredType === 'Article' ? 'Article' : 'BlogPosting',
+              '@id': `${canonical}#article`,
+              headline: post.title,
+              description: post.metaDesc,
+              image: [ogImage],
+              datePublished: `${post.publishedDate}T08:00:00+05:30`,
+              dateModified: `${post.updatedDate}T09:00:00+05:30`,
+              inLanguage: 'en-IN',
+              articleSection: post.category,
+              keywords: [post.primaryKeyword, ...post.secondaryKeywords].join(', '),
+              author: {
+                '@type': 'Organization',
+                '@id': `${origin}/#organization`,
+                name: 'Dreamy Vacations Editorial Team',
+                url: `${origin}/`,
+              },
+              publisher: {
+                '@id': `${origin}/#organization`,
+              },
+              mainEntityOfPage: {
+                '@type': 'WebPage',
+                '@id': canonical,
+              },
+            };
 
         const breadcrumbs = {
           '@type': 'BreadcrumbList',
@@ -411,7 +475,7 @@ export default function SEOManager() {
         ];
 
         // ItemList structured data for the 10 destinations on the flagship Coorg guide
-        if (canonicalSlug === 'places-to-visit-in-coorg') {
+        if (isFlagshipPlacesPage) {
           const orderedAttractions = post.sections.flatMap((sec) => sec.attractions || []);
           if (orderedAttractions.length > 0) {
             postSchemas.push({
@@ -419,16 +483,27 @@ export default function SEOManager() {
               '@id': `${canonical}#destinations-list`,
               name: '10 Best Places to Visit in Coorg',
               description:
-                'Geographical guide to the 10 top tourist attractions across Eastern Coorg (Kushalnagar), Madikeri, and Western/Southern Coorg.',
+                'Geographical guide to the 10 top tourist attractions across Eastern Coorg (Kushalnagar), Madikeri, and Western Coorg.',
               itemListOrder: 'https://schema.org/ItemListOrderAscending',
               numberOfItems: orderedAttractions.length,
-              itemListElement: orderedAttractions.map((attr, idx) => ({
-                '@type': 'ListItem',
-                position: attr.number ?? idx + 1,
-                name: attr.name,
-                url: `${canonical}#${attr.id}`,
-                description: attr.tagline,
-              })),
+              itemListElement: orderedAttractions.map((attr, idx) => {
+                const attrImage = attr.image?.src
+                  ? attr.image.src.startsWith('http')
+                    ? attr.image.src
+                    : `${origin}${attr.image.src}`
+                  : undefined;
+                return {
+                  '@type': 'ListItem',
+                  position: attr.number ?? idx + 1,
+                  item: {
+                    '@type': 'TouristAttraction',
+                    name: attr.name,
+                    description: attr.tagline,
+                    url: `${canonical}#${attr.id}`,
+                    ...(attrImage ? { image: attrImage } : {}),
+                  },
+                };
+              }),
             });
           }
         }
@@ -482,6 +557,20 @@ export default function SEOManager() {
     updateOrCreateMeta('property', 'og:site_name', 'Dreamy Vacations');
     updateOrCreateMeta('property', 'og:locale', 'en_IN');
 
+    if (articleMeta) {
+      updateOrCreateMeta('property', 'article:published_time', articleMeta.publishedTime);
+      updateOrCreateMeta('property', 'article:modified_time', articleMeta.modifiedTime);
+      updateOrCreateMeta('property', 'article:section', articleMeta.section);
+      updateOrCreateMeta('property', 'og:image:width', articleMeta.imageWidth);
+      updateOrCreateMeta('property', 'og:image:height', articleMeta.imageHeight);
+    } else {
+      removeMeta('property', 'article:published_time');
+      removeMeta('property', 'article:modified_time');
+      removeMeta('property', 'article:section');
+      removeMeta('property', 'og:image:width');
+      removeMeta('property', 'og:image:height');
+    }
+
     // Apply Twitter Tags
     updateOrCreateMeta('name', 'twitter:card', 'summary_large_image');
     updateOrCreateMeta('name', 'twitter:title', title);
@@ -493,6 +582,11 @@ export default function SEOManager() {
     const existingScript = document.getElementById('dynamic-seo-jsonld');
     if (existingScript) {
       existingScript.remove();
+    }
+    if (isFlagshipPlacesPage) {
+      document
+        .querySelectorAll('script[type="application/ld+json"]:not(#dynamic-seo-jsonld)')
+        .forEach((node) => node.remove());
     }
 
     if (schemas.length > 0) {

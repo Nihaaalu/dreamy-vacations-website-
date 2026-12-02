@@ -704,8 +704,8 @@ export default function BlogPostDetail() {
         formattedDate={formattedDate}
       />
 
-      {/* Main Article Flow */}
-      <main id="article-start" className="scroll-mt-20 w-full">
+      {/* Main Article Flow (App.tsx already provides the page-level <main> landmark) */}
+      <div id="article-start" className="scroll-mt-20 w-full">
         {isFlagshipPlacesGuide ? (
           <>
             {/* 1. Compact Interactive Coorg Route Atlas (Navigation Only) */}
@@ -818,18 +818,18 @@ export default function BlogPostDetail() {
                         </a>
                       </li>
                       <li>
-                        <a
-                          href="#hidden-corners-coorg"
+                        <Link
+                          to="/blog/complete-coorg-travel-guide"
                           className="group flex flex-col justify-between h-full rounded-xl border border-[#d6c6ac] bg-[#fbf8f1] hover:border-[#1f4a33] p-3.5 transition-colors"
                         >
                           <span className="text-[10px] font-sub font-semibold uppercase tracking-[0.16em] text-[#1f4a33]">
-                            Beyond the Top 10
+                            Complete Guide
                           </span>
                           <span className="mt-1 text-sm font-display font-semibold text-[#231810] group-hover:text-[#1f4a33] flex items-center justify-between gap-2">
-                            <span>Hidden Places in Coorg</span>
+                            <span>Complete Coorg Travel Guide</span>
                             <ArrowRight className="w-3.5 h-3.5 shrink-0 text-[#1f4a33]" aria-hidden="true" />
                           </span>
-                        </a>
+                        </Link>
                       </li>
                       <li>
                         <Link
@@ -1753,7 +1753,7 @@ export default function BlogPostDetail() {
             </section>
           )}
         </div>
-      </main>
+      </div>
 
       {/* Back-to-Top Control (Compact 40x40 on blog mobile matching Call/Book height; never collides with bottom-right buttons) */}
       <AnimatePresence>

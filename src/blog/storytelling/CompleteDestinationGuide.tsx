@@ -178,8 +178,8 @@ const VERIFIED_VISITOR_META: Record<string, VerifiedVisitorMeta> = {
       'Prayer hall access can pause briefly during monastic rituals; allow unhurried time across the main courtyard and Zangdok Palri Temple.',
     ],
     relatedLink: {
-      label: 'Read the Bylakuppe Tibetan Settlement Guide',
-      to: '/blog/bylakuppe-tibetan-settlement-guide',
+      label: 'Read the Namdroling Monastery (Golden Temple) Guide',
+      to: '/blog/namdroling-monastery-golden-temple-guide',
     },
   },
   'cauvery-nisargadhama': {
@@ -295,10 +295,10 @@ interface RegionalClusterConfig {
 const REGIONAL_CLUSTERS: RegionalClusterConfig[] = [
   {
     id: 'eastern-coorg-kushalnagar',
-    eyebrow: 'Region I · Kushalnagar & Bylakuppe Belt',
-    heading: 'Best Places to Visit in Eastern Coorg',
+    eyebrow: 'Region I · Kushalnagar & Bylakuppe Belt (01–05)',
+    heading: 'Best Places to Visit Near Kushalnagar (Eastern Coorg)',
     paragraphs: [
-      'For travellers approaching Kodagu from Bengaluru or Mysuru via NH 275, Eastern Coorg around Kushalnagar is the most practical starting point. Terrain here is noticeably gentler than the steep mountain hairpins around Madikeri, and five of Coorg’s signature attractions—Namdroling Monastery (Golden Temple), Cauvery Nisargadhama, Dubare Elephant Camp, Harangi Dam & Tree Park (plus nearby Harangi Elephant Camp), and Chiklihole Reservoir—all lie within roughly 4 to 16 km of town.',
+      'For travellers approaching Kodagu from Bengaluru or Mysuru via NH 275, Eastern Coorg around Kushalnagar is the most practical starting point. Terrain here is noticeably gentler than the steep mountain hairpins around Madikeri, and five of the best tourist places in Coorg—Namdroling Monastery (Golden Temple), Cauvery Nisargadhama, Dubare Elephant Camp, Harangi Dam & Tree Park (plus nearby Harangi Elephant Camp), and Chiklihole Reservoir—all lie within roughly 4 to 16 km of town.',
       'A sensible Eastern Coorg sequence starts with Dubare Elephant Camp’s morning session (9:00 AM – 11:00 AM; evening session also runs 4:00 PM – 5:30 PM), continues to Bylakuppe for the Golden Temple (7:00 AM – 7:00 PM, free entry) and Tibetan lunch, uses shaded Cauvery Nisargadhama (9:00 AM – 5:00 PM) during the warm afternoon, visits Chiklihole Reservoir before its 5:00 PM closing time, or wraps up the evening at Harangi Dam (open 9:00 AM – 7:30 PM, with its musical fountain from 7:00 PM – 7:30 PM).',
     ],
     attractionIds: [
@@ -310,43 +310,36 @@ const REGIONAL_CLUSTERS: RegionalClusterConfig[] = [
     ],
     links: [
       { label: 'Kushalnagar Tourist Places Guide', to: '/blog/kushalnagar-tourist-places' },
+      { label: 'Namdroling Monastery (Golden Temple) Guide', to: '/blog/namdroling-monastery-golden-temple-guide' },
       { label: 'Bylakuppe Tibetan Settlement Guide', to: '/blog/bylakuppe-tibetan-settlement-guide' },
       { label: 'Dubare Elephant Camp Guide', to: '/blog/dubare-elephant-camp-guide' },
       { label: 'Cauvery Nisargadhama Guide', to: '/blog/nisargadhama-guide' },
+      { label: 'Harangi Dam Travel Guide', to: '/blog/harangi-dam-guide' },
+      { label: 'Chiklihole Reservoir Guide', to: '/blog/chiklihole-guide' },
     ],
   },
   {
     id: 'central-western-coorg-madikeri',
-    eyebrow: 'Region II · Madikeri & Pushpagiri Highlands',
+    eyebrow: 'Region II · Madikeri, Western & Brahmagiri Hills (06–10)',
     heading: 'Best Places to Visit in Madikeri and Western Coorg',
     paragraphs: [
-      'Roughly 30 km west of Kushalnagar, the district headquarters of Madikeri sits amid cooler highland ridges, coffee estates, and mist-draped gorges. Grouping Madikeri’s main sights sensibly saves hours of winding road fatigue: Abbey Falls (~8 km north of town), historic Omkareshwara Temple (~1 km from the town centre), and hilltop Raja’s Seat (~1 km) pair naturally into one smooth full-day excursion—especially if you visit Omkareshwara Temple before its midday closing window and finish with late-afternoon valley light at Raja’s Seat.',
-      'Mandalpatti Viewpoint (~18–20 km north of Madikeri) deserves separate, weather-aware planning. Because the final ascent requires a licensed local 4x4 jeep on a steep rocky hillside track—and afternoon mist or monsoon rain can wipe out visibility—plan Mandalpatti first thing in the morning on clear days, and avoid driving back and forth between Kushalnagar and Madikeri on consecutive days when one well-structured hill day does the job comfortably.',
+      'Roughly 30 km west of Kushalnagar, the district headquarters of Madikeri sits amid cooler highland ridges, coffee estates, and mist-draped gorges. Grouping the main places to visit in Madikeri sensibly saves hours of winding road fatigue: Abbey Falls (~8 km north of town), historic Omkareshwara Temple (~1 km from the town centre), and hilltop Raja’s Seat (~1 km) pair naturally into one smooth full-day excursion—especially if you visit Omkareshwara Temple outside its midday break and finish with late-afternoon valley light at Raja’s Seat.',
+      'Two western highland stops need dedicated timing: Mandalpatti Viewpoint (~18–20 km north of Madikeri) requires a licensed local 4x4 jeep on clear early mornings before fog rolls in, while Talacauvery and Bhagamandala (~44 km southwest of Madikeri; ~74 km from Kushalnagar) sit high in the Brahmagiri Hills and work best as a dedicated half-day excursion on Day 3 rather than being squeezed into a packed Madikeri day.',
     ],
     attractionIds: [
       'abbey-falls',
       'rajas-seat',
       'mandalpatti-peak',
+      'talacauvery-bhagamandala',
       'omkareshwara-temple-madikeri',
     ],
     links: [
       { label: 'Abbey Falls Practical Guide', to: '/blog/abbey-falls-guide' },
       { label: 'Raja’s Seat Sunset Guide', to: '/blog/rajas-seat-madikeri-guide' },
       { label: 'Mandalpatti 4x4 Jeep Guide', to: '/blog/mandalpatti-guide' },
+      { label: 'Talacauvery & Bhagamandala Guide', to: '/blog/talacauvery-and-bhagamandala-travel-guide' },
       { label: 'Madikeri Fort & Omkareshwara Temple Guide', to: '/blog/madikeri-fort-and-omkareshwara-temple-guide' },
-    ],
-  },
-  {
-    id: 'southern-coorg-talacauvery-bhagamandala',
-    eyebrow: 'Region III · Brahmagiri Hills & Triveni Sangama',
-    heading: 'Southern Coorg: Talacauvery and Bhagamandala',
-    paragraphs: [
-      'Rising on the mist-swept slopes of Brahmagiri Hill in southwestern Kodagu, Talacauvery holds deep religious and geographical importance as the revered source of the River Cauvery, South India’s lifeline river. Eight kilometres down the winding mountain road lies Bhagamandala, where the Cauvery meets the Kannike and the mythical Sujyoti at Triveni Sangama beside the traditional Kerala-and-Kodagu style Sri Bhagandeshwara Temple.',
-      'Because Talacauvery lies approximately 74 km southwest of Kushalnagar (~44 km southwest of Madikeri) along winding rural hill roads, treat it honestly as a dedicated half-day excursion—typically on Day 3 of your Coorg itinerary—rather than a quick stop near Kushalnagar or an add-on after a packed Madikeri day.',
-    ],
-    attractionIds: ['talacauvery-bhagamandala'],
-    links: [
-      { label: 'Talacauvery & Bhagamandala Complete Guide', to: '/blog/talacauvery-and-bhagamandala-travel-guide' },
+      { label: 'Complete Coorg Travel Guide', to: '/blog/complete-coorg-travel-guide' },
     ],
   },
 ];
@@ -820,7 +813,7 @@ const CompleteDestinationGuide = memo(function CompleteDestinationGuide({
                           )}
                         </div>
                       ) : (
-                        <span className="text-xs text-[#6a5440]">Check locally</span>
+                        <span className="text-xs text-[#6a5440]">Subject to local confirmation</span>
                       )}
                     </td>
                     <td className="px-3.5 py-3.5 align-top text-[#433224] leading-relaxed">
@@ -921,8 +914,8 @@ const CompleteDestinationGuide = memo(function CompleteDestinationGuide({
             >
               Harangi Elephant Camp
             </a>{' '}
-            (Morning: 9:00 AM – 11:00 PM [end time pending confirmation — likely 11:00 AM]; Evening:
-            4:00 PM – 5:30 PM; Entry: ₹80 per person).
+            (Morning: 9:00 AM – 11:00 AM; Evening: 4:00 PM – 5:30 PM; Entry: ₹80 per person —
+            confirm session timings locally before visiting).
           </p>
         </section>
 
@@ -994,10 +987,9 @@ const CompleteDestinationGuide = memo(function CompleteDestinationGuide({
                           </span>
                           <ul className="space-y-1.5 text-[#231810]">
                             <li className="tabular-nums leading-snug">
-                              <span className="font-semibold">Morning session:</span> 9:00 AM – 11:00 PM
+                              <span className="font-semibold">Morning session:</span> 9:00 AM – 11:00 AM
                               <span className="block text-xs text-[#8a541d] mt-0.5">
-                                Note: End time currently listed as 11:00 PM pending confirmation
-                                (likely 11:00 AM)—please confirm locally before visiting.
+                                Session timings are subject to local confirmation before visiting.
                               </span>
                             </li>
                             <li className="tabular-nums leading-snug">

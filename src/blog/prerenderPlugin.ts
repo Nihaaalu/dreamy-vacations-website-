@@ -33,16 +33,27 @@ const WEBSITE_SCHEMA = {
 
 const FLAGSHIP_GLANCE_ROWS = [
   ['01. Namdroling Monastery (Golden Temple)', 'Eastern Coorg (Bylakuppe)', '~6 km (1.5–2 hrs)', '7:00 AM – 7:00 PM · Entry: Free', 'Tibetan culture, architecture, families & seniors', 'Cauvery Nisargadhama, Harangi Dam, Bylakuppe cafés'],
-  ['02. Cauvery Nisargadhama', 'Eastern Coorg (Kushalnagar)', '~4 km (1–1.5 hrs)', '9:00 AM – 5:00 PM · Entry: ₹60/person (Weekdays), ₹80/person (Weekends)', 'Bamboo groves, hanging bridge, kids & midday shade', 'Golden Temple, Harangi Dam, Dubare Elephant Camp'],
-  ['03. Dubare Elephant Camp', 'Eastern Coorg (Cauvery Belt)', '~14 km (2–2.5 hrs)', 'Morning: 9:00 AM – 11:00 AM · Evening: 4:00 PM – 5:30 PM · Entry: ₹170/person (Weekdays), ₹275/person (Weekends)', 'Scheduled elephant sessions, riverbanks & families', 'Chiklihole Reservoir, Cauvery Nisargadhama, Golden Temple'],
-  ['04. Harangi Dam & Tree Park', 'Eastern Coorg (Hudgur)', '~9 km (1–1.5 hrs)', '9:00 AM – 7:30 PM (Musical fountain: 7:00 PM – 7:30 PM) · Entry: ₹30/person', 'Reservoir backwaters, monsoon spillways & 7:00–7:30 PM musical fountain', 'Harangi Elephant Camp, Cauvery Nisargadhama, Namdroling Monastery'],
+  ['02. Cauvery Nisargadhama', 'Eastern Coorg (Kushalnagar)', '~4 km (1–1.5 hrs)', '9:00 AM – 5:00 PM · Entry: ₹60 per person (Weekdays) · ₹80 per person (Weekends)', 'Bamboo groves, hanging bridge, kids & midday shade', 'Golden Temple, Harangi Dam, Dubare Elephant Camp'],
+  ['03. Dubare Elephant Camp', 'Eastern Coorg (Cauvery Belt)', '~14 km (2–2.5 hrs)', 'Morning: 9:00 AM – 11:00 AM · Evening: 4:00 PM – 5:30 PM · Entry: ₹170 per person (Weekdays) · ₹275 per person (Weekends)', 'Scheduled elephant sessions, riverbanks & families', 'Chiklihole Reservoir, Cauvery Nisargadhama, Golden Temple'],
+  ['04. Harangi Dam & Tree Park', 'Eastern Coorg (Hudgur)', '~9 km (1–1.5 hrs)', '9:00 AM – 7:30 PM (Musical fountain: 7:00 PM – 7:30 PM) · Entry: ₹30 per person', 'Reservoir backwaters, monsoon spillways & 7:00–7:30 PM musical fountain', 'Harangi Elephant Camp, Cauvery Nisargadhama, Namdroling Monastery'],
   ['05. Chiklihole Reservoir', 'Eastern Coorg (Dubare Edge)', '~14–16 km (45–60 mins)', '9:00 AM – 5:00 PM · Entry: Free', 'Quiet semicircular spillway, late-afternoon light & photography', 'Dubare Elephant Camp, Cauvery Nisargadhama'],
-  ['06. Abbey Falls', 'Madikeri & Central Coorg', '~37 km (~8 km from Madikeri · 45–60 mins)', 'Check locally', 'Coffee-plantation waterfall & monsoon cascades', 'Omkareshwara Temple, Madikeri Fort, Raja’s Seat'],
-  ['07. Raja’s Seat', 'Madikeri & Western Hills', '~31 km (~1 km from Madikeri · 45–75 mins)', 'Check locally', 'Golden-hour valley views, sunrise mist & easy paths', 'Omkareshwara Temple, Madikeri Fort, Abbey Falls'],
-  ['08. Mandalpatti Viewpoint', 'Madikeri & Western Highlands', '~48–50 km (~18–20 km from Madikeri · 2.5–3 hrs)', 'Check locally', '360° Pushpagiri mountain ridges & morning cloud seas', 'Abbey Falls (on the return road into Madikeri)'],
-  ['09. Talacauvery & Bhagamandala', 'Southern / Southwestern Coorg', '~74 km (~44 km from Madikeri · 2.5–3 hrs)', 'Check locally', 'Sacred Cauvery origin, Triveni Sangama & hill views', 'Bhagamandala Sri Bhagandeshwara Temple & Brahmagiri ridge'],
-  ['10. Omkareshwara Temple, Madikeri', 'Madikeri Town (Central Coorg)', '~31 km (~1 km from Madikeri · 30–45 mins)', 'Check locally', '1820 Indo-Islamic & Kodava architecture, quiet Kalyani tank', 'Madikeri Fort, Raja’s Seat, Abbey Falls'],
+  ['06. Abbey Falls', 'Madikeri & Central Coorg', '~37 km (~8 km from Madikeri · 45–60 mins)', 'Subject to local confirmation', 'Coffee-plantation waterfall & monsoon cascades', 'Omkareshwara Temple, Madikeri Fort, Raja’s Seat'],
+  ['07. Raja’s Seat', 'Madikeri & Western Hills', '~31 km (~1 km from Madikeri · 45–75 mins)', 'Subject to local confirmation', 'Golden-hour valley views, sunrise mist & easy paths', 'Omkareshwara Temple, Madikeri Fort, Abbey Falls'],
+  ['08. Mandalpatti Viewpoint', 'Madikeri & Western Highlands', '~48–50 km (~18–20 km from Madikeri · 2.5–3 hrs)', 'Subject to local confirmation', '360° Pushpagiri mountain ridges & morning cloud seas', 'Abbey Falls (on the return road into Madikeri)'],
+  ['09. Talacauvery & Bhagamandala', 'Southern / Southwestern Coorg', '~74 km (~44 km from Madikeri · 2.5–3 hrs)', 'Subject to local confirmation', 'Sacred Cauvery origin, Triveni Sangama & hill views', 'Bhagamandala Sri Bhagandeshwara Temple & Brahmagiri ridge'],
+  ['10. Omkareshwara Temple, Madikeri', 'Madikeri Town (Central Coorg)', '~31 km (~1 km from Madikeri · 30–45 mins)', 'Subject to local confirmation', '1820 Indo-Islamic & Kodava architecture, quiet Kalyani tank', 'Madikeri Fort, Raja’s Seat, Abbey Falls'],
 ];
+
+const PLACE_IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> = {
+  '/images/places/gold.jpeg': { width: 743, height: 1020 },
+  '/images/places/nisa.jpeg': { width: 1440, height: 960 },
+  '/images/places/dubare.jpeg': { width: 1280, height: 640 },
+  '/images/places/harangi.jpeg': { width: 750, height: 400 },
+  '/images/places/chick.jpeg': { width: 1020, height: 501 },
+  '/images/places/ab.jpeg': { width: 1200, height: 1200 },
+  '/images/places/raja.jpeg': { width: 273, height: 205 },
+  '/images/places/md.jpeg': { width: 1440, height: 960 },
+};
 
 const LODGING_SCHEMA = {
   '@type': 'LodgingBusiness',
@@ -414,31 +425,69 @@ function buildBlogPostHtml(slug: string, post: BlogPost, gtmBlock: string, asset
   const fullTitle = post.seoTitle;
   const ogImage = post.heroImg.startsWith('http') ? post.heroImg : `${SITE_ORIGIN}${post.heroImg}`;
 
-  const articleSchema = {
-    '@type': post.structuredType === 'Article' ? 'Article' : 'BlogPosting',
-    '@id': `${canonical}#article`,
-    headline: post.title,
-    description: post.metaDesc,
-    image: [ogImage],
-    datePublished: `${post.publishedDate}T08:00:00+05:30`,
-    dateModified: `${post.updatedDate}T09:00:00+05:30`,
-    inLanguage: 'en-IN',
-    articleSection: post.category,
-    keywords: [post.primaryKeyword, ...post.secondaryKeywords].join(', '),
-    author: {
-      '@type': 'Organization',
-      '@id': `${SITE_ORIGIN}/#organization`,
-      name: 'Dreamy Vacations Editorial Team',
-      url: `${SITE_ORIGIN}/`,
-    },
-    publisher: {
-      '@id': `${SITE_ORIGIN}/#organization`,
-    },
-    mainEntityOfPage: {
-      '@type': 'WebPage',
-      '@id': canonical,
-    },
-  };
+  const articleSchema = isFlagshipPlacesGuide
+    ? {
+        '@type': 'BlogPosting',
+        '@id': `${canonical}#article`,
+        headline: post.title,
+        alternativeHeadline: post.heroSubtitle,
+        description: post.metaDesc,
+        image: {
+          '@type': 'ImageObject',
+          url: ogImage,
+          width: 1440,
+          height: 960,
+          caption: post.heroAlt || post.title,
+        },
+        datePublished: `${post.publishedDate}T08:00:00+05:30`,
+        dateModified: `${post.updatedDate}T09:00:00+05:30`,
+        inLanguage: 'en-IN',
+        isAccessibleForFree: true,
+        articleSection: post.category,
+        keywords: [post.primaryKeyword, ...post.secondaryKeywords].join(', '),
+        about: {
+          '@type': 'Place',
+          name: 'Coorg (Kodagu), Karnataka, India',
+        },
+        author: {
+          '@type': 'Organization',
+          '@id': `${SITE_ORIGIN}/#organization`,
+          name: 'Dreamy Vacations Editorial Team',
+          url: `${SITE_ORIGIN}/`,
+        },
+        publisher: {
+          '@id': `${SITE_ORIGIN}/#organization`,
+        },
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': canonical,
+        },
+      }
+    : {
+        '@type': post.structuredType === 'Article' ? 'Article' : 'BlogPosting',
+        '@id': `${canonical}#article`,
+        headline: post.title,
+        description: post.metaDesc,
+        image: [ogImage],
+        datePublished: `${post.publishedDate}T08:00:00+05:30`,
+        dateModified: `${post.updatedDate}T09:00:00+05:30`,
+        inLanguage: 'en-IN',
+        articleSection: post.category,
+        keywords: [post.primaryKeyword, ...post.secondaryKeywords].join(', '),
+        author: {
+          '@type': 'Organization',
+          '@id': `${SITE_ORIGIN}/#organization`,
+          name: 'Dreamy Vacations Editorial Team',
+          url: `${SITE_ORIGIN}/`,
+        },
+        publisher: {
+          '@id': `${SITE_ORIGIN}/#organization`,
+        },
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': canonical,
+        },
+      };
 
   const breadcrumbSchema = {
     '@type': 'BreadcrumbList',
@@ -464,16 +513,27 @@ function buildBlogPostHtml(slug: string, post: BlogPost, gtmBlock: string, asset
         '@id': `${canonical}#destinations-list`,
         name: '10 Best Places to Visit in Coorg',
         description:
-          'Geographical guide to the 10 top tourist attractions across Eastern Coorg (Kushalnagar), Madikeri, and Western/Southern Coorg.',
+          'Geographical guide to the 10 top tourist attractions across Eastern Coorg (Kushalnagar), Madikeri, and Western Coorg.',
         itemListOrder: 'https://schema.org/ItemListOrderAscending',
         numberOfItems: orderedAttractions.length,
-        itemListElement: orderedAttractions.map((attr, idx) => ({
-          '@type': 'ListItem',
-          position: attr.number ?? idx + 1,
-          name: attr.name,
-          url: `${canonical}#${attr.id}`,
-          description: attr.tagline,
-        })),
+        itemListElement: orderedAttractions.map((attr, idx) => {
+          const attrImage = attr.image?.src
+            ? attr.image.src.startsWith('http')
+              ? attr.image.src
+              : `${SITE_ORIGIN}${attr.image.src}`
+            : undefined;
+          return {
+            '@type': 'ListItem',
+            position: attr.number ?? idx + 1,
+            item: {
+              '@type': 'TouristAttraction',
+              name: attr.name,
+              description: attr.tagline,
+              url: `${canonical}#${attr.id}`,
+              ...(attrImage ? { image: attrImage } : {}),
+            },
+          };
+        }),
       });
     }
   }
@@ -531,8 +591,10 @@ function buildBlogPostHtml(slug: string, post: BlogPost, gtmBlock: string, asset
         : '';
       const attractions = (sec.attractions || [])
         .map((a) => {
+          const imgDims = isFlagshipPlacesGuide && a.image ? PLACE_IMAGE_DIMENSIONS[a.image.src] : undefined;
+          const dimAttrs = imgDims ? ` width="${imgDims.width}" height="${imgDims.height}" decoding="async"` : '';
           const imgHtml = a.image
-            ? `<figure><img src="${escapeHtml(a.image.src)}" alt="${escapeHtml(a.image.alt)}" loading="lazy" />${
+            ? `<figure><img src="${escapeHtml(a.image.src)}" alt="${escapeHtml(a.image.alt)}"${dimAttrs} loading="lazy" />${
                 a.image.caption ? `<figcaption>${escapeHtml(a.image.caption)}</figcaption>` : ''
               }</figure>`
             : '';
@@ -689,7 +751,7 @@ function buildBlogPostHtml(slug: string, post: BlogPost, gtmBlock: string, asset
             <ul>
               <li><a href="#complete-coorg-travel-guide">Best Places to Visit in Coorg: Complete Travel Guide</a></li>
               <li><a href="#coorg-places-at-a-glance">All 10 Coorg Tourist Places at a Glance</a></li>
-              <li><a href="#hidden-corners-coorg">Hidden Places in Coorg</a></li>
+              <li><a href="/blog/complete-coorg-travel-guide">Complete Coorg Travel Guide</a></li>
               <li><a href="/blog/best-time-to-visit-coorg">Best Time to Visit Coorg</a></li>
               <li><a href="/blog/coorg-travel-tips-first-time-visitors">Coorg Travel Tips</a></li>
               <li><a href="/blog/coorg-trip-plan-2-days">2-Day Coorg Itinerary</a></li>
@@ -722,22 +784,10 @@ function buildBlogPostHtml(slug: string, post: BlogPost, gtmBlock: string, asset
                 ).join('\n                ')}
               </tbody>
             </table>
-          </section>
-          <section id="eastern-coorg-overview" class="space-y-2">
-            <h2>Best Places to Visit in Eastern Coorg</h2>
-            <p>For travellers approaching Kodagu from Bengaluru or Mysuru via NH 275, Eastern Coorg around Kushalnagar is the most practical starting point, with major attractions within roughly 4 to 16 km on gentle roads.</p>
             <article id="guide-harangi-elephant-camp">
-              <h3>Harangi Elephant Camp</h3>
-              <p>Located near Harangi Dam in Eastern Coorg. Morning session: 9:00 AM – 11:00 PM (end time pending confirmation — likely 11:00 AM). Evening session: 4:00 PM – 5:30 PM. Entry fee: ₹80/person.</p>
+              <h3>Nearby Eastern Coorg Highlight: Harangi Elephant Camp</h3>
+              <p>Located near Harangi Dam in Eastern Coorg. Morning session: 9:00 AM – 11:00 AM (subject to local confirmation). Evening session: 4:00 PM – 5:30 PM. Entry fee: ₹80 per person.</p>
             </article>
-          </section>
-          <section id="madikeri-western-overview" class="space-y-2">
-            <h2>Best Places to Visit in Madikeri and Western Coorg</h2>
-            <p>Roughly 30 km west of Kushalnagar, Madikeri brings together Abbey Falls, Omkareshwara Temple, Raja&apos;s Seat, and—on clear early mornings—Mandalpatti Viewpoint via 4x4 jeep.</p>
-          </section>
-          <section id="southern-coorg-talacauvery-bhagamandala" class="space-y-2">
-            <h2>Southern Coorg: Talacauvery and Bhagamandala</h2>
-            <p>High on Brahmagiri Hill, Talacauvery marks the sacred source of the River Cauvery, paired 8 km below with Bhagamandala&apos;s Triveni Sangama and Sri Bhagandeshwara Temple. Plan this ~74 km route from Kushalnagar (~44 km from Madikeri) as a dedicated half-day excursion.</p>
           </section>`
     : `${discoverHtml}
           ${quickSummaryHtml}
@@ -747,12 +797,16 @@ function buildBlogPostHtml(slug: string, post: BlogPost, gtmBlock: string, asset
             ${tocHtml}
           </nav>`;
 
+  const heroImgAttrs = isFlagshipPlacesGuide
+    ? 'width="1440" height="960" fetchpriority="high"'
+    : 'width="1200" height="638"';
+
   const bodyHtml = `<main class="max-w-4xl mx-auto px-6 py-14 space-y-8">
         <nav aria-label="Breadcrumb">
           <ol class="flex flex-wrap gap-2 text-xs text-white/60">
             <li><a href="/">Home</a> /</li>
             <li><a href="/blog">Travel Guides</a> /</li>
-            <li>${escapeHtml(post.category)}</li>
+            <li>${escapeHtml(isFlagshipPlacesGuide ? post.title : post.category)}</li>
           </ol>
         </nav>
         <article class="space-y-8">
@@ -763,13 +817,13 @@ function buildBlogPostHtml(slug: string, post: BlogPost, gtmBlock: string, asset
             <p class="text-white/75">${escapeHtml(post.metaDesc)}</p>
           </header>
           <figure>
-            <img src="${escapeHtml(post.heroImg)}" alt="${escapeHtml(post.heroAlt)}" width="1200" height="638" />
+            <img src="${escapeHtml(post.heroImg)}" alt="${escapeHtml(post.heroAlt)}" ${heroImgAttrs} />
             ${post.heroCaption ? `<figcaption>${escapeHtml(post.heroCaption)}</figcaption>` : ''}
           </figure>
           ${flagshipLeadHtml}
           ${sectionsHtml}
           ${highlightsHtml}
-          ${stayHtml}
+          ${isFlagshipPlacesGuide ? '' : stayHtml}
           <section class="space-y-2">
             <h2>Before You Go</h2>
             <p>${escapeHtml(post.conclusion)}</p>
@@ -785,7 +839,12 @@ function buildBlogPostHtml(slug: string, post: BlogPost, gtmBlock: string, asset
       </main>`;
 
   const extraHeadTags = isFlagshipPlacesGuide
-    ? `<link rel="preload" as="image" media="(max-width: 767px)" href="/images/blog-scenes/coorg-hero-640.webp" imagesrcset="/images/blog-scenes/coorg-hero-640.webp 640w, /images/blog-scenes/coorg-hero-800.webp 800w" imagesizes="100vw" type="image/webp" fetchpriority="high" />
+    ? `<meta property="article:published_time" content="${escapeHtml(post.publishedDate)}T08:00:00+05:30" />
+    <meta property="article:modified_time" content="${escapeHtml(post.updatedDate)}T09:00:00+05:30" />
+    <meta property="article:section" content="${escapeHtml(post.category)}" />
+    <meta property="og:image:width" content="1440" />
+    <meta property="og:image:height" content="960" />
+    <link rel="preload" as="image" media="(max-width: 767px)" href="/images/blog-scenes/coorg-hero-640.webp" imagesrcset="/images/blog-scenes/coorg-hero-640.webp 640w, /images/blog-scenes/coorg-hero-800.webp 800w" imagesizes="100vw" type="image/webp" fetchpriority="high" />
     <link rel="preload" as="image" media="(min-width: 768px)" href="/images/blog-scenes/coorg-hero.webp" imagesrcset="/images/blog-scenes/coorg-hero-800.webp 800w, /images/blog-scenes/coorg-hero.webp 1600w" imagesizes="100vw" type="image/webp" fetchpriority="high" />`
     : '';
 

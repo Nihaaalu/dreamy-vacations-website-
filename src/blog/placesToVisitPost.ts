@@ -4,25 +4,27 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
   'places-to-visit-in-coorg': {
     title: 'Best Places to Visit in Coorg',
     heroSubtitle: 'Discover 10 unforgettable destinations across Eastern and Western Coorg.',
-    seoTitle: 'Best Places to Visit in Coorg (2026) | 10 Attractions & Travel Guide',
+    seoTitle: 'Best Places to Visit in Coorg (2026) | Top 10 Attractions',
     metaDesc:
-      'Explore the 10 best places to visit in Coorg, from Golden Temple and Dubare to Abbey Falls, Raja’s Seat and Talacauvery. Get distances, routes and travel tips.',
-    primaryKeyword: 'Best places to visit in Coorg',
+      'Discover the 10 best places to visit in Coorg with distances, timings, entry fees, and routes across Kushalnagar, Madikeri, Abbey Falls, and Golden Temple.',
+    primaryKeyword: 'Best Places to Visit in Coorg',
     secondaryKeywords: [
-      'Coorg tourist places',
-      'top places to visit in Coorg',
-      'Coorg attractions',
-      'places to visit in Kodagu',
-      'places to visit in Kushalnagar',
-      'places to visit in Madikeri',
+      'Best tourist places in Coorg',
       'Coorg sightseeing places',
-      'best places to see in Coorg',
+      'Places to visit in Coorg with family',
+      'Coorg tourist attractions',
       'Coorg travel guide',
+      'Best places to visit near Kushalnagar',
+      'Places to visit in Madikeri',
+      'places to visit in Kodagu',
       '2 day Coorg itinerary',
       '3 day Coorg itinerary',
       'where to stay in Coorg',
       'Namdroling Monastery Golden Temple',
+      'Cauvery Nisargadhama',
       'Dubare Elephant Camp',
+      'Harangi Dam',
+      'Chiklihole Reservoir',
       'Abbey Falls',
       'Raja’s Seat Madikeri',
       'Mandalpatti Viewpoint',
@@ -35,14 +37,14 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
     heroCaption:
       'Morning mist drifting across Kodagu’s forested ridges—part of a landscape that spans quiet eastern monasteries, Cauvery river islands, reservoirs, and misty hilltop viewpoints.',
     publishedDate: '2026-11-20',
-    updatedDate: '2026-11-24',
+    updatedDate: '2026-12-02',
     readTime: '15 min read',
     featuredRank: 1,
     discoverPoints: [
-      'The top 10 places to visit in Coorg in a sensible geographical flow from Kushalnagar to Madikeri.',
-      'Honest travel distances from Kushalnagar and Madikeri, how to reach each stop, and seasonal notes.',
-      'Hidden corners worth adding when you have a third or fourth day in northern or southern Kodagu.',
-      'Suggested day-by-day routes, best months to travel, practical road tips, and where to base yourself.',
+      'The 10 best places to visit in Coorg arranged in a practical geographical order from Kushalnagar to Madikeri.',
+      'Honest road distances, timings, entry fees where available, and how to reach each Coorg sightseeing spot.',
+      'Quieter hidden corners worth adding when you have a third or fourth day in northern or southern Kodagu.',
+      'Realistic 1- to 4-day itineraries, best months to travel, family-friendly advice, and where to stay in Coorg.',
     ],
     quickSummary: {
       heading: 'Planning Your Coorg Trip?',
@@ -113,17 +115,17 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
       },
     ],
     intro: [
-      'Coorg (Kodagu) is often pictured as a single hill station, yet its most memorable places are spread across two distinct landscapes. On the eastern plateau around Kushalnagar, gentle roads link Tibetan monasteries in Bylakuppe, bamboo river islands, elephant camps, and peaceful forest reservoirs. Drive roughly 30 km west into Madikeri and the terrain rises into mist-draped waterfalls, cliffside viewpoints, and steep coffee ridges.',
-      'Exploring Coorg in geographical order—starting around Kushalnagar before heading west toward Madikeri—keeps your days relaxed and prevents hours of unnecessary backtracking. Below are the 10 essential destinations across Coorg, followed by quiet hidden corners, practical routes, seasonal guidance, and honest advice on choosing a base.',
+      'Coorg (Kodagu) is often pictured as a single hill station, yet the best places to visit in Coorg span two distinct landscapes. On the eastern plateau around Kushalnagar, gentle roads connect Tibetan monasteries in Bylakuppe, bamboo river islands, elephant camps, and peaceful forest reservoirs. Drive roughly 30 km west toward Madikeri and the terrain climbs into mist-draped waterfalls, cliffside viewpoints, and historic coffee ridges.',
+      'Exploring these Coorg sightseeing places in geographical order—starting near Kushalnagar before heading west into Madikeri—keeps your days relaxed and avoids hours of unnecessary backtracking. This Coorg travel guide covers the 10 best tourist places in Coorg with realistic distances, timings, family-friendly tips, and honest guidance on choosing your base.',
     ],
     sections: [
       {
         id: 'eastern-coorg-kushalnagar',
         regionLabel: 'Part I · Eastern Coorg & Kushalnagar',
-        heading: 'Kushalnagar & Bylakuppe: Monasteries, Rivers & Reservoirs (01–05)',
+        heading: 'Best Places to Visit Near Kushalnagar & Bylakuppe (01–05)',
         paragraphs: [
-          'If you arrive from Bengaluru or Mysuru along NH 275, Kushalnagar is the natural gateway into Coorg. Roads here are wider and flatter than the winding ghat sections around Madikeri, making it an easy, rewarding starting point for families, couples, and road trippers.',
-          'Five of Coorg’s most distinctive attractions sit within roughly 4 to 16 km of Kushalnagar, allowing you to experience Tibetan culture, the River Cauvery, wildlife, and serene forest reservoirs without long uphill drives.',
+          'If you arrive from Bengaluru or Mysuru along NH 275, Kushalnagar is the natural gateway into Coorg. Roads here are wider and flatter than the winding ghat stretches around Madikeri, making it an easy, rewarding starting point for couples, road trippers, and travellers looking for places to visit in Coorg with family.',
+          'Five of the best tourist places in Coorg sit within roughly 4 to 16 km of Kushalnagar, letting you experience Tibetan heritage, the River Cauvery, scheduled wildlife encounters, and calm forest reservoirs without long uphill drives.',
         ],
         pullQuote: {
           text: 'Begin your Coorg journey in Kushalnagar and Day 1 unfolds effortlessly—short country drives, flat riverside trails, and unhurried time at each stop.',
@@ -146,7 +148,7 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
               'Turn north off NH 275 just east of Kushalnagar onto the well-paved Bylakuppe road (roughly a 15-minute drive from Kushalnagar town or Chikkathur Village). Auto-rickshaws and taxis are readily available from Kushalnagar.',
             image: {
               src: '/images/places/gold.jpeg',
-              alt: 'Ornate golden roof and red-and-gold courtyard of Namdroling Monastery in Bylakuppe near Kushalnagar',
+              alt: 'Ornate golden roof and crimson courtyard of Namdroling Monastery Golden Temple in Bylakuppe near Kushalnagar, Coorg',
               caption: 'Morning sunlight across the gilded roofs of Namdroling Monastery in Bylakuppe.',
             },
             details: {
@@ -179,7 +181,7 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
               'Situated directly beside NH 275 on the Kushalnagar–Madikeri highway—roughly 10 minutes west of Kushalnagar town and an easy stop while driving toward Madikeri.',
             image: {
               src: '/images/places/nisa.jpeg',
-              alt: 'Shaded bamboo forest path and hanging bridge crossing into Cauvery Nisargadhama near Kushalnagar',
+              alt: 'Shaded bamboo forest trail and hanging bridge entrance at Cauvery Nisargadhama near Kushalnagar, Coorg',
               caption: 'Tall bamboo clusters keep Cauvery Nisargadhama cool and shaded through midday.',
             },
             details: {
@@ -215,7 +217,7 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
               'Drive south from Kushalnagar via Guddehosur and Nanjarayapatna along narrow, tree-lined country roads (about 25–30 minutes depending on weekend traffic). Arrive early for simpler parking near the riverbank.',
             image: {
               src: '/images/places/dubare.jpeg',
-              alt: 'Elephants resting along the forested Cauvery riverbank at Dubare Elephant Camp in Coorg',
+              alt: 'Camp elephants along the forested Cauvery riverbank at Dubare Elephant Camp near Kushalnagar, Coorg',
               caption: 'Arriving before 8:30 AM gives you the calmest views along the Dubare riverbank.',
             },
             details: {
@@ -254,7 +256,7 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
               'Head northwest from Kushalnagar along the Kudige–Hudgur road for roughly 9 km (15–20 minutes on smooth rural roads). Easily paired with Nisargadhama or Bylakuppe on the same half-day.',
             image: {
               src: '/images/places/harangi.jpeg',
-              alt: 'Expansive backwaters and green hills surrounding Harangi Dam near Kushalnagar in Coorg',
+              alt: 'Reservoir backwaters and forested hills at Harangi Dam and Tree Park near Kushalnagar, Coorg',
               caption: 'Wide reservoir views and cool afternoon breezes at Harangi Dam.',
             },
             details: {
@@ -291,7 +293,7 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
               'Located roughly 14–16 km from Kushalnagar off the Nanjarayapatna–Siddapur route (about 5 km past Dubare). The final kilometre narrows into a quiet estate lane, so drive slowly.',
             image: {
               src: '/images/places/chick.jpeg',
-              alt: 'Peaceful waters and semicircular spillway of Chiklihole Reservoir bordered by Coorg forest',
+              alt: 'Calm forest waters and curved semicircular stone spillway at Chiklihole Reservoir in Eastern Coorg',
               caption: 'Chiklihole’s curved spillway and quiet forest reflections in the late afternoon.',
             },
             details: {
@@ -311,18 +313,21 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
         ],
         links: [
           { label: 'Kushalnagar Tourist Places Guide', to: '/blog/kushalnagar-tourist-places' },
+          { label: 'Namdroling Monastery (Golden Temple) Guide', to: '/blog/namdroling-monastery-golden-temple-guide' },
           { label: 'Bylakuppe Tibetan Settlement Guide', to: '/blog/bylakuppe-tibetan-settlement-guide' },
           { label: 'Dubare Elephant Camp Guide', to: '/blog/dubare-elephant-camp-guide' },
           { label: 'Cauvery Nisargadhama Guide', to: '/blog/nisargadhama-guide' },
+          { label: 'Harangi Dam Travel Guide', to: '/blog/harangi-dam-guide' },
+          { label: 'Chiklihole Reservoir Guide', to: '/blog/chiklihole-guide' },
         ],
       },
       {
         id: 'central-western-coorg-madikeri',
         regionLabel: 'Part II · Madikeri & Western Hills',
-        heading: 'Waterfalls, Cloud Ridges, Sacred Springs & Heritage (06–10)',
+        heading: 'Best Places to Visit in Madikeri & Western Coorg (06–10)',
         paragraphs: [
-          'Once you have enjoyed Eastern Coorg’s monasteries and river landscapes around Kushalnagar, drive roughly 30 km west along NH 275 into the cooler hills surrounding Madikeri. Climbing toward 1,150 metres elevation, the road winds through silver-oak coffee estates into Coorg’s classic highland scenery.',
-          'From a base in Kushalnagar, Madikeri’s headline sights—Abbey Falls, Raja’s Seat, Mandalpatti, and Omkareshwara Temple—make a rewarding full-day hill excursion, while Talacauvery and Bhagamandala sit further southwest for travellers with a third day.',
+          'Once you have explored Eastern Coorg’s monasteries and river landscapes around Kushalnagar, drive roughly 30 km west along NH 275 into the cooler hills surrounding Madikeri. Climbing toward 1,150 metres elevation, the road winds through silver-oak coffee estates into Kodagu’s classic highland scenery.',
+          'From a base in Kushalnagar, the top places to visit in Madikeri—Abbey Falls, Raja’s Seat, Mandalpatti Viewpoint, and Omkareshwara Temple—make a rewarding full-day hill excursion, while Talacauvery and Bhagamandala sit further southwest in the Brahmagiri Hills for travellers with a third day.',
         ],
         pullQuote: {
           text: 'Leave Kushalnagar by 7:30 AM for your Madikeri loop—you catch clearer skies at Mandalpatti, quieter trails at Abbey Falls, and unhurried golden hour at Raja’s Seat.',
@@ -345,7 +350,7 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
               'Located roughly 8 km north of Madikeri town (~37 km from Kushalnagar) via narrow estate roads. Follow signposts toward Abbey Falls Road; parking sits near the top entrance gate.',
             image: {
               src: '/images/places/ab.jpeg',
-              alt: 'Abbey Falls cascading down dark rocks surrounded by green coffee plantations near Madikeri',
+              alt: 'Abbey Falls cascading over dark granite rocks framed by coffee and spice plantations near Madikeri, Coorg',
               caption: 'Abbey Falls surges strongest between July and December after the Western Ghats rains.',
             },
             details: {
@@ -375,7 +380,7 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
               'Right inside Madikeri town (~1 km from the central bus stand and ~31 km west of Kushalnagar). Easy to visit at the end of your Madikeri day before driving back.',
             image: {
               src: '/images/places/raja.jpeg',
-              alt: 'Terraced hillside garden and stone pavilion overlooking misty valleys at Raja’s Seat in Madikeri',
+              alt: 'Terraced flower garden and hilltop pavilion overlooking Western Ghats valleys at Raja’s Seat in Madikeri, Coorg',
               caption: 'Golden-hour light or crisp sunrise mist makes Raja’s Seat worth timing carefully.',
             },
             details: {
@@ -405,7 +410,7 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
               'Drive roughly 18–20 km north from Madikeri (via Abbey Falls Junction toward Hammiyala; ~48–50 km from Kushalnagar) to the jeep checkpost, then hire a registered local 4x4 jeep for the final uphill stretch.',
             image: {
               src: '/images/places/md.jpeg',
-              alt: 'Rolling green mountain ridges and drifting morning clouds at Mandalpatti Peak in Coorg',
+              alt: 'Rolling emerald shola mountain ridges and drifting morning clouds at Mandalpatti Viewpoint near Madikeri, Coorg',
               caption: 'Clear morning skies at Mandalpatti before afternoon mist blankets the ridge.',
             },
             details: {
@@ -589,10 +594,12 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
           ],
         },
         links: [
+          { label: 'Complete Coorg Travel Guide', to: '/blog/complete-coorg-travel-guide' },
           { label: '1-Day Coorg Itinerary Guide', to: '/blog/1-day-coorg-itinerary' },
           { label: '2-Day Coorg Trip Plan', to: '/blog/coorg-trip-plan-2-days' },
           { label: '3-Day Coorg Itinerary', to: '/blog/3-day-coorg-itinerary' },
           { label: '4-Day Coorg Itinerary', to: '/blog/4-day-coorg-itinerary' },
+          { label: 'Coorg Family Trip Guide', to: '/blog/coorg-family-trip' },
           { label: 'Open Interactive Coorg Trip Planner', to: '/trip-planner' },
         ],
       },
@@ -640,6 +647,10 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
           'Plan comfortably for kids and seniors: Kushalnagar’s cluster (Golden Temple, Nisargadhama, Harangi Dam) and Madikeri’s Fort, Omkareshwara, and Raja’s Seat have level or paved paths—save steep stairs (Abbey, Mallalli) and bumpy 4x4 tracks (Mandalpatti) for active travellers.',
           'Carry small cash & offline maps: Mobile signal occasionally dips along forested stretches near Chiklihole, Mandalpatti, and Talacauvery, and small parking booths or local cafés may prefer cash or UPI.',
         ],
+        links: [
+          { label: 'Complete Coorg Travel Guide', to: '/blog/complete-coorg-travel-guide' },
+          { label: 'Coorg Travel Tips for First-Time Visitors', to: '/blog/coorg-travel-tips-first-time-visitors' },
+        ],
       },
       {
         id: 'where-to-stay-coorg-section',
@@ -667,11 +678,11 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
       },
       {
         label: 'Central & West (from Madikeri)',
-        value: 'Raja’s Seat (~1 km), Abbey Falls (~8 km), Mandalpatti (~18–20 km), Talacauvery (~44 km)',
+        value: 'Raja’s Seat (~1 km), Omkareshwara Temple (~1 km), Abbey Falls (~8 km), Mandalpatti (~18–20 km), Talacauvery (~44 km)',
       },
       {
         label: 'Easiest for Kids & Seniors',
-        value: 'Namdroling Monastery, Cauvery Nisargadhama, Harangi Dam gardens, Madikeri Fort, and Raja’s Seat',
+        value: 'Namdroling Monastery, Cauvery Nisargadhama, Harangi Dam gardens, Omkareshwara Temple, and Raja’s Seat',
       },
       {
         label: 'Balanced 2–3 Day Strategy',
@@ -679,12 +690,12 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
       },
     ],
     relatedSlugs: [
+      'complete-coorg-travel-guide',
       'coorg-trip-plan-2-days',
       '3-day-coorg-itinerary',
       'kushalnagar-tourist-places',
       'best-time-to-visit-coorg',
       'where-to-stay-in-coorg',
-      'bylakuppe-tibetan-settlement-guide',
     ],
     stayRecommendation: {
       heading: 'A Peaceful Kushalnagar Base at Dreamy Vacations',
@@ -700,7 +711,7 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
     faqs: [
       {
         q: 'What are the best places to visit in Coorg?',
-        a: 'The 10 best places to visit in Coorg are Namdroling Monastery (Golden Temple), Cauvery Nisargadhama, Dubare Elephant Camp, Harangi Dam & Tree Park, and Chiklihole Reservoir in Eastern Coorg around Kushalnagar, along with Abbey Falls, Raja’s Seat, Mandalpatti Viewpoint, Omkareshwara Temple, and Talacauvery & Bhagamandala in Madikeri and Western/Southern Coorg.',
+        a: 'The 10 best places to visit in Coorg are Namdroling Monastery (Golden Temple), Cauvery Nisargadhama, Dubare Elephant Camp, Harangi Dam & Tree Park, and Chiklihole Reservoir in Eastern Coorg around Kushalnagar, along with Abbey Falls, Raja’s Seat, Mandalpatti Viewpoint, Talacauvery & Bhagamandala, and Omkareshwara Temple in Madikeri and Western Coorg.',
       },
       {
         q: 'How many days are enough to explore Coorg?',
@@ -739,6 +750,6 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
         a: 'Most visitors base themselves either near Kushalnagar in Eastern Coorg or in Madikeri. Staying near Kushalnagar—such as at Dreamy Vacations in quiet Chikkathur Village—offers an easy highway arrival from Bengaluru or Mysuru, immediate access to five top Eastern Coorg sights within 4–16 km, and a straightforward ~30 km day drive west to Madikeri without changing hotels.',
       },
     ],
-    structuredType: 'Article',
+    structuredType: 'BlogPosting',
   },
 };
