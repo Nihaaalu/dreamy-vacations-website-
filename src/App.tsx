@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, Link, useLocation } from 'react
 import Navbar from './components/Navbar';
 import SEOManager from './components/SEOManager';
 import FloatingContactButtons from './components/FloatingContactButtons';
+import BlogPromoPopup from './components/BlogPromoPopup';
 import { getWhatsAppEnquiryUrl } from './lib/whatsapp';
 
 // Eagerly loaded for instant initial render

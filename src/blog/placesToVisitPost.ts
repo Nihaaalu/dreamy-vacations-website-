@@ -438,6 +438,11 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
               'Even beyond its cultural and spiritual significance, the winding country drive past quiet western Coorg valleys is deeply scenic. Pairing Bhagamandala and Talacauvery in one morning makes the longer western drive genuinely worthwhile.',
             howToReach:
               'Drive southwest from Madikeri via Cherambane to Bhagamandala (~36 km) and continue 8 km uphill to Talacauvery (~44 km from Madikeri; ~74 km from Kushalnagar). Best planned on a 3- or 4-day trip.',
+            image: {
+              src: '/images/places/tala.png',
+              alt: 'Sri Bhagandeshwara Temple at Bhagamandala along the sacred Talacauvery route in Western Coorg',
+              caption: 'Bhagamandala’s traditional tiered temple gateway on the scenic approach to Talacauvery.',
+            },
             details: {
               location: 'Brahmagiri Hills, Western Coorg',
               distance: 'Approximately 74 km west of Kushalnagar',
@@ -463,6 +468,11 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
               'Stepping through the arched gateway leaves Madikeri’s busy market street behind instantly. In front of the sanctum sits a calm stone-stepped Kalyani water tank filled with freshwater fish and anchored by a small carved central stone mantapa linked by a narrow causeway. Level stone pathways make it effortless and peaceful for every age group.',
             howToReach:
               'Located right inside Madikeri town, roughly 1 km from the Madikeri bus stand and Raja’s Seat (~31 km west of Kushalnagar via NH 275). Pairs effortlessly with Madikeri Fort and Raja’s Seat on your Madikeri day.',
+            image: {
+              src: '/images/places/omkar.png',
+              alt: 'Omkareshwara Temple in Madikeri featuring its golden dome, red-and-white shrine, and reflection in the calm Kalyani temple tank',
+              caption: 'Omkareshwara Temple’s golden dome and tranquil Kalyani water tank in central Madikeri.',
+            },
             details: {
               location: 'Central Madikeri, Kodagu',
               distance: 'Approximately 31 km west of Kushalnagar',

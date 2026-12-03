@@ -53,6 +53,8 @@ const PLACE_IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> 
   '/images/places/ab.jpeg': { width: 1200, height: 1200 },
   '/images/places/raja.jpeg': { width: 273, height: 205 },
   '/images/places/md.jpeg': { width: 1440, height: 960 },
+  '/images/places/tala.png': { width: 1448, height: 1086 },
+  '/images/places/omkar.png': { width: 1086, height: 1448 },
 };
 
 const LODGING_SCHEMA = {
@@ -538,7 +540,7 @@ function buildBlogPostHtml(slug: string, post: BlogPost, gtmBlock: string, asset
     }
   }
 
-  if (post.faqs && post.faqs.length > 0) {
+  if (!isFlagshipPlacesGuide && post.faqs && post.faqs.length > 0) {
     postSchemas.push({
       '@type': 'FAQPage',
       '@id': `${canonical}#faq`,
@@ -740,55 +742,64 @@ function buildBlogPostHtml(slug: string, post: BlogPost, gtmBlock: string, asset
     })
     .join('\n            ');
 
-  const flagshipLeadHtml = isFlagshipPlacesGuide
-    ? `<section id="dreamy-vacations-accommodation" class="space-y-3">
+  const flagshipDestinationsHtml = isFlagshipPlacesGuide
+    ? `<section aria-labelledby="coorg-visual-journey-heading" class="space-y-6">
+            <h2 id="coorg-visual-journey-heading">Top 10 Places to Visit in Coorg</h2>
+            ${post.sections
+              .flatMap((sec) => sec.attractions || [])
+              .map((a) => {
+                const imgDims = a.image ? PLACE_IMAGE_DIMENSIONS[a.image.src] : undefined;
+                const dimAttrs = imgDims
+                  ? ` width="${imgDims.width}" height="${imgDims.height}" decoding="async"`
+                  : '';
+                const imgHtml = a.image
+                  ? `<figure><img src="${escapeHtml(a.image.src)}" alt="${escapeHtml(a.image.alt)}"${dimAttrs} loading="lazy" /></figure>`
+                  : '';
+                return `<article id="${escapeHtml(a.id)}" class="space-y-3">
+              ${imgHtml}
+              <h3>${a.number ? `${String(a.number).padStart(2, '0')}. ` : ''}${escapeHtml(a.name)}</h3>
+              <p>${escapeHtml(a.tagline)}</p>
+              <p>${escapeHtml(a.summary)}</p>
+              <dl>
+                <dt>Location</dt><dd>${escapeHtml(a.details.location)}</dd>
+                <dt>Distance</dt><dd>${escapeHtml(a.details.distance)}</dd>
+                ${a.details.visitingHours ? `<dt>Opening Hours</dt><dd>${escapeHtml(a.details.visitingHours)}</dd>` : ''}
+                ${
+                  a.details.sessions?.length
+                    ? `<dt>Opening Hours</dt><dd>${escapeHtml(
+                        a.details.sessions.map((s) => `${s.label}: ${s.time}`).join(' · ')
+                      )}</dd>`
+                    : ''
+                }
+                ${
+                  a.details.specialAttraction
+                    ? `<dt>${escapeHtml(a.details.specialAttraction.label)}</dt><dd>${escapeHtml(
+                        a.details.specialAttraction.time
+                      )}</dd>`
+                    : ''
+                }
+                ${a.details.entryFee ? `<dt>Entry Fee</dt><dd>${escapeHtml(a.details.entryFee)}</dd>` : ''}
+                ${
+                  a.details.entryFees?.length
+                    ? `<dt>Entry Fee</dt><dd>${escapeHtml(
+                        a.details.entryFees.map((f) => `${f.label}: ${f.value}`).join(' · ')
+                      )}</dd>`
+                    : ''
+                }
+              </dl>
+            </article>`;
+              })
+              .join('\n            ')}
+          </section>
+          <section id="dreamy-vacations-accommodation" class="space-y-3">
             <h2>Where to Stay in Coorg? Discover Dreamy Vacations, Kushalnagar</h2>
             <p>Choosing one comfortable base makes a multi-day Coorg itinerary far smoother than changing hotels mid-trip. Set in quiet Chikkathur Village near Kushalnagar, Dreamy Vacations places families, couples, and travel groups minutes away from Eastern Coorg&apos;s headline stops—Namdroling Monastery (Golden Temple), Cauvery Nisargadhama, Dubare Elephant Camp, Harangi Dam, and Chiklihole Reservoir—while keeping Madikeri&apos;s waterfalls and viewpoints an easy ~30 km day drive west along NH 275.</p>
-            <p><a href="/booking">Book Your Stay</a> | <a href="/rooms">Explore All Rooms</a> | <a href="/contact">Contact &amp; Directions</a></p>
-          </section>
-          <section id="read-more-travel-guide" class="space-y-3">
-            <h2>Read More: Plan Your Coorg Trip</h2>
-            <ul>
-              <li><a href="#complete-coorg-travel-guide">Best Places to Visit in Coorg: Complete Travel Guide</a></li>
-              <li><a href="#coorg-places-at-a-glance">All 10 Coorg Tourist Places at a Glance</a></li>
-              <li><a href="/blog/complete-coorg-travel-guide">Complete Coorg Travel Guide</a></li>
-              <li><a href="/blog/best-time-to-visit-coorg">Best Time to Visit Coorg</a></li>
-              <li><a href="/blog/coorg-travel-tips-first-time-visitors">Coorg Travel Tips</a></li>
-              <li><a href="/blog/coorg-trip-plan-2-days">2-Day Coorg Itinerary</a></li>
-              <li><a href="/blog/3-day-coorg-itinerary">3-Day Coorg Itinerary</a></li>
-              <li><a href="/blog/where-to-stay-in-coorg">Where to Stay in Coorg</a></li>
-              <li><a href="/blog/kushalnagar-tourist-places">Kushalnagar Tourist Places</a></li>
-            </ul>
-          </section>
-          <section id="complete-coorg-travel-guide" class="space-y-3">
-            <h2>Best Places to Visit in Coorg: Complete Travel Guide</h2>
-            <p>Officially known as Kodagu, Coorg spans over 4,100 square kilometres of river valleys, coffee slopes, and Western Ghats ridges in southern Karnataka. While Madikeri serves as the misty hill district headquarters in the west, Kushalnagar forms the welcoming eastern plateau gateway for travellers driving in from Bengaluru or Mysuru along NH 275.</p>
-            ${post.intro.map((p) => `<p>${escapeHtml(p)}</p>`).join('\n            ')}
-          </section>
-          <section id="coorg-places-at-a-glance" class="space-y-3">
-            <h2>All 10 Coorg Tourist Places at a Glance</h2>
-            <table>
-              <thead>
-                <tr>
-                  <th>Destination</th>
-                  <th>Region</th>
-                  <th>Approximate Distance</th>
-                  <th>Timings &amp; Entry Fee</th>
-                  <th>Best For</th>
-                  <th>Nearby Attractions to Combine</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${FLAGSHIP_GLANCE_ROWS.map(
-                  (row) => `<tr>${row.map((cell) => `<td>${escapeHtml(cell)}</td>`).join('')}</tr>`
-                ).join('\n                ')}
-              </tbody>
-            </table>
-            <article id="guide-harangi-elephant-camp">
-              <h3>Nearby Eastern Coorg Highlight: Harangi Elephant Camp</h3>
-              <p>Located near Harangi Dam in Eastern Coorg. Morning session: 9:00 AM – 11:00 AM (subject to local confirmation). Evening session: 4:00 PM – 5:30 PM. Entry fee: ₹80 per person.</p>
-            </article>
+            <p><a href="/booking">Book Your Stay</a> | <a href="/rooms">Explore All Rooms</a> | <a href="/rooms/families">Rooms for Families</a> | <a href="/rooms/couples">Rooms for Couples</a> | <a href="/rooms/group-booking">Group Booking</a> | <a href="/contact">Contact &amp; Directions</a> | <a href="/gallery">Property Gallery</a></p>
           </section>`
+    : '';
+
+  const flagshipLeadHtml = isFlagshipPlacesGuide
+    ? flagshipDestinationsHtml
     : `${discoverHtml}
           ${quickSummaryHtml}
           ${post.intro.map((p) => `<p>${escapeHtml(p)}</p>`).join('\n          ')}
@@ -821,14 +832,18 @@ function buildBlogPostHtml(slug: string, post: BlogPost, gtmBlock: string, asset
             ${post.heroCaption ? `<figcaption>${escapeHtml(post.heroCaption)}</figcaption>` : ''}
           </figure>
           ${flagshipLeadHtml}
-          ${sectionsHtml}
-          ${highlightsHtml}
+          ${isFlagshipPlacesGuide ? '' : sectionsHtml}
+          ${isFlagshipPlacesGuide ? '' : highlightsHtml}
           ${isFlagshipPlacesGuide ? '' : stayHtml}
-          <section class="space-y-2">
+          ${
+            isFlagshipPlacesGuide
+              ? ''
+              : `<section class="space-y-2">
             <h2>Before You Go</h2>
             <p>${escapeHtml(post.conclusion)}</p>
-          </section>
-          ${faqsHtml}
+          </section>`
+          }
+          ${isFlagshipPlacesGuide ? '' : faqsHtml}
           <section class="space-y-2">
             <h2>Related Travel Guides</h2>
             <ul>
@@ -844,8 +859,8 @@ function buildBlogPostHtml(slug: string, post: BlogPost, gtmBlock: string, asset
     <meta property="article:section" content="${escapeHtml(post.category)}" />
     <meta property="og:image:width" content="1440" />
     <meta property="og:image:height" content="960" />
-    <link rel="preload" as="image" media="(max-width: 767px)" href="/images/blog-scenes/coorg-hero-640.webp" imagesrcset="/images/blog-scenes/coorg-hero-640.webp 640w, /images/blog-scenes/coorg-hero-800.webp 800w" imagesizes="100vw" type="image/webp" fetchpriority="high" />
-    <link rel="preload" as="image" media="(min-width: 768px)" href="/images/blog-scenes/coorg-hero.webp" imagesrcset="/images/blog-scenes/coorg-hero-800.webp 800w, /images/blog-scenes/coorg-hero.webp 1600w" imagesizes="100vw" type="image/webp" fetchpriority="high" />`
+    <link rel="preload" as="image" media="(max-width: 767px)" href="/images/places/md-480.webp" imagesrcset="/images/places/md-480.webp 480w, /images/places/md.webp 960w" imagesizes="100vw" type="image/webp" fetchpriority="high" />
+    <link rel="preload" as="image" media="(min-width: 768px)" href="/images/places/md.webp" imagesrcset="/images/places/md-480.webp 480w, /images/places/md.webp 960w" imagesizes="100vw" type="image/webp" fetchpriority="high" />`
     : '';
 
   return renderHtmlDocument({

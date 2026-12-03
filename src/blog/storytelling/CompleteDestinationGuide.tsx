@@ -375,17 +375,17 @@ const CompleteDestinationGuide = memo(function CompleteDestinationGuide({
         key={attraction.id}
         id={`guide-${attraction.id}`}
         aria-labelledby={`guide-heading-${attraction.id}`}
-        className="scroll-mt-24 bg-[#fbf8f1] border border-[#d8cab2] rounded-2xl p-4 sm:p-8 space-y-5 sm:space-y-6 shadow-[0_6px_22px_rgba(35,24,16,0.04)]"
+        className="scroll-mt-24 bg-[#FCFBF7] border border-[#D3DDD0] rounded-2xl p-4 sm:p-8 space-y-5 sm:space-y-6"
       >
         {/* Destination H3 Header + View Scene Link */}
-        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#e5dac6] pb-4">
+        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#DFE6DC] pb-4">
           <div className="space-y-1 min-w-0">
-            <span className="text-[11px] font-sub font-semibold tracking-[0.16em] uppercase text-[#1f4a33] block">
+            <span className="text-[11px] font-sub font-semibold tracking-[0.16em] uppercase text-[#2E4A36] block">
               Destination {num} · {regionLabel}
             </span>
             <h3
               id={`guide-heading-${attraction.id}`}
-              className="text-xl sm:text-[26px] font-display font-semibold text-[#231810] leading-snug"
+              className="text-xl sm:text-[26px] font-display font-semibold text-[#1D231F] leading-snug"
             >
               {num}. {attraction.name}
             </h3>
@@ -393,9 +393,9 @@ const CompleteDestinationGuide = memo(function CompleteDestinationGuide({
 
           <a
             href={`#${attraction.id}`}
-            className="min-h-[44px] sm:min-h-[34px] px-2.5 py-1.5 rounded-lg inline-flex items-center gap-1.5 text-xs font-medium text-[#4d3a2b] hover:text-[#1f4a33] hover:bg-[#f2e9d8] transition-colors shrink-0"
+            className="min-h-[44px] sm:min-h-[34px] px-2.5 py-1.5 rounded-lg inline-flex items-center gap-1.5 text-xs font-medium text-[#353E38] hover:text-[#1A3C2B] hover:bg-[#EEF2EC] transition-colors shrink-0"
           >
-            <ArrowUp className="w-3.5 h-3.5 text-[#1f4a33]" aria-hidden="true" />
+            <ArrowUp className="w-3.5 h-3.5 text-[#1A3C2B]" aria-hidden="true" />
             <span>View Scene</span>
           </a>
         </div>
@@ -411,7 +411,7 @@ const CompleteDestinationGuide = memo(function CompleteDestinationGuide({
           <div
             className={`${
               hasPhoto ? 'md:col-span-7' : ''
-            } space-y-3.5 text-[15.5px] sm:text-base text-[#3d2e22] leading-[1.78] max-w-[68ch]`}
+            } space-y-3.5 text-[15.5px] sm:text-base text-[#353E38] leading-[1.78] max-w-[68ch]`}
           >
             <p>{attraction.summary}</p>
             {attraction.whyVisit && <p>{attraction.whyVisit}</p>}
@@ -423,7 +423,7 @@ const CompleteDestinationGuide = memo(function CompleteDestinationGuide({
                 type="button"
                 onClick={() => onOpenPhoto(attraction.image!.src)}
                 aria-label={`View full photograph of ${attraction.name}`}
-                className="group block aspect-[4/3] w-full rounded-xl overflow-hidden border border-[#d6c6ac] bg-[#efe5d4] relative cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1f4a33]"
+                className="group block aspect-[4/3] w-full rounded-xl overflow-hidden border border-[#D3DDD0] bg-[#E8EEE6] relative cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1A3C2B]"
               >
                 <picture className="block w-full h-full">
                   {getPlacesWebpSrcSet(attraction.image.src) && (
@@ -441,17 +441,17 @@ const CompleteDestinationGuide = memo(function CompleteDestinationGuide({
                     loading="lazy"
                     decoding="async"
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                    className="w-full h-full object-cover"
                   />
                 </picture>
-                <div className="absolute inset-0 bg-gradient-to-t from-[#1a130d]/60 via-transparent to-transparent" />
-                <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#1a130d]/88 sm:bg-[#1a130d]/75 sm:backdrop-blur-xs text-[11px] text-[#fbf7ee] font-medium">
-                  <Maximize2 className="w-3 h-3 text-[#f0d8a8]" aria-hidden="true" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#122219]/65 via-transparent to-transparent" />
+                <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#122219]/85 text-[11px] text-[#FAF8F3] font-medium">
+                  <Maximize2 className="w-3 h-3 text-[#C7D6C4]" aria-hidden="true" />
                   <span>View Photo</span>
                 </span>
               </button>
               {attraction.image.caption && (
-                <figcaption className="text-xs text-[#6a5440] italic leading-relaxed px-0.5">
+                <figcaption className="text-xs text-[#5A655D] italic leading-relaxed px-0.5">
                   {attraction.image.caption}
                 </figcaption>
               )}
@@ -461,47 +461,47 @@ const CompleteDestinationGuide = memo(function CompleteDestinationGuide({
 
         {/* 2, 3, 5, 6. Location, Approximate Distance, Best Time & Suggested Duration */}
         <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 text-sm pt-1">
-          <div className="bg-[#f5eee0] border border-[#e3d7c3] rounded-xl p-3.5 space-y-1">
-            <dt className="text-[11px] font-sub font-semibold uppercase tracking-wider text-[#1f4a33] flex items-center gap-1.5">
+          <div className="bg-[#EEF2EC] border border-[#D8E1D5] rounded-xl p-3.5 space-y-1">
+            <dt className="text-[11px] font-sub font-semibold uppercase tracking-wider text-[#2E4A36] flex items-center gap-1.5">
               <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>Location &amp; Region</span>
             </dt>
-            <dd className="text-[#231810] font-medium leading-snug">
+            <dd className="text-[#1D231F] font-medium leading-snug">
               {attraction.details.location}
             </dd>
           </div>
 
-          <div className="bg-[#f5eee0] border border-[#e3d7c3] rounded-xl p-3.5 space-y-1">
-            <dt className="text-[11px] font-sub font-semibold uppercase tracking-wider text-[#1f4a33] flex items-center gap-1.5">
+          <div className="bg-[#EEF2EC] border border-[#D8E1D5] rounded-xl p-3.5 space-y-1">
+            <dt className="text-[11px] font-sub font-semibold uppercase tracking-wider text-[#2E4A36] flex items-center gap-1.5">
               <Navigation className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>Distance (Kushalnagar)</span>
             </dt>
-            <dd className="text-[#231810] font-medium leading-snug tabular-nums">
+            <dd className="text-[#1D231F] font-medium leading-snug tabular-nums">
               <span>{attraction.details.distance}</span>
               {attraction.details.distanceMadikeri && (
-                <span className="block text-xs font-normal text-[#5e4836] mt-0.5">
+                <span className="block text-xs font-normal text-[#5A655D] mt-0.5">
                   {attraction.details.distanceMadikeri}
                 </span>
               )}
             </dd>
           </div>
 
-          <div className="bg-[#f5eee0] border border-[#e3d7c3] rounded-xl p-3.5 space-y-1">
-            <dt className="text-[11px] font-sub font-semibold uppercase tracking-wider text-[#1f4a33] flex items-center gap-1.5">
+          <div className="bg-[#EEF2EC] border border-[#D8E1D5] rounded-xl p-3.5 space-y-1">
+            <dt className="text-[11px] font-sub font-semibold uppercase tracking-wider text-[#2E4A36] flex items-center gap-1.5">
               <Calendar className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>Best Time to Visit</span>
             </dt>
-            <dd className="text-[#231810] font-medium leading-snug">
+            <dd className="text-[#1D231F] font-medium leading-snug">
               {attraction.details.bestTime}
             </dd>
           </div>
 
-          <div className="bg-[#f5eee0] border border-[#e3d7c3] rounded-xl p-3.5 space-y-1">
-            <dt className="text-[11px] font-sub font-semibold uppercase tracking-wider text-[#1f4a33] flex items-center gap-1.5">
+          <div className="bg-[#EEF2EC] border border-[#D8E1D5] rounded-xl p-3.5 space-y-1">
+            <dt className="text-[11px] font-sub font-semibold uppercase tracking-wider text-[#2E4A36] flex items-center gap-1.5">
               <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>Suggested Time</span>
             </dt>
-            <dd className="text-[#231810] font-medium leading-snug tabular-nums">
+            <dd className="text-[#1D231F] font-medium leading-snug tabular-nums">
               {attraction.details.duration}
             </dd>
           </div>
@@ -516,25 +516,25 @@ const CompleteDestinationGuide = memo(function CompleteDestinationGuide({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 text-sm">
             {(attraction.details.visitingHours ||
               (attraction.details.sessions && attraction.details.sessions.length > 0)) && (
-              <div className="bg-[#f1e7d5] border border-[#d9c9ae] rounded-xl p-3.5 sm:p-4 space-y-2">
-                <span className="text-[11px] font-sub font-semibold uppercase tracking-wider text-[#1f4a33] flex items-center gap-1.5">
+              <div className="bg-[#E6ECE4] border border-[#C8D4C5] rounded-xl p-3.5 sm:p-4 space-y-2">
+                <span className="text-[11px] font-sub font-semibold uppercase tracking-wider text-[#1A3C2B] flex items-center gap-1.5">
                   <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>
                     {attraction.details.sessions ? 'Activity Session Timings' : 'Visiting Hours'}
                   </span>
                 </span>
                 {attraction.details.visitingHours && (
-                  <p className="text-[#231810] font-semibold tabular-nums">
+                  <p className="text-[#1D231F] font-semibold tabular-nums">
                     {attraction.details.visitingHours}
                   </p>
                 )}
                 {attraction.details.sessions && (
-                  <ul className="space-y-1 text-[#231810]">
+                  <ul className="space-y-1 text-[#1D231F]">
                     {attraction.details.sessions.map((session) => (
                       <li key={session.label} className="tabular-nums leading-snug">
                         <span className="font-semibold">{session.label}:</span> {session.time}
                         {session.note && (
-                          <span className="block text-xs text-[#8a541d] mt-0.5">
+                          <span className="block text-xs text-[#2E4A36] mt-0.5">
                             {session.note}
                           </span>
                         )}
@@ -543,7 +543,7 @@ const CompleteDestinationGuide = memo(function CompleteDestinationGuide({
                   </ul>
                 )}
                 {attraction.details.specialAttraction && (
-                  <div className="pt-2 mt-1 border-t border-[#d8c7ab] flex items-center gap-1.5 text-xs sm:text-[13px] font-semibold text-[#8a541d] tabular-nums">
+                  <div className="pt-2 mt-1 border-t border-[#C8D4C5] flex items-center gap-1.5 text-xs sm:text-[13px] font-semibold text-[#2E4A36] tabular-nums">
                     <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     <span>
                       {attraction.details.specialAttraction.label}:{' '}
@@ -556,18 +556,18 @@ const CompleteDestinationGuide = memo(function CompleteDestinationGuide({
 
             {(attraction.details.entryFee ||
               (attraction.details.entryFees && attraction.details.entryFees.length > 0)) && (
-              <div className="bg-[#f1e7d5] border border-[#d9c9ae] rounded-xl p-3.5 sm:p-4 space-y-2">
-                <span className="text-[11px] font-sub font-semibold uppercase tracking-wider text-[#1f4a33] flex items-center gap-1.5">
+              <div className="bg-[#E6ECE4] border border-[#C8D4C5] rounded-xl p-3.5 sm:p-4 space-y-2">
+                <span className="text-[11px] font-sub font-semibold uppercase tracking-wider text-[#1A3C2B] flex items-center gap-1.5">
                   <Ticket className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>Entry Fee</span>
                 </span>
                 {attraction.details.entryFee && (
-                  <p className="text-[#231810] font-semibold tabular-nums">
+                  <p className="text-[#1D231F] font-semibold tabular-nums">
                     {attraction.details.entryFee}
                   </p>
                 )}
                 {attraction.details.entryFees && (
-                  <ul className="space-y-1 text-[#231810]">
+                  <ul className="space-y-1 text-[#1D231F]">
                     {attraction.details.entryFees.map((fee) => (
                       <li key={fee.label} className="tabular-nums leading-snug">
                         <span className="font-semibold">{fee.label}:</span> {fee.value}
@@ -582,11 +582,11 @@ const CompleteDestinationGuide = memo(function CompleteDestinationGuide({
 
         {/* 4. How to Reach */}
         {attraction.howToReach && (
-          <div className="bg-[#f5eee0] border border-[#e3d7c3] rounded-xl p-4 space-y-1">
-            <h4 className="text-[11px] font-sub font-semibold tracking-[0.16em] uppercase text-[#1f4a33]">
+          <div className="bg-[#EEF2EC] border border-[#D8E1D5] rounded-xl p-4 space-y-1">
+            <h4 className="text-[11px] font-sub font-semibold tracking-[0.16em] uppercase text-[#2E4A36]">
               How to Reach
             </h4>
-            <p className="text-sm sm:text-[15px] text-[#3d2e22] leading-[1.72] max-w-[70ch]">
+            <p className="text-sm sm:text-[15px] text-[#353E38] leading-[1.72] max-w-[70ch]">
               {attraction.howToReach}
             </p>
           </div>
@@ -595,15 +595,15 @@ const CompleteDestinationGuide = memo(function CompleteDestinationGuide({
         {/* 7 & 8. Important Visitor Information & Practical Travel Tips */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
           {meta?.visitorInfo && meta.visitorInfo.length > 0 && (
-            <div className="bg-[#f5eee0] border border-[#e3d7c3] rounded-xl p-4 space-y-2">
-              <h4 className="text-[11px] font-sub font-semibold tracking-[0.16em] uppercase text-[#1f4a33]">
+            <div className="bg-[#EEF2EC] border border-[#D8E1D5] rounded-xl p-4 space-y-2">
+              <h4 className="text-[11px] font-sub font-semibold tracking-[0.16em] uppercase text-[#2E4A36]">
                 Important Visitor Information
               </h4>
-              <ul className="space-y-1.5 text-sm text-[#3d2e22] leading-[1.66]">
+              <ul className="space-y-1.5 text-sm text-[#353E38] leading-[1.66]">
                 {meta.visitorInfo.map((item, vIdx) => (
                   <li key={vIdx} className="flex items-start gap-2">
                     <span
-                      className="text-[#1f4a33] font-bold mt-0.5 text-xs shrink-0"
+                      className="text-[#1A3C2B] font-bold mt-0.5 text-xs shrink-0"
                       aria-hidden="true"
                     >
                       —
@@ -615,21 +615,21 @@ const CompleteDestinationGuide = memo(function CompleteDestinationGuide({
             </div>
           )}
 
-          <div className="bg-[#efe6d4] border border-[#d6c5a8] rounded-xl p-4 space-y-2 flex flex-col justify-between">
+          <div className="bg-[#E6ECE4] border border-[#C8D4C5] rounded-xl p-4 space-y-2 flex flex-col justify-between">
             <div className="space-y-1.5">
-              <h4 className="text-[11px] font-sub font-semibold tracking-[0.16em] uppercase text-[#8a541d]">
+              <h4 className="text-[11px] font-sub font-semibold tracking-[0.16em] uppercase text-[#1A3C2B]">
                 Practical Travel Tips
               </h4>
-              <p className="text-sm sm:text-[15px] text-[#3b2c20] leading-[1.7]">
+              <p className="text-sm sm:text-[15px] text-[#353E38] leading-[1.7]">
                 {attraction.tip}
               </p>
             </div>
 
             {meta?.relatedLink && (
-              <div className="pt-2 border-t border-[#dbccb1]">
+              <div className="pt-2 border-t border-[#C8D4C5]">
                 <Link
                   to={meta.relatedLink.to}
-                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[#1f4a33] hover:text-[#122e1f] underline underline-offset-4 decoration-[#b7a386] hover:decoration-[#1f4a33] transition-colors py-1"
+                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[#1A3C2B] hover:text-[#132E21] underline underline-offset-4 decoration-[#A7B8A4] hover:decoration-[#1A3C2B] transition-colors py-1"
                 >
                   <span>{meta.relatedLink.label}</span>
                   <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -646,33 +646,33 @@ const CompleteDestinationGuide = memo(function CompleteDestinationGuide({
     <section
       id="complete-coorg-travel-guide"
       aria-labelledby="complete-guide-heading"
-      className="scroll-mt-24 w-full bg-[#f6f0e4] pt-12 sm:pt-16 pb-8 sm:pb-12 border-t border-[#d8cab2]"
+      className="scroll-mt-24 w-full bg-[#F7F5EE] pt-12 sm:pt-16 pb-8 sm:pb-12 border-t border-[#D3DDD0]"
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-8 space-y-10 sm:space-y-14">
         {/* 1. Complete Travel Guide Header & Fresh Geographical Introduction */}
-        <header className="space-y-4 border-b border-[#d9cbb3] pb-6 sm:pb-8">
+        <header className="space-y-4 border-b border-[#D3DDD0] pb-6 sm:pb-8">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-[11px] font-sub font-semibold tracking-[0.2em] uppercase text-[#1f4a33]">
+            <span className="text-[11px] font-sub font-semibold tracking-[0.2em] uppercase text-[#2E4A36]">
               Complete Kodagu Travel Guide · All 10 Destinations
             </span>
             <a
               href="#coorg-route-atlas"
-              className="min-h-[44px] sm:min-h-[34px] px-2.5 py-1.5 rounded-lg inline-flex items-center gap-1.5 text-xs font-medium text-[#4d3a2b] hover:text-[#1f4a33] hover:bg-[#efe6d4] transition-colors"
+              className="min-h-[44px] sm:min-h-[34px] px-2.5 py-1.5 rounded-lg inline-flex items-center gap-1.5 text-xs font-medium text-[#353E38] hover:text-[#1A3C2B] hover:bg-[#EEF2EC] transition-colors"
             >
-              <Compass className="w-3.5 h-3.5 text-[#1f4a33] shrink-0" aria-hidden="true" />
+              <Compass className="w-3.5 h-3.5 text-[#1A3C2B] shrink-0" aria-hidden="true" />
               <span>Back to Route Atlas</span>
             </a>
           </div>
 
           <h2
             id="complete-guide-heading"
-            className="text-2xl sm:text-4xl font-display font-semibold text-[#231810] tracking-tight leading-[1.12]"
+            className="text-2xl sm:text-4xl font-display font-semibold text-[#1D231F] tracking-tight leading-[1.12]"
             style={{ textWrap: 'balance' }}
           >
             Best Places to Visit in Coorg: Complete Travel Guide
           </h2>
 
-          <div className="space-y-3.5 text-base sm:text-[17px] text-[#3d2e22] leading-[1.8] max-w-[72ch]">
+          <div className="space-y-3.5 text-base sm:text-[17px] text-[#353E38] leading-[1.8] max-w-[72ch]">
             <p>
               Officially known as <strong>Kodagu</strong>, Coorg spans over 4,100 square kilometres
               of river valleys, coffee slopes, and Western Ghats ridges in southern Karnataka. While{' '}
@@ -687,7 +687,7 @@ const CompleteDestinationGuide = memo(function CompleteDestinationGuide({
 
           {/* Quick Jump Directory Within the Detailed Guide */}
           <nav aria-label="Detailed destination guide index" className="pt-2">
-            <ol className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1 text-sm border-t border-[#e4d7c1] pt-4">
+            <ol className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1 text-sm border-t border-[#DFE6DC] pt-4">
               {destinations.map(({ attraction }, idx) => {
                 const num = attraction.number
                   ? String(attraction.number).padStart(2, '0')
@@ -696,9 +696,9 @@ const CompleteDestinationGuide = memo(function CompleteDestinationGuide({
                   <li key={attraction.id}>
                     <a
                       href={`#guide-${attraction.id}`}
-                      className="flex items-center gap-2.5 min-h-[40px] sm:min-h-0 py-1.5 sm:py-1 text-[#3d2e22] hover:text-[#1f4a33] transition-colors"
+                      className="flex items-center gap-2.5 min-h-[40px] sm:min-h-0 py-1.5 sm:py-1 text-[#353E38] hover:text-[#1A3C2B] transition-colors"
                     >
-                      <span className="font-mono text-xs font-semibold text-[#1f4a33] tabular-nums shrink-0">
+                      <span className="font-mono text-xs font-semibold text-[#1A3C2B] tabular-nums shrink-0">
                         {num}.
                       </span>
                       <span className="leading-snug">{attraction.name}</span>
@@ -717,16 +717,16 @@ const CompleteDestinationGuide = memo(function CompleteDestinationGuide({
           className="scroll-mt-24 space-y-4 sm:space-y-5"
         >
           <div className="space-y-1.5">
-            <span className="text-[11px] font-sub font-semibold tracking-[0.2em] uppercase text-[#1f4a33] block">
+            <span className="text-[11px] font-sub font-semibold tracking-[0.2em] uppercase text-[#2E4A36] block">
               Quick Comparison Matrix
             </span>
             <h2
               id="coorg-glance-heading"
-              className="text-2xl sm:text-3xl font-display font-semibold text-[#231810] tracking-tight leading-[1.15]"
+              className="text-2xl sm:text-3xl font-display font-semibold text-[#1D231F] tracking-tight leading-[1.15]"
             >
               All 10 Coorg Tourist Places at a Glance
             </h2>
-            <p className="text-sm sm:text-[15.5px] text-[#4b3828] leading-[1.72] max-w-[72ch]">
+            <p className="text-sm sm:text-[15.5px] text-[#353E38] leading-[1.72] max-w-[72ch]">
               Compare region, approximate road distance from Kushalnagar, typical visit duration,
               latest Eastern Coorg timings and entry fees, and sensible nearby pairings to plan
               each day without unnecessary backtracking.
@@ -734,7 +734,7 @@ const CompleteDestinationGuide = memo(function CompleteDestinationGuide({
           </div>
 
           {/* Desktop / Tablet Structured HTML Table */}
-          <div className="hidden lg:block overflow-x-auto rounded-2xl border border-[#d6c6ac] bg-[#fbf8f1] shadow-[0_6px_22px_rgba(35,24,16,0.04)]">
+          <div className="hidden lg:block overflow-x-auto rounded-2xl border border-[#D3DDD0] bg-[#FCFBF7]">
             <table className="w-full text-left border-collapse text-sm">
               <caption className="sr-only">
                 Comparison of the 10 best places to visit in Coorg by region, approximate distance
@@ -742,84 +742,84 @@ const CompleteDestinationGuide = memo(function CompleteDestinationGuide({
                 traveller fit, and nearby attractions to combine.
               </caption>
               <thead>
-                <tr className="border-b border-[#d6c6ac] bg-[#f1e7d5]">
+                <tr className="border-b border-[#C8D4C5] bg-[#EEF2EC]">
                   <th
                     scope="col"
-                    className="px-3.5 py-3.5 text-xs font-sub uppercase tracking-wider text-[#1f4a33] font-semibold"
+                    className="px-3.5 py-3.5 text-xs font-sub uppercase tracking-wider text-[#1A3C2B] font-semibold"
                   >
                     Destination
                   </th>
                   <th
                     scope="col"
-                    className="px-3.5 py-3.5 text-xs font-sub uppercase tracking-wider text-[#1f4a33] font-semibold"
+                    className="px-3.5 py-3.5 text-xs font-sub uppercase tracking-wider text-[#1A3C2B] font-semibold"
                   >
                     Region
                   </th>
                   <th
                     scope="col"
-                    className="px-3.5 py-3.5 text-xs font-sub uppercase tracking-wider text-[#1f4a33] font-semibold"
+                    className="px-3.5 py-3.5 text-xs font-sub uppercase tracking-wider text-[#1A3C2B] font-semibold"
                   >
                     Approximate Distance
                   </th>
                   <th
                     scope="col"
-                    className="px-3.5 py-3.5 text-xs font-sub uppercase tracking-wider text-[#1f4a33] font-semibold"
+                    className="px-3.5 py-3.5 text-xs font-sub uppercase tracking-wider text-[#1A3C2B] font-semibold"
                   >
                     Timings &amp; Entry Fee
                   </th>
                   <th
                     scope="col"
-                    className="px-3.5 py-3.5 text-xs font-sub uppercase tracking-wider text-[#1f4a33] font-semibold"
+                    className="px-3.5 py-3.5 text-xs font-sub uppercase tracking-wider text-[#1A3C2B] font-semibold"
                   >
                     Best For
                   </th>
                   <th
                     scope="col"
-                    className="px-3.5 py-3.5 text-xs font-sub uppercase tracking-wider text-[#1f4a33] font-semibold"
+                    className="px-3.5 py-3.5 text-xs font-sub uppercase tracking-wider text-[#1A3C2B] font-semibold"
                   >
                     Nearby to Combine
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#e5dac6]">
+              <tbody className="divide-y divide-[#DFE6DC]">
                 {COORG_GLANCE_TABLE.map((row) => (
-                  <tr key={row.id} className="hover:bg-[#f6efe2] transition-colors">
-                    <th scope="row" className="px-3.5 py-3.5 align-top font-semibold text-[#231810]">
+                  <tr key={row.id} className="hover:bg-[#F3F6F1] transition-colors">
+                    <th scope="row" className="px-3.5 py-3.5 align-top font-semibold text-[#1D231F]">
                       <a
                         href={`#guide-${row.id}`}
-                        className="hover:text-[#1f4a33] underline decoration-[#ccb99a] underline-offset-4 hover:decoration-[#1f4a33] transition-colors"
+                        className="hover:text-[#1A3C2B] underline decoration-[#B5C4B2] underline-offset-4 hover:decoration-[#1A3C2B] transition-colors"
                       >
-                        <span className="font-mono text-xs text-[#1f4a33] mr-1.5 tabular-nums">
+                        <span className="font-mono text-xs text-[#1A3C2B] mr-1.5 tabular-nums">
                           {row.number}.
                         </span>
                         {row.destination}
                       </a>
                     </th>
-                    <td className="px-3.5 py-3.5 align-top text-[#433224]">{row.region}</td>
-                    <td className="px-3.5 py-3.5 align-top text-[#231810] font-medium tabular-nums">
+                    <td className="px-3.5 py-3.5 align-top text-[#353E38]">{row.region}</td>
+                    <td className="px-3.5 py-3.5 align-top text-[#1D231F] font-medium tabular-nums">
                       <span>{row.approxDistance}</span>
-                      <span className="block text-xs font-normal text-[#5e4836] mt-0.5">
+                      <span className="block text-xs font-normal text-[#5A655D] mt-0.5">
                         {row.approxDuration}
                       </span>
                     </td>
-                    <td className="px-3.5 py-3.5 align-top text-[#231810] leading-snug tabular-nums">
+                    <td className="px-3.5 py-3.5 align-top text-[#1D231F] leading-snug tabular-nums">
                       {row.timings || row.entryFee ? (
                         <div className="space-y-0.5">
                           {row.timings && <span className="block text-xs font-medium">{row.timings}</span>}
                           {row.entryFee && (
-                            <span className="block text-xs text-[#1f4a33] font-semibold">
+                            <span className="block text-xs text-[#1A3C2B] font-semibold">
                               Entry: {row.entryFee}
                             </span>
                           )}
                         </div>
                       ) : (
-                        <span className="text-xs text-[#6a5440]">Subject to local confirmation</span>
+                        <span className="text-xs text-[#5A655D]">Subject to local confirmation</span>
                       )}
                     </td>
-                    <td className="px-3.5 py-3.5 align-top text-[#433224] leading-relaxed">
+                    <td className="px-3.5 py-3.5 align-top text-[#353E38] leading-relaxed">
                       {row.bestFor}
                     </td>
-                    <td className="px-3.5 py-3.5 align-top text-[#433224] leading-relaxed">
+                    <td className="px-3.5 py-3.5 align-top text-[#353E38] leading-relaxed">
                       {row.nearbyToCombine}
                     </td>
                   </tr>
@@ -833,14 +833,14 @@ const CompleteDestinationGuide = memo(function CompleteDestinationGuide({
             {COORG_GLANCE_TABLE.map((row) => (
               <div
                 key={row.id}
-                className="bg-[#fbf8f1] border border-[#d6c6ac] rounded-xl p-4 space-y-2.5"
+                className="bg-[#FCFBF7] border border-[#D3DDD0] rounded-xl p-4 space-y-2.5"
               >
-                <div className="border-b border-[#e4d8c3] pb-2 flex items-baseline justify-between gap-2">
+                <div className="border-b border-[#DFE6DC] pb-2 flex items-baseline justify-between gap-2">
                   <a
                     href={`#guide-${row.id}`}
-                    className="text-base font-display font-semibold text-[#231810] hover:text-[#1f4a33] leading-snug"
+                    className="text-base font-display font-semibold text-[#1D231F] hover:text-[#1A3C2B] leading-snug"
                   >
-                    <span className="font-mono text-xs text-[#1f4a33] mr-1.5 tabular-nums">
+                    <span className="font-mono text-xs text-[#1A3C2B] mr-1.5 tabular-nums">
                       {row.number}.
                     </span>
                     {row.destination}
@@ -848,69 +848,69 @@ const CompleteDestinationGuide = memo(function CompleteDestinationGuide({
                 </div>
                 <dl className="grid grid-cols-2 gap-x-3 gap-y-2 text-xs sm:text-sm">
                   <div className="col-span-2">
-                    <dt className="text-[10px] font-sub font-semibold uppercase tracking-wider text-[#1f4a33]">
+                    <dt className="text-[10px] font-sub font-semibold uppercase tracking-wider text-[#2E4A36]">
                       Region
                     </dt>
-                    <dd className="text-[#3d2e22]">{row.region}</dd>
+                    <dd className="text-[#353E38]">{row.region}</dd>
                   </div>
                   <div>
-                    <dt className="text-[10px] font-sub font-semibold uppercase tracking-wider text-[#1f4a33]">
+                    <dt className="text-[10px] font-sub font-semibold uppercase tracking-wider text-[#2E4A36]">
                       From Kushalnagar
                     </dt>
-                    <dd className="text-[#231810] font-medium tabular-nums">
+                    <dd className="text-[#1D231F] font-medium tabular-nums">
                       {row.approxDistance}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[10px] font-sub font-semibold uppercase tracking-wider text-[#1f4a33]">
+                    <dt className="text-[10px] font-sub font-semibold uppercase tracking-wider text-[#2E4A36]">
                       Visit Duration
                     </dt>
-                    <dd className="text-[#3d2e22] tabular-nums">{row.approxDuration}</dd>
+                    <dd className="text-[#353E38] tabular-nums">{row.approxDuration}</dd>
                   </div>
                   {row.timings && (
                     <div className="col-span-2">
-                      <dt className="text-[10px] font-sub font-semibold uppercase tracking-wider text-[#1f4a33]">
+                      <dt className="text-[10px] font-sub font-semibold uppercase tracking-wider text-[#2E4A36]">
                         Timings
                       </dt>
-                      <dd className="text-[#231810] font-medium tabular-nums leading-snug">
+                      <dd className="text-[#1D231F] font-medium tabular-nums leading-snug">
                         {row.timings}
                       </dd>
                     </div>
                   )}
                   {row.entryFee && (
                     <div className="col-span-2">
-                      <dt className="text-[10px] font-sub font-semibold uppercase tracking-wider text-[#1f4a33]">
+                      <dt className="text-[10px] font-sub font-semibold uppercase tracking-wider text-[#2E4A36]">
                         Entry Fee
                       </dt>
-                      <dd className="text-[#1f4a33] font-semibold tabular-nums leading-snug">
+                      <dd className="text-[#1A3C2B] font-semibold tabular-nums leading-snug">
                         {row.entryFee}
                       </dd>
                     </div>
                   )}
                   <div className="col-span-2">
-                    <dt className="text-[10px] font-sub font-semibold uppercase tracking-wider text-[#1f4a33]">
+                    <dt className="text-[10px] font-sub font-semibold uppercase tracking-wider text-[#2E4A36]">
                       Best For
                     </dt>
-                    <dd className="text-[#3d2e22] leading-snug">{row.bestFor}</dd>
+                    <dd className="text-[#353E38] leading-snug">{row.bestFor}</dd>
                   </div>
                   <div className="col-span-2">
-                    <dt className="text-[10px] font-sub font-semibold uppercase tracking-wider text-[#1f4a33]">
+                    <dt className="text-[10px] font-sub font-semibold uppercase tracking-wider text-[#2E4A36]">
                       Nearby to Combine
                     </dt>
-                    <dd className="text-[#4a3728] leading-snug">{row.nearbyToCombine}</dd>
+                    <dd className="text-[#353E38] leading-snug">{row.nearbyToCombine}</dd>
                   </div>
                 </dl>
               </div>
             ))}
           </div>
 
-          <p className="text-xs sm:text-sm text-[#634d3a] italic leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#5A655D] italic leading-relaxed">
             All road distances and visit durations above are approximate planning estimates and vary
             with route selection, weekend traffic, hill fog, and seasonal monsoon weather. Also near
             Harangi Dam:{' '}
             <a
               href="#guide-harangi-elephant-camp"
-              className="not-italic font-medium text-[#1f4a33] underline underline-offset-4 hover:text-[#122e1f]"
+              className="not-italic font-medium text-[#1A3C2B] underline underline-offset-4 hover:text-[#132E21]"
             >
               Harangi Elephant Camp
             </a>{' '}
@@ -933,20 +933,20 @@ const CompleteDestinationGuide = memo(function CompleteDestinationGuide({
                 key={cluster.id}
                 id={cluster.id}
                 aria-labelledby={`regional-heading-${cluster.id}`}
-                className="scroll-mt-24 space-y-6 sm:space-y-8 border-t border-[#d9cbb3] pt-8 sm:pt-10"
+                className="scroll-mt-24 space-y-6 sm:space-y-8 border-t border-[#D3DDD0] pt-8 sm:pt-10"
               >
                 <div className="space-y-3">
-                  <span className="text-[11px] font-sub font-semibold tracking-[0.2em] uppercase text-[#1f4a33] block">
+                  <span className="text-[11px] font-sub font-semibold tracking-[0.2em] uppercase text-[#2E4A36] block">
                     {cluster.eyebrow}
                   </span>
                   <h2
                     id={`regional-heading-${cluster.id}`}
-                    className="text-2xl sm:text-3xl lg:text-[36px] font-display font-semibold text-[#231810] tracking-tight leading-[1.14]"
+                    className="text-2xl sm:text-3xl lg:text-[36px] font-display font-semibold text-[#1D231F] tracking-tight leading-[1.14]"
                     style={{ textWrap: 'balance' }}
                   >
                     {cluster.heading}
                   </h2>
-                  <div className="space-y-3 text-[15.5px] sm:text-[17px] text-[#3d2e22] leading-[1.8] max-w-[72ch]">
+                  <div className="space-y-3 text-[15.5px] sm:text-[17px] text-[#353E38] leading-[1.8] max-w-[72ch]">
                     {cluster.paragraphs.map((p, idx) => (
                       <p key={idx}>{p}</p>
                     ))}
@@ -960,19 +960,19 @@ const CompleteDestinationGuide = memo(function CompleteDestinationGuide({
                     <article
                       id="guide-harangi-elephant-camp"
                       aria-labelledby="guide-heading-harangi-elephant-camp"
-                      className="scroll-mt-24 bg-[#fbf8f1] border border-[#d8cab2] rounded-2xl p-4 sm:p-8 space-y-5 shadow-[0_6px_22px_rgba(35,24,16,0.04)]"
+                      className="scroll-mt-24 bg-[#FCFBF7] border border-[#D3DDD0] rounded-2xl p-4 sm:p-8 space-y-5"
                     >
-                      <div className="space-y-1 border-b border-[#e5dac6] pb-4">
-                        <span className="text-[11px] font-sub font-semibold tracking-[0.16em] uppercase text-[#1f4a33] block">
+                      <div className="space-y-1 border-b border-[#DFE6DC] pb-4">
+                        <span className="text-[11px] font-sub font-semibold tracking-[0.16em] uppercase text-[#2E4A36] block">
                           Nearby Eastern Coorg Highlight · Kushalnagar &amp; Harangi Belt
                         </span>
                         <h3
                           id="guide-heading-harangi-elephant-camp"
-                          className="text-xl sm:text-[24px] font-display font-semibold text-[#231810] leading-snug"
+                          className="text-xl sm:text-[24px] font-display font-semibold text-[#1D231F] leading-snug"
                         >
                           Harangi Elephant Camp
                         </h3>
-                        <p className="text-sm sm:text-[15.5px] text-[#3d2e22] leading-[1.72] max-w-[68ch] pt-1">
+                        <p className="text-sm sm:text-[15.5px] text-[#353E38] leading-[1.72] max-w-[68ch] pt-1">
                           Located close to Harangi Dam in Eastern Coorg, Harangi Elephant Camp is an
                           easy companion stop when visiting the Harangi reservoir and Kushalnagar
                           circuit. Plan around its scheduled morning and evening camp sessions.
@@ -980,15 +980,15 @@ const CompleteDestinationGuide = memo(function CompleteDestinationGuide({
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 text-sm">
-                        <div className="bg-[#f1e7d5] border border-[#d9c9ae] rounded-xl p-3.5 sm:p-4 space-y-2">
-                          <span className="text-[11px] font-sub font-semibold uppercase tracking-wider text-[#1f4a33] flex items-center gap-1.5">
+                        <div className="bg-[#E6ECE4] border border-[#C8D4C5] rounded-xl p-3.5 sm:p-4 space-y-2">
+                          <span className="text-[11px] font-sub font-semibold uppercase tracking-wider text-[#1A3C2B] flex items-center gap-1.5">
                             <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                             <span>Activity Session Timings</span>
                           </span>
-                          <ul className="space-y-1.5 text-[#231810]">
+                          <ul className="space-y-1.5 text-[#1D231F]">
                             <li className="tabular-nums leading-snug">
                               <span className="font-semibold">Morning session:</span> 9:00 AM – 11:00 AM
-                              <span className="block text-xs text-[#8a541d] mt-0.5">
+                              <span className="block text-xs text-[#2E4A36] mt-0.5">
                                 Session timings are subject to local confirmation before visiting.
                               </span>
                             </li>
@@ -998,13 +998,13 @@ const CompleteDestinationGuide = memo(function CompleteDestinationGuide({
                           </ul>
                         </div>
 
-                        <div className="bg-[#f1e7d5] border border-[#d9c9ae] rounded-xl p-3.5 sm:p-4 space-y-2">
-                          <span className="text-[11px] font-sub font-semibold uppercase tracking-wider text-[#1f4a33] flex items-center gap-1.5">
+                        <div className="bg-[#E6ECE4] border border-[#C8D4C5] rounded-xl p-3.5 sm:p-4 space-y-2">
+                          <span className="text-[11px] font-sub font-semibold uppercase tracking-wider text-[#1A3C2B] flex items-center gap-1.5">
                             <Ticket className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                             <span>Entry Fee</span>
                           </span>
-                          <p className="text-[#231810] font-semibold tabular-nums">₹80 per person</p>
-                          <p className="text-xs text-[#5e4836] leading-relaxed">
+                          <p className="text-[#1D231F] font-semibold tabular-nums">₹80 per person</p>
+                          <p className="text-xs text-[#5A655D] leading-relaxed">
                             Pairs conveniently with Harangi Dam (9:00 AM – 7:30 PM; musical fountain
                             7:00 PM – 7:30 PM) on the same Kushalnagar loop.
                           </p>
@@ -1015,12 +1015,12 @@ const CompleteDestinationGuide = memo(function CompleteDestinationGuide({
                 </div>
 
                 {cluster.links.length > 0 && (
-                  <div className="pt-2 flex flex-wrap gap-x-6 gap-y-2.5 border-t border-[#dfd2bc]">
+                  <div className="pt-2 flex flex-wrap gap-x-6 gap-y-2.5 border-t border-[#D3DDD0]">
                     {cluster.links.map((lnk) => (
                       <Link
                         key={lnk.to}
                         to={lnk.to}
-                        className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1f4a33] hover:text-[#122e1f] underline underline-offset-4 decoration-[#b7a386] hover:decoration-[#1f4a33] transition-colors py-1"
+                        className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1A3C2B] hover:text-[#132E21] underline underline-offset-4 decoration-[#A7B8A4] hover:decoration-[#1A3C2B] transition-colors py-1"
                       >
                         <span>{lnk.label}</span>
                         <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -1034,10 +1034,10 @@ const CompleteDestinationGuide = memo(function CompleteDestinationGuide({
         </div>
 
         {/* 4. Local Planning & Official Verification Note */}
-        <aside className="bg-[#efe6d4] border border-[#d2c1a3] rounded-2xl p-4 sm:p-6 flex items-start gap-3 text-sm text-[#423123] leading-[1.72]">
-          <Info className="w-4 h-4 text-[#1f4a33] shrink-0 mt-1" aria-hidden="true" />
+        <aside className="bg-[#EEF2EC] border border-[#C8D4C5] rounded-2xl p-4 sm:p-6 flex items-start gap-3 text-sm text-[#353E38] leading-[1.72]">
+          <Info className="w-4 h-4 text-[#1A3C2B] shrink-0 mt-1" aria-hidden="true" />
           <p>
-            <strong className="font-semibold text-[#231810]">
+            <strong className="font-semibold text-[#1D231F]">
               Seasonal &amp; Local Verification Note:{' '}
             </strong>
             Opening hours, forest-department river crossings at Dubare, jeep access to Mandalpatti,
@@ -1047,7 +1047,7 @@ const CompleteDestinationGuide = memo(function CompleteDestinationGuide({
               href="https://kodagu.nic.in/en/tourism/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#1f4a33] font-medium underline underline-offset-4 hover:text-[#122e1f]"
+              className="text-[#1A3C2B] font-medium underline underline-offset-4 hover:text-[#132E21]"
             >
               Kodagu District Tourism
             </a>{' '}
@@ -1056,7 +1056,7 @@ const CompleteDestinationGuide = memo(function CompleteDestinationGuide({
               href="https://www.karnatakatourism.org/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#1f4a33] font-medium underline underline-offset-4 hover:text-[#122e1f]"
+              className="text-[#1A3C2B] font-medium underline underline-offset-4 hover:text-[#132E21]"
             >
               Karnataka Tourism
             </a>{' '}

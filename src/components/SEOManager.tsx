@@ -508,8 +508,8 @@ export default function SEOManager() {
           }
         }
 
-        // Valid FAQPage schema strictly matching the visible FAQ section on the page
-        if (post.faqs && post.faqs.length > 0) {
+        // Valid FAQPage schema strictly matching the visible FAQ section on non-flagship pages
+        if (!isFlagshipPlacesPage && post.faqs && post.faqs.length > 0) {
           postSchemas.push({
             '@type': 'FAQPage',
             '@id': `${canonical}#faq`,
