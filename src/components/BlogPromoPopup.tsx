@@ -33,7 +33,8 @@ function markPromoShownInSession(): void {
  */
 export default function BlogPromoPopup() {
   const { pathname } = useLocation();
-  const isBlogRoute = pathname === '/blog' || pathname.startsWith('/blog/');
+  const normalizedPath = pathname.replace(/\/+$/, '') || '/';
+  const isBlogRoute = normalizedPath === '/blog' || normalizedPath.startsWith('/blog/');
   const [isVisible, setIsVisible] = useState(false);
   const shownPathnameRef = useRef<string | null>(null);
 
@@ -44,7 +45,7 @@ export default function BlogPromoPopup() {
       return;
     }
 
-    if (shownPathnameRef.current && shownPathnameRef.current !== pathname) {
+    if (shownPathnameRef.current && shownPathnameRef.current !== normalizedPath) {
       setIsVisible(false);
       return;
     }
@@ -56,14 +57,14 @@ export default function BlogPromoPopup() {
     const timer = window.setTimeout(() => {
       if (hasShownPromoInSession()) return;
       markPromoShownInSession();
-      shownPathnameRef.current = pathname;
+      shownPathnameRef.current = normalizedPath;
       setIsVisible(true);
     }, 900);
 
     return () => {
       window.clearTimeout(timer);
     };
-  }, [isBlogRoute, pathname]);
+  }, [isBlogRoute, normalizedPath]);
 
   useEffect(() => {
     if (!isVisible) return;
@@ -94,7 +95,7 @@ export default function BlogPromoPopup() {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 12, scale: 0.98 }}
           transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-x-3 sm:inset-x-auto sm:right-6 mx-auto sm:mx-0 z-[35] w-auto max-w-[356px] sm:w-[348px] rounded-2xl bg-[#111111]/[0.97] text-[#e2d7c5] border border-[#6b5b4b]/60 shadow-[0_18px_48px_rgba(0,0,0,0.52)] overflow-hidden pointer-events-auto"
+          className="fixed inset-x-3 sm:inset-x-auto sm:right-6 mx-auto sm:mx-0 z-[35] w-auto max-w-[348px] sm:w-[344px] rounded-2xl bg-[#111111]/[0.97] text-[#e2d7c5] border border-[#6b5b4b]/60 shadow-[0_18px_48px_rgba(0,0,0,0.52)] overflow-hidden pointer-events-auto"
           style={{
             bottom: 'calc(max(0.75rem, env(safe-area-inset-bottom)) + 3.6rem)',
           }}
@@ -131,7 +132,7 @@ export default function BlogPromoPopup() {
                 id="blog-promo-message"
                 className="text-[13px] sm:text-[13.5px] leading-[1.58] text-[#e2d7c5]/82 font-light"
               >
-                Make your Coorg getaway memorable. Enjoy a comfortable stay at Dreamy Vacations, Kushalnagar.
+                Enjoy a comfortable stay at Dreamy Vacations, Kushalnagar, while exploring Coorg.
               </p>
             </div>
 

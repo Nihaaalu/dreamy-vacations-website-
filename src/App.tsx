@@ -184,6 +184,9 @@ function AppContent() {
       {/* FLOATING CALL & WHATSAPP BUTTONS (All routes except Homepage) */}
       <FloatingContactButtons />
 
+      {/* BLOG-ONLY PROMOTIONAL POPUP (Shown once per browsing session on /blog and /blog/:slug) */}
+      <BlogPromoPopup />
+
     </div>
   );
 }
