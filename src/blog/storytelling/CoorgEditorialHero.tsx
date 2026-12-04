@@ -8,6 +8,8 @@ interface CoorgEditorialHeroProps {
   copied: boolean;
   onShare: () => void;
   formattedDate: string;
+  eyebrow?: string;
+  ctaLabel?: string;
 }
 
 function getPlacesWebpSrcSet(src: string): string | undefined {
@@ -15,10 +17,18 @@ function getPlacesWebpSrcSet(src: string): string | undefined {
   return match ? `${match[1]}-480.webp 480w, ${match[1]}.webp 960w` : undefined;
 }
 
+function getHeroObjectPosition(src: string): string {
+  if (src === '/images/places/gold.jpeg') return 'object-[50%_28%]';
+  if (src === '/images/places/omkar.png') return 'object-[50%_24%]';
+  if (src === '/images/places/tala.png') return 'object-[50%_32%]';
+  return 'object-center';
+}
+
 /**
- * Natural photographic hero for the flagship Coorg travel guide.
- * - Uses genuine Coorg Western Ghats photography from project assets.
- * - Zero parallax scroll listeners, zero animated canvases, lightweight mobile rendering.
+ * Natural photographic hero used consistently across all Coorg travel guide articles.
+ * - Uses genuine Coorg and Dreamy Vacations photography from project assets.
+ * - Zero AI illustrations, zero parallax scroll listeners, zero animated canvases.
+ * - High-contrast scrim ensures effortless legibility on mobile and desktop.
  * - Preserves exact H1, subtitle, breadcrumbs, and publication metadata.
  */
 const CoorgEditorialHero = memo(function CoorgEditorialHero({
@@ -26,16 +36,20 @@ const CoorgEditorialHero = memo(function CoorgEditorialHero({
   copied,
   onShare,
   formattedDate,
+  eyebrow,
+  ctaLabel = 'Explore the 10 Places',
 }: CoorgEditorialHeroProps) {
   const subtitleText = post.heroSubtitle || post.metaDesc;
   const webpSrcSet = getPlacesWebpSrcSet(post.heroImg);
+  const objectPosition = getHeroObjectPosition(post.heroImg);
+  const resolvedEyebrow = eyebrow || `Dreamy Vacations Travel Guide · ${post.category}`;
 
   return (
     <header
-      className="relative w-full sm:min-h-[72svh] sm:max-h-[780px] bg-[#162B20] overflow-hidden flex flex-col justify-between"
+      className="relative w-full sm:min-h-[68svh] sm:max-h-[760px] bg-[#162B20] overflow-hidden flex flex-col justify-between"
       aria-label="Article introduction"
     >
-      {/* Genuine Coorg Landscape Photograph */}
+      {/* Genuine Coorg / Dreamy Vacations Photograph */}
       <picture className="absolute inset-0 block w-full h-full">
         {webpSrcSet && (
           <source
@@ -53,7 +67,7 @@ const CoorgEditorialHero = memo(function CoorgEditorialHero({
           decoding="async"
           fetchPriority="high"
           referrerPolicy="no-referrer"
-          className="w-full h-full object-cover object-center"
+          className={`w-full h-full object-cover ${objectPosition}`}
         />
       </picture>
 
@@ -67,13 +81,13 @@ const CoorgEditorialHero = memo(function CoorgEditorialHero({
         }}
       />
 
-      {/* Desktop Forest-Charcoal Scrim (Unchanged) */}
+      {/* Desktop Forest-Charcoal Scrim */}
       <div
         aria-hidden="true"
         className="hidden sm:block absolute inset-0 pointer-events-none"
         style={{
           background:
-            'linear-gradient(180deg, rgba(16,32,23,0.58) 0%, rgba(16,32,23,0.34) 38%, rgba(16,32,23,0.88) 100%)',
+            'linear-gradient(180deg, rgba(16,32,23,0.62) 0%, rgba(16,32,23,0.4) 38%, rgba(16,32,23,0.9) 100%)',
         }}
       />
 
@@ -91,7 +105,7 @@ const CoorgEditorialHero = memo(function CoorgEditorialHero({
             Blog
           </Link>
           <span className="text-[#A8B9A6] shrink-0" aria-hidden="true">/</span>
-          <span className="text-[#D2DFCF] sm:text-[#C7D6C4] truncate max-w-[140px] sm:max-w-[220px]">
+          <span className="text-[#D2DFCF] sm:text-[#C7D6C4] truncate max-w-[145px] sm:max-w-[260px]">
             {post.category}
           </span>
         </nav>
@@ -121,17 +135,17 @@ const CoorgEditorialHero = memo(function CoorgEditorialHero({
       <div className="relative z-10 max-w-5xl w-full mx-auto px-4 sm:px-8 pt-8 pb-8 sm:pt-14 sm:pb-14">
         <div className="max-w-3xl space-y-3 sm:space-y-4">
           <p className="text-[11px] sm:text-[13px] font-medium tracking-[0.05em] sm:tracking-[0.06em] text-[#D7E4D4] sm:text-[#D3E0D0] leading-snug">
-            Dreamy Vacations Travel Guide · Eastern &amp; Western Coorg
+            {resolvedEyebrow}
           </p>
 
           <h1
-            className="text-[28px] leading-[1.15] sm:text-5xl lg:text-[58px] font-display font-semibold text-[#FAF8F3] tracking-tight sm:leading-[1.06]"
+            className="text-[28px] leading-[1.15] sm:text-5xl lg:text-[54px] font-display font-semibold text-[#FAF8F3] tracking-tight sm:leading-[1.08] break-words"
             style={{ textWrap: 'balance' }}
           >
             {post.title}
           </h1>
 
-          <p className="text-[15px] leading-[1.6] sm:text-xl font-sans text-[#EDF2EB] sm:text-[#E7ECE5] max-w-2xl sm:leading-relaxed">
+          <p className="text-[15px] leading-[1.6] sm:text-lg lg:text-xl font-sans text-[#EDF2EB] sm:text-[#E7ECE5] max-w-2xl sm:leading-relaxed">
             {subtitleText}
           </p>
 
@@ -140,7 +154,7 @@ const CoorgEditorialHero = memo(function CoorgEditorialHero({
               href="#article-start"
               className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center sm:justify-start gap-2 px-5 py-2.5 rounded-lg bg-[#F7F5EE] hover:bg-white text-[#1A3C2B] text-sm font-medium transition-colors whitespace-nowrap"
             >
-              <span>Explore the 10 Places</span>
+              <span>{ctaLabel}</span>
               <ArrowDown className="w-4 h-4 shrink-0" aria-hidden="true" />
             </a>
 

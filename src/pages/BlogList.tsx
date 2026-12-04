@@ -1,9 +1,54 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'motion/react';
-import { Compass, Search, ArrowRight, Clock, BookOpen, MapPin } from 'lucide-react';
+import { Compass, Search, ArrowRight, Clock, BookOpen, MapPin, X } from 'lucide-react';
 import { BLOG_CATEGORIES, CANONICAL_BLOG_POSTS } from '../blogData';
-import CoorgDioramaArt from '../blog/storytelling/CoorgDioramaArt';
+
+function getPlacesWebpSrcSet(src: string): string | undefined {
+  const match = src.match(/^(\/images\/places\/[^.]+)\.jpeg$/);
+  return match ? `${match[1]}-480.webp 480w, ${match[1]}.webp 960w` : undefined;
+}
+
+function getCardImagePosition(src: string): string {
+  if (src === '/images/places/gold.jpeg') return 'object-[50%_26%]';
+  if (src === '/images/places/omkar.png') return 'object-[50%_24%]';
+  if (src === '/images/places/tala.png') return 'object-[50%_32%]';
+  return 'object-center';
+}
+
+function BlogCardPhoto({
+  src,
+  alt,
+  width,
+  height,
+  sizes,
+  eager = false,
+}: {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  sizes: string;
+  eager?: boolean;
+}) {
+  const webpSrcSet = getPlacesWebpSrcSet(src);
+  const posClass = getCardImagePosition(src);
+
+  return (
+    <picture className="block w-full h-full">
+      {webpSrcSet && <source type="image/webp" srcSet={webpSrcSet} sizes={sizes} />}
+      <img
+        src={src}
+        alt={alt}
+        width={width}
+        height={height}
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+        referrerPolicy="no-referrer"
+        className={`w-full h-full object-cover ${posClass}`}
+      />
+    </picture>
+  );
+}
 
 export default function BlogList() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -50,57 +95,101 @@ export default function BlogList() {
 
   return (
     <div
-      className="min-h-screen bg-[#f6f0e4] font-sans text-[#2c2017] pb-36 sm:pb-28 overflow-x-clip"
+      className="min-h-screen bg-[#F7F5EE] font-sans text-[#1D231F] pb-32 sm:pb-24 overflow-x-clip"
       id="blog-list-root"
     >
-      {/* Illustrated Botanical Coorg Travel Journal Header */}
-      <header className="relative overflow-hidden border-b border-[#d6c6ac] pt-28 sm:pt-32 pb-16 sm:pb-24 mb-12 bg-[#f6f0e4]">
-        <CoorgDioramaArt scene="coorg-hero" compact isHero />
+      {/* Clean Photographic Coorg Travel Guide Hero (Matching places-to-visit-in-coorg) */}
+      <header className="relative w-full bg-[#162B20] overflow-hidden flex flex-col justify-between">
+        <picture className="absolute inset-0 block w-full h-full">
+          <source
+            type="image/webp"
+            srcSet="/images/places/md-480.webp 480w, /images/places/md.webp 960w"
+            sizes="100vw"
+          />
+          <img
+            src="/images/places/md.jpeg"
+            alt="Misty green mountain ridges and forests of Coorg in the Western Ghats"
+            width={1440}
+            height={960}
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
+            referrerPolicy="no-referrer"
+            className="w-full h-full object-cover object-center"
+          />
+        </picture>
+
+        {/* Darker, Consistent Mobile Overlay for High-Contrast Legibility */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 z-[7] pointer-events-none"
+          className="absolute inset-0 pointer-events-none sm:hidden"
           style={{
             background:
-              'radial-gradient(ellipse 68% 54% at 50% 42%, rgba(251,246,234,0.82) 0%, rgba(251,246,234,0.44) 56%, rgba(251,246,234,0) 86%)',
+              'linear-gradient(180deg, rgba(12,26,18,0.84) 0%, rgba(12,26,18,0.74) 45%, rgba(12,26,18,0.94) 100%)',
           }}
         />
 
-        <div className="relative z-10 max-w-6xl mx-auto px-6 sm:px-8 lg:px-12 text-center space-y-4 sm:space-y-5">
-          <span className="text-[11px] uppercase font-sub tracking-[0.25em] text-[#1f4a33] font-semibold block">
-            Illustrated Kodagu &amp; Eastern Coorg Journal
-          </span>
-          <h1
-            className="text-4xl sm:text-5xl lg:text-[58px] font-display font-semibold text-[#1e140c] tracking-tight leading-[1.06] max-w-4xl mx-auto"
-            style={{
-              textWrap: 'balance',
-              textShadow: '0 1px 18px rgba(251, 246, 234, 0.94)',
-            }}
-          >
-            Coorg Travel Guides, Tibetan Heritage &amp; Itineraries
-          </h1>
-          <p
-            className="text-sm sm:text-base md:text-lg font-display italic text-[#332419] font-medium max-w-2xl mx-auto leading-relaxed"
-            style={{
-              textShadow: '0 1px 14px rgba(251, 246, 234, 0.95)',
-            }}
-          >
-            Explore Bylakuppe’s Tibetan monasteries, Kushalnagar river islands, and coffee country alongside practical Madikeri mountain guides and realistic day-by-day itineraries.
-          </p>
+        {/* Desktop Forest-Charcoal Scrim */}
+        <div
+          aria-hidden="true"
+          className="hidden sm:block absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(16,32,23,0.62) 0%, rgba(16,32,23,0.42) 40%, rgba(16,32,23,0.9) 100%)',
+          }}
+        />
 
-          {/* Quick Anchor Strip to Planning Tools */}
-          <div className="pt-1 flex flex-wrap items-center justify-center gap-3 text-[11px] font-sub font-semibold tracking-[0.14em] uppercase">
-            <Link
-              to="/travel-guide"
-              className="px-4 py-2 rounded-lg border border-[#cdbda2] bg-[#fbf8f1]/90 text-[#2c2017] hover:text-[#1f4a33] hover:border-[#1f4a33] transition-colors inline-flex items-center gap-1.5 shadow-xs"
-            >
-              <MapPin className="w-3.5 h-3.5 text-[#1f4a33]" aria-hidden="true" /> Attraction Hub
+        {/* Top Breadcrumb Row */}
+        <div className="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-8 pt-[88px] sm:pt-28 flex items-center justify-between gap-3">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex items-center gap-1.5 sm:gap-2 text-xs text-[#E8EFE6]"
+          >
+            <Link to="/" className="hover:text-white underline-offset-4 hover:underline transition-colors">
+              Home
             </Link>
-            <Link
-              to="/trip-planner"
-              className="px-4 py-2 rounded-lg bg-[#1f4a33] hover:bg-[#173927] text-[#fbf8f1] transition-colors inline-flex items-center gap-1.5 shadow-xs"
+            <span className="text-[#A8B9A6]" aria-hidden="true">/</span>
+            <span className="text-[#D2DFCF]">Travel Guides</span>
+          </nav>
+
+          <span className="text-xs text-[#D2DFCF] tabular-nums">
+            {postsArray.length} Coorg Guides
+          </span>
+        </div>
+
+        {/* Hero Headline Lockup */}
+        <div className="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-8 pt-8 pb-9 sm:pt-12 sm:pb-14">
+          <div className="max-w-3xl space-y-3 sm:space-y-4">
+            <p className="text-[11px] sm:text-[13px] font-medium tracking-[0.05em] sm:tracking-[0.06em] text-[#D7E4D4]">
+              Dreamy Vacations · Kodagu &amp; Eastern Coorg Journal
+            </p>
+            <h1
+              className="text-[28px] leading-[1.15] sm:text-5xl lg:text-[54px] font-display font-semibold text-[#FAF8F3] tracking-tight sm:leading-[1.08]"
+              style={{ textWrap: 'balance' }}
             >
-              <BookOpen className="w-3.5 h-3.5" aria-hidden="true" /> Interactive Trip Planner
-            </Link>
+              Coorg Travel Guides, Tibetan Heritage &amp; Itineraries
+            </h1>
+            <p className="text-[15px] leading-[1.6] sm:text-lg text-[#EDF2EB] max-w-2xl sm:leading-relaxed">
+              Explore Bylakuppe’s Tibetan monasteries, Kushalnagar river islands, and coffee country alongside practical Madikeri mountain guides and realistic day-by-day itineraries.
+            </p>
+
+            {/* Quick Anchor Strip to Planning Tools */}
+            <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
+              <Link
+                to="/trip-planner"
+                className="min-h-[44px] px-5 py-2.5 rounded-lg bg-[#F7F5EE] hover:bg-white text-[#1A3C2B] text-sm font-medium transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap"
+              >
+                <BookOpen className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>Interactive Trip Planner</span>
+              </Link>
+              <Link
+                to="/travel-guide"
+                className="min-h-[44px] px-5 py-2.5 rounded-lg border border-white/30 bg-[#102117]/70 hover:bg-[#1A3C2B] text-[#FAF8F3] text-sm font-medium transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap"
+              >
+                <MapPin className="w-4 h-4 shrink-0 text-[#CFE0CB]" aria-hidden="true" />
+                <span>Attraction Hub</span>
+              </Link>
+            </div>
           </div>
         </div>
       </header>
@@ -108,47 +197,53 @@ export default function BlogList() {
       {/* Featured Pillar Strip when browsing All without search */}
       {selectedCategory === 'All' && !searchTerm.trim() && featuredPosts.length > 0 && (
         <section
-          className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 mb-14"
+          className="max-w-6xl mx-auto px-4 sm:px-8 pt-8 sm:pt-12 pb-6 sm:pb-10"
           aria-labelledby="featured-pillars-heading"
         >
-          <div className="flex items-center justify-between mb-5">
-            <h2
-              id="featured-pillars-heading"
-              className="text-xs font-sub uppercase tracking-[0.22em] text-[#1f4a33] font-semibold"
-            >
-              Essential Starting Guides
-            </h2>
-            <span className="text-xs font-sans text-[#6e5742] hidden sm:inline">
+          <div className="flex flex-wrap items-end justify-between gap-2 border-b border-[#D3DDD0] pb-4 mb-5 sm:mb-6">
+            <div className="space-y-1">
+              <p className="text-xs font-medium tracking-[0.06em] text-[#2E4A36]">
+                Start Here
+              </p>
+              <h2
+                id="featured-pillars-heading"
+                className="text-2xl sm:text-3xl font-display font-semibold text-[#1D231F] tracking-tight leading-snug"
+              >
+                Essential Starting Guides
+              </h2>
+            </div>
+            <span className="text-xs sm:text-sm text-[#5A655D]">
               Recommended reading for first-time Coorg planners
             </span>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
             {featuredPosts.map((post) => (
               <Link
                 key={post.slug}
                 to={`/blog/${post.slug}`}
-                className="group bg-[#fbf8f1] border border-[#d6c6ac] hover:border-[#1f4a33] rounded-2xl overflow-hidden flex flex-col transition-all duration-300 shadow-[0_8px_24px_rgba(35,24,16,0.05)]"
+                className="group bg-[#FCFBF7] border border-[#D3DDD0] hover:border-[#1A3C2B] rounded-2xl overflow-hidden flex flex-col transition-colors"
               >
-                <div className="h-44 overflow-hidden relative bg-[#efe5d4]">
-                  <img
+                <div className="aspect-[16/9] sm:aspect-[16/10] w-full overflow-hidden relative bg-[#E8EEE6] border-b border-[#D8E2D6]">
+                  <BlogCardPhoto
                     src={post.heroImg}
                     alt={post.heroAlt}
                     width={480}
-                    height={176}
-                    loading="eager"
-                    decoding="async"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    height={300}
+                    sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 270px"
+                    eager
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#1f160e]/75 via-transparent to-transparent" />
-                  <span className="absolute bottom-3 left-4 text-[10px] font-sub font-semibold uppercase tracking-wider text-[#fbf7ee]">
-                    {post.category} · {post.readTime}
-                  </span>
                 </div>
-                <div className="p-5 flex-grow flex flex-col justify-between space-y-3">
-                  <h3 className="text-lg font-display font-semibold text-[#231810] group-hover:text-[#1f4a33] transition-colors leading-snug">
-                    {post.title}
-                  </h3>
-                  <p className="text-xs text-[#5b4736] leading-relaxed line-clamp-2">
+                <div className="p-4 sm:p-5 flex-grow flex flex-col justify-between space-y-2.5">
+                  <div className="space-y-1.5">
+                    <span className="text-xs font-medium text-[#2E4A36] block">
+                      {post.category} · {post.readTime}
+                    </span>
+                    <h3 className="text-lg font-display font-semibold text-[#1D231F] group-hover:text-[#1A3C2B] transition-colors leading-snug">
+                      {post.title}
+                    </h3>
+                  </div>
+                  <p className="text-xs sm:text-[13px] text-[#353E38] leading-relaxed line-clamp-2">
                     {post.metaDesc}
                   </p>
                 </div>
@@ -158,18 +253,80 @@ export default function BlogList() {
         </section>
       )}
 
+      {/* Mobile-First Search & Horizontal Category Bar (Shown below lg) */}
+      <div className="lg:hidden max-w-6xl mx-auto px-4 sm:px-8 pt-6 pb-2 space-y-3.5">
+        <div className="relative">
+          <Search
+            className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#5A655D]"
+            aria-hidden="true"
+          />
+          <input
+            type="text"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            placeholder="Search Bylakuppe, Dubare, 2 days..."
+            aria-label="Search Coorg travel guides"
+            className="w-full min-h-[44px] bg-[#FCFBF7] border border-[#C8D4C5] rounded-xl py-2.5 pl-10 pr-10 text-sm text-[#1D231F] placeholder:text-[#6B766E] focus:outline-none focus:border-[#1A3C2B] transition-colors"
+            id="blog-search-input-mobile"
+          />
+          {searchTerm && (
+            <button
+              type="button"
+              onClick={() => setSearchTerm('')}
+              aria-label="Clear search"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 inline-flex items-center justify-center rounded-lg text-[#5A655D] hover:text-[#1D231F] cursor-pointer"
+            >
+              <X className="w-4 h-4" aria-hidden="true" />
+            </button>
+          )}
+        </div>
+
+        <div
+          className="flex items-center gap-2 overflow-x-auto pb-1 -mx-4 px-4 sm:-mx-8 sm:px-8"
+          role="tablist"
+          aria-label="Filter guides by category"
+        >
+          {categories.map((cat) => {
+            const active = selectedCategory === cat;
+            return (
+              <button
+                key={cat}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setSelectedCategory(cat)}
+                className={`min-h-[40px] px-3.5 py-2 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 border transition-colors cursor-pointer ${
+                  active
+                    ? 'bg-[#1A3C2B] text-[#FAF8F3] border-[#1A3C2B]'
+                    : 'bg-[#FCFBF7] text-[#353E38] border-[#D3DDD0] hover:border-[#1A3C2B] hover:text-[#1A3C2B]'
+                }`}
+              >
+                <span>{cat}</span>
+                <span
+                  className={`text-[11px] font-mono tabular-nums ${
+                    active ? 'text-[#C7D6C4]' : 'text-[#5A655D]'
+                  }`}
+                >
+                  {categoryCounts[cat] ?? 0}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
       {/* Main Content Layout */}
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10">
-        {/* Left Sidebar */}
-        <aside className="lg:col-span-3 space-y-6">
+      <div className="max-w-6xl mx-auto px-4 sm:px-8 pt-5 sm:pt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+        {/* Desktop Left Sidebar */}
+        <aside className="hidden lg:block lg:col-span-3 space-y-6">
           {/* Search Box */}
-          <div className="bg-[#fbf8f1] border border-[#d8cab2] rounded-2xl p-5 space-y-3 shadow-xs">
-            <h2 className="text-xs font-sub font-semibold tracking-[0.18em] text-[#1f4a33] uppercase">
+          <div className="bg-[#FCFBF7] border border-[#D3DDD0] rounded-2xl p-5 space-y-3">
+            <h2 className="text-xs font-medium tracking-[0.08em] text-[#2E4A36] uppercase">
               Search Guides
             </h2>
             <div className="relative">
               <Search
-                className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#7c6550]"
+                className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#5A655D]"
                 aria-hidden="true"
               />
               <input
@@ -178,34 +335,34 @@ export default function BlogList() {
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Bylakuppe, Dubare, 2 days..."
                 aria-label="Search Coorg travel guides"
-                className="w-full bg-[#f5eee0] border border-[#d6c6ac] rounded-xl py-2.5 pl-10 pr-4 text-xs text-[#231810] placeholder:text-[#866f58] focus:outline-none focus:border-[#1f4a33] transition-colors"
+                className="w-full min-h-[40px] bg-[#F7F5EE] border border-[#C8D4C5] rounded-xl py-2 pl-10 pr-4 text-xs text-[#1D231F] placeholder:text-[#6B766E] focus:outline-none focus:border-[#1A3C2B] transition-colors"
                 id="blog-search-input"
               />
             </div>
           </div>
 
           {/* Categories Filter */}
-          <div className="bg-[#fbf8f1] border border-[#d8cab2] rounded-2xl p-5 space-y-3 shadow-xs">
-            <h2 className="text-xs font-sub font-semibold tracking-[0.18em] text-[#1f4a33] uppercase">
+          <div className="bg-[#FCFBF7] border border-[#D3DDD0] rounded-2xl p-5 space-y-3">
+            <h2 className="text-xs font-medium tracking-[0.08em] text-[#2E4A36] uppercase">
               Editorial Categories
             </h2>
-            <div className="flex flex-col gap-1.5">
+            <div className="flex flex-col gap-1">
               {categories.map((cat) => (
                 <button
                   key={cat}
                   type="button"
                   onClick={() => setSelectedCategory(cat)}
-                  className={`w-full text-left py-2.5 px-3 rounded-lg text-xs tracking-wide transition-all flex items-center justify-between cursor-pointer ${
+                  className={`w-full text-left py-2.5 px-3 rounded-lg text-xs transition-colors flex items-center justify-between gap-2 cursor-pointer ${
                     selectedCategory === cat
-                      ? 'bg-[#1f4a33] text-[#fbf8f1] font-semibold shadow-xs'
-                      : 'text-[#4a3728] hover:bg-[#f2e9d8] hover:text-[#231810]'
+                      ? 'bg-[#1A3C2B] text-[#FAF8F3] font-medium'
+                      : 'text-[#353E38] hover:bg-[#EEF2EC] hover:text-[#1D231F]'
                   }`}
                   id={`btn-cat-${cat.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
                 >
-                  <span className="pr-2">{cat}</span>
+                  <span className="leading-snug">{cat}</span>
                   <span
-                    className={`text-[10px] font-mono ${
-                      selectedCategory === cat ? 'text-[#e5d6b8]' : 'text-[#7c6550]'
+                    className={`text-[11px] font-mono tabular-nums shrink-0 ${
+                      selectedCategory === cat ? 'text-[#C7D6C4]' : 'text-[#5A655D]'
                     }`}
                   >
                     {categoryCounts[cat] ?? 0}
@@ -216,49 +373,54 @@ export default function BlogList() {
           </div>
 
           {/* Eastern Gateway Stay Context */}
-          <div className="bg-[#fbf8f1] border border-[#cdbda2] rounded-2xl p-5 space-y-3.5 relative overflow-hidden shadow-xs">
-            <div className="absolute top-0 inset-x-0 h-[3px] bg-[#1f4a33]" />
-            <span className="text-[10px] uppercase font-sub font-semibold tracking-[0.18em] text-[#1f4a33] block">
-              Kushalnagar Base
-            </span>
-            <h2 className="text-lg font-display font-semibold text-[#231810] leading-snug">
-              Stay at Dreamy Vacations
-            </h2>
-            <p className="text-xs text-[#4f3c2c] leading-relaxed">
-              Set in Chikkathur Village near Kushalnagar—minutes from Bylakuppe’s Golden Temple and convenient for Madikeri day trips, with pool, rain dance, and family rooms.
-            </p>
-            <div className="flex flex-col gap-2 pt-1">
-              <Link
-                to="/rooms"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1f4a33] hover:underline"
-              >
-                View Room Categories <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </Link>
-              <Link
-                to="/booking"
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#5f4a38] hover:text-[#1f4a33] transition-colors"
-              >
-                Send Stay Enquiry <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </Link>
+          <div className="bg-[#FCFBF7] border border-[#C8D4C5] rounded-2xl overflow-hidden">
+            <div className="bg-[#1A3C2B] px-5 py-4 space-y-1">
+              <span className="text-[11px] font-medium tracking-[0.06em] text-[#C7D6C4] block">
+                Kushalnagar Base
+              </span>
+              <h2 className="text-lg font-display font-semibold text-[#FAF8F3] leading-snug">
+                Stay at Dreamy Vacations
+              </h2>
+            </div>
+            <div className="p-5 space-y-3.5">
+              <p className="text-xs text-[#353E38] leading-relaxed">
+                Set in Chikkathur Village near Kushalnagar—minutes from Bylakuppe’s Golden Temple and convenient for Madikeri day trips, with pool, rain dance, and family rooms.
+              </p>
+              <div className="flex flex-col gap-2 pt-1">
+                <Link
+                  to="/rooms"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1A3C2B] hover:underline"
+                >
+                  <span>View Room Categories</span>
+                  <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                </Link>
+                <Link
+                  to="/booking"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#353E38] hover:text-[#1A3C2B] transition-colors"
+                >
+                  <span>Send Stay Enquiry</span>
+                  <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                </Link>
+              </div>
             </div>
           </div>
         </aside>
 
         {/* Articles Grid */}
-        <section className="lg:col-span-9 space-y-6" aria-label="Travel Articles">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#d9cbb3] pb-4">
-            <span className="text-xs text-[#6a5440] font-medium">
+        <section className="lg:col-span-9 space-y-5 sm:space-y-6 min-w-0" aria-label="Travel Articles">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D3DDD0] pb-3.5">
+            <span className="text-xs sm:text-sm text-[#4A554E] font-medium tabular-nums">
               Showing {filteredPosts.length} {filteredPosts.length === 1 ? 'guide' : 'guides'}
             </span>
-            <span className="text-xs text-[#1f4a33] font-sub font-semibold uppercase tracking-wider">
+            <span className="text-xs font-medium text-[#2E4A36]">
               {selectedCategory}
             </span>
           </div>
 
           {filteredPosts.length === 0 ? (
-            <div className="text-center py-20 bg-[#fbf8f1] rounded-2xl border border-[#d8cab2] space-y-4">
-              <Compass className="w-8 h-8 text-[#1f4a33]/50 mx-auto" aria-hidden="true" />
-              <p className="text-sm text-[#5b4736]">
+            <div className="text-center py-16 px-5 bg-[#FCFBF7] rounded-2xl border border-[#D3DDD0] space-y-4">
+              <Compass className="w-8 h-8 text-[#1A3C2B]/50 mx-auto" aria-hidden="true" />
+              <p className="text-sm text-[#353E38] max-w-md mx-auto leading-relaxed">
                 No guides matched &ldquo;{searchTerm}&rdquo;. Try searching Bylakuppe, Dubare, 2-day, or Mandalpatti.
               </p>
               <button
@@ -267,73 +429,97 @@ export default function BlogList() {
                   setSearchTerm('');
                   setSelectedCategory('All');
                 }}
-                className="px-4 py-2 text-xs font-semibold text-[#1f4a33] border border-[#1f4a33]/40 rounded-lg hover:bg-[#1f4a33] hover:text-[#fbf8f1] transition-colors cursor-pointer"
+                className="min-h-[42px] px-4 py-2 text-xs font-semibold text-[#1A3C2B] border border-[#1A3C2B]/40 rounded-lg hover:bg-[#1A3C2B] hover:text-[#FAF8F3] transition-colors cursor-pointer"
               >
                 Reset Filters
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {filteredPosts.map((post, idx) => (
-                <motion.article
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+              {filteredPosts.map((post) => (
+                <article
                   key={post.slug}
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.25, delay: Math.min(idx * 0.025, 0.22) }}
-                  className="bg-[#fbf8f1] border border-[#d8cab2] hover:border-[#1f4a33] rounded-2xl overflow-hidden shadow-[0_8px_24px_rgba(35,24,16,0.05)] transition-all group flex flex-col h-full"
+                  className="bg-[#FCFBF7] border border-[#D3DDD0] hover:border-[#1A3C2B] rounded-2xl overflow-hidden transition-colors group flex flex-col h-full"
                   id={`blog-card-${post.slug}`}
                 >
                   <Link
                     to={`/blog/${post.slug}`}
-                    className="aspect-[16/10] overflow-hidden relative shrink-0 block bg-[#efe5d4]"
+                    className="aspect-[16/9] md:aspect-[16/10] overflow-hidden relative shrink-0 block bg-[#E8EEE6] border-b border-[#D8E2D6]"
                   >
-                    <img
+                    <BlogCardPhoto
                       src={post.heroImg}
                       alt={post.heroAlt}
                       width={480}
                       height={300}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      sizes="(max-width: 767px) 92vw, 420px"
                     />
                   </Link>
 
-                  <div className="p-5 sm:p-6 flex flex-col justify-between flex-grow space-y-4">
+                  <div className="p-4 sm:p-6 flex flex-col justify-between flex-grow space-y-4">
                     <div className="space-y-2">
-                      <span className="text-xs font-medium text-[#1f4a33] block">
+                      <span className="text-xs font-medium text-[#2E4A36] block">
                         {post.category} · {post.readTime}
                       </span>
-                      <h2 className="text-xl font-display font-semibold text-[#231810] leading-snug group-hover:text-[#1f4a33] transition-colors">
+                      <h2 className="text-[19px] sm:text-xl font-display font-semibold text-[#1D231F] leading-snug group-hover:text-[#1A3C2B] transition-colors">
                         <Link to={`/blog/${post.slug}`} className="focus:outline-none">
                           {post.title}
                         </Link>
                       </h2>
-                      <p className="text-sm text-[#4e3b2b] leading-relaxed line-clamp-3">
+                      <p className="text-[13.5px] sm:text-sm text-[#353E38] leading-relaxed line-clamp-3">
                         {post.metaDesc}
                       </p>
                     </div>
 
-                    <div className="pt-3 flex items-center justify-between border-t border-[#e5dac6] shrink-0">
-                      <span className="text-xs text-[#6d5642] inline-flex items-center gap-1.5">
-                        <Clock className="w-3.5 h-3.5 text-[#1f4a33]" aria-hidden="true" />
+                    <div className="pt-3 flex items-center justify-between border-t border-[#E3EAE1] shrink-0">
+                      <span className="text-xs text-[#5A655D] inline-flex items-center gap-1.5">
+                        <Clock className="w-3.5 h-3.5 text-[#2E4A36]" aria-hidden="true" />
                         <span>{post.readTime}</span>
                       </span>
                       <Link
                         to={`/blog/${post.slug}`}
-                        className="inline-flex items-center gap-1.5 text-xs uppercase tracking-wider font-semibold text-[#1f4a33] hover:text-[#122e1f] transition-colors"
+                        className="min-h-[36px] inline-flex items-center gap-1.5 text-xs font-semibold text-[#1A3C2B] hover:text-[#132E21] transition-colors"
                       >
                         <span>Read Guide</span>
-                        <ArrowRight
-                          className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"
-                          aria-hidden="true"
-                        />
+                        <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       </Link>
                     </div>
                   </div>
-                </motion.article>
+                </article>
               ))}
             </div>
           )}
+
+          {/* Mobile-Only Stay Context Card below Articles */}
+          <div className="lg:hidden bg-[#FCFBF7] border border-[#C8D4C5] rounded-2xl overflow-hidden mt-8">
+            <div className="bg-[#1A3C2B] px-5 py-4 space-y-1">
+              <span className="text-[11px] font-medium tracking-[0.06em] text-[#C7D6C4] block">
+                Kushalnagar Base
+              </span>
+              <h2 className="text-xl font-display font-semibold text-[#FAF8F3] leading-snug">
+                Stay at Dreamy Vacations
+              </h2>
+            </div>
+            <div className="p-5 space-y-4">
+              <p className="text-sm text-[#353E38] leading-relaxed">
+                Set in Chikkathur Village near Kushalnagar—minutes from Bylakuppe’s Golden Temple and convenient for Madikeri day trips, with pool, rain dance, and family rooms.
+              </p>
+              <div className="flex flex-wrap gap-2.5">
+                <Link
+                  to="/rooms"
+                  className="min-h-[42px] px-4 py-2 rounded-lg bg-[#1A3C2B] hover:bg-[#132E21] text-[#FAF8F3] text-xs font-medium inline-flex items-center gap-1.5 transition-colors"
+                >
+                  <span>View Room Categories</span>
+                  <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                </Link>
+                <Link
+                  to="/booking"
+                  className="min-h-[42px] px-4 py-2 rounded-lg border border-[#C8D4C5] bg-[#EEF2EC] text-[#1A3C2B] text-xs font-medium inline-flex items-center gap-1.5 transition-colors"
+                >
+                  <span>Send Stay Enquiry</span>
+                </Link>
+              </div>
+            </div>
+          </div>
         </section>
       </div>
     </div>
