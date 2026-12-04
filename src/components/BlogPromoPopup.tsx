@@ -3,7 +3,19 @@ import { useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, X } from 'lucide-react';
 
-const SESSION_STORAGE_KEY = 'dv_coorg_blog_promo_shown_v1';
+const SESSION_STORAGE_KEY = 'dv_bylakuppe_blog_promo_shown_v1';
+
+// Strictly limited to the four optimised Bylakuppe & Golden Temple blog articles
+const TARGET_BLOG_MESSAGES: Record<string, string> = {
+  '/blog/bylakuppe-tibetan-settlement-guide':
+    'Planning to explore Bylakuppe? Stay at Dreamy Vacations, approximately 12–15 minutes away.',
+  '/blog/namdroling-monastery-golden-temple-guide':
+    'Visiting the Golden Temple? Dreamy Vacations is approximately 12 minutes away.',
+  '/blog/tibetan-food-in-bylakuppe':
+    'Exploring Tibetan food in Bylakuppe? Stay at Dreamy Vacations, approximately 12–15 minutes away.',
+  '/blog/places-near-golden-temple':
+    'Exploring attractions near the Golden Temple? Stay at Dreamy Vacations, approximately 12 minutes away.',
+};
 
 // In-memory fallback in case sessionStorage is unavailable in restricted contexts
 let shownInMemorySession = false;
@@ -28,19 +40,20 @@ function markPromoShownInSession(): void {
 
 /**
  * Compact, non-blocking promotional popup shown once per browsing session
- * when a visitor opens any Dreamy Vacations blog page (/blog or /blog/:slug).
+ * strictly on the four Bylakuppe & Golden Temple blog articles.
  * Styled in Dreamy Vacations' black (#111111), beige (#e2d7c5), and brown (#6b5b4b) palette.
  */
 export default function BlogPromoPopup() {
   const { pathname } = useLocation();
   const normalizedPath = pathname.replace(/\/+$/, '') || '/';
-  const isBlogRoute = normalizedPath === '/blog' || normalizedPath.startsWith('/blog/');
+  const personalisedMessage = TARGET_BLOG_MESSAGES[normalizedPath];
+  const isEligibleRoute = Boolean(personalisedMessage);
   const [isVisible, setIsVisible] = useState(false);
   const shownPathnameRef = useRef<string | null>(null);
 
   useEffect(() => {
-    // Hide immediately when leaving blog routes or after navigating to a different blog
-    if (!isBlogRoute) {
+    // Hide immediately on non-eligible routes or after navigating away from the route where it appeared
+    if (!isEligibleRoute) {
       setIsVisible(false);
       return;
     }
@@ -64,7 +77,7 @@ export default function BlogPromoPopup() {
     return () => {
       window.clearTimeout(timer);
     };
-  }, [isBlogRoute, normalizedPath]);
+  }, [isEligibleRoute, normalizedPath]);
 
   useEffect(() => {
     if (!isVisible) return;
@@ -84,7 +97,7 @@ export default function BlogPromoPopup() {
 
   return (
     <AnimatePresence>
-      {isVisible && isBlogRoute && (
+      {isVisible && isEligibleRoute && personalisedMessage && (
         <motion.aside
           key="blog-promo-popup"
           role="dialog"
@@ -132,7 +145,7 @@ export default function BlogPromoPopup() {
                 id="blog-promo-message"
                 className="text-[13px] sm:text-[13.5px] leading-[1.58] text-[#e2d7c5]/82 font-light"
               >
-                Enjoy a comfortable stay at Dreamy Vacations, Kushalnagar, while exploring Coorg.
+                {personalisedMessage}
               </p>
             </div>
 

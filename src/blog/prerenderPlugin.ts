@@ -562,7 +562,25 @@ function buildBlogPostHtml(slug: string, post: BlogPost, gtmBlock: string, asset
         </section>`
     : '';
 
-  const quickSummaryHtml = post.quickSummary?.items?.length
+  const visitorInfoHtml = post.visitorInfo
+    ? `<section id="visitor-information" class="space-y-3">
+          <h2>${escapeHtml(post.visitorInfo.heading)}</h2>
+          ${post.visitorInfo.subtitle ? `<p>${escapeHtml(post.visitorInfo.subtitle)}</p>` : ''}
+          <dl>${post.visitorInfo.items
+            .map((it) => `<dt>${escapeHtml(it.label)}</dt><dd>${escapeHtml(it.value)}</dd>`)
+            .join('')}</dl>
+          ${post.visitorInfo.note ? `<p>${escapeHtml(post.visitorInfo.note)}</p>` : ''}
+          ${
+            post.visitorInfo.directions
+              ? `<p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=${encodeURIComponent(
+                  post.visitorInfo.directions.mapsQuery
+                )}" rel="noopener noreferrer">${escapeHtml(post.visitorInfo.directions.label)}</a></p>`
+              : ''
+          }
+        </section>`
+    : '';
+
+  const quickSummaryHtml = !post.visitorInfo && post.quickSummary?.items?.length
     ? `<section class="space-y-3">
           <h2>${escapeHtml(post.quickSummary.heading || 'Planning Your Coorg Trip?')}</h2>
           <dl>${post.quickSummary.items
@@ -661,10 +679,16 @@ function buildBlogPostHtml(slug: string, post: BlogPost, gtmBlock: string, asset
           const sb = sub.bullets?.length
             ? `<ul>${sub.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>`
             : '';
+          const sd = sub.directions
+            ? `<p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=${encodeURIComponent(
+                sub.directions.mapsQuery
+              )}" rel="noopener noreferrer">${escapeHtml(sub.directions.label)}</a></p>`
+            : '';
           return `<div class="space-y-2">
             <h3>${escapeHtml(sub.heading)}</h3>
             ${sp}
             ${sb}
+            ${sd}
           </div>`;
         })
         .join('\n          ');
@@ -677,6 +701,11 @@ function buildBlogPostHtml(slug: string, post: BlogPost, gtmBlock: string, asset
             .join('')}</tr></thead><tbody>${sec.table.rows
             .map((row) => `<tr>${row.map((cell) => `<td>${escapeHtml(cell)}</td>`).join('')}</tr>`)
             .join('')}</tbody></table>`
+        : '';
+      const directions = sec.directions
+        ? `<p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=${encodeURIComponent(
+            sec.directions.mapsQuery
+          )}" rel="noopener noreferrer">${escapeHtml(sec.directions.label)}</a></p>`
         : '';
       const links = sec.links?.length
         ? `<ul>${sec.links.map((l) => `<li><a href="${escapeHtml(l.to)}">${escapeHtml(l.label)}</a></li>`).join('')}</ul>`
@@ -699,6 +728,7 @@ function buildBlogPostHtml(slug: string, post: BlogPost, gtmBlock: string, asset
           ${subs}
           ${bullets}
           ${table}
+          ${directions}
           ${links}
           ${callout}
           ${image}
@@ -800,7 +830,8 @@ function buildBlogPostHtml(slug: string, post: BlogPost, gtmBlock: string, asset
 
   const flagshipLeadHtml = isFlagshipPlacesGuide
     ? flagshipDestinationsHtml
-    : `${discoverHtml}
+    : `${visitorInfoHtml}
+          ${discoverHtml}
           ${quickSummaryHtml}
           ${post.intro.map((p) => `<p>${escapeHtml(p)}</p>`).join('\n          ')}
           <nav aria-label="Article table of contents">

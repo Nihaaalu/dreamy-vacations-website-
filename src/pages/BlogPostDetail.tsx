@@ -9,6 +9,7 @@ import {
   BookOpen,
   Maximize2,
   Route,
+  Navigation,
 } from 'lucide-react';
 import { BLOG_POSTS, CANONICAL_BLOG_POSTS, resolveCanonicalBlogSlug } from '../blogData';
 import type { BlogPost } from '../blog/types';
@@ -63,6 +64,10 @@ function getPhotoFocalPosition(src: string): string {
   if (src === '/images/places/omkar.png') return 'object-[50%_24%]';
   if (src === '/images/places/tala.png') return 'object-[50%_32%]';
   return 'object-center';
+}
+
+function getGoogleMapsDirectionsUrl(mapsQuery: string): string {
+  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(mapsQuery)}`;
 }
 
 function ResponsivePlaceImage({
@@ -185,7 +190,7 @@ export default function BlogPostDetail() {
   }, [isFlagshipPlacesGuide, post.sections]);
 
   const discoverPoints = getDerivedDiscoverPoints(post);
-  const quickSummary = getDerivedQuickSummary(post);
+  const quickSummary = post.visitorInfo ? null : getDerivedQuickSummary(post);
 
   // Zero-listener IntersectionObserver visibility check for Back-to-Top button
   useEffect(() => {
@@ -385,8 +390,73 @@ export default function BlogPostDetail() {
             />
           </>
         ) : (
-          /* Clean Mobile-First Editorial Introduction, TOC & Quick Summary */
+          /* Clean Mobile-First Editorial Introduction, Visitor Info Panel, TOC & Quick Summary */
           <div className="max-w-5xl mx-auto px-4 sm:px-8 pt-7 sm:pt-12 pb-4 sm:pb-8 space-y-7 sm:space-y-10">
+            {/* Compact Visitor Information Panel + Prominent Google Maps Get Directions */}
+            {post.visitorInfo && (
+              <section
+                aria-labelledby="visitor-information-heading"
+                className={`${t.cardAccentBorder} rounded-2xl overflow-hidden`}
+                id="visitor-information"
+              >
+                <div className="bg-[#EEF2EC] border-b border-[#D3DDD0] px-4 py-4 sm:px-6 sm:py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3.5">
+                  <div className="space-y-0.5 min-w-0">
+                    <span className={`text-xs font-medium tracking-[0.06em] uppercase ${t.eyebrow} block`}>
+                      Quick Visitor Information
+                    </span>
+                    <h2
+                      id="visitor-information-heading"
+                      className={`text-xl sm:text-2xl font-display font-semibold ${t.heading} leading-snug`}
+                    >
+                      {post.visitorInfo.heading}
+                    </h2>
+                    {post.visitorInfo.subtitle && (
+                      <p className={`text-xs sm:text-sm ${t.muted} leading-relaxed`}>
+                        {post.visitorInfo.subtitle}
+                      </p>
+                    )}
+                  </div>
+
+                  {post.visitorInfo.directions && (
+                    <a
+                      href={getGoogleMapsDirectionsUrl(post.visitorInfo.directions.mapsQuery)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`w-full sm:w-auto min-h-[44px] px-4 sm:px-5 py-2.5 rounded-xl ${t.primaryBtn} text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors shrink-0 whitespace-nowrap`}
+                      id="btn-article-get-directions"
+                    >
+                      <Navigation className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      <span>{post.visitorInfo.directions.label}</span>
+                    </a>
+                  )}
+                </div>
+
+                <div className="p-4 sm:p-6 space-y-4">
+                  <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+                    {post.visitorInfo.items.map((item, idx) => (
+                      <div
+                        key={idx}
+                        className="rounded-xl bg-[#F7F5EE] border border-[#DFE6DC] px-3.5 py-3 space-y-1"
+                      >
+                        <dt className={`text-xs font-medium ${t.eyebrow}`}>
+                          {item.label}
+                        </dt>
+                        <dd className={`text-sm font-medium ${t.heading} leading-snug tabular-nums`}>
+                          {item.value}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+
+                  {post.visitorInfo.note && (
+                    <p className={`text-xs sm:text-[13.5px] ${t.body} leading-relaxed bg-[#EEF2EC]/70 border border-[#D8E1D5] rounded-xl px-3.5 py-2.5`}>
+                      {post.visitorInfo.note}
+                    </p>
+                  )}
+                </div>
+              </section>
+            )}
+
             {/* Introduction + Real Destination Photograph */}
             <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-start">
               <div className={`lg:col-span-6 space-y-4 text-[15.5px] sm:text-[17px] ${t.body} leading-[1.78]`}>
@@ -594,6 +664,7 @@ export default function BlogPostDetail() {
                   (sec.table && sec.table.rows.length > 0) ||
                   sec.callout ||
                   sec.image ||
+                  sec.directions ||
                   (sec.links && sec.links.length > 0)
               );
 
@@ -760,6 +831,19 @@ export default function BlogPostDetail() {
                                   ))}
                                 </ul>
                               )}
+                              {sub.directions && (
+                                <div className="pt-2">
+                                  <a
+                                    href={getGoogleMapsDirectionsUrl(sub.directions.mapsQuery)}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className={`w-full sm:w-auto min-h-[42px] px-4 py-2 rounded-lg ${t.secondaryBtn} text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors`}
+                                  >
+                                    <Navigation className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                                    <span>{sub.directions.label}</span>
+                                  </a>
+                                </div>
+                              )}
                             </div>
                           ))}
                         </div>
@@ -891,6 +975,21 @@ export default function BlogPostDetail() {
                             </figcaption>
                           )}
                         </figure>
+                      )}
+
+                      {/* Section-Specific Google Maps Directions Button */}
+                      {sec.directions && (
+                        <div className="pt-1">
+                          <a
+                            href={getGoogleMapsDirectionsUrl(sec.directions.mapsQuery)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={`w-full sm:w-auto min-h-[44px] px-4 sm:px-5 py-2.5 rounded-xl ${t.primaryBtn} text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors`}
+                          >
+                            <Navigation className="w-4 h-4 shrink-0" aria-hidden="true" />
+                            <span>{sec.directions.label}</span>
+                          </a>
+                        </div>
                       )}
 
                       {/* Contextual Internal Links */}

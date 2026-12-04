@@ -20,11 +20,25 @@ export interface BlogLink {
   to: string;
 }
 
+export interface BlogDirectionsLink {
+  label: string;
+  mapsQuery: string;
+}
+
+export interface BlogVisitorInfo {
+  heading: string;
+  subtitle?: string;
+  items: { label: string; value: string }[];
+  note?: string;
+  directions?: BlogDirectionsLink;
+}
+
 export interface BlogSubsection {
   id?: string;
   heading: string;
   paragraphs?: string[];
   bullets?: string[];
+  directions?: BlogDirectionsLink;
 }
 
 export interface BlogTable {
@@ -113,6 +127,7 @@ export interface BlogSection {
     caption?: string;
   };
   links?: BlogLink[];
+  directions?: BlogDirectionsLink;
   callout?: {
     title: string;
     text: string;
@@ -140,6 +155,7 @@ export interface BlogPost {
   readTime: string;
   featuredRank?: number;
   discoverPoints?: string[];
+  visitorInfo?: BlogVisitorInfo;
   quickSummary?: BlogQuickSummary;
   tocGroups?: BlogTocGroup[];
   intro: string[];
