@@ -313,8 +313,8 @@ export const RESORT_SEO_METADATA = {
   description: 'Dreamy Vacations is a resort located in Kushalnagar, Coorg, offering comfortable rooms for couples, families, and groups. Guests can enjoy our swimming pool, spacious accommodations, and a relaxing stay experience.',
   phone: '+91 99029 60484',
   address: {
-    street: '#51/5, Behind Chikkathur Govt School, Chikkathur Village',
-    town: 'Kushalnagar, Kudumangalore',
+    street: 'Harangi Reservoir Road, Chikkathur Village',
+    town: 'Kushalnagar',
     state: 'Karnataka',
     pincode: '571232',
     country: 'India'

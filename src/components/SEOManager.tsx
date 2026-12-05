@@ -115,8 +115,8 @@ export default function SEOManager() {
       checkoutTime: '11:00',
       address: {
         '@type': 'PostalAddress',
-        streetAddress: '#51/5, Behind Chikkathur Govt School, Chikkathur Village',
-        addressLocality: 'Kushalnagar, Kudumangalore',
+        streetAddress: 'Harangi Reservoir Road, Chikkathur Village',
+        addressLocality: 'Kushalnagar',
         addressRegion: 'Karnataka',
         postalCode: '571232',
         addressCountry: 'IN',
@@ -285,7 +285,7 @@ export default function SEOManager() {
     } else if (path === '/contact') {
       title = 'Contact & Directions | Dreamy Vacations Kushalnagar, Coorg';
       description =
-        'Contact Dreamy Vacations in Chikkathur Village, Kushalnagar, Coorg. Phone and WhatsApp (+91 99029 60484), full address, GPS coordinates, and Google Maps directions.';
+        'Contact Dreamy Vacations at Harangi Reservoir Road, Chikkathur Village, Kushalnagar, Karnataka 571232, India. Phone and WhatsApp (+91 99029 60484), GPS coordinates, and location details.';
       ogImage = `${origin}/images/logo/logo.png`;
       schemas = [
         lodgingBusinessSchema,

@@ -530,10 +530,10 @@ export default function Home({}: HomeProps) {
                   <div className="flex items-start gap-3 text-sm text-white/80 font-sans font-light leading-relaxed">
                     <MapPin className="w-5 h-5 text-[#e2d7c5] flex-shrink-0 mt-0.5" />
                     <span>
-                      #51/5, Behind Chikkathur Govt School,<br />
+                      Harangi Reservoir Road,<br />
                       Chikkathur Village,<br />
-                      Kushalnagar, Kudumangalore,<br />
-                      Karnataka 571232
+                      Kushalnagar, Karnataka 571232,<br />
+                      India.
                     </span>
                   </div>
                 </div>

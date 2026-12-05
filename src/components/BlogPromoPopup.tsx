@@ -3,10 +3,13 @@ import { useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, X } from 'lucide-react';
 
-const SESSION_STORAGE_KEY = 'dv_bylakuppe_blog_promo_shown_v1';
+const SESSION_STORAGE_KEY = 'dv_blog_promo_shown_v1';
 
-// Strictly limited to the four optimised Bylakuppe & Golden Temple blog articles
-const TARGET_BLOG_MESSAGES: Record<string, string> = {
+const DEFAULT_PROMO_MESSAGE =
+  'Enjoy a comfortable stay at Dreamy Vacations, Kushalnagar, while exploring Coorg.';
+
+// Page-specific messages and distances preserved for the four Bylakuppe & Golden Temple blog articles
+const BYLAKUPPE_BLOG_MESSAGES: Record<string, string> = {
   '/blog/bylakuppe-tibetan-settlement-guide':
     'Planning to explore Bylakuppe? Stay at Dreamy Vacations, approximately 12–15 minutes away.',
   '/blog/namdroling-monastery-golden-temple-guide':
@@ -16,6 +19,38 @@ const TARGET_BLOG_MESSAGES: Record<string, string> = {
   '/blog/places-near-golden-temple':
     'Exploring attractions near the Golden Temple? Stay at Dreamy Vacations, approximately 12 minutes away.',
 };
+
+// Surviving blog articles hosted at /travel-guide/* after SEO URL consolidation
+const MIGRATED_BLOG_ARTICLE_ROUTES = new Set([
+  '/travel-guide/coorg-trip-plan-2-days',
+  '/travel-guide/coorg-trip-plan-3-days',
+  '/travel-guide/best-place-to-stay-in-coorg',
+]);
+
+// Redirected legacy /blog/* slugs (avoid firing before React Router completes the redirect)
+const REDIRECTED_BLOG_ROUTES = new Set([
+  '/blog/coorg-trip-plan-2-days',
+  '/blog/2-day-coorg-itinerary',
+  '/blog/coorg-weekend-trip',
+  '/blog/3-day-coorg-itinerary',
+  '/blog/coorg-trip-plan-3-days',
+  '/blog/where-to-stay-in-coorg',
+  '/blog/best-place-to-stay-in-coorg',
+  '/blog/best-hotels-in-kushalnagar',
+  '/blog/best-resorts-in-kushalnagar',
+  '/blog/coorg-luxury-stay',
+]);
+
+function isBlogArticleRoute(normalizedPath: string): boolean {
+  if (MIGRATED_BLOG_ARTICLE_ROUTES.has(normalizedPath)) {
+    return true;
+  }
+  if (!normalizedPath.startsWith('/blog/') || REDIRECTED_BLOG_ROUTES.has(normalizedPath)) {
+    return false;
+  }
+  const slug = normalizedPath.slice('/blog/'.length);
+  return slug.length > 0 && !slug.includes('/');
+}
 
 // In-memory fallback in case sessionStorage is unavailable in restricted contexts
 let shownInMemorySession = false;
@@ -40,14 +75,14 @@ function markPromoShownInSession(): void {
 
 /**
  * Compact, non-blocking promotional popup shown once per browsing session
- * strictly on the four Bylakuppe & Golden Temple blog articles.
+ * strictly on blog article pages (/blog/:slug and migrated /travel-guide/* articles).
  * Styled in Dreamy Vacations' black (#111111), beige (#e2d7c5), and brown (#6b5b4b) palette.
  */
 export default function BlogPromoPopup() {
   const { pathname } = useLocation();
-  const normalizedPath = pathname.replace(/\/+$/, '') || '/';
-  const personalisedMessage = TARGET_BLOG_MESSAGES[normalizedPath];
-  const isEligibleRoute = Boolean(personalisedMessage);
+  const normalizedPath = pathname.replace(/\/+$/, '').toLowerCase() || '/';
+  const isEligibleRoute = isBlogArticleRoute(normalizedPath);
+  const promoMessage = BYLAKUPPE_BLOG_MESSAGES[normalizedPath] ?? DEFAULT_PROMO_MESSAGE;
   const [isVisible, setIsVisible] = useState(false);
   const shownPathnameRef = useRef<string | null>(null);
 
@@ -97,7 +132,7 @@ export default function BlogPromoPopup() {
 
   return (
     <AnimatePresence>
-      {isVisible && isEligibleRoute && personalisedMessage && (
+      {isVisible && isEligibleRoute && (
         <motion.aside
           key="blog-promo-popup"
           role="dialog"
@@ -145,7 +180,7 @@ export default function BlogPromoPopup() {
                 id="blog-promo-message"
                 className="text-[13px] sm:text-[13.5px] leading-[1.58] text-[#e2d7c5]/82 font-light"
               >
-                {personalisedMessage}
+                {promoMessage}
               </p>
             </div>
 

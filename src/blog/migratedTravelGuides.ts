@@ -826,7 +826,7 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
         id: 'dreamy-vacations-rooms-and-facilities',
         heading: '4. Rooms, Capacities & On-Site Facilities at Dreamy Vacations, Kushalnagar',
         paragraphs: [
-          'If Eastern Coorg matches your travel plan, Dreamy Vacations is our family, couple, and group accommodation property in quiet Chikkathur Village near Kushalnagar (#51/5, Behind Chikkathur Govt School, Kudumangalore, Karnataka 571232). Check-in is 12:00 PM and check-out is 11:00 AM.',
+          'If Eastern Coorg matches your travel plan, Dreamy Vacations is our family, couple, and group accommodation property at Harangi Reservoir Road, Chikkathur Village, Kushalnagar, Karnataka 571232, India. Check-in is 12:00 PM and check-out is 11:00 AM.',
           'Rather than squeezing extra mattresses into cramped rooms, our four verified room categories are structured clearly for couples, small families, larger family units, and travel groups:',
         ],
         table: {

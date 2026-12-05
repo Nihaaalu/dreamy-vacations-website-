@@ -205,7 +205,7 @@ function AppContent() {
                 </a>
               </li>
               <li className="leading-relaxed text-white/50 pt-1">
-                Kushalnagar, Coorg, Karnataka, India
+                Harangi Reservoir Road, Chikkathur Village, Kushalnagar, Karnataka 571232, India.
               </li>
               <li>
                 <a 
@@ -240,7 +240,7 @@ function AppContent() {
       {/* FLOATING CALL & WHATSAPP BUTTONS (All routes except Homepage) */}
       <FloatingContactButtons />
 
-      {/* BLOG-ONLY PROMOTIONAL POPUP (Shown once per browsing session on /blog and /blog/:slug) */}
+      {/* BLOG-ARTICLE PROMOTIONAL POPUP (Shown once per browsing session on blog article pages) */}
       <BlogPromoPopup />
 
     </div>

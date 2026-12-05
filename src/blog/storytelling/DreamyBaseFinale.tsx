@@ -131,7 +131,7 @@ const DreamyBaseFinale = memo(function DreamyBaseFinale({
                   <span>Location</span>
                 </span>
                 <p className="leading-relaxed text-[#1D231F]">
-                  Chikkathur Village, near Kushalnagar, Kudumangalore, Kodagu
+                  Harangi Reservoir Road, Chikkathur Village, Kushalnagar, Karnataka 571232, India.
                 </p>
               </div>
 

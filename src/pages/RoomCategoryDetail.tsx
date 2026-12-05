@@ -690,7 +690,7 @@ export default function RoomCategoryDetail({ category }: RoomCategoryDetailProps
                     Dreamy Vacations Location
                   </h3>
                   <p className="text-[11px] text-white/60 leading-relaxed font-light">
-                    #51/5, Behind Chikkathur Govt School, Chikkathur Village, Kushalnagar, Kudumangalore, Karnataka 571232. Easy access near Golden Temple Bylakuppe &amp; Kaveri Nisargadhama.
+                    Harangi Reservoir Road, Chikkathur Village, Kushalnagar, Karnataka 571232, India. Easy access near Golden Temple Bylakuppe &amp; Kaveri Nisargadhama.
                   </p>
                   <a
                     href="https://maps.app.goo.gl/4BtwEt1ggcWm6x5v9"

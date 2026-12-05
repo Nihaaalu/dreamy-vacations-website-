@@ -89,8 +89,8 @@ const LODGING_SCHEMA = {
   checkoutTime: '11:00',
   address: {
     '@type': 'PostalAddress',
-    streetAddress: '#51/5, Behind Chikkathur Govt School, Chikkathur Village',
-    addressLocality: 'Kushalnagar, Kudumangalore',
+    streetAddress: 'Harangi Reservoir Road, Chikkathur Village',
+    addressLocality: 'Kushalnagar',
     addressRegion: 'Karnataka',
     postalCode: '571232',
     addressCountry: 'IN',
@@ -271,7 +271,7 @@ function renderSiteFooter(): string {
           </div>
           <div>
             <h3 class="text-[#e2d7c5] font-semibold uppercase tracking-wider mb-3">Location &amp; Contact</h3>
-            <p>#51/5, Behind Chikkathur Govt School, Chikkathur Village, Kushalnagar, Kudumangalore, Karnataka 571232</p>
+            <p>Harangi Reservoir Road, Chikkathur Village, Kushalnagar, Karnataka 571232, India.</p>
             <p class="mt-2"><a href="tel:+919902960484" class="text-[#e2d7c5]">+91 99029 60484</a></p>
             <p class="mt-1"><a href="${GOOGLE_MAPS_URL}" target="_blank" rel="noopener noreferrer" class="underline text-[#e2d7c5]">View on Google Maps</a></p>
           </div>
@@ -1130,7 +1130,7 @@ function buildRoomsHubHtml(gtmBlock: string, assetTags: string): string {
         <section class="space-y-4">
           <h2 class="text-2xl font-display text-[#e2d7c5]">Why Choose a Stay Near Kushalnagar, Coorg?</h2>
           <p class="text-sm text-white/75 leading-relaxed">Dreamy Vacations sits in Chikkathur Village near Kushalnagar in eastern Coorg, giving highway travellers from Bangalore and Mysore gentle plateau access without uphill hairpin driving on arrival day. Guests reach Kaveri Nisargadhama (~4 km), Namdroling Monastery / Golden Temple in Bylakuppe (~6 km), Harangi Dam (~9 km), Dubare Elephant Camp (~14 km), and Chiklihole Reservoir (~15 km) within short drives, while Madikeri attractions such as Abbey Falls and Raja's Seat remain comfortable 45-to-55-minute day trips west.</p>
-          <p class="text-sm text-white/75">Address: #51/5, Behind Chikkathur Govt School, Chikkathur Village, Kushalnagar, Kudumangalore, Karnataka 571232. <a href="${GOOGLE_MAPS_URL}" class="underline text-[#e2d7c5]">Open in Google Maps</a> or <a href="${WHATSAPP_URL}" class="underline text-[#e2d7c5]">Enquire via WhatsApp (+91 99029 60484)</a>.</p>
+          <p class="text-sm text-white/75">Address: Harangi Reservoir Road, Chikkathur Village, Kushalnagar, Karnataka 571232, India. <a href="${GOOGLE_MAPS_URL}" class="underline text-[#e2d7c5]">Open in Google Maps</a> or <a href="${WHATSAPP_URL}" class="underline text-[#e2d7c5]">Enquire via WhatsApp (+91 99029 60484)</a>.</p>
         </section>
         <section class="space-y-3">
           <h2 class="text-2xl font-display text-[#e2d7c5]">Plan Your Coorg Stay &amp; Sightseeing</h2>
@@ -1252,7 +1252,7 @@ function buildRoomCategoryHtml(
         </section>
         <section class="space-y-3">
           <h2 class="text-2xl font-display text-[#e2d7c5]">Property Facilities &amp; Location</h2>
-          <p class="text-sm text-white/75">Guests enjoy our outdoor swimming pool, rain dance area, indoor games (carrom, chess, table tennis), evening campfire area (subject to weather), complimentary Wi-Fi, and free on-site parking at #51/5, Behind Chikkathur Govt School, Chikkathur Village, Kushalnagar, Kudumangalore, Karnataka 571232.</p>
+          <p class="text-sm text-white/75">Guests enjoy our outdoor swimming pool, rain dance area, indoor games (carrom, chess, table tennis), evening campfire area (subject to weather), complimentary Wi-Fi, and free on-site parking at Harangi Reservoir Road, Chikkathur Village, Kushalnagar, Karnataka 571232, India.</p>
           <p class="text-sm"><a href="${getWhatsAppEnquiryUrl(`/rooms/${category}`)}" class="text-[#e2d7c5] underline">Enquire Now on WhatsApp (+91 99029 60484)</a> | <a href="${GOOGLE_MAPS_URL}" class="text-[#e2d7c5] underline">Google Maps Directions</a></p>
         </section>
         <section class="space-y-3">
@@ -1449,12 +1449,12 @@ function buildStaticMarketingPages(gtmBlock: string, assetTags: string): Array<{
       route: 'contact',
       title: 'Contact & Directions | Dreamy Vacations Kushalnagar, Coorg',
       description:
-        'Contact Dreamy Vacations in Chikkathur Village, Kushalnagar, Coorg. Phone and WhatsApp (+91 99029 60484), full address, GPS coordinates, and Google Maps directions.',
+        'Contact Dreamy Vacations at Harangi Reservoir Road, Chikkathur Village, Kushalnagar, Karnataka 571232, India. Phone and WhatsApp (+91 99029 60484), GPS coordinates, and location details.',
       ogImage: `${SITE_ORIGIN}/images/logo/logo.png`,
       h1: 'Contact Dreamy Vacations & Driving Directions',
       breadcrumbName: 'Contact',
       schemas: [LODGING_SCHEMA],
-      sectionsHtml: `<p class="text-white/75">Address: #51/5, Behind Chikkathur Govt School, Chikkathur Village, Kushalnagar, Kudumangalore, Karnataka 571232, India.</p>
+      sectionsHtml: `<p class="text-white/75">Address: Harangi Reservoir Road, Chikkathur Village, Kushalnagar, Karnataka 571232, India.</p>
         <p class="text-white/75">GPS Coordinates: 12.486260, 75.940539 | Phone &amp; WhatsApp: <a href="tel:+919902960484" class="text-[#e2d7c5] underline">+91 99029 60484</a></p>
         <p class="text-sm"><a href="${GOOGLE_MAPS_URL}" class="text-[#e2d7c5] underline">Open Dreamy Vacations on Google Maps</a> | <a href="${WHATSAPP_URL}" class="text-[#e2d7c5] underline">Message on WhatsApp</a></p>`,
     },

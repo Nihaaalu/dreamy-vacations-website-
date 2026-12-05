@@ -210,7 +210,7 @@ export default function RoomDetail({}: RoomDetailProps) {
               <div className="space-y-1">
                 <h3 className="text-xs font-display font-light text-white">Resort Physical Address</h3>
                 <p className="text-[10px] text-white/60 leading-relaxed font-light">
-                  Chikkathur Village, Kushalnagar, Coorg, Karnataka. Close proximity to Golden Temple Bylakuppe &amp; Nisargadhama.
+                  Harangi Reservoir Road, Chikkathur Village, Kushalnagar, Karnataka 571232, India. Close proximity to Golden Temple Bylakuppe &amp; Nisargadhama.
                 </p>
               </div>
             </div>

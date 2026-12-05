@@ -11,7 +11,7 @@ export default function Contact() {
   const whatsappEnquireUrl = getWhatsAppEnquiryUrl(pathname);
   const [copied, setCopied] = useState(false);
 
-  const address = `#51/5, Behind Chikkathur Govt School, Chikkathur Village, Kushalnagar, Kudumangalore, Karnataka 571232`;
+  const address = `Harangi Reservoir Road, Chikkathur Village, Kushalnagar, Karnataka 571232, India.`;
   const coordinatesStr = `12.486260, 75.940539`;
 
   const copyToClipboard = () => {
@@ -149,7 +149,7 @@ export default function Contact() {
           <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4 border-b border-white/5 pb-6">
             <div>
               <h2 className="text-xl font-display font-light text-white">Interactive Location Map</h2>
-              <p className="text-xs text-white/50 font-light">Chikkathur Govt School is our primary visual landmark on the village approach road.</p>
+              <p className="text-xs text-white/50 font-light">Harangi Reservoir Road, Chikkathur Village, Kushalnagar, Karnataka 571232, India.</p>
             </div>
             <a
               href={GOOGLE_MAPS_URL}

@@ -759,7 +759,7 @@ export async function buildCoorg2DayItineraryPdf() {
   doc.setFontSize(8.2);
   doc.setTextColor(74, 62, 50);
   doc.text(
-    'Dreamy Vacations  •  Chikkathur Village, Kudumangalore, Kushalnagar, Coorg, Karnataka 571232',
+    'Dreamy Vacations  •  Harangi Reservoir Road, Chikkathur Village, Kushalnagar, Karnataka 571232, India.',
     W / 2,
     y3 + 177,
     { align: 'center' }

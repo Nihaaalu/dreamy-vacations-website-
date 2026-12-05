@@ -167,7 +167,7 @@ export default function About() {
                 lineHeight: '1.8'
               }}
             >
-              Set in the serene village of Chikkathur near Kushalnagar, our property is structured specifically to accommodate those seeking a peaceful rest away from high-density commercial hubs. We offer a perfect balance of tranquility and accessibility, remaining within close driving distance of Coorg's most popular travel sights.
+              Located at Harangi Reservoir Road, Chikkathur Village, Kushalnagar, Karnataka 571232, India, our property is structured specifically to accommodate those seeking a peaceful rest away from high-density commercial hubs. We offer a perfect balance of tranquility and accessibility, remaining within close driving distance of Coorg's most popular travel sights.
             </p>
 
             <p 

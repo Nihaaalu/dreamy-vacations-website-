@@ -158,7 +158,7 @@ export default function Rooms({}: RoomsProps) {
               Explore the cultural and natural side of eastern Coorg from Kushalnagar, then continue towards Madikeri’s waterfalls, hills, and viewpoints without changing hotels mid-trip. Because Kushalnagar sits right where the Mysuru–Bengaluru highway (NH 275) enters Kodagu on level plateau roads, families with children, senior citizens, and road-trip groups arrive comfortably without steep late-evening hill climbs.
             </p>
             <p className="text-sm text-white/65 font-light leading-relaxed">
-              Our property in Chikkathur Village (#51/5, Behind Chikkathur Govt School, Kudumangalore, Karnataka 571232) keeps you away from busy main-street noise while placing Bylakuppe’s Tibetan monasteries, Cauvery river islands, and wildlife camps minutes away.
+              Our property at Harangi Reservoir Road, Chikkathur Village, Kushalnagar, Karnataka 571232, India keeps you away from busy main-street noise while placing Bylakuppe’s Tibetan monasteries, Cauvery river islands, and wildlife camps minutes away.
             </p>
 
             <div className="pt-2 space-y-2.5">
