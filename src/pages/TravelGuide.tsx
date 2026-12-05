@@ -184,11 +184,11 @@ const ATTRACTIONS: Attraction[] = [
 // Related articles list
 const RELATED_ARTICLES = [
   { name: '25 Best Places to Visit in Coorg', path: '/blog/places-to-visit-in-coorg' },
-  { name: 'Coorg Trip Plan for 2 Days', path: '/blog/coorg-trip-plan-2-days' },
+  { name: 'Coorg Trip Plan for 2 Days', path: '/travel-guide/coorg-trip-plan-2-days' },
   { name: 'Best Time to Visit Coorg', path: '/blog/best-time-to-visit-coorg' },
-  { name: 'Where to Stay in Coorg', path: '/blog/where-to-stay-in-coorg' },
+  { name: 'Where to Stay in Coorg', path: '/travel-guide/best-place-to-stay-in-coorg' },
   { name: 'Bylakuppe & Tibetan Settlement Guide', path: '/blog/bylakuppe-tibetan-settlement-guide' },
-  { name: '3-Day Coorg Itinerary', path: '/blog/3-day-coorg-itinerary' }
+  { name: '3-Day Coorg Itinerary', path: '/travel-guide/coorg-trip-plan-3-days' }
 ];
 import { getWhatsAppEnquiryUrl } from '../lib/whatsapp';
 

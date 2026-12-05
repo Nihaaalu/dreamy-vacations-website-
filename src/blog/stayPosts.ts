@@ -1,246 +1,6 @@
 import { BlogPost } from './types';
 
 export const STAY_POSTS: Record<string, BlogPost> = {
-  'where-to-stay-in-coorg': {
-    title: 'Where to Stay in Coorg: Best Areas for Families, Couples & Groups',
-    seoTitle: 'Where to Stay in Coorg: Best Areas for Families, Couples & Groups',
-    metaDesc: 'Choosing where to stay in Coorg? Compare Kushalnagar, Madikeri and other areas based on attractions, travel routes and accommodation needs.',
-    primaryKeyword: 'Where to stay in Coorg',
-    secondaryKeywords: [
-      'best area to stay in Coorg',
-      'best hotel in Coorg area guide',
-      'where to stay in Coorg for families',
-      'Kushalnagar vs Madikeri stay'
-    ],
-    category: 'Where to Stay',
-    heroImg: '/images/gallery/unnamed (1).webp',
-    heroAlt: 'Quiet cottage porch with warm wooden chairs surrounded by greenery at Dreamy Vacations Kushalnagar',
-    heroCaption: 'Where you stay in Coorg shapes your whole trip—from easy morning drives to how relaxed your evenings feel.',
-    publishedDate: '2026-07-15',
-    updatedDate: '2026-11-20',
-    readTime: '11 min read',
-    featuredRank: 4,
-    discoverPoints: [
-      'An honest comparison of Kushalnagar, Madikeri, coffee-estate pockets, and South Coorg.',
-      'Which stay area fits families with kids, couples, friend groups, and senior travellers best.',
-      'Simple base-location rules for 1-, 2-, 3-, and 4-day Coorg holidays.',
-      'What to expect if you choose a quiet village base near Kushalnagar.',
-    ],
-    quickSummary: {
-      heading: 'Planning Your Coorg Trip?',
-      subtitle: 'How to pick the right neighbourhood before browsing rooms.',
-      items: [
-        { label: 'Best for families & groups', value: 'Kushalnagar & nearby villages (gentler roads, easy parking, spacious grounds).' },
-        { label: 'Best for misty hill views', value: 'Madikeri & outskirts (higher elevation, close to waterfalls and viewpoints).' },
-        { label: 'Best for quiet estate stays', value: 'Suntikoppa, Siddapur, or Virajpet coffee-plantation lanes.' },
-        { label: 'Best travel approach', value: 'Keep one single base for 1–3 day trips instead of repacking mid-holiday.' },
-        { label: 'Important note', value: 'Two stays both listed as "Coorg" can sit over an hour apart—always check the town.' },
-      ],
-    },
-    intro: [
-      'Choosing where to stay in Coorg matters more than most first-time visitors expect. Two stays both labelled "Coorg" on a map can easily sit 75 to 90 minutes apart on winding country roads, which makes a huge difference to how much time you spend relaxing versus driving.',
-      'Instead of hyping one town for everyone, this guide compares Coorg’s main areas honestly—Kushalnagar in the east, Madikeri in the central hills, quiet coffee estates, and South Coorg—so families, couples, and groups can pick the base that truly matches their holiday.',
-    ],
-    sections: [
-      {
-        id: 'area-comparison-table',
-        heading: 'Coorg Stay Areas Compared at a Glance',
-        paragraphs: [
-          'Use this quick overview to match elevation, road terrain, nearby attractions, and trip duration before selecting an accommodation.'
-        ],
-        table: {
-          caption: 'Comparing Coorg’s Main Stay Zones by Route, Terrain & Traveler Fit',
-          headers: ['Stay Area', 'Elevation & Feel', 'Nearest Signature Sights', 'Best Fit For'],
-          rows: [
-            ['Kushalnagar & Chikkathur (East)', '~840 m · Flat plateau roads, warmer days, lighter monsoon', 'Golden Temple (6 km), Nisargadhama (4 km), Harangi (9 km), Dubare (14 km), Chiklihole (16 km)', 'Families, elders, 1–3 day weekenders, groups & highway road trippers'],
-            ['Madikeri & Outskirts (Central)', '~1,150 m · Misty ridges, cooler evenings, hill streets', 'Raja’s Seat, Madikeri Fort, Omkareshwara, Abbey Falls (8 km), Mandalpatti (~18 km)', 'Hill-mist lovers, viewpoints, western drives toward Talacauvery'],
-            ['Coffee Estate Belts (Suntikoppa / Siddapur / Pollibetta)', '900–1,050 m · Quiet plantation lanes, shaded greenery', 'Central corridor linking Dubare, Chiklihole & Madikeri', 'Couples & slow travelers prioritizing plantation seclusion'],
-            ['South Coorg (Virajpet / Gonikoppal / Kutta)', '850–950 m · Rural valleys & forest edges', 'Iruppu Falls, Nagarhole Tiger Reserve, Brahmagiri foothills', '4+ day trips, wildlife safaris & quiet southern retreats']
-          ]
-        }
-      },
-      {
-        id: 'staying-in-kushalnagar',
-        heading: '1. Staying in Kushalnagar & Surrounding Villages (Eastern Coorg)',
-        paragraphs: [
-          'Sitting right where the Mysuru–Bengaluru highway (NH 275) enters Kodagu, Kushalnagar is the most accessible gateway into Coorg. Travelers arriving by car or KSRTC bus reach Kushalnagar on broad, gentle roads without tackling steep evening mountain climbs after a long drive.',
-          'Explore the cultural and natural side of eastern Coorg from Kushalnagar—Namdroling Monastery (Golden Temple) in Bylakuppe, Tibetan kitchens, Kaveri Nisargadhama bamboo island, Harangi Dam, Dubare Elephant Camp, and Chiklihole Reservoir all sit within 10 to 25 minutes—and then continue 30 km west (45–55 minutes along NH 275) towards Madikeri’s waterfalls, hills, and viewpoints on a dedicated day excursion.',
-          'Tip on micro-location: Within Kushalnagar, staying slightly outside the commercial bus-stand road in quieter surrounding villages such as Chikkathur gives you calm village mornings, open grounds, and easy gated parking while remaining minutes from restaurants and highway routes.'
-        ],
-        links: [
-          { label: 'Kushalnagar Tourist Places Guide', to: '/blog/kushalnagar-tourist-places' },
-          { label: 'Bylakuppe Tibetan Settlement Guide', to: '/blog/bylakuppe-tibetan-settlement-guide' }
-        ]
-      },
-      {
-        id: 'staying-in-madikeri',
-        heading: '2. Staying in Madikeri (Central Highlands)',
-        paragraphs: [
-          'Madikeri is Kodagu’s historic district headquarters perched at roughly 1,150 meters. Staying in or on the green outskirts of Madikeri puts you immediately beside Raja’s Seat, Madikeri Fort, Omkareshwara Temple, Abbey Falls (8 km), Mandalpatti checkpost (~18 km), and the southwest road toward Bhagamandala (36 km) and Talacauvery (44 km).',
-          'Travelers who specifically love cool morning fog drifting across ridge viewpoints, misty hilltop weather, and stepping out early for western peaks naturally enjoy Madikeri’s elevated climate. The main practical trade-offs are narrow, hilly town lanes during long-weekend rushes, heavier June–August rainfall, and a 30 km descent east whenever you visit Dubare or Bylakuppe.'
-        ],
-        links: [
-          { label: 'Kushalnagar vs Madikeri Honest Comparison', to: '/blog/kushalnagar-vs-madikeri' }
-        ]
-      },
-      {
-        id: 'coffee-estates-and-rural-areas',
-        heading: '3. Staying Near Coffee Estates & Quieter Rural Areas',
-        paragraphs: [
-          'Between Kushalnagar and Madikeri—around Suntikoppa, Siddapur, and Pollibetta—and further south around Virajpet and Kutta, rural plantations offer quiet bird-filled mornings surrounded by Arabica/Robusta coffee, silver oak, and pepper vines.',
-          'Estate stays suit couples and repeat Coorg visitors who plan to spend half the day reading on a veranda rather than ticking off ten sights. Before booking an isolated rural lane, confirm approach-road surface (especially in monsoon), mobile signal strength, meal availability after dark, and driving time to your planned attractions.'
-        ],
-        links: [
-          { label: 'Coffee Estates & Scenic Drives in Coorg', to: '/blog/coffee-estates-and-scenic-drives-coorg' }
-        ]
-      },
-      {
-        id: 'choices-by-traveler-type',
-        heading: 'Choosing Accommodation for Families, Couples & Groups',
-        subsections: [
-          {
-            heading: 'For Families with Children & Seniors',
-            paragraphs: [
-              'Prioritize flat approach roads (to reduce motion sickness), multi-bed rooms so parents and kids stay comfortably together without cramped floor mattresses, reliable hot water, and on-site afternoon outlets such as a swimming pool or indoor games. Eastern Coorg around Kushalnagar pairs these practicalities naturally with short drives to Dubare, Nisargadhama, and Golden Temple.'
-            ]
-          },
-          {
-            heading: 'For Couples',
-            paragraphs: [
-              'Look for quiet village or estate surroundings away from busy town markets, clean private balconies, and calm sunset spots nearby such as Chiklihole Reservoir or Raja’s Seat. Check whether your property offers peaceful garden corners rather than loud banquet traffic.'
-            ]
-          },
-          {
-            heading: 'For Friend Groups, Reunions & Corporate Teams',
-            paragraphs: [
-              'Verify three things before confirming: spacious on-site parking for multiple cars, tempo travellers, or coaches; multi-bed group rooms (such as 2-double-bed or 3-double-bed layouts) that keep the group together; and shared evening spaces like a campfire area, rain dance, or indoor games.'
-            ]
-          }
-        ],
-        links: [
-          { label: 'Rooms for Couples', to: '/rooms/couples' },
-          { label: 'Family Rooms in Coorg', to: '/rooms/families' },
-          { label: 'Group Booking Accommodation', to: '/rooms/group-booking' }
-        ]
-      },
-      {
-        id: 'choosing-base-by-trip-length',
-        heading: 'How to Choose a Base for 1, 2, 3, or 4 Days in Coorg',
-        bullets: [
-          '1-Day Trip: Focus entirely on Eastern Coorg (Kushalnagar & Bylakuppe) so you spend your daylight sightseeing instead of sitting in hill traffic.',
-          '2-Day Trip: Choose a single base—avoid splitting hotels on a 2-day holiday because midday check-out and check-in waste 3–4 hours. Kushalnagar gives you Day 1 locally and Day 2 up to Madikeri cleanly.',
-          '3-Day Trip: One Kushalnagar base remains ideal (2 relaxed eastern days + 1 full Madikeri excursion), or base near Madikeri outskirts if western misty viewpoints are your main goal.',
-          '4+ Day Trip: Either keep one base and add Talacauvery & Bhagamandala as a Day 4 western drive, or split 2 nights in Kushalnagar/Madikeri with 2 nights in South Coorg (Virajpet/Kutta) if combining Iruppu Falls and Nagarhole Tiger Reserve.'
-        ],
-        links: [
-          { label: '2-Day Coorg Trip Plan', to: '/blog/coorg-trip-plan-2-days' },
-          { label: '3-Day Coorg Itinerary', to: '/blog/3-day-coorg-itinerary' },
-          { label: '4-Day Coorg Itinerary', to: '/blog/4-day-coorg-itinerary' }
-        ]
-      },
-      {
-        id: 'dreamy-vacations-factual-overview',
-        heading: 'Considering Dreamy Vacations Near Kushalnagar',
-        paragraphs: [
-          'If Eastern Coorg fits your itinerary, Dreamy Vacations is our family and group accommodation property located in quiet Chikkathur Village near Kushalnagar (#51/5, Behind Chikkathur Govt School, Kudumangalore, Karnataka 571232).',
-          'We focus on clean, spacious rooms rather than flashy gimmicks: Standard Family Rooms and balcony-equipped Deluxe Family Rooms for couples and small families, Superior Deluxe Double rooms (2 double beds for up to 4 adults), and Triple Rooms (3 double beds for up to 6 adults). On-site facilities include an outdoor swimming pool, rain dance area, indoor games, campfire (where available), Wi-Fi, and ample gated parking for cars, tempo travellers, and tourist buses.',
-          'From our gate, Kaveri Nisargadhama is ~4 km, Namdroling Monastery (Golden Temple) is ~6 km, Harangi Dam is ~9 km, Dubare Elephant Camp is ~14 km, and Madikeri is ~30 km west along NH 275. Check-in is 12:00 PM and check-out is 11:00 AM, and you can confirm current availability directly with our team via WhatsApp or phone.'
-        ],
-        links: [
-          { label: 'Explore Accommodation Categories', to: '/rooms' },
-          { label: 'Complete Coorg Travel Guide', to: '/blog/complete-coorg-travel-guide' }
-        ]
-      }
-    ],
-    highlights: [
-      { label: 'Eastern Base (Kushalnagar)', value: 'Best for Golden Temple, Dubare, families, groups & NH 275 access' },
-      { label: 'Central Base (Madikeri)', value: 'Best for ridge mist, Mandalpatti, Abbey Falls & Talacauvery' },
-      { label: 'Southern Base (Virajpet/Kutta)', value: 'Best for Nagarhole safaris, Iruppu Falls & estate seclusion' },
-      { label: '2–3 Day Rule of Thumb', value: 'Stick to one single base instead of changing hotels mid-trip' }
-    ],
-    relatedSlugs: [
-      'kushalnagar-vs-madikeri',
-      'coorg-trip-plan-2-days',
-      'places-to-visit-in-coorg',
-      'best-time-to-visit-coorg',
-      '3-day-coorg-itinerary',
-      'coorg-family-trip'
-    ],
-    stayRecommendation: {
-      heading: 'Direct Stay Enquiries at Dreamy Vacations, Kushalnagar',
-      text: 'Choose between couples rooms, multi-bed family rooms, and group stays in quiet Chikkathur Village—minutes from Bylakuppe and Nisargadhama, and an easy morning drive to Madikeri.',
-      links: [
-        { label: 'Rooms for Couples', to: '/rooms/couples' },
-        { label: 'Family Rooms in Coorg', to: '/rooms/families' },
-        { label: 'Group Booking', to: '/rooms/group-booking' }
-      ]
-    },
-    conclusion: 'There is no single "best hotel area" for every traveler—choose Kushalnagar when smooth highway arrival, Bylakuppe and Dubare proximity, and family or group comfort lead your plan, or choose Madikeri and South Coorg when ridge mist or deep plantation seclusion is your main priority.',
-    faqs: [
-      {
-        q: 'Which area in Coorg is best for families with kids and senior citizens?',
-        a: 'Kushalnagar and surrounding villages like Chikkathur are widely preferred by families because roads are flatter, highway arrival from Mysuru and Bengaluru is straightforward, and flat attractions like Golden Temple, Kaveri Nisargadhama, and Harangi Dam sit within 10–15 minutes.'
-      },
-      {
-        q: 'Should I stay in Kushalnagar or Madikeri on a 2-day Coorg trip?',
-        a: 'Staying in Kushalnagar lets you cover Bylakuppe, Dubare, and Nisargadhama on arrival day without mountain climbs and take a luggage-free day trip 30 km west to Madikeri on Day 2. Choose Madikeri if your top priority is waking up directly in misty hill air near Raja’s Seat and Mandalpatti.'
-      },
-      {
-        q: 'How far apart are Kushalnagar and Madikeri?',
-        a: 'About 30 km along NH 275—usually a 45-to-55-minute highway drive depending on weekend traffic.'
-      }
-    ],
-    structuredType: 'Article'
-  },
-
-  'best-place-to-stay-in-coorg': {
-    title: 'Choosing the Best Place to Stay in Coorg for Your Group & Route',
-    seoTitle: 'Best Place to Stay in Coorg: Smart Planning by Group Type',
-    metaDesc: 'Not sure which area of Coorg fits couples, seniors, kids or road-trip groups? Match stay towns to your itinerary goals without falling for generic one-size-fits-all claims.',
-    primaryKeyword: 'Best place to stay in Coorg',
-    secondaryKeywords: ['where families should stay in Coorg', 'best base for Coorg road trip', 'Kushalnagar stay guide'],
-    category: 'Where to Stay',
-    heroImg: '/images/gallery/unnamed (4).webp',
-    heroAlt: 'Filtered outdoor swimming pool illuminated beside garden trees at Dreamy Vacations',
-    heroCaption: 'Matching your accommodation neighborhood to group comfort turns tight travel logistics into relaxed afternoons.',
-    publishedDate: '2026-07-15',
-    updatedDate: '2026-11-12',
-    readTime: '9 min read',
-    intro: [
-      'There is no single "best town in Coorg" for every visitor—only the best base for the trip you actually plan to take. A solo trekker eyeing early-morning Western Ghats ridges needs something very different from parents traveling with two kids and grandparents arriving from Bengaluru after a four-hour highway drive.'
-    ],
-    sections: [
-      {
-        id: 'matching-by-traveler-profile',
-        heading: 'Matching Coorg Neighborhoods to Traveler Profiles',
-        bullets: [
-          'Families with Kids & Elders: Village resorts around Kushalnagar reduce curved-road motion sickness and place Dubare, Nisargadhama, Harangi Dam, and Namdroling Monastery within 10–20 minutes.',
-          'First-Time Weekend Road Trippers: Staying near Kushalnagar lets you arrive from Mysuru or Bengaluru without late-night hill driving while keeping Madikeri viewpoints an easy morning drive away.',
-          'Corporate Teams & Large Reunions: Multi-bed rooms and sprawling flat grounds in eastern Coorg handle group dining, campfires, and bus parking far better than narrow hillside properties.',
-          'Dedicated Hill-Trek & Talacauvery Visitors: Choosing quiet outskirts near Madikeri or Bhagamandala shortens early-dawn transfers toward western peaks.'
-        ]
-      }
-    ],
-    highlights: [
-      { label: 'Top Practical Factor', value: 'Distance to your morning attractions & terrain comfort' },
-      { label: 'Eastern Hub Convenience', value: 'First Coorg town on the Mysuru–Bengaluru highway' }
-    ],
-    relatedSlugs: [
-      'where-to-stay-in-coorg',
-      'kushalnagar-vs-madikeri',
-      'coorg-family-trip',
-      'best-resorts-in-kushalnagar'
-    ],
-    conclusion: 'Define who is traveling and what mornings matter most first—the right Coorg neighborhood usually reveals itself immediately.',
-    faqs: [
-      {
-        q: 'Why do many weekend travelers from Bangalore choose Kushalnagar?',
-        a: 'Because they reach Kushalnagar first off the highway, avoiding another hour of curved climbing after a long drive, and can cover eastern Coorg highlights immediately upon checking in.'
-      }
-    ],
-    structuredType: 'Article'
-  },
-
   'kushalnagar-vs-madikeri': {
     title: 'Kushalnagar vs Madikeri: An Honest Side-by-Side Comparison',
     seoTitle: 'Kushalnagar vs Madikeri: Honest Comparison for Coorg Travelers',
@@ -310,9 +70,9 @@ export const STAY_POSTS: Record<string, BlogPost> = {
       { label: 'Madikeri Elevation', value: '~1,150 m (cooler mist, hilly town streets)' }
     ],
     relatedSlugs: [
-      'where-to-stay-in-coorg',
       'best-place-to-stay-in-coorg',
       'coorg-trip-plan-2-days',
+      'coorg-trip-plan-3-days',
       'kushalnagar-tourist-places'
     ],
     stayRecommendation: {
@@ -377,7 +137,7 @@ export const STAY_POSTS: Record<string, BlogPost> = {
     relatedSlugs: [
       'coorg-family-trip',
       'best-resorts-in-kushalnagar',
-      'where-to-stay-in-coorg',
+      'best-place-to-stay-in-coorg',
       'kushalnagar-tourist-places'
     ],
     stayRecommendation: {
@@ -434,7 +194,7 @@ export const STAY_POSTS: Record<string, BlogPost> = {
       'best-hotels-in-kushalnagar',
       'coorg-family-trip',
       'kushalnagar-tourist-places',
-      '3-day-coorg-itinerary'
+      'coorg-trip-plan-3-days'
     ],
     stayRecommendation: {
       heading: 'Tailored Group Enquiries at Dreamy Vacations',
@@ -536,9 +296,9 @@ export const STAY_POSTS: Record<string, BlogPost> = {
       { label: 'Top Couples/Family Pick', value: 'Deluxe Family Room (private balcony) or Superior Deluxe Double' }
     ],
     relatedSlugs: [
-      'where-to-stay-in-coorg',
+      'best-place-to-stay-in-coorg',
       'best-hotels-in-kushalnagar',
-      '3-day-coorg-itinerary',
+      'coorg-trip-plan-3-days',
       'coorg-couple-trip'
     ],
     stayRecommendation: {

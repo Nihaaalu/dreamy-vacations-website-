@@ -139,12 +139,12 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
     ],
     relatedSlugs: [
       'coorg-trip-plan-2-days',
-      '3-day-coorg-itinerary',
+      'coorg-trip-plan-3-days',
       'kushalnagar-tourist-places',
       'bylakuppe-tibetan-settlement-guide',
       'best-time-to-visit-coorg',
       'how-to-reach-coorg',
-      'where-to-stay-in-coorg'
+      'best-place-to-stay-in-coorg'
     ],
     stayRecommendation: {
       heading: 'A Peaceful Single Base in Kushalnagar',
@@ -233,9 +233,9 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
           ]
         },
         links: [
-          { label: '2-Day Coorg Trip Plan', to: '/blog/coorg-trip-plan-2-days' },
+          { label: '2-Day Coorg Trip Plan', to: '/travel-guide/coorg-trip-plan-2-days' },
           { label: 'Best Places to Visit in Coorg', to: '/blog/places-to-visit-in-coorg' },
-          { label: 'Where to Stay in Coorg', to: '/blog/where-to-stay-in-coorg' }
+          { label: 'Where to Stay in Coorg', to: '/travel-guide/best-place-to-stay-in-coorg' }
         ]
       },
       {
@@ -333,7 +333,7 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
     relatedSlugs: [
       'coorg-trip-plan-2-days',
       'places-to-visit-in-coorg',
-      'where-to-stay-in-coorg',
+      'best-place-to-stay-in-coorg',
       'kushalnagar-vs-madikeri',
       'mandalpatti-guide',
       'abbey-falls-guide'
@@ -448,7 +448,7 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
       'coorg-from-bangalore',
       'coorg-from-mysore',
       'complete-coorg-travel-guide',
-      'where-to-stay-in-coorg'
+      'best-place-to-stay-in-coorg'
     ],
     conclusion: 'If arriving by train or flight into Mysuru or Bengaluru, routing directly to Kushalnagar trims your road time and spares your family late-evening hill climbs.',
     faqs: [
@@ -637,7 +637,7 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
     relatedSlugs: [
       'coorg-road-trip',
       'coorg-trip-plan-2-days',
-      'coorg-weekend-trip',
+      'best-place-to-stay-in-coorg',
       'kushalnagar-vs-madikeri'
     ],
     conclusion: 'Treat Kushalnagar as your Friday check-in and Sunday launchpad, and a short Bengaluru-to-Coorg weekend immediately loses its highway fatigue.',
@@ -748,7 +748,7 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
     relatedSlugs: [
       '1-day-coorg-itinerary',
       'coorg-trip-plan-2-days',
-      '3-day-coorg-itinerary',
+      'coorg-trip-plan-3-days',
       '4-day-coorg-itinerary',
       'complete-coorg-travel-guide'
     ],

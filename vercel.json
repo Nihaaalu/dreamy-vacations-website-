@@ -62,6 +62,41 @@
       ],
       "destination": "https://www.dreamyvacations.in/$1",
       "permanent": true
+    },
+    {
+      "source": "/blog/coorg-trip-plan-2-days",
+      "destination": "/travel-guide/coorg-trip-plan-2-days",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/2-day-coorg-itinerary",
+      "destination": "/travel-guide/coorg-trip-plan-2-days",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/coorg-weekend-trip",
+      "destination": "/travel-guide/coorg-trip-plan-2-days",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/3-day-coorg-itinerary",
+      "destination": "/travel-guide/coorg-trip-plan-3-days",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/coorg-trip-plan-3-days",
+      "destination": "/travel-guide/coorg-trip-plan-3-days",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/where-to-stay-in-coorg",
+      "destination": "/travel-guide/best-place-to-stay-in-coorg",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/best-place-to-stay-in-coorg",
+      "destination": "/travel-guide/best-place-to-stay-in-coorg",
+      "statusCode": 301
     }
   ],
   "rewrites": [

@@ -10,6 +10,7 @@ interface CoorgEditorialHeroProps {
   formattedDate: string;
   eyebrow?: string;
   ctaLabel?: string;
+  parentCrumb?: { label: string; to: string };
 }
 
 function getPlacesWebpSrcSet(src: string): string | undefined {
@@ -38,6 +39,7 @@ const CoorgEditorialHero = memo(function CoorgEditorialHero({
   formattedDate,
   eyebrow,
   ctaLabel = 'Explore the 10 Places',
+  parentCrumb = { label: 'Blog', to: '/blog' },
 }: CoorgEditorialHeroProps) {
   const subtitleText = post.heroSubtitle || post.metaDesc;
   const webpSrcSet = getPlacesWebpSrcSet(post.heroImg);
@@ -101,8 +103,8 @@ const CoorgEditorialHero = memo(function CoorgEditorialHero({
             Home
           </Link>
           <span className="text-[#A8B9A6] shrink-0" aria-hidden="true">/</span>
-          <Link to="/blog" className="hover:text-white underline-offset-4 hover:underline transition-colors shrink-0">
-            Blog
+          <Link to={parentCrumb.to} className="hover:text-white underline-offset-4 hover:underline transition-colors shrink-0">
+            {parentCrumb.label}
           </Link>
           <span className="text-[#A8B9A6] shrink-0" aria-hidden="true">/</span>
           <span className="text-[#D2DFCF] sm:text-[#C7D6C4] truncate max-w-[145px] sm:max-w-[260px]">

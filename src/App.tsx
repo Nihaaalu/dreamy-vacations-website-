@@ -1,5 +1,5 @@
 import { useState, useEffect, lazy, Suspense } from 'react';
-import { BrowserRouter as Router, Routes, Route, Link, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Link, Navigate, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import SEOManager from './components/SEOManager';
 import FloatingContactButtons from './components/FloatingContactButtons';
@@ -66,8 +66,48 @@ function AppContent() {
             <Route path="/contact" element={<Contact />} />
             <Route path="/booking" element={<Booking />} />
             <Route path="/travel-guide" element={<TravelGuide />} />
+            <Route
+              path="/travel-guide/coorg-trip-plan-2-days"
+              element={<BlogPostDetail travelGuideSlug="coorg-trip-plan-2-days" />}
+            />
+            <Route
+              path="/travel-guide/coorg-trip-plan-3-days"
+              element={<BlogPostDetail travelGuideSlug="coorg-trip-plan-3-days" />}
+            />
+            <Route
+              path="/travel-guide/best-place-to-stay-in-coorg"
+              element={<BlogPostDetail travelGuideSlug="best-place-to-stay-in-coorg" />}
+            />
             <Route path="/travel-guide/:slug" element={<TravelGuide />} />
             <Route path="/blog" element={<BlogList />} />
+            <Route
+              path="/blog/coorg-trip-plan-2-days"
+              element={<Navigate to="/travel-guide/coorg-trip-plan-2-days" replace />}
+            />
+            <Route
+              path="/blog/2-day-coorg-itinerary"
+              element={<Navigate to="/travel-guide/coorg-trip-plan-2-days" replace />}
+            />
+            <Route
+              path="/blog/coorg-weekend-trip"
+              element={<Navigate to="/travel-guide/coorg-trip-plan-2-days" replace />}
+            />
+            <Route
+              path="/blog/3-day-coorg-itinerary"
+              element={<Navigate to="/travel-guide/coorg-trip-plan-3-days" replace />}
+            />
+            <Route
+              path="/blog/coorg-trip-plan-3-days"
+              element={<Navigate to="/travel-guide/coorg-trip-plan-3-days" replace />}
+            />
+            <Route
+              path="/blog/where-to-stay-in-coorg"
+              element={<Navigate to="/travel-guide/best-place-to-stay-in-coorg" replace />}
+            />
+            <Route
+              path="/blog/best-place-to-stay-in-coorg"
+              element={<Navigate to="/travel-guide/best-place-to-stay-in-coorg" replace />}
+            />
             <Route path="/blog/:slug" element={<BlogPostDetail />} />
             <Route path="/trip-planner" element={<TripPlanner />} />
             <Route path="/trip/:id" element={<SharedTrip />} />
@@ -124,9 +164,9 @@ function AppContent() {
               <li><Link to="/blog" className="hover:text-white transition-colors">Travel Guides</Link></li>
               <li><Link to="/trip-planner" className="hover:text-white font-semibold text-[#e2d7c5] transition-colors">Trip Planner</Link></li>
               <li><Link to="/blog/places-to-visit-in-coorg" className="hover:text-white transition-colors">Best Places to Visit in Coorg</Link></li>
-              <li><Link to="/blog/coorg-trip-plan-2-days" className="hover:text-white transition-colors">2-Day Coorg Trip Plan</Link></li>
+              <li><Link to="/travel-guide/coorg-trip-plan-2-days" className="hover:text-white transition-colors">2-Day Coorg Trip Plan</Link></li>
               <li><Link to="/blog/best-time-to-visit-coorg" className="hover:text-white transition-colors">Best Time to Visit Coorg</Link></li>
-              <li><Link to="/blog/where-to-stay-in-coorg" className="hover:text-white transition-colors">Where to Stay in Coorg</Link></li>
+              <li><Link to="/travel-guide/best-place-to-stay-in-coorg" className="hover:text-white transition-colors">Where to Stay in Coorg</Link></li>
               <li><Link to="/blog/bylakuppe-tibetan-settlement-guide" className="hover:text-white transition-colors">Bylakuppe &amp; Golden Temple</Link></li>
               <li><Link to="/blog/kushalnagar-tourist-places" className="hover:text-white transition-colors">Kushalnagar Attractions</Link></li>
             </ul>

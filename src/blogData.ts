@@ -2,6 +2,7 @@ import { GUIDES_POSTS } from './blog/guidesPosts';
 import { ITINERARY_POSTS } from './blog/itineraryPosts';
 import { KUSHALNAGAR_TIBETAN_POSTS } from './blog/kushalnagarTibetanPosts';
 import { MADIKERI_WESTERN_POSTS } from './blog/madikeriWesternPosts';
+import { MIGRATED_TRAVEL_GUIDES } from './blog/migratedTravelGuides';
 import { PLACES_TO_VISIT_POST } from './blog/placesToVisitPost';
 import { STAY_POSTS } from './blog/stayPosts';
 import type {
@@ -24,6 +25,8 @@ export type {
   BlogTable,
 };
 
+export { MIGRATED_TRAVEL_GUIDES };
+
 export const BLOG_CATEGORIES: BlogCategory[] = [
   'Complete Travel Guides',
   'Itineraries',
@@ -41,26 +44,72 @@ export const CANONICAL_BLOG_POSTS: Record<string, BlogPost> = {
   ...STAY_POSTS,
 };
 
-export const BLOG_ALIASES: Record<string, string> = {
-  '2-day-coorg-itinerary': 'coorg-trip-plan-2-days',
-  'coorg-trip-plan-3-days': '3-day-coorg-itinerary',
+export const MIGRATED_BLOG_REDIRECTS: Record<string, string> = {
+  'coorg-trip-plan-2-days': '/travel-guide/coorg-trip-plan-2-days',
+  '2-day-coorg-itinerary': '/travel-guide/coorg-trip-plan-2-days',
+  'coorg-weekend-trip': '/travel-guide/coorg-trip-plan-2-days',
+  '3-day-coorg-itinerary': '/travel-guide/coorg-trip-plan-3-days',
+  'coorg-trip-plan-3-days': '/travel-guide/coorg-trip-plan-3-days',
+  'where-to-stay-in-coorg': '/travel-guide/best-place-to-stay-in-coorg',
+  'best-place-to-stay-in-coorg': '/travel-guide/best-place-to-stay-in-coorg',
 };
 
 export const BLOG_POSTS: Record<string, BlogPost> = {
   ...CANONICAL_BLOG_POSTS,
-  '2-day-coorg-itinerary': {
-    ...CANONICAL_BLOG_POSTS['coorg-trip-plan-2-days'],
-    canonicalSlug: 'coorg-trip-plan-2-days',
-  },
-  'coorg-trip-plan-3-days': {
-    ...CANONICAL_BLOG_POSTS['3-day-coorg-itinerary'],
-    canonicalSlug: '3-day-coorg-itinerary',
-  },
 };
+
+export interface CanonicalGuideEntry {
+  key: string;
+  path: string;
+  data: BlogPost;
+}
+
+export const ALL_CANONICAL_GUIDES: CanonicalGuideEntry[] = [
+  ...Object.entries(MIGRATED_TRAVEL_GUIDES).map(([key, data]) => ({
+    key,
+    path: data.canonicalPath || `/travel-guide/${key}`,
+    data,
+  })),
+  ...Object.entries(CANONICAL_BLOG_POSTS).map(([key, data]) => ({
+    key,
+    path: `/blog/${key}`,
+    data,
+  })),
+];
+
+export function resolveGuideCard(slug: string): CanonicalGuideEntry | null {
+  if (CANONICAL_BLOG_POSTS[slug]) {
+    return {
+      key: slug,
+      path: `/blog/${slug}`,
+      data: CANONICAL_BLOG_POSTS[slug],
+    };
+  }
+  if (MIGRATED_TRAVEL_GUIDES[slug]) {
+    const data = MIGRATED_TRAVEL_GUIDES[slug];
+    return {
+      key: slug,
+      path: data.canonicalPath || `/travel-guide/${slug}`,
+      data,
+    };
+  }
+  const redirectTarget = MIGRATED_BLOG_REDIRECTS[slug];
+  if (redirectTarget) {
+    const targetKey = redirectTarget.replace(/^\/travel-guide\//, '');
+    const data = MIGRATED_TRAVEL_GUIDES[targetKey];
+    if (data) {
+      return {
+        key: targetKey,
+        path: redirectTarget,
+        data,
+      };
+    }
+  }
+  return null;
+}
 
 export function resolveCanonicalBlogSlug(slug?: string): string {
   if (!slug) return 'complete-coorg-travel-guide';
-  if (BLOG_ALIASES[slug]) return BLOG_ALIASES[slug];
   if (CANONICAL_BLOG_POSTS[slug]) return slug;
   return 'complete-coorg-travel-guide';
 }

@@ -364,7 +364,7 @@ export default function Home({}: HomeProps) {
               25 Places to Visit in Coorg <ArrowRight className="w-3.5 h-3.5" />
             </Link>
             <Link
-              to="/blog/coorg-trip-plan-2-days"
+              to="/travel-guide/coorg-trip-plan-2-days"
               className="px-8 py-3.5 border border-[#e2d7c5]/30 hover:border-[#e2d7c5] text-[#e2d7c5] hover:bg-[#e2d7c5]/5 text-[11px] font-sub font-semibold tracking-[0.18em] uppercase rounded-full shadow-sm transition-all duration-300 ease-out flex items-center gap-2 cursor-pointer"
             >
               2-Day Coorg Trip Plan <ArrowRight className="w-3.5 h-3.5" />
@@ -381,7 +381,7 @@ export default function Home({}: HomeProps) {
             <Link to="/blog/best-time-to-visit-coorg" className="hover:text-[#e2d7c5] transition-colors">
               Best Time to Visit Coorg &rarr;
             </Link>
-            <Link to="/blog/where-to-stay-in-coorg" className="hover:text-[#e2d7c5] transition-colors">
+            <Link to="/travel-guide/best-place-to-stay-in-coorg" className="hover:text-[#e2d7c5] transition-colors">
               Where to Stay in Coorg &rarr;
             </Link>
             <Link to="/blog/bylakuppe-tibetan-settlement-guide" className="hover:text-[#e2d7c5] transition-colors">

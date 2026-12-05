@@ -11,7 +11,13 @@ import {
   Route,
   Navigation,
 } from 'lucide-react';
-import { BLOG_POSTS, CANONICAL_BLOG_POSTS, resolveCanonicalBlogSlug } from '../blogData';
+import {
+  BLOG_POSTS,
+  CANONICAL_BLOG_POSTS,
+  MIGRATED_TRAVEL_GUIDES,
+  resolveCanonicalBlogSlug,
+  resolveGuideCard,
+} from '../blogData';
 import type { BlogPost } from '../blog/types';
 import { getProductionOrigin } from '../components/SEOManager';
 import CoorgEditorialHero from '../blog/storytelling/CoorgEditorialHero';
@@ -20,6 +26,7 @@ import CoorgDestinationShowcase, {
 } from '../blog/storytelling/CoorgDestinationShowcase';
 import DreamyBaseFinale, { DREAMY_FINALE_PHOTOS } from '../blog/storytelling/DreamyBaseFinale';
 import PhotoLightbox, { type LightboxImageItem } from '../blog/storytelling/PhotoLightbox';
+import Coorg2DaySummaryBlock from '../components/Coorg2DaySummaryBlock';
 import { getWhatsAppEnquiryUrl } from '../lib/whatsapp';
 
 function formatEditorialDate(isoDate: string): string {
@@ -144,7 +151,11 @@ const EDITORIAL_THEME = {
   cardHoverBorder: 'hover:border-[#1A3C2B]',
 } as const;
 
-export default function BlogPostDetail() {
+interface BlogPostDetailProps {
+  travelGuideSlug?: string;
+}
+
+export default function BlogPostDetail({ travelGuideSlug }: BlogPostDetailProps = {}) {
   const { slug } = useParams<{ slug: string }>();
   const { pathname } = useLocation();
   const whatsappEnquiryUrl = getWhatsAppEnquiryUrl(pathname);
@@ -155,16 +166,24 @@ export default function BlogPostDetail() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [showBackToTop, setShowBackToTop] = useState(false);
 
-  const resolvedCanonicalSlug = resolveCanonicalBlogSlug(slug);
-  const post =
-    (slug && BLOG_POSTS[slug]) ||
-    CANONICAL_BLOG_POSTS[resolvedCanonicalSlug] ||
-    CANONICAL_BLOG_POSTS['complete-coorg-travel-guide'];
+  const isMigratedTravelGuide = Boolean(travelGuideSlug && MIGRATED_TRAVEL_GUIDES[travelGuideSlug]);
+  const resolvedCanonicalSlug = isMigratedTravelGuide
+    ? (travelGuideSlug as string)
+    : resolveCanonicalBlogSlug(slug);
+  const post = isMigratedTravelGuide
+    ? MIGRATED_TRAVEL_GUIDES[travelGuideSlug as string]
+    : (slug && BLOG_POSTS[slug]) ||
+      CANONICAL_BLOG_POSTS[resolvedCanonicalSlug] ||
+      CANONICAL_BLOG_POSTS['complete-coorg-travel-guide'];
 
   const canonicalSlug = post.canonicalSlug || resolvedCanonicalSlug;
-  const isFlagshipPlacesGuide = canonicalSlug === 'places-to-visit-in-coorg';
+  const isFlagshipPlacesGuide = !isMigratedTravelGuide && canonicalSlug === 'places-to-visit-in-coorg';
   const origin = getProductionOrigin();
-  const canonicalUrl = `${origin}/blog/${canonicalSlug}`;
+  const canonicalPath = isMigratedTravelGuide
+    ? post.canonicalPath || `/travel-guide/${canonicalSlug}`
+    : `/blog/${canonicalSlug}`;
+  const canonicalUrl = `${origin}${canonicalPath}`;
+  const activeRouteKey = travelGuideSlug || slug || canonicalSlug;
   const t = EDITORIAL_THEME;
 
   // Extract all 10 ordered destination entries for the flagship places guide
@@ -211,7 +230,7 @@ export default function BlogPostDetail() {
 
     observer.observe(sentinel);
     return () => observer.disconnect();
-  }, [slug]);
+  }, [activeRouteKey]);
 
   // Reset scroll and UI state on article navigation
   useEffect(() => {
@@ -219,7 +238,7 @@ export default function BlogPostDetail() {
     setTocOpenMobile(false);
     setLightboxIndex(null);
     setActiveSectionId(post.sections[0]?.id || '');
-  }, [slug, post.sections]);
+  }, [activeRouteKey, post.sections]);
 
   // Track active section via IntersectionObserver for TOC highlight
   useEffect(() => {
@@ -317,9 +336,18 @@ export default function BlogPostDetail() {
     [lightboxImages]
   );
 
-  const relatedArticles = (post.relatedSlugs || [])
-    .map((relSlug) => ({ slug: relSlug, data: CANONICAL_BLOG_POSTS[relSlug] }))
-    .filter((item) => Boolean(item.data));
+  const relatedArticles = useMemo(() => {
+    const seenPaths = new Set<string>([canonicalPath]);
+    const list: Array<{ key: string; path: string; data: BlogPost }> = [];
+    for (const relSlug of post.relatedSlugs || []) {
+      const resolved = resolveGuideCard(relSlug);
+      if (resolved && !seenPaths.has(resolved.path)) {
+        seenPaths.add(resolved.path);
+        list.push(resolved);
+      }
+    }
+    return list;
+  }, [post.relatedSlugs, canonicalPath]);
 
   const handleShare = async () => {
     const shareUrl = canonicalUrl;
@@ -370,6 +398,11 @@ export default function BlogPostDetail() {
             : `Dreamy Vacations Travel Guide · ${post.category}`
         }
         ctaLabel={isFlagshipPlacesGuide ? 'Explore the 10 Places' : 'Read Travel Guide'}
+        parentCrumb={
+          isMigratedTravelGuide
+            ? { label: 'Travel Guide', to: '/travel-guide' }
+            : { label: 'Blog', to: '/blog' }
+        }
       />
 
       {/* Main Article Flow */}
@@ -493,6 +526,9 @@ export default function BlogPostDetail() {
                 )}
               </figure>
             </section>
+
+            {/* 2-Day Coorg Summary & Downloadable PDF (Only on /blog/coorg-trip-plan-2-days) */}
+            {canonicalSlug === 'coorg-trip-plan-2-days' && <Coorg2DaySummaryBlock />}
 
             {/* Interactive Table of Contents */}
             {(post.tocGroups && post.tocGroups.length > 0) || post.sections.length > 1 ? (
@@ -1194,8 +1230,8 @@ export default function BlogPostDetail() {
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
                 {relatedArticles.map((rel) => (
                   <Link
-                    key={rel.slug}
-                    to={`/blog/${rel.slug}`}
+                    key={rel.path}
+                    to={rel.path}
                     className={`group ${t.card} ${t.cardHoverBorder} rounded-2xl overflow-hidden flex flex-col justify-between transition-colors`}
                   >
                     <div className={`aspect-[16/9] w-full overflow-hidden ${t.imgBg} border-b border-[#D8E2D6] relative`}>

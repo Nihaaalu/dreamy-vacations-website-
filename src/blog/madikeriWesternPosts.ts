@@ -151,7 +151,7 @@ export const MADIKERI_WESTERN_POSTS: Record<string, BlogPost> = {
       'madikeri-fort-and-omkareshwara-temple-guide',
       'abbey-falls-guide',
       'coorg-trip-plan-2-days',
-      '3-day-coorg-itinerary'
+      'coorg-trip-plan-3-days'
     ],
     conclusion: 'Gentle paths make Raja’s Seat welcoming for grandparents and young kids alike—the quintessential calm closing note to any Madikeri day excursion.',
     faqs: [
@@ -206,7 +206,7 @@ export const MADIKERI_WESTERN_POSTS: Record<string, BlogPost> = {
       'rajas-seat-madikeri-guide',
       'complete-coorg-travel-guide',
       'talacauvery-and-bhagamandala-travel-guide',
-      '3-day-coorg-itinerary'
+      'coorg-trip-plan-3-days'
     ],
     conclusion: 'Pairing Madikeri Fort and Omkareshwara Temple takes just over an hour between lunch and Raja’s Seat sunset, grounding Coorg’s scenic hills in lived regional history.',
     faqs: [

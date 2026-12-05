@@ -581,15 +581,15 @@ export default function RoomCategoryDetail({ category }: RoomCategoryDetailProps
               <div className="flex flex-wrap gap-2.5 pt-1">
                 {[
                   { label: '25 Best Places to Visit in Coorg', to: '/blog/places-to-visit-in-coorg' },
-                  { label: 'Coorg Trip Plan for 2 Days', to: '/blog/coorg-trip-plan-2-days' },
+                  { label: 'Coorg Trip Plan for 2 Days', to: '/travel-guide/coorg-trip-plan-2-days' },
                   { label: 'Best Time to Visit Coorg', to: '/blog/best-time-to-visit-coorg' },
-                  { label: 'Where to Stay in Coorg', to: '/blog/where-to-stay-in-coorg' },
+                  { label: 'Where to Stay in Coorg', to: '/travel-guide/best-place-to-stay-in-coorg' },
                   { label: 'Kushalnagar Tourist Places', to: '/blog/kushalnagar-tourist-places' },
                   ...(config.slug === 'families'
                     ? [{ label: 'Coorg Family Trip Guide', to: '/blog/coorg-family-trip' }]
                     : config.slug === 'couples'
                     ? [{ label: 'Coorg Couple Trip Guide', to: '/blog/coorg-couple-trip' }]
-                    : [{ label: '3-Day Coorg Itinerary', to: '/blog/3-day-coorg-itinerary' }]),
+                    : [{ label: '3-Day Coorg Itinerary', to: '/travel-guide/coorg-trip-plan-3-days' }]),
                 ].map((lnk) => (
                   <Link
                     key={lnk.to}

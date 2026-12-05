@@ -171,4 +171,5 @@ export interface BlogPost {
   faqs: BlogFAQ[];
   structuredType: 'Article' | 'BlogPosting';
   canonicalSlug?: string;
+  canonicalPath?: string;
 }

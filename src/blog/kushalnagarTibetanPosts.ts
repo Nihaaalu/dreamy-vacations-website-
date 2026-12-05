@@ -694,7 +694,7 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
       'tibetan-food-in-bylakuppe',
       'chiklihole-guide',
       'harangi-dam-guide',
-      '3-day-coorg-itinerary'
+      'coorg-trip-plan-3-days'
     ],
     stayRecommendation: {
       heading: 'Built Around Unhurried Resort Evenings',

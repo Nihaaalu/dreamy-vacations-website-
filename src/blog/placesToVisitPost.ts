@@ -606,8 +606,8 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
         links: [
           { label: 'Complete Coorg Travel Guide', to: '/blog/complete-coorg-travel-guide' },
           { label: '1-Day Coorg Itinerary Guide', to: '/blog/1-day-coorg-itinerary' },
-          { label: '2-Day Coorg Trip Plan', to: '/blog/coorg-trip-plan-2-days' },
-          { label: '3-Day Coorg Itinerary', to: '/blog/3-day-coorg-itinerary' },
+          { label: '2-Day Coorg Trip Plan', to: '/travel-guide/coorg-trip-plan-2-days' },
+          { label: '3-Day Coorg Itinerary', to: '/travel-guide/coorg-trip-plan-3-days' },
           { label: '4-Day Coorg Itinerary', to: '/blog/4-day-coorg-itinerary' },
           { label: 'Coorg Family Trip Guide', to: '/blog/coorg-family-trip' },
           { label: 'Open Interactive Coorg Trip Planner', to: '/trip-planner' },
@@ -676,7 +676,7 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
           text: 'No single resort sits right next to every Coorg attraction—Kodagu spans over 4,100 sq. km. Staying in Chikkathur Village near Kushalnagar puts Eastern Coorg’s attractions 4–16 km away and Madikeri ~30 km west, while Northern (Somwarpet) and Southern (Kutta/Nagarhole) sights remain dedicated scenic day drives.',
         },
         links: [
-          { label: 'Compare Areas: Where to Stay in Coorg', to: '/blog/where-to-stay-in-coorg' },
+          { label: 'Compare Areas: Where to Stay in Coorg', to: '/travel-guide/best-place-to-stay-in-coorg' },
           { label: 'Planning a Coorg Family Trip', to: '/blog/coorg-family-trip' },
         ],
       },
@@ -702,10 +702,10 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
     relatedSlugs: [
       'complete-coorg-travel-guide',
       'coorg-trip-plan-2-days',
-      '3-day-coorg-itinerary',
+      'coorg-trip-plan-3-days',
       'kushalnagar-tourist-places',
       'best-time-to-visit-coorg',
-      'where-to-stay-in-coorg',
+      'best-place-to-stay-in-coorg',
     ],
     stayRecommendation: {
       heading: 'A Peaceful Kushalnagar Base at Dreamy Vacations',

@@ -92,6 +92,24 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.dreamyvacations.in/travel-guide/coorg-trip-plan-2-days</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://www.dreamyvacations.in/travel-guide/coorg-trip-plan-3-days</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.dreamyvacations.in/travel-guide/best-place-to-stay-in-coorg</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
     <loc>https://www.dreamyvacations.in/trip-planner</loc>
     <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
@@ -162,18 +180,6 @@
 
   <!-- Category 2: Itineraries -->
   <url>
-    <loc>https://www.dreamyvacations.in/blog/coorg-trip-plan-2-days</loc>
-    <lastmod>2026-11-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.95</priority>
-  </url>
-  <url>
-    <loc>https://www.dreamyvacations.in/blog/3-day-coorg-itinerary</loc>
-    <lastmod>2026-11-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
     <loc>https://www.dreamyvacations.in/blog/1-day-coorg-itinerary</loc>
     <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
@@ -181,12 +187,6 @@
   </url>
   <url>
     <loc>https://www.dreamyvacations.in/blog/4-day-coorg-itinerary</loc>
-    <lastmod>2026-11-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://www.dreamyvacations.in/blog/coorg-weekend-trip</loc>
     <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
@@ -311,18 +311,6 @@
   </url>
 
   <!-- Category 5: Where to Stay -->
-  <url>
-    <loc>https://www.dreamyvacations.in/blog/where-to-stay-in-coorg</loc>
-    <lastmod>2026-11-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.95</priority>
-  </url>
-  <url>
-    <loc>https://www.dreamyvacations.in/blog/best-place-to-stay-in-coorg</loc>
-    <lastmod>2026-11-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
   <url>
     <loc>https://www.dreamyvacations.in/blog/kushalnagar-vs-madikeri</loc>
     <lastmod>2026-11-20</lastmod>

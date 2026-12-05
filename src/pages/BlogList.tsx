@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Compass, Search, ArrowRight, Clock, BookOpen, MapPin, X } from 'lucide-react';
-import { BLOG_CATEGORIES, CANONICAL_BLOG_POSTS } from '../blogData';
+import { ALL_CANONICAL_GUIDES, BLOG_CATEGORIES } from '../blogData';
 
 function getPlacesWebpSrcSet(src: string): string | undefined {
   const match = src.match(/^(\/images\/places\/[^.]+)\.jpeg$/);
@@ -58,9 +58,9 @@ export default function BlogList() {
 
   const postsArray = useMemo(
     () =>
-      Object.entries(CANONICAL_BLOG_POSTS)
-        .map(([slug, data]) => ({ slug, ...data }))
-        .sort((a, b) => (a.featuredRank ?? 999) - (b.featuredRank ?? 999)),
+      ALL_CANONICAL_GUIDES.map(({ key, path, data }) => ({ slug: key, path, ...data })).sort(
+        (a, b) => (a.featuredRank ?? 999) - (b.featuredRank ?? 999)
+      ),
     []
   );
 
@@ -220,8 +220,8 @@ export default function BlogList() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
             {featuredPosts.map((post) => (
               <Link
-                key={post.slug}
-                to={`/blog/${post.slug}`}
+                key={post.path}
+                to={post.path}
                 className="group bg-[#FCFBF7] border border-[#D3DDD0] hover:border-[#1A3C2B] rounded-2xl overflow-hidden flex flex-col transition-colors"
               >
                 <div className="aspect-[16/9] sm:aspect-[16/10] w-full overflow-hidden relative bg-[#E8EEE6] border-b border-[#D8E2D6]">
@@ -438,12 +438,12 @@ export default function BlogList() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
               {filteredPosts.map((post) => (
                 <article
-                  key={post.slug}
+                  key={post.path}
                   className="bg-[#FCFBF7] border border-[#D3DDD0] hover:border-[#1A3C2B] rounded-2xl overflow-hidden transition-colors group flex flex-col h-full"
                   id={`blog-card-${post.slug}`}
                 >
                   <Link
-                    to={`/blog/${post.slug}`}
+                    to={post.path}
                     className="aspect-[16/9] md:aspect-[16/10] overflow-hidden relative shrink-0 block bg-[#E8EEE6] border-b border-[#D8E2D6]"
                   >
                     <BlogCardPhoto
@@ -461,7 +461,7 @@ export default function BlogList() {
                         {post.category} · {post.readTime}
                       </span>
                       <h2 className="text-[19px] sm:text-xl font-display font-semibold text-[#1D231F] leading-snug group-hover:text-[#1A3C2B] transition-colors">
-                        <Link to={`/blog/${post.slug}`} className="focus:outline-none">
+                        <Link to={post.path} className="focus:outline-none">
                           {post.title}
                         </Link>
                       </h2>
@@ -476,7 +476,7 @@ export default function BlogList() {
                         <span>{post.readTime}</span>
                       </span>
                       <Link
-                        to={`/blog/${post.slug}`}
+                        to={post.path}
                         className="min-h-[36px] inline-flex items-center gap-1.5 text-xs font-semibold text-[#1A3C2B] hover:text-[#132E21] transition-colors"
                       >
                         <span>Read Guide</span>

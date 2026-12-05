@@ -1,9 +1,16 @@
 import fs from 'fs';
 import path from 'path';
 import type { Plugin } from 'vite';
-import { BLOG_CATEGORIES, BLOG_POSTS, CANONICAL_BLOG_POSTS } from '../blogData';
+import {
+  ALL_CANONICAL_GUIDES,
+  BLOG_CATEGORIES,
+  CANONICAL_BLOG_POSTS,
+  MIGRATED_TRAVEL_GUIDES,
+  resolveGuideCard,
+} from '../blogData';
 import { DEFAULT_GUIDE, GUIDES_DATA, type GuideData } from '../guidesData';
 import type { BlogPost } from './types';
+import { COORG_2_DAY_SUMMARY } from './coorg2DayItineraryPdf';
 import { getWhatsAppEnquiryUrl } from '../lib/whatsapp';
 
 const SITE_ORIGIN = 'https://www.dreamyvacations.in';
@@ -249,9 +256,9 @@ function renderSiteFooter(): string {
             <h3 class="text-[#e2d7c5] font-semibold uppercase tracking-wider mb-3">Coorg Travel Guides</h3>
             <ul class="space-y-2">
               <li><a href="/blog/places-to-visit-in-coorg" class="hover:text-white">Best Places to Visit in Coorg</a></li>
-              <li><a href="/blog/coorg-trip-plan-2-days" class="hover:text-white">Coorg Trip Plan (2 Days)</a></li>
+              <li><a href="/travel-guide/coorg-trip-plan-2-days" class="hover:text-white">Coorg Trip Plan (2 Days)</a></li>
               <li><a href="/blog/best-time-to-visit-coorg" class="hover:text-white">Best Time to Visit Coorg</a></li>
-              <li><a href="/blog/where-to-stay-in-coorg" class="hover:text-white">Where to Stay in Coorg</a></li>
+              <li><a href="/travel-guide/best-place-to-stay-in-coorg" class="hover:text-white">Where to Stay in Coorg</a></li>
               <li><a href="/blog/bylakuppe-tibetan-settlement-guide" class="hover:text-white">Bylakuppe &amp; Golden Temple</a></li>
               <li><a href="/blog/kushalnagar-tourist-places" class="hover:text-white">Kushalnagar Tourist Places</a></li>
               <li><a href="/trip-planner" class="hover:text-white">Coorg Trip Planner</a></li>
@@ -337,9 +344,11 @@ function buildBlogIndexHtml(gtmBlock: string, assetTags: string): string {
   const canonical = `${SITE_ORIGIN}/blog`;
   const ogImage = `${SITE_ORIGIN}/images/places/gold.jpeg`;
 
-  const postsArray = Object.entries(CANONICAL_BLOG_POSTS)
-    .map(([slug, data]) => ({ slug, ...data }))
-    .sort((a, b) => (a.featuredRank ?? 999) - (b.featuredRank ?? 999));
+  const postsArray = ALL_CANONICAL_GUIDES.map(({ key, path: entryPath, data }) => ({
+    slug: key,
+    path: entryPath,
+    ...data,
+  })).sort((a, b) => (a.featuredRank ?? 999) - (b.featuredRank ?? 999));
 
   const blogSchema = {
     '@type': 'Blog',
@@ -363,7 +372,7 @@ function buildBlogIndexHtml(gtmBlock: string, assetTags: string): string {
       (p) => `<article class="bg-[#121212] border border-white/10 rounded-xl p-5 space-y-2">
               <span class="text-[10px] font-mono text-[#e2d7c5]">${escapeHtml(p.category)} • ${escapeHtml(p.readTime)}</span>
               <h3 class="text-lg font-display text-white">
-                <a href="/blog/${escapeHtml(p.slug)}" class="hover:text-[#e2d7c5]">${escapeHtml(p.title)}</a>
+                <a href="${escapeHtml(p.path)}" class="hover:text-[#e2d7c5]">${escapeHtml(p.title)}</a>
               </h3>
               <p class="text-xs text-white/65 leading-relaxed">${escapeHtml(p.metaDesc)}</p>
             </article>`
@@ -377,7 +386,7 @@ function buildBlogIndexHtml(gtmBlock: string, assetTags: string): string {
         (p) => `<article class="bg-[#121212] border border-white/10 rounded-xl p-5 space-y-2">
               <span class="text-[10px] font-mono text-[#e2d7c5]">${escapeHtml(p.readTime)}</span>
               <h3 class="text-lg font-display text-white">
-                <a href="/blog/${escapeHtml(p.slug)}" class="hover:text-[#e2d7c5]">${escapeHtml(p.title)}</a>
+                <a href="${escapeHtml(p.path)}" class="hover:text-[#e2d7c5]">${escapeHtml(p.title)}</a>
               </h3>
               <p class="text-xs text-white/65 leading-relaxed">${escapeHtml(p.metaDesc)}</p>
             </article>`
@@ -420,10 +429,20 @@ function buildBlogIndexHtml(gtmBlock: string, assetTags: string): string {
   });
 }
 
-function buildBlogPostHtml(slug: string, post: BlogPost, gtmBlock: string, assetTags: string): string {
+function buildBlogPostHtml(
+  slug: string,
+  post: BlogPost,
+  gtmBlock: string,
+  assetTags: string,
+  routePrefix: '/blog' | '/travel-guide' = '/blog'
+): string {
   const canonicalSlug = post.canonicalSlug || slug;
-  const isFlagshipPlacesGuide = canonicalSlug === 'places-to-visit-in-coorg';
-  const canonical = `${SITE_ORIGIN}/blog/${canonicalSlug}`;
+  const isTravelGuideRoute = routePrefix === '/travel-guide';
+  const isFlagshipPlacesGuide = !isTravelGuideRoute && canonicalSlug === 'places-to-visit-in-coorg';
+  const canonicalPath = isTravelGuideRoute
+    ? post.canonicalPath || `/travel-guide/${canonicalSlug}`
+    : `/blog/${canonicalSlug}`;
+  const canonical = `${SITE_ORIGIN}${canonicalPath}`;
   const fullTitle = post.seoTitle;
   const ogImage = post.heroImg.startsWith('http') ? post.heroImg : `${SITE_ORIGIN}${post.heroImg}`;
 
@@ -495,7 +514,12 @@ function buildBlogPostHtml(slug: string, post: BlogPost, gtmBlock: string, asset
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
-      { '@type': 'ListItem', position: 2, name: 'Travel Guides', item: `${SITE_ORIGIN}/blog` },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: isTravelGuideRoute ? 'Travel Guide' : 'Travel Guides',
+        item: isTravelGuideRoute ? `${SITE_ORIGIN}/travel-guide` : `${SITE_ORIGIN}/blog`,
+      },
       { '@type': 'ListItem', position: 3, name: post.title, item: canonical },
     ],
   };
@@ -764,12 +788,15 @@ function buildBlogPostHtml(slug: string, post: BlogPost, gtmBlock: string, asset
         </section>`
     : '';
 
+  const seenRelatedPaths = new Set<string>([canonicalPath]);
   const relatedHtml = post.relatedSlugs
-    .filter((rel) => Boolean(CANONICAL_BLOG_POSTS[rel]))
-    .map((rel) => {
-      const target = CANONICAL_BLOG_POSTS[rel];
-      return `<li><a href="/blog/${escapeHtml(rel)}">${escapeHtml(target.title)}</a></li>`;
+    .map((rel) => resolveGuideCard(rel))
+    .filter((entry): entry is NonNullable<typeof entry> => {
+      if (!entry || seenRelatedPaths.has(entry.path)) return false;
+      seenRelatedPaths.add(entry.path);
+      return true;
     })
+    .map((entry) => `<li><a href="${escapeHtml(entry.path)}">${escapeHtml(entry.data.title)}</a></li>`)
     .join('\n            ');
 
   const flagshipDestinationsHtml = isFlagshipPlacesGuide
@@ -828,12 +855,33 @@ function buildBlogPostHtml(slug: string, post: BlogPost, gtmBlock: string, asset
           </section>`
     : '';
 
+  const coorg2DaySummaryHtml =
+    canonicalSlug === 'coorg-trip-plan-2-days'
+      ? `<section id="coorg-2-day-summary" aria-labelledby="coorg-2-day-summary-heading" class="space-y-4">
+            <h2 id="coorg-2-day-summary-heading">2-Day Coorg Itinerary Summary</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${COORG_2_DAY_SUMMARY.map(
+                (day) => `<div>
+                <h3>${escapeHtml(day.dayHeading)}</h3>
+                <ul>
+                  ${day.items
+                    .map((item) => `<li><strong>${escapeHtml(item.time)}</strong> – ${escapeHtml(item.title)}</li>`)
+                    .join('\n                  ')}
+                </ul>
+              </div>`
+              ).join('\n              ')}
+            </div>
+            <p>Download 2-Day Coorg Itinerary (PDF) available on this page.</p>
+          </section>`
+      : '';
+
   const flagshipLeadHtml = isFlagshipPlacesGuide
     ? flagshipDestinationsHtml
     : `${visitorInfoHtml}
           ${discoverHtml}
           ${quickSummaryHtml}
           ${post.intro.map((p) => `<p>${escapeHtml(p)}</p>`).join('\n          ')}
+          ${coorg2DaySummaryHtml}
           <nav aria-label="Article table of contents">
             <h2>In This Guide</h2>
             ${tocHtml}
@@ -847,7 +895,7 @@ function buildBlogPostHtml(slug: string, post: BlogPost, gtmBlock: string, asset
         <nav aria-label="Breadcrumb">
           <ol class="flex flex-wrap gap-2 text-xs text-white/60">
             <li><a href="/">Home</a> /</li>
-            <li><a href="/blog">Travel Guides</a> /</li>
+            <li><a href="${isTravelGuideRoute ? '/travel-guide' : '/blog'}">${isTravelGuideRoute ? 'Travel Guide' : 'Travel Guides'}</a> /</li>
             <li>${escapeHtml(isFlagshipPlacesGuide ? post.title : post.category)}</li>
           </ol>
         </nav>
@@ -892,7 +940,11 @@ function buildBlogPostHtml(slug: string, post: BlogPost, gtmBlock: string, asset
     <meta property="og:image:height" content="960" />
     <link rel="preload" as="image" media="(max-width: 767px)" href="/images/places/md-480.webp" imagesrcset="/images/places/md-480.webp 480w, /images/places/md.webp 960w" imagesizes="100vw" type="image/webp" fetchpriority="high" />
     <link rel="preload" as="image" media="(min-width: 768px)" href="/images/places/md.webp" imagesrcset="/images/places/md-480.webp 480w, /images/places/md.webp 960w" imagesizes="100vw" type="image/webp" fetchpriority="high" />`
-    : '';
+    : isTravelGuideRoute
+      ? `<meta property="article:published_time" content="${escapeHtml(post.publishedDate)}T08:00:00+05:30" />
+    <meta property="article:modified_time" content="${escapeHtml(post.updatedDate)}T09:00:00+05:30" />
+    <meta property="article:section" content="${escapeHtml(post.category)}" />`
+      : '';
 
   return renderHtmlDocument({
     title: fullTitle,
@@ -965,8 +1017,8 @@ function buildRoomsHubHtml(gtmBlock: string, assetTags: string): string {
         <section class="space-y-3">
           <h2 class="text-2xl font-display text-[#e2d7c5]">Plan Your Coorg Stay &amp; Sightseeing</h2>
           <ul class="space-y-2 text-sm">
-            <li><a href="/blog/where-to-stay-in-coorg" class="text-[#e2d7c5] underline">Where to Stay in Coorg: Best Areas for Families, Couples &amp; Groups</a></li>
-            <li><a href="/blog/coorg-trip-plan-2-days" class="text-[#e2d7c5] underline">Coorg Trip Plan for 2 Days: Complete Itinerary &amp; Travel Guide</a></li>
+            <li><a href="/travel-guide/best-place-to-stay-in-coorg" class="text-[#e2d7c5] underline">Where to Stay in Coorg: Best Areas for Families, Couples &amp; Groups</a></li>
+            <li><a href="/travel-guide/coorg-trip-plan-2-days" class="text-[#e2d7c5] underline">Coorg Trip Plan for 2 Days: Complete Itinerary &amp; Travel Guide</a></li>
             <li><a href="/blog/places-to-visit-in-coorg" class="text-[#e2d7c5] underline">Best Places to Visit in Coorg: 10 Attractions &amp; Travel Guide</a></li>
             <li><a href="/blog/best-time-to-visit-coorg" class="text-[#e2d7c5] underline">Best Time to Visit Coorg: Weather, Seasons &amp; Month-by-Month Guide</a></li>
           </ul>
@@ -1089,9 +1141,9 @@ function buildRoomCategoryHtml(
           <h2 class="text-2xl font-display text-[#e2d7c5]">Nearby Attractions &amp; Coorg Travel Guides</h2>
           <ul class="space-y-2 text-sm">
             <li><a href="/blog/places-to-visit-in-coorg" class="text-[#e2d7c5] underline">Best Places to Visit in Coorg (10 Attractions)</a></li>
-            <li><a href="/blog/coorg-trip-plan-2-days" class="text-[#e2d7c5] underline">Coorg Trip Plan for 2 Days</a></li>
+            <li><a href="/travel-guide/coorg-trip-plan-2-days" class="text-[#e2d7c5] underline">Coorg Trip Plan for 2 Days</a></li>
             <li><a href="/blog/best-time-to-visit-coorg" class="text-[#e2d7c5] underline">Best Time to Visit Coorg (Month-by-Month Guide)</a></li>
-            <li><a href="/blog/where-to-stay-in-coorg" class="text-[#e2d7c5] underline">Where to Stay in Coorg: Area Comparison</a></li>
+            <li><a href="/travel-guide/best-place-to-stay-in-coorg" class="text-[#e2d7c5] underline">Where to Stay in Coorg: Area Comparison</a></li>
             <li><a href="/blog/kushalnagar-tourist-places" class="text-[#e2d7c5] underline">Kushalnagar Tourist Places</a></li>
           </ul>
         </section>
@@ -1237,9 +1289,9 @@ function buildTravelGuideHtml(slug: string | null, guide: GuideData, gtmBlock: s
           <h2 class="text-2xl font-display text-[#e2d7c5]">In-Depth Coorg Blog Guides</h2>
           <ul class="space-y-2 text-sm">
             <li><a href="/blog/places-to-visit-in-coorg" class="text-[#e2d7c5] underline">Best Places to Visit in Coorg: 10 Attractions &amp; Travel Guide</a></li>
-            <li><a href="/blog/coorg-trip-plan-2-days" class="text-[#e2d7c5] underline">Coorg Trip Plan for 2 Days: Complete Itinerary &amp; Travel Guide</a></li>
+            <li><a href="/travel-guide/coorg-trip-plan-2-days" class="text-[#e2d7c5] underline">Coorg Trip Plan for 2 Days: Complete Itinerary &amp; Travel Guide</a></li>
             <li><a href="/blog/best-time-to-visit-coorg" class="text-[#e2d7c5] underline">Best Time to Visit Coorg: Weather, Seasons &amp; Month-by-Month Guide</a></li>
-            <li><a href="/blog/where-to-stay-in-coorg" class="text-[#e2d7c5] underline">Where to Stay in Coorg: Best Areas for Families, Couples &amp; Groups</a></li>
+            <li><a href="/travel-guide/best-place-to-stay-in-coorg" class="text-[#e2d7c5] underline">Where to Stay in Coorg: Best Areas for Families, Couples &amp; Groups</a></li>
           </ul>
         </section>
       </main>`;
@@ -1281,7 +1333,7 @@ function buildStaticMarketingPages(gtmBlock: string, assetTags: string): Array<{
           <li><a href="/rooms" class="text-[#e2d7c5] underline">Explore Our Accommodation Categories</a></li>
           <li><a href="/rooms/families" class="text-[#e2d7c5] underline">Family Rooms in Coorg</a></li>
           <li><a href="/blog/places-to-visit-in-coorg" class="text-[#e2d7c5] underline">Best Places to Visit in Coorg</a></li>
-          <li><a href="/blog/coorg-trip-plan-2-days" class="text-[#e2d7c5] underline">Coorg Trip Plan for 2 Days</a></li>
+          <li><a href="/travel-guide/coorg-trip-plan-2-days" class="text-[#e2d7c5] underline">Coorg Trip Plan for 2 Days</a></li>
         </ul>`,
     },
     {
@@ -1344,8 +1396,8 @@ function buildStaticMarketingPages(gtmBlock: string, assetTags: string): Array<{
       schemas: [],
       sectionsHtml: `<p class="text-white/75 leading-relaxed">Select your arrival and departure dates, number of adults and children, and generate a day-by-day Coorg itinerary structured around Kushalnagar, Bylakuppe Tibetan Monastery, Dubare Elephant Camp, Harangi Dam, Abbey Falls, Mandalpatti Peak, and Raja's Seat—with shareable link and printable PDF export.</p>
         <ul class="space-y-2 text-sm">
-          <li><a href="/blog/coorg-trip-plan-2-days" class="text-[#e2d7c5] underline">Read Our 2-Day Coorg Trip Plan</a></li>
-          <li><a href="/blog/3-day-coorg-itinerary" class="text-[#e2d7c5] underline">Read Our 3-Day Coorg Itinerary</a></li>
+          <li><a href="/travel-guide/coorg-trip-plan-2-days" class="text-[#e2d7c5] underline">Read Our 2-Day Coorg Trip Plan</a></li>
+          <li><a href="/travel-guide/coorg-trip-plan-3-days" class="text-[#e2d7c5] underline">Read Our 3-Day Coorg Itinerary</a></li>
           <li><a href="/blog/places-to-visit-in-coorg" class="text-[#e2d7c5] underline">Browse Best Places to Visit in Coorg</a></li>
         </ul>`,
     },
@@ -1419,10 +1471,10 @@ export function prerenderBlogPlugin(): Plugin {
       const distHtml = fs.readFileSync(distIndexPath, 'utf-8');
       const { gtmBlock, assetTags } = extractHeadParts(distHtml);
 
-      // 1. Blog index & every blog post (including alias routes with canonical tags)
+      // 1. Blog index & active canonical blog posts only (redirected /blog/* URLs are intentionally omitted)
       writeRouteHtml(distDir, 'blog', buildBlogIndexHtml(gtmBlock, assetTags));
-      for (const [slug, post] of Object.entries(BLOG_POSTS)) {
-        writeRouteHtml(distDir, `blog/${slug}`, buildBlogPostHtml(slug, post, gtmBlock, assetTags));
+      for (const [slug, post] of Object.entries(CANONICAL_BLOG_POSTS)) {
+        writeRouteHtml(distDir, `blog/${slug}`, buildBlogPostHtml(slug, post, gtmBlock, assetTags, '/blog'));
       }
 
       // 2. Rooms hub, category pages, and individual room detail pages
@@ -1434,9 +1486,17 @@ export function prerenderBlogPlugin(): Plugin {
         writeRouteHtml(distDir, `rooms/${room.id}`, buildIndividualRoomHtml(room, gtmBlock, assetTags));
       }
 
-      // 3. Travel Guide hub & sub-guides
+      // 3. Travel Guide hub, consolidated surviving /travel-guide/* articles & remaining legacy sub-guides
       writeRouteHtml(distDir, 'travel-guide', buildTravelGuideHtml(null, DEFAULT_GUIDE, gtmBlock, assetTags));
+      for (const [slug, post] of Object.entries(MIGRATED_TRAVEL_GUIDES)) {
+        writeRouteHtml(
+          distDir,
+          `travel-guide/${slug}`,
+          buildBlogPostHtml(slug, post, gtmBlock, assetTags, '/travel-guide')
+        );
+      }
       for (const [slug, guide] of Object.entries(GUIDES_DATA)) {
+        if (MIGRATED_TRAVEL_GUIDES[slug]) continue;
         writeRouteHtml(distDir, `travel-guide/${slug}`, buildTravelGuideHtml(slug, guide, gtmBlock, assetTags));
       }
 

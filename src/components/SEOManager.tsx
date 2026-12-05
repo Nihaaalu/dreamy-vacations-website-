@@ -1,6 +1,11 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { BLOG_POSTS, CANONICAL_BLOG_POSTS, resolveCanonicalBlogSlug } from '../blogData';
+import {
+  BLOG_POSTS,
+  CANONICAL_BLOG_POSTS,
+  MIGRATED_TRAVEL_GUIDES,
+  resolveCanonicalBlogSlug,
+} from '../blogData';
 import { GUIDES_DATA } from '../guidesData';
 import { decodeTrip } from '../lib/tripHelper';
 import { ROOMS } from '../data';
@@ -59,8 +64,8 @@ export default function SEOManager() {
       publishedTime: string;
       modifiedTime: string;
       section: string;
-      imageWidth: string;
-      imageHeight: string;
+      imageWidth?: string;
+      imageHeight?: string;
     } | null = null;
     let isFlagshipPlacesPage = false;
     let schemas: Record<string, unknown>[] = [];
@@ -306,29 +311,109 @@ export default function SEOManager() {
       const guideSlug = path.startsWith('/travel-guide/')
         ? path.split('/travel-guide/')[1]?.replace(/\/$/, '')
         : '';
-      const matchedGuide = guideSlug && GUIDES_DATA[guideSlug] ? GUIDES_DATA[guideSlug] : null;
-      title = matchedGuide
-        ? `${matchedGuide.title} | Dreamy Vacations Coorg`
-        : 'Coorg Attractions & Travel Guide | Dreamy Vacations, Kushalnagar';
-      description = matchedGuide
-        ? matchedGuide.subtitle
-        : 'Explore Kushalnagar and Coorg attractions with practical distances, best visiting hours, and travel tips for Golden Temple, Dubare Elephant Camp, Nisargadhama, Harangi Dam, and Madikeri.';
-      ogImage = `${origin}/images/places/gold.jpeg`;
-      schemas = [
-        {
+      const migratedPost =
+        guideSlug && MIGRATED_TRAVEL_GUIDES[guideSlug]
+          ? MIGRATED_TRAVEL_GUIDES[guideSlug]
+          : null;
+
+      if (migratedPost) {
+        canonical = `${origin}${migratedPost.canonicalPath || `/travel-guide/${guideSlug}`}`;
+        title = migratedPost.seoTitle;
+        description = migratedPost.metaDesc;
+        ogImage = migratedPost.heroImg.startsWith('http')
+          ? migratedPost.heroImg
+          : `${origin}${migratedPost.heroImg}`;
+        ogImageAlt = migratedPost.heroAlt || migratedPost.title;
+        ogType = 'article';
+        articleMeta = {
+          publishedTime: `${migratedPost.publishedDate}T08:00:00+05:30`,
+          modifiedTime: `${migratedPost.updatedDate}T09:00:00+05:30`,
+          section: migratedPost.category,
+        };
+
+        const articleSchema = {
+          '@type': migratedPost.structuredType === 'Article' ? 'Article' : 'BlogPosting',
+          '@id': `${canonical}#article`,
+          headline: migratedPost.title,
+          description: migratedPost.metaDesc,
+          image: [ogImage],
+          datePublished: `${migratedPost.publishedDate}T08:00:00+05:30`,
+          dateModified: `${migratedPost.updatedDate}T09:00:00+05:30`,
+          inLanguage: 'en-IN',
+          articleSection: migratedPost.category,
+          keywords: [migratedPost.primaryKeyword, ...migratedPost.secondaryKeywords].join(', '),
+          author: {
+            '@type': 'Organization',
+            '@id': `${origin}/#organization`,
+            name: 'Dreamy Vacations Editorial Team',
+            url: `${origin}/`,
+          },
+          publisher: {
+            '@id': `${origin}/#organization`,
+          },
+          mainEntityOfPage: {
+            '@type': 'WebPage',
+            '@id': canonical,
+          },
+        };
+
+        const breadcrumbs = {
           '@type': 'BreadcrumbList',
-          itemListElement: matchedGuide
-            ? [
-                { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
-                { '@type': 'ListItem', position: 2, name: 'Travel Guide', item: `${origin}/travel-guide` },
-                { '@type': 'ListItem', position: 3, name: matchedGuide.title, item: canonical },
-              ]
-            : [
-                { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
-                { '@type': 'ListItem', position: 2, name: 'Travel Guide', item: `${origin}/travel-guide` },
-              ],
-        },
-      ];
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+            { '@type': 'ListItem', position: 2, name: 'Travel Guide', item: `${origin}/travel-guide` },
+            { '@type': 'ListItem', position: 3, name: migratedPost.title, item: canonical },
+          ],
+        };
+
+        const migratedSchemas: Record<string, unknown>[] = [
+          organizationSchema,
+          websiteSchema,
+          articleSchema,
+          breadcrumbs,
+        ];
+
+        if (migratedPost.faqs && migratedPost.faqs.length > 0) {
+          migratedSchemas.push({
+            '@type': 'FAQPage',
+            '@id': `${canonical}#faq`,
+            mainEntity: migratedPost.faqs.map((faq) => ({
+              '@type': 'Question',
+              name: faq.q,
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: faq.a,
+              },
+            })),
+          });
+        }
+
+        schemas = migratedSchemas;
+      } else {
+        const matchedGuide = guideSlug && GUIDES_DATA[guideSlug] ? GUIDES_DATA[guideSlug] : null;
+        title = matchedGuide
+          ? `${matchedGuide.title} | Dreamy Vacations Coorg`
+          : 'Coorg Attractions & Travel Guide | Dreamy Vacations, Kushalnagar';
+        description = matchedGuide
+          ? matchedGuide.subtitle
+          : 'Explore Kushalnagar and Coorg attractions with practical distances, best visiting hours, and travel tips for Golden Temple, Dubare Elephant Camp, Nisargadhama, Harangi Dam, and Madikeri.';
+        ogImage = `${origin}/images/places/gold.jpeg`;
+        schemas = [
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: matchedGuide
+              ? [
+                  { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+                  { '@type': 'ListItem', position: 2, name: 'Travel Guide', item: `${origin}/travel-guide` },
+                  { '@type': 'ListItem', position: 3, name: matchedGuide.title, item: canonical },
+                ]
+              : [
+                  { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+                  { '@type': 'ListItem', position: 2, name: 'Travel Guide', item: `${origin}/travel-guide` },
+                ],
+          },
+        ];
+      }
     } else if (path === '/trip-planner') {
       title = 'Coorg Trip Planner & Custom Itinerary Builder | Dreamy Vacations';
       description =
@@ -561,8 +646,13 @@ export default function SEOManager() {
       updateOrCreateMeta('property', 'article:published_time', articleMeta.publishedTime);
       updateOrCreateMeta('property', 'article:modified_time', articleMeta.modifiedTime);
       updateOrCreateMeta('property', 'article:section', articleMeta.section);
-      updateOrCreateMeta('property', 'og:image:width', articleMeta.imageWidth);
-      updateOrCreateMeta('property', 'og:image:height', articleMeta.imageHeight);
+      if (articleMeta.imageWidth && articleMeta.imageHeight) {
+        updateOrCreateMeta('property', 'og:image:width', articleMeta.imageWidth);
+        updateOrCreateMeta('property', 'og:image:height', articleMeta.imageHeight);
+      } else {
+        removeMeta('property', 'og:image:width');
+        removeMeta('property', 'og:image:height');
+      }
     } else {
       removeMeta('property', 'article:published_time');
       removeMeta('property', 'article:modified_time');
