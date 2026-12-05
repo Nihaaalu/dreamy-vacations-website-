@@ -307,10 +307,8 @@ export default function SEOManager() {
           ],
         },
       ];
-    } else if (path === '/travel-guide' || path.startsWith('/travel-guide/')) {
-      const guideSlug = path.startsWith('/travel-guide/')
-        ? path.split('/travel-guide/')[1]?.replace(/\/$/, '')
-        : '';
+    } else if (path.startsWith('/travel-guide/')) {
+      const guideSlug = path.split('/travel-guide/')[1]?.replace(/\/$/, '') || '';
       const migratedPost =
         guideSlug && MIGRATED_TRAVEL_GUIDES[guideSlug]
           ? MIGRATED_TRAVEL_GUIDES[guideSlug]
@@ -361,7 +359,7 @@ export default function SEOManager() {
           '@type': 'BreadcrumbList',
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
-            { '@type': 'ListItem', position: 2, name: 'Travel Guide', item: `${origin}/travel-guide` },
+            { '@type': 'ListItem', position: 2, name: 'Blog & Travel Guides', item: `${origin}/blog` },
             { '@type': 'ListItem', position: 3, name: migratedPost.title, item: canonical },
           ],
         };
@@ -404,12 +402,12 @@ export default function SEOManager() {
             itemListElement: matchedGuide
               ? [
                   { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
-                  { '@type': 'ListItem', position: 2, name: 'Travel Guide', item: `${origin}/travel-guide` },
+                  { '@type': 'ListItem', position: 2, name: 'Blog & Travel Guides', item: `${origin}/blog` },
                   { '@type': 'ListItem', position: 3, name: matchedGuide.title, item: canonical },
                 ]
               : [
                   { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
-                  { '@type': 'ListItem', position: 2, name: 'Travel Guide', item: `${origin}/travel-guide` },
+                  { '@type': 'ListItem', position: 2, name: 'Blog & Travel Guides', item: `${origin}/blog` },
                 ],
           },
         ];
@@ -429,6 +427,7 @@ export default function SEOManager() {
         },
       ];
     } else if (path === '/blog') {
+      canonical = `${origin}/blog`;
       title = 'Coorg Travel Guides, Itineraries & Local Research | Dreamy Vacations';
       description =
         'In-depth Coorg travel guides from Kushalnagar: best places to visit in Coorg, 2-day and 3-day trip plans, best time to visit by month, where to stay, and Bylakuppe Tibetan culture.';

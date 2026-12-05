@@ -23,7 +23,6 @@ Dreamy Vacations provides accommodation for couples, families and groups visitin
 - https://www.dreamyvacations.in/gallery (Property Photo Gallery)
 - https://www.dreamyvacations.in/contact (Address, GPS Coordinates & Driving Directions)
 - https://www.dreamyvacations.in/booking (Direct Stay Availability Enquiry)
-- https://www.dreamyvacations.in/travel-guide (Coorg Attraction Overview & Travel Guide)
 - https://www.dreamyvacations.in/trip-planner (Interactive Coorg Itinerary & PDF Planner)
 
 ## Coorg Travel Guides & Itineraries

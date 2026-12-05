@@ -65,7 +65,7 @@ function AppContent() {
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/booking" element={<Booking />} />
-            <Route path="/travel-guide" element={<TravelGuide />} />
+            <Route path="/travel-guide" element={<Navigate to="/blog" replace />} />
             <Route
               path="/travel-guide/coorg-trip-plan-2-days"
               element={<BlogPostDetail travelGuideSlug="coorg-trip-plan-2-days" />}

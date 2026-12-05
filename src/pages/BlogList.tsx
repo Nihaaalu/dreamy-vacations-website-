@@ -183,7 +183,7 @@ export default function BlogList() {
                 <span>Interactive Trip Planner</span>
               </Link>
               <Link
-                to="/travel-guide"
+                to="/blog/places-to-visit-in-coorg"
                 className="min-h-[44px] px-5 py-2.5 rounded-lg border border-white/30 bg-[#102117]/70 hover:bg-[#1A3C2B] text-[#FAF8F3] text-sm font-medium transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap"
               >
                 <MapPin className="w-4 h-4 shrink-0 text-[#CFE0CB]" aria-hidden="true" />

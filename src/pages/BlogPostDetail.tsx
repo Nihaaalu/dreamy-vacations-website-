@@ -398,11 +398,7 @@ export default function BlogPostDetail({ travelGuideSlug }: BlogPostDetailProps 
             : `Dreamy Vacations Travel Guide · ${post.category}`
         }
         ctaLabel={isFlagshipPlacesGuide ? 'Explore the 10 Places' : 'Read Travel Guide'}
-        parentCrumb={
-          isMigratedTravelGuide
-            ? { label: 'Travel Guide', to: '/travel-guide' }
-            : { label: 'Blog', to: '/blog' }
-        }
+        parentCrumb={{ label: 'Blog', to: '/blog' }}
       />
 
       {/* Main Article Flow */}

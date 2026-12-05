@@ -15,7 +15,6 @@ const NON_HOME_ROUTES = [
   '/about',
   '/contact',
   '/booking',
-  '/travel-guide',
   '/travel-guide/:slug',
   '/blog',
   '/blog/:slug',

@@ -86,12 +86,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.dreamyvacations.in/travel-guide</loc>
-    <lastmod>2026-11-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://www.dreamyvacations.in/travel-guide/coorg-trip-plan-2-days</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
@@ -117,7 +111,7 @@
   </url>
   <url>
     <loc>https://www.dreamyvacations.in/blog</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>

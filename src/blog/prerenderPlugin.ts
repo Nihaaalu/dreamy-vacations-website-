@@ -8,7 +8,7 @@ import {
   MIGRATED_TRAVEL_GUIDES,
   resolveGuideCard,
 } from '../blogData';
-import { DEFAULT_GUIDE, GUIDES_DATA, type GuideData } from '../guidesData';
+import { GUIDES_DATA, type GuideData } from '../guidesData';
 import type { BlogPost } from './types';
 import { COORG_2_DAY_SUMMARY } from './coorg2DayItineraryPdf';
 import { getWhatsAppEnquiryUrl } from '../lib/whatsapp';
@@ -225,7 +225,6 @@ function renderSiteHeader(): string {
           <a href="/rooms/families" class="hover:text-white">Family Rooms</a>
           <a href="/gallery" class="hover:text-white">Gallery</a>
           <a href="/about" class="hover:text-white">About</a>
-          <a href="/travel-guide" class="hover:text-white">Travel Guide</a>
           <a href="/blog" class="hover:text-white">Blog</a>
           <a href="/trip-planner" class="hover:text-white">Trip Planner</a>
           <a href="/booking" class="px-4 py-1.5 bg-[#6b5b4b] text-white rounded-full">Enquire Now</a>
@@ -517,8 +516,8 @@ function buildBlogPostHtml(
       {
         '@type': 'ListItem',
         position: 2,
-        name: isTravelGuideRoute ? 'Travel Guide' : 'Travel Guides',
-        item: isTravelGuideRoute ? `${SITE_ORIGIN}/travel-guide` : `${SITE_ORIGIN}/blog`,
+        name: 'Blog & Travel Guides',
+        item: `${SITE_ORIGIN}/blog`,
       },
       { '@type': 'ListItem', position: 3, name: post.title, item: canonical },
     ],
@@ -895,7 +894,7 @@ function buildBlogPostHtml(
         <nav aria-label="Breadcrumb">
           <ol class="flex flex-wrap gap-2 text-xs text-white/60">
             <li><a href="/">Home</a> /</li>
-            <li><a href="${isTravelGuideRoute ? '/travel-guide' : '/blog'}">${isTravelGuideRoute ? 'Travel Guide' : 'Travel Guides'}</a> /</li>
+            <li><a href="/blog">Travel Guides</a> /</li>
             <li>${escapeHtml(isFlagshipPlacesGuide ? post.title : post.category)}</li>
           </ol>
         </nav>
@@ -1234,28 +1233,19 @@ function buildIndividualRoomHtml(room: StaticRoomMeta, gtmBlock: string, assetTa
   });
 }
 
-function buildTravelGuideHtml(slug: string | null, guide: GuideData, gtmBlock: string, assetTags: string): string {
-  const canonical = slug ? `${SITE_ORIGIN}/travel-guide/${slug}` : `${SITE_ORIGIN}/travel-guide`;
-  const title = slug
-    ? `${guide.title} | Dreamy Vacations Coorg`
-    : 'Coorg Attractions & Travel Guide | Dreamy Vacations, Kushalnagar';
-  const description = slug
-    ? guide.subtitle
-    : 'Explore Kushalnagar and Coorg attractions with practical distances, best visiting hours, and travel tips for Golden Temple, Dubare Elephant Camp, Nisargadhama, Harangi Dam, and Madikeri.';
+function buildTravelGuideHtml(slug: string, guide: GuideData, gtmBlock: string, assetTags: string): string {
+  const canonical = `${SITE_ORIGIN}/travel-guide/${slug}`;
+  const title = `${guide.title} | Dreamy Vacations Coorg`;
+  const description = guide.subtitle;
   const ogImage = `${SITE_ORIGIN}/images/places/gold.jpeg`;
 
   const breadcrumbSchema = {
     '@type': 'BreadcrumbList',
-    itemListElement: slug
-      ? [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
-          { '@type': 'ListItem', position: 2, name: 'Travel Guide', item: `${SITE_ORIGIN}/travel-guide` },
-          { '@type': 'ListItem', position: 3, name: guide.title, item: canonical },
-        ]
-      : [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
-          { '@type': 'ListItem', position: 2, name: 'Travel Guide', item: canonical },
-        ],
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
+      { '@type': 'ListItem', position: 2, name: 'Blog & Travel Guides', item: `${SITE_ORIGIN}/blog` },
+      { '@type': 'ListItem', position: 3, name: guide.title, item: canonical },
+    ],
   };
 
   const timelineHtml = guide.timeline
@@ -1486,8 +1476,7 @@ export function prerenderBlogPlugin(): Plugin {
         writeRouteHtml(distDir, `rooms/${room.id}`, buildIndividualRoomHtml(room, gtmBlock, assetTags));
       }
 
-      // 3. Travel Guide hub, consolidated surviving /travel-guide/* articles & remaining legacy sub-guides
-      writeRouteHtml(distDir, 'travel-guide', buildTravelGuideHtml(null, DEFAULT_GUIDE, gtmBlock, assetTags));
+      // 3. Consolidated surviving /travel-guide/* articles & remaining legacy sub-guides (/travel-guide hub redirects to /blog)
       for (const [slug, post] of Object.entries(MIGRATED_TRAVEL_GUIDES)) {
         writeRouteHtml(
           distDir,
