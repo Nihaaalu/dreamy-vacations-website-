@@ -37,9 +37,16 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
     heroCaption:
       'Morning mist drifting across Kodagu’s forested ridges—part of a landscape that spans quiet eastern monasteries, Cauvery river islands, reservoirs, and misty hilltop viewpoints.',
     publishedDate: '2026-11-20',
-    updatedDate: '2026-12-02',
-    readTime: '15 min read',
+    updatedDate: '2026-12-05',
+    lastVerifiedDate: '2026-12-05',
+    readTime: '8 min read',
     featuredRank: 1,
+    sources: [
+      { label: 'Namdroling Monastery Official Website', url: 'https://namdroling.net/' },
+      { label: 'Karnataka Tourism — Kodagu', url: 'https://karnatakatourism.org/' },
+      { label: 'Kodagu District Official Portal', url: 'https://kodagu.nic.in/' },
+      { label: 'Karnataka Forest Department', url: 'https://aranya.gov.in/' },
+    ],
     discoverPoints: [
       'The 10 best places to visit in Coorg arranged in a practical geographical order from Kushalnagar to Madikeri.',
       'Honest road distances, timings, entry fees where available, and how to reach each Coorg sightseeing spot.',
@@ -163,6 +170,10 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
               mapsQuery: 'Namdroling Monastery (Golden Temple), Bylakuppe, Karnataka',
             },
             tip: 'Dress modestly with shoulders and knees covered, remove footwear outside the prayer halls, keep phones on silent, and save 45 minutes for momos or thukpa at a neighbourhood Tibetan café nearby.',
+            guideLink: {
+              label: 'Namdroling Monastery Timings & Guide',
+              to: '/blog/namdroling-monastery-golden-temple-guide',
+            },
             layout: 'wide',
           },
           {
@@ -199,6 +210,10 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
               mapsQuery: 'Cauvery Nisargadhama, Kushalnagar, Karnataka',
             },
             tip: 'Keep food tucked inside zipped bags around resident monkeys, wear comfortable walking shoes, and observe river safety signs rather than stepping into fast currents.',
+            guideLink: {
+              label: 'Cauvery Nisargadhama Timings & Guide',
+              to: '/blog/nisargadhama-guide',
+            },
             layout: 'split-left',
           },
           {
@@ -238,6 +253,10 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
               mapsQuery: 'Dubare Elephant Camp, Kushalnagar, Karnataka',
             },
             tip: 'Arrive 15–30 minutes before your chosen session (9:00 AM – 11:00 AM or 4:00 PM – 5:30 PM) for river crossing queues, wear water-friendly sandals with good grip, carry a small towel, and respect forest-department boundaries.',
+            guideLink: {
+              label: 'Dubare Elephant Camp Timings & Guide',
+              to: '/blog/dubare-elephant-camp-guide',
+            },
             layout: 'split-right',
           },
           {
@@ -275,6 +294,10 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
               mapsQuery: 'Harangi Dam, Hudgur, Kushalnagar, Karnataka',
             },
             tip: 'Visit Harangi Dam and the adjacent Tree Park in the early evening to catch the 7:00 PM – 7:30 PM musical fountain—and consider pairing it with nearby Harangi Elephant Camp (₹80 per person) on the same Kushalnagar loop.',
+            guideLink: {
+              label: 'Harangi Dam & Fountain Guide',
+              to: '/blog/harangi-dam-guide',
+            },
             layout: 'split-left',
           },
           {
@@ -308,6 +331,10 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
               mapsQuery: 'Chiklihole Reservoir, Kushalnagar, Karnataka',
             },
             tip: 'Entry is free, and there are no shops or restrooms on-site—bring drinking water, stay well clear of slippery mossy spillway edges, and plan to depart cleanly before the 5:00 PM closing time.',
+            guideLink: {
+              label: 'Chiklihole Reservoir Timings & Guide',
+              to: '/blog/chiklihole-guide',
+            },
             layout: 'split-right',
           },
         ],
@@ -359,9 +386,16 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
               distanceMadikeri: 'Approximately 8 km from Madikeri',
               duration: '45 to 60 minutes',
               bestTime: 'Morning or early afternoon; July to December for full cascade (lighter flow in April–May)',
+              visitingHours: 'Approx. 9:00 AM – 5:00 PM',
+              entryFee: 'Nominal gate & parking fee (confirm on-site)',
+              quickTimingFee: 'Approx. 9:00 AM – 5:00 PM · Nominal gate fee',
               mapsQuery: 'Abbey Falls, Madikeri, Karnataka',
             },
             tip: 'Expect around 150–200 concrete steps down and back up—wear grip footwear, pace the climb with older travellers, and note that bathing or climbing onto wet boulders is prohibited.',
+            guideLink: {
+              label: 'Abbey Falls Practical Visitor Guide',
+              to: '/blog/abbey-falls-guide',
+            },
             layout: 'wide',
           },
           {
@@ -389,9 +423,16 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
               distanceMadikeri: 'Approximately 1 km from Madikeri town centre',
               duration: '45 to 75 minutes',
               bestTime: 'Sunrise (6:00–7:30 AM) or sunset (4:45–6:15 PM); October to May for clearest views',
+              visitingHours: 'Approx. 5:30 AM – 7:30 PM',
+              entryFee: 'Nominal garden ticket (confirm at gate)',
+              quickTimingFee: 'Approx. 5:30 AM – 7:30 PM · Nominal garden ticket',
               mapsQuery: "Raja's Seat, Madikeri, Karnataka",
             },
             tip: 'Weekend evenings draw large crowds—arrive 45 minutes before sunset, or visit at sunrise if you prefer quiet mist over the valley.',
+            guideLink: {
+              label: 'Raja’s Seat Sunrise & Sunset Guide',
+              to: '/blog/rajas-seat-madikeri-guide',
+            },
             layout: 'split-left',
           },
           {
@@ -419,9 +460,16 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
               distanceMadikeri: 'Approximately 18–20 km north of Madikeri',
               duration: '2.5 to 3 hours round-trip including jeep ride',
               bestTime: 'Early morning (6:30–10:30 AM); October to March (often closed or fogged out in heavy July–August rain)',
+              visitingHours: 'Daylight hours (best 6:30 AM – 10:30 AM)',
+              entryFee: 'Licensed 4x4 jeep fare + forest checkpost ticket on-site',
+              quickTimingFee: 'Daylight hours · Jeep fare & forest ticket on-site',
               mapsQuery: 'Mandalpatti Viewpoint, Madikeri, Karnataka',
             },
             tip: 'The jeep track is steep and bumpy—skip it during heavy monsoon alerts, or if travelling with infants, expectant mothers, or anyone sensitive to rough rides. Carry a light windcheater.',
+            guideLink: {
+              label: 'Mandalpatti 4x4 Jeep & Timing Guide',
+              to: '/blog/mandalpatti-guide',
+            },
             layout: 'split-right',
           },
           {
@@ -449,9 +497,16 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
               distanceMadikeri: 'Approximately 44 km southwest of Madikeri',
               duration: '2.5 to 3 hours combined (plus driving time)',
               bestTime: 'Morning hours; October to March for clear mountain panoramas (heavy fog in monsoon)',
+              visitingHours: 'Approx. 6:00 AM – 6:30 PM (verify midday rituals)',
+              entryFee: 'Free temple entry',
+              quickTimingFee: 'Approx. 6:00 AM – 6:30 PM · Free',
               mapsQuery: 'Talacauvery, Bhagamandala, Karnataka',
             },
             tip: 'Follow modest temple dress guidelines, check local temple midday timings, and allow half a day rather than squeezing Talacauvery into an already packed Madikeri day.',
+            guideLink: {
+              label: 'Talacauvery & Bhagamandala Travel Guide',
+              to: '/blog/talacauvery-and-bhagamandala-travel-guide',
+            },
             layout: 'editorial',
           },
           {
@@ -479,9 +534,16 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
               distanceMadikeri: 'Approximately 1 km from Madikeri town centre',
               duration: '30 to 45 minutes',
               bestTime: 'Morning (6:30–11:30 AM) or early evening (5:00–7:30 PM); pleasant year-round',
+              visitingHours: 'Approx. 6:30 AM – 12:00 PM & 5:00 PM – 8:00 PM',
+              entryFee: 'Free temple entry',
+              quickTimingFee: '6:30 AM – 12:00 PM & 5:00 PM – 8:00 PM · Free',
               mapsQuery: 'Omkareshwara Temple, Madikeri, Karnataka',
             },
             tip: 'Omkareshwara Temple typically closes during midday hours (around 12:00 PM to 5:00 PM). Dress modestly, remove footwear at the entrance counter, and pair it right before sunset at nearby Raja’s Seat.',
+            guideLink: {
+              label: 'Omkareshwara Temple & Madikeri Fort Guide',
+              to: '/blog/madikeri-fort-and-omkareshwara-temple-guide',
+            },
             layout: 'editorial',
           },
         ],

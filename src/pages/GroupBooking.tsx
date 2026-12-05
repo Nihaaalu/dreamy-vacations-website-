@@ -83,8 +83,8 @@ Please share availability for our group stay.`;
     ? allRealImages.slice(0, 3) 
     : [
         '/images/rooms/df1/df1.jpeg',
-        '/images/gallery/unnamed (1).webp',
-        '/images/gallery/unnamed (4).webp'
+        '/images/resort/dreamy-vacations-cottage-porch.webp',
+        '/images/resort/dreamy-vacations-swimming-pool.webp'
       ];
 
   const isValidationMismatch = totalGuests !== (adults + children);
@@ -116,7 +116,7 @@ Please share availability for our group stay.`;
             <div className="grid grid-cols-3 gap-3">
               {groupImages.map((img, idx) => (
                 <div key={idx} className="aspect-square rounded-2xl overflow-hidden bg-zinc-900 shadow-premium">
-                  <img src={img} alt="Group stay" referrerPolicy="no-referrer" onError={handleRoomImageError} className="w-full h-full object-cover transition-transform duration-500 hover:scale-101" />
+                  <img src={img} alt="Dreamy Vacations group stay accommodation in Kushalnagar, Coorg" width={480} height={480} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={handleRoomImageError} className="w-full h-full object-cover transition-transform duration-500 hover:scale-101" />
                 </div>
               ))}
             </div>

@@ -77,9 +77,13 @@ export default function BlogList() {
     [postsArray]
   );
 
+  const isShowingFeaturedStrip = selectedCategory === 'All' && !searchTerm.trim() && featuredPosts.length > 0;
+
   const filteredPosts = useMemo(() => {
     const q = searchTerm.trim().toLowerCase();
+    const featuredPaths = isShowingFeaturedStrip ? new Set(featuredPosts.map((p) => p.path)) : null;
     return postsArray.filter((post) => {
+      if (featuredPaths && featuredPaths.has(post.path)) return false;
       const matchesCategory = selectedCategory === 'All' || post.category === selectedCategory;
       if (!matchesCategory) return false;
       if (!q) return true;
@@ -91,7 +95,7 @@ export default function BlogList() {
         post.category.toLowerCase().includes(q)
       );
     });
-  }, [postsArray, searchTerm, selectedCategory]);
+  }, [postsArray, searchTerm, selectedCategory, isShowingFeaturedStrip, featuredPosts]);
 
   return (
     <div
@@ -410,7 +414,9 @@ export default function BlogList() {
         <section className="lg:col-span-9 space-y-5 sm:space-y-6 min-w-0" aria-label="Travel Articles">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D3DDD0] pb-3.5">
             <span className="text-xs sm:text-sm text-[#4A554E] font-medium tabular-nums">
-              Showing {filteredPosts.length} {filteredPosts.length === 1 ? 'guide' : 'guides'}
+              {isShowingFeaturedStrip
+                ? `More Coorg Guides (${filteredPosts.length})`
+                : `Showing ${filteredPosts.length} ${filteredPosts.length === 1 ? 'guide' : 'guides'}`}
             </span>
             <span className="text-xs font-medium text-[#2E4A36]">
               {selectedCategory}

@@ -323,37 +323,69 @@ export default function Home({}: HomeProps) {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="bg-[#121212] p-6 rounded-2xl border border-white/5 space-y-3">
-              <span className="text-[10px] font-mono text-[#e2d7c5] uppercase tracking-wider block">12 MINS DRIVE (6 KM)</span>
-              <h3 className="text-lg font-display font-light text-white">Namdroling Golden Temple</h3>
-              <p className="text-xs text-white/60 font-light leading-relaxed">
-                South India's iconic Tibetan settlement in Bylakuppe with 60-foot and 58-foot gilded Buddha statues, tranquil prayer halls, and traditional Tibetan handicraft markets.
-              </p>
-            </div>
+            <Link
+              to="/blog/namdroling-monastery-golden-temple-guide"
+              className="group bg-[#121212] hover:border-[#e2d7c5]/30 p-6 rounded-2xl border border-white/5 space-y-3 transition-colors flex flex-col justify-between"
+            >
+              <div className="space-y-3">
+                <span className="text-[10px] font-mono text-[#e2d7c5] uppercase tracking-wider block">12 MINS DRIVE (6 KM)</span>
+                <h3 className="text-lg font-display font-light text-white group-hover:text-[#e2d7c5] transition-colors">Namdroling Golden Temple</h3>
+                <p className="text-xs text-white/60 font-light leading-relaxed">
+                  South India's iconic Tibetan settlement in Bylakuppe with 60-foot and 58-foot gilded Buddha statues, tranquil prayer halls, and traditional Tibetan handicraft markets.
+                </p>
+              </div>
+              <span className="text-[11px] text-[#e2d7c5] inline-flex items-center gap-1 pt-1">
+                Timings &amp; Visitor Guide <ArrowRight className="w-3 h-3" />
+              </span>
+            </Link>
 
-            <div className="bg-[#121212] p-6 rounded-2xl border border-white/5 space-y-3">
-              <span className="text-[10px] font-mono text-[#e2d7c5] uppercase tracking-wider block">8 MINS DRIVE (4 KM)</span>
-              <h3 className="text-lg font-display font-light text-white">Kaveri Nisargadhama</h3>
-              <p className="text-xs text-white/60 font-light leading-relaxed">
-                A 64-acre lush island formed by the River Cauvery, featuring a picturesque suspension bridge, bamboo groves, rabbit burrow park, and deer sanctuary.
-              </p>
-            </div>
+            <Link
+              to="/blog/nisargadhama-guide"
+              className="group bg-[#121212] hover:border-[#e2d7c5]/30 p-6 rounded-2xl border border-white/5 space-y-3 transition-colors flex flex-col justify-between"
+            >
+              <div className="space-y-3">
+                <span className="text-[10px] font-mono text-[#e2d7c5] uppercase tracking-wider block">8 MINS DRIVE (4 KM)</span>
+                <h3 className="text-lg font-display font-light text-white group-hover:text-[#e2d7c5] transition-colors">Kaveri Nisargadhama</h3>
+                <p className="text-xs text-white/60 font-light leading-relaxed">
+                  A 64-acre lush island formed by the River Cauvery, featuring a picturesque suspension bridge, bamboo groves, rabbit burrow park, and deer sanctuary.
+                </p>
+              </div>
+              <span className="text-[11px] text-[#e2d7c5] inline-flex items-center gap-1 pt-1">
+                Timings &amp; Visitor Guide <ArrowRight className="w-3 h-3" />
+              </span>
+            </Link>
 
-            <div className="bg-[#121212] p-6 rounded-2xl border border-white/5 space-y-3">
-              <span className="text-[10px] font-mono text-[#e2d7c5] uppercase tracking-wider block">20 MINS DRIVE (14 KM)</span>
-              <h3 className="text-lg font-display font-light text-white">Dubare Elephant Camp</h3>
-              <p className="text-xs text-white/60 font-light leading-relaxed">
-                Historic riverside camp on the banks of the Cauvery where travelers can observe elephant morning bathing rituals, feeding, and calm river rafting.
-              </p>
-            </div>
+            <Link
+              to="/blog/dubare-elephant-camp-guide"
+              className="group bg-[#121212] hover:border-[#e2d7c5]/30 p-6 rounded-2xl border border-white/5 space-y-3 transition-colors flex flex-col justify-between"
+            >
+              <div className="space-y-3">
+                <span className="text-[10px] font-mono text-[#e2d7c5] uppercase tracking-wider block">20 MINS DRIVE (14 KM)</span>
+                <h3 className="text-lg font-display font-light text-white group-hover:text-[#e2d7c5] transition-colors">Dubare Elephant Camp</h3>
+                <p className="text-xs text-white/60 font-light leading-relaxed">
+                  Historic riverside camp on the banks of the Cauvery where travelers can observe elephant morning bathing rituals, feeding, and calm river rafting.
+                </p>
+              </div>
+              <span className="text-[11px] text-[#e2d7c5] inline-flex items-center gap-1 pt-1">
+                Timings &amp; Visitor Guide <ArrowRight className="w-3 h-3" />
+              </span>
+            </Link>
 
-            <div className="bg-[#121212] p-6 rounded-2xl border border-white/5 space-y-3">
-              <span className="text-[10px] font-mono text-[#e2d7c5] uppercase tracking-wider block">15 MINS DRIVE (9 KM)</span>
-              <h3 className="text-lg font-display font-light text-white">Harangi Dam &amp; Reservoir</h3>
-              <p className="text-xs text-white/60 font-light leading-relaxed">
-                An impressive masonry reservoir surrounded by dense forest foliage, featuring a quiet tree park with landscaped walking trails and calm waterways.
-              </p>
-            </div>
+            <Link
+              to="/blog/harangi-dam-guide"
+              className="group bg-[#121212] hover:border-[#e2d7c5]/30 p-6 rounded-2xl border border-white/5 space-y-3 transition-colors flex flex-col justify-between"
+            >
+              <div className="space-y-3">
+                <span className="text-[10px] font-mono text-[#e2d7c5] uppercase tracking-wider block">15 MINS DRIVE (9 KM)</span>
+                <h3 className="text-lg font-display font-light text-white group-hover:text-[#e2d7c5] transition-colors">Harangi Dam &amp; Reservoir</h3>
+                <p className="text-xs text-white/60 font-light leading-relaxed">
+                  An impressive masonry reservoir surrounded by dense forest foliage, featuring a quiet tree park with landscaped walking trails and calm waterways.
+                </p>
+              </div>
+              <span className="text-[11px] text-[#e2d7c5] inline-flex items-center gap-1 pt-1">
+                Timings &amp; Visitor Guide <ArrowRight className="w-3 h-3" />
+              </span>
+            </Link>
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
@@ -361,7 +393,7 @@ export default function Home({}: HomeProps) {
               to="/blog/places-to-visit-in-coorg"
               className="px-8 py-3.5 bg-[#6b5b4b] hover:bg-[#85725f] text-white text-[11px] font-sub font-semibold tracking-[0.18em] uppercase rounded-full shadow-md transition-all duration-300 ease-out flex items-center gap-2 cursor-pointer"
             >
-              25 Places to Visit in Coorg <ArrowRight className="w-3.5 h-3.5" />
+              Best Places to Visit in Coorg <ArrowRight className="w-3.5 h-3.5" />
             </Link>
             <Link
               to="/travel-guide/coorg-trip-plan-2-days"

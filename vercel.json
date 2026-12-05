@@ -102,6 +102,26 @@
       "source": "/blog/best-place-to-stay-in-coorg",
       "destination": "/travel-guide/best-place-to-stay-in-coorg",
       "statusCode": 301
+    },
+    {
+      "source": "/blog/best-hotels-in-kushalnagar",
+      "destination": "/travel-guide/best-place-to-stay-in-coorg",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/best-resorts-in-kushalnagar",
+      "destination": "/travel-guide/best-place-to-stay-in-coorg",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/coorg-luxury-stay",
+      "destination": "/travel-guide/best-place-to-stay-in-coorg",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel-guide/resorts-near-kushalnagar",
+      "destination": "/travel-guide/best-place-to-stay-in-coorg",
+      "statusCode": 301
     }
   ],
   "rewrites": [

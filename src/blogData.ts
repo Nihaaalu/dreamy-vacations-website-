@@ -52,6 +52,10 @@ export const MIGRATED_BLOG_REDIRECTS: Record<string, string> = {
   'coorg-trip-plan-3-days': '/travel-guide/coorg-trip-plan-3-days',
   'where-to-stay-in-coorg': '/travel-guide/best-place-to-stay-in-coorg',
   'best-place-to-stay-in-coorg': '/travel-guide/best-place-to-stay-in-coorg',
+  'best-hotels-in-kushalnagar': '/travel-guide/best-place-to-stay-in-coorg',
+  'best-resorts-in-kushalnagar': '/travel-guide/best-place-to-stay-in-coorg',
+  'coorg-luxury-stay': '/travel-guide/best-place-to-stay-in-coorg',
+  'resorts-near-kushalnagar': '/travel-guide/best-place-to-stay-in-coorg',
 };
 
 export const BLOG_POSTS: Record<string, BlogPost> = {

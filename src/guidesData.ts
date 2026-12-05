@@ -37,7 +37,7 @@ export const GUIDES_DATA: Record<string, GuideData> = {
     title: 'The Smart 2 Day Coorg Itinerary: The Ultimate Coorg Trip Planner',
     subtitle: 'Maximize your 2 day Coorg itinerary by establishing Kushalnagar as your strategic base. Avoid narrow winding mountain gridlocks and unnecessary hotel transfers.',
     metaDesc: 'Looking for the best 2 day Coorg itinerary? Our expert Coorg trip planner outlines how staying in Kushalnagar lets you explore Dubare, Golden Temple, and Madikeri without backtracking.',
-    heroImg: 'https://images.unsplash.com/photo-1588598126744-88f61901ee1b?auto=format&fit=crop&q=80&w=2000',
+    heroImg: '/images/places/md.jpeg',
     introParagraphs: [
       'Planning a quick getaway to the "Scotland of India" can feel overwhelming. If you ask most travelers how they map out their <strong>2 day Coorg itinerary</strong>, they will tell you they drove straight from Bangalore or Mysore up to Madikeri, checked into a hotel there, and spent half of their holiday navigating steep, narrow mountain curves and bumper-to-bumper tourist traffic. This traditional approach is tired, stressful, and leads to massive amounts of backtracking.',
       'A far better and smarter way—one recommended by seasoned local guides—is to use Kushalnagar as your strategic base for this <strong>Coorg road trip</strong>. Sited beautifully at the flatter, eastern gateway of Coorg, Kushalnagar allows you to check in immediately after arriving, unwind, and visit the low-altitude eastern attractions on your first day, before ascending into the higher hills of Madikeri on your second day.',
@@ -192,7 +192,7 @@ export const GUIDES_DATA: Record<string, GuideData> = {
     title: 'The Ultimate 3 Day Coorg Itinerary: A Curated Coorg Trip Planner',
     subtitle: 'A smarter 3 day Coorg itinerary. Spend your days experiencing majestic waterfalls, Tibetan monasteries, and private coffee plantation trails from your luxury Kushalnagar base.',
     metaDesc: 'Looking for a comprehensive 3 day Coorg itinerary? Our premium travel guide details a highly relaxed Coorg trip plan that covers both low-altitude wonders and high-altitude peaks.',
-    heroImg: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&q=80&w=2000',
+    heroImg: '/images/places/dubare.jpeg',
     introParagraphs: [
       'Three days is the absolute golden standard for experiencing Coorg. It provides the perfect window of time to immerse yourself in the rich cultural landmarks, roaring mountain waterfalls, and mist-covered peaks of the Western Ghats, without forcing you to rush through the tranquility that makes this region so iconic.',
       'However, the sequence in which you visit these attractions makes all the difference. Most tourists make the costly mistake of booking hotels in Madikeri, forcing themselves to drive back and forth along narrow, slow-moving mountain roads every single day. The smarter way is to use a <strong>Coorg trip planner</strong> that positions Kushalnagar as your central, strategic gateway.',
@@ -352,7 +352,7 @@ export const GUIDES_DATA: Record<string, GuideData> = {
     title: 'Where to Stay in Coorg: Kushalnagar vs Madikeri Comparison',
     subtitle: 'Choosing the wrong base can ruin your Coorg holiday. An honest, factual guide on why Kushalnagar resorts are the smartest choice for families and groups.',
     metaDesc: 'Deciding where to stay in Coorg? Compare Kushalnagar vs Madikeri. Learn why Kushalnagar is the best place to stay in Coorg for easy access, space, and premium resorts.',
-    heroImg: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&q=80&w=2000',
+    heroImg: '/images/resort/dreamy-vacations-cottage-porch.webp',
     introParagraphs: [
       'When planning a Coorg getaway, the very first and most critical decision you face is choosing where to establish your base. Coorg is not a compact town, but a vast, sprawling hill district. Choosing the wrong location can mean spending more time negotiating slow-moving mountain traffic than enjoying Coorg\'s natural beauty.',
       'The two primary accommodation hubs are <strong>Kushalnagar</strong> (located in the eastern lowlands) and <strong>Madikeri</strong> (the central mountain town). While Madikeri is famous, it suffers from intense seasonal tourist traffic, narrow lanes, steep slopes, and highly limited parking. On the other hand, Kushalnagar has rapidly emerged as the preferred strategic base for smart travelers, offering open spaces, flat, easy-to-drive roads, and immediate highway access.',
@@ -436,7 +436,7 @@ export const GUIDES_DATA: Record<string, GuideData> = {
     title: 'Top Attractions & Resorts Near Kushalnagar: A Complete Guide',
     subtitle: 'Looking for a relaxing escape? Discover the absolute best places to visit and the best resort in Kushalnagar for an unforgettable family vacation.',
     metaDesc: 'Discover the top resorts near Kushalnagar and places near Kushalnagar. Learn why Kushalnagar resorts like Dreamy Vacations are perfect for your Coorg trip.',
-    heroImg: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&q=80&w=2000',
+    heroImg: '/images/resort/dreamy-vacations-garden-walkway.webp',
     introParagraphs: [
       'Kushalnagar is rapidly becoming the preferred destination for travelers seeking a premium, deeply relaxing Coorg vacation. Far from the commercial noise and traffic of Madikeri town, the lush countryside surrounding Kushalnagar is filled with rolling spice plantations, peaceful river backwaters, and pristine bamboo woodlands.',
       'When searching for <strong>Kushalnagar resorts</strong>, it is wise to choose a property that emphasizes open space, authentic local hospitality, and immediate proximity to the region\'s key highlights. A central, premium resort like <a href="/" class="text-[#e2d7c5] underline hover:text-white transition-colors">Dreamy Vacations</a> is designed to offer the ultimate balance: spacious premium accommodations, a gorgeous outdoor swimming pool, an active rain dance area, and safe play zones, while keeping you beautifully connected to the quiet rhythms of the Coorg countryside.',
@@ -509,7 +509,7 @@ export const DEFAULT_GUIDE: GuideData = {
   title: 'The Smarter Coorg Travel Guide: A Local Expert\'s Blueprint',
   subtitle: 'Learn why choosing Kushalnagar as your central base is the secret to an effortless, comfortable, and highly rewarding Coorg holiday.',
   metaDesc: 'Discover how to explore Coorg without backtracking. Read our expert travel guide to learn why staying in Kushalnagar is perfect for families, groups, and road trips.',
-  heroImg: 'https://images.unsplash.com/photo-1588598126744-88f61901ee1b?auto=format&fit=crop&q=80&w=2000',
+  heroImg: '/images/places/gold.jpeg',
   introParagraphs: [
     'Coorg, the beautifully green "Scotland of India," is one of the country\'s most popular hill getaways. However, most tourists plan their holidays poorly. They drive straight from Bangalore or Mysore up to Madikeri, check into a cramped town hotel, and spend hours sitting in heavy traffic on narrow mountain roads, driving back and forth to see scattered attractions.',
     'A much smarter and highly relaxed way to explore Coorg is to establish your base in <strong>Kushalnagar</strong> at the flatter, eastern entrance. Kushalnagar sits perfectly close to major landmarks like the Golden Temple, Dubare Elephant Camp, and Nisargadhama, saving you hours of road travel on your first day.',

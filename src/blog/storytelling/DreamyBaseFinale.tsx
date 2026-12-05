@@ -19,13 +19,13 @@ export const DREAMY_FINALE_PHOTOS: FinaleGalleryPhoto[] = [
     label: 'Dreamy Vacations · Family Room',
   },
   {
-    src: '/images/gallery/unnamed (1).webp',
+    src: '/images/resort/dreamy-vacations-cottage-porch.webp',
     alt: 'Dreamy Vacations resort property and swimming pool surroundings in Eastern Coorg',
     caption: 'Peaceful village grounds and poolside space for families and groups in Eastern Coorg.',
     label: 'Dreamy Vacations · Property & Pool',
   },
   {
-    src: '/images/gallery/unnamed (3).webp',
+    src: '/images/resort/dreamy-vacations-evening-dining.webp',
     alt: 'Outdoor leisure courtyard and green setting at Dreamy Vacations near Kushalnagar',
     caption: 'Relaxed open-air setting in Chikkathur Village, minutes from Kushalnagar’s major sights.',
     label: 'Dreamy Vacations · Courtyard',

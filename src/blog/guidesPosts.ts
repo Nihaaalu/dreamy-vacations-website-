@@ -12,8 +12,9 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
     heroAlt: 'Panoramic green ridges of Mandalpatti rising above morning valley mist in Coorg',
     heroCaption: 'Coorg blends misty hills around Madikeri with gentle river plateaus and Tibetan monasteries around Kushalnagar.',
     publishedDate: '2026-07-15',
-    updatedDate: '2026-11-20',
-    readTime: '12 min read',
+    updatedDate: '2026-12-05',
+    lastVerifiedDate: '2026-12-05',
+    readTime: '7 min read',
     featuredRank: 5,
     discoverPoints: [
       'How Eastern Coorg (Kushalnagar) and Western Coorg (Madikeri) differ in landscape and vibe.',
@@ -169,6 +170,11 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
         a: 'Yes, especially when you minimize steep mountain loops by staying on gentler Kushalnagar terrain and pacing early starts for Madikeri viewpoints.'
       }
     ],
+    sources: [
+      { label: 'Karnataka Tourism — Kodagu', url: 'https://karnatakatourism.org/' },
+      { label: 'Kodagu District Official Portal', url: 'https://kodagu.nic.in/' },
+      { label: 'Namdroling Monastery Official Website', url: 'https://namdroling.net/' }
+    ],
     structuredType: 'Article'
   },
 
@@ -183,8 +189,9 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
     heroAlt: 'Misty morning gardens and arched pavilion at Raja’s Seat viewpoint in Madikeri, Coorg',
     heroCaption: 'Morning mist settles over Raja’s Seat in Madikeri while eastern Kushalnagar often enjoys gentler rain and brighter sunshine.',
     publishedDate: '2026-08-05',
-    updatedDate: '2026-11-20',
-    readTime: '12 min read',
+    updatedDate: '2026-12-05',
+    lastVerifiedDate: '2026-12-05',
+    readTime: '8 min read',
     featuredRank: 3,
     discoverPoints: [
       'A clear month-by-month Coorg weather, rainfall, and sightseeing chart.',
@@ -365,6 +372,10 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
         a: 'Abbey Falls, Iruppu Falls, Mallalli Falls, and Chiklihole Reservoir flow most powerfully between July and November, with October–November offering strong cascades alongside more comfortable walking weather.'
       }
     ],
+    sources: [
+      { label: 'Karnataka Tourism — Kodagu', url: 'https://karnatakatourism.org/' },
+      { label: 'Kodagu District Official Portal', url: 'https://kodagu.nic.in/' }
+    ],
     structuredType: 'Article'
   },
 
@@ -379,8 +390,9 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
     heroAlt: 'Tree-lined eastern Coorg gateway plains near Harangi Dam and Kushalnagar',
     heroCaption: 'Highway travelers arriving from Mysuru or Bengaluru enter Coorg directly through Kushalnagar’s broad eastern plains.',
     publishedDate: '2026-08-06',
-    updatedDate: '2026-11-12',
-    readTime: '9 min read',
+    updatedDate: '2026-12-05',
+    lastVerifiedDate: '2026-12-05',
+    readTime: '6 min read',
     featuredRank: 6,
     intro: [
       'Because Kodagu sits nestled within the Western Ghats without a commercial airport or passenger railway line inside district borders, reaching Coorg always finishes by road. Knowing which airport or railhead lines up best with your arrival time—and why eastern Kushalnagar saves significant final-leg transit—makes arrival smooth and predictable.'
@@ -461,6 +473,10 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
         a: 'Self-driving works smoothly on almost all routes except Mandalpatti Peak, where local 4x4 jeeps are required for the final rough trail. If arriving by bus or train at Mysuru or Kushalnagar, arrange a local cab through your resort.'
       }
     ],
+    sources: [
+      { label: 'KSRTC Official Bus Services', url: 'https://ksrtc.in/' },
+      { label: 'Karnataka Tourism — Kodagu', url: 'https://karnatakatourism.org/' }
+    ],
     structuredType: 'Article'
   },
 
@@ -475,47 +491,69 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
     heroAlt: 'Riverside path and forest canopy along the Cauvery River in Coorg',
     heroCaption: 'Preparing appropriate footwear, layers, and realistic driving windows helps first-time travelers enjoy Coorg effortlessly.',
     publishedDate: '2026-08-12',
-    updatedDate: '2026-11-12',
-    readTime: '8 min read',
+    updatedDate: '2026-12-05',
+    lastVerifiedDate: '2026-12-05',
+    readTime: '5 min read',
     intro: [
-      'First-time trips to Coorg go far more smoothly when you prepare for its mix of forested trails, microclimate swings, rural network blind spots, and respected temple spaces. A handful of practical habits avoids almost every common traveler hiccup.'
+      'First-time trips to Coorg go far more smoothly when you prepare for its mix of forested trails, microclimate swings between Kushalnagar and Madikeri, rural network blind spots, and respected temple spaces.',
+      'Whether you are travelling with young children, parents, or friends, these practical field-tested habits help you avoid the common hiccups that slow down short weekend holidays.'
     ],
     sections: [
       {
         id: 'packing-and-footwear',
-        heading: '1. Footwear & Clothing Layers',
+        heading: '1. Footwear & Clothing Layers for Shifting Elevations',
         paragraphs: [
-          'Even in March or April, early mornings at Mandalpatti or breezy evenings around Kushalnagar call for a light fleece or windbreaker. Bring walking shoes with wet-rubber grip for Abbey Falls steps, muddy estate tracks, and Nisargadhama paths. During monsoon months (June–September), pack salt or leech socks if walking damp forest edges and quick-dry sandals for river crossings.'
-        ]
+          'Even in March or April, early mornings at Mandalpatti or breezy evenings around Kushalnagar call for a light fleece or windbreaker. Bring walking shoes with wet-rubber grip for Abbey Falls steps, muddy estate tracks, and Nisargadhama paths.',
+          'During monsoon months (June–September), pack a rain shell or umbrella, quick-dry sandals for river crossings, spare dry socks, and simple leech-protection salt or socks if stepping onto damp estate paths.'
+        ],
+        table: {
+          caption: 'Quick Coorg Packing Checklist by Season',
+          headers: ['Season', 'Clothing Essentials', 'Footwear & Extras'],
+          rows: [
+            ['Winter (Oct – Feb)', 'Breathable cottons + light sweater/jacket for mornings & campfires', 'Grip walking shoes, sunglasses, cap'],
+            ['Summer (Mar – May)', 'Light cotton layers, swimwear for resort pools, modest temple wear', 'Walking sneakers, sunscreen, water bottle'],
+            ['Monsoon (Jun – Sep)', 'Quick-dry wear, waterproof jacket, light evening layer', 'Wet-grip sandals/shoes, umbrella, waterproof phone pouch']
+          ]
+        }
       },
       {
         id: 'cash-connectivity-fuel',
-        heading: '2. Cash, Connectivity & Fuel Planning',
+        heading: '2. Cash, Offline Maps, Local Transport & Fuel Planning',
         paragraphs: [
-          'While UPI works widely across Kushalnagar town, Bylakuppe kitchens, and Madikeri shops, mobile data often drops at forested sites like Dubare’s riverbank, Mandalpatti checkposts, and Chiklihole Reservoir. Download offline Google Maps for Kodagu district and carry smaller cash denominations for ferry tickets, jeep rides, and rural stalls.'
+          'While UPI works widely across Kushalnagar town, Bylakuppe kitchens, and Madikeri shops, mobile data often drops at forested sites like Dubare’s riverbank, Mandalpatti checkposts, and Chiklihole Reservoir. Download offline Google Maps for Kodagu district before leaving the highway and carry smaller cash notes for ferry counters, 4x4 jeep fees, and rural stalls.',
+          'Remember that app-based cabs (Uber/Ola) do not operate reliably across Kodagu’s villages. Top up fuel in Kushalnagar or Madikeri before driving toward Talacauvery or forest reservoirs.'
         ]
       },
       {
         id: 'respectful-etiquette',
-        heading: '3. Temple, Plantation & Wildlife Etiquette',
+        heading: '3. Monastery, Plantation & Wildlife Etiquette',
+        paragraphs: [
+          'Kodagu is a living agricultural and monastic region rather than a theme park—respectful habits keep local communities welcoming:'
+        ],
         bullets: [
-          'Dress modestly and silence phones before entering Namdroling Monastery, Omkareshwara Temple, or Talacauvery.',
-          'Do not pluck coffee berries, pepper vines, or cardamom pods along private estate borders without permission.',
-          'Never litter or feed wild macaques along highway hairpins or Nisargadhama.'
+          'Dress modestly (shoulders and knees covered) and silence phones before entering Namdroling Monastery, Omkareshwara Temple, or Talacauvery.',
+          'Do not pluck coffee berries, pepper vines, or cardamom pods along private estate borders without explicit permission.',
+          'Never litter, enter prohibited Cauvery river currents, or feed wild macaques along highway hairpins and Nisargadhama.',
+          'Follow mahout guidance strictly at Dubare Elephant Camp—never approach elephants uninvited or use flash photography.'
         ]
       },
       {
         id: 'pacing-sightseeing',
         heading: '4. Beat Peak Weekend Bottlenecks Smartly',
         paragraphs: [
-          'Most highway day-trippers arrive at Golden Temple and Abbey Falls between 11:30 AM and 3:30 PM. Flip that rhythm: visit Dubare or Namdroling between 8:30 AM and 10:30 AM, enjoy unhurried lunch and rest midday, and head to quiet dams or viewpoints before sunset.'
+          'Most highway day-trippers arrive at Golden Temple and Abbey Falls between 11:30 AM and 3:30 PM. Flip that rhythm: visit Dubare (9:00–11:00 AM) or Namdroling Monastery between 8:00 AM and 10:00 AM, enjoy an unhurried Tibetan lunch and shaded Nisargadhama walk midday, and save Chiklihole (before 5:00 PM) or Harangi Dam (until 7:30 PM) for late afternoon.'
+        ],
+        links: [
+          { label: 'Best Places to Visit in Coorg', to: '/blog/places-to-visit-in-coorg' },
+          { label: 'Where to Stay in Coorg', to: '/travel-guide/best-place-to-stay-in-coorg' },
+          { label: '2-Day Coorg Trip Plan', to: '/travel-guide/coorg-trip-plan-2-days' }
         ]
       }
     ],
     highlights: [
       { label: 'Offline Maps', value: 'Download Kodagu region before leaving highway' },
-      { label: 'Small Cash', value: 'Helpful at river crossings & rural stalls' },
-      { label: 'Footwear', value: 'Wet-grip walking shoes + river sandals' }
+      { label: 'Small Cash', value: 'Helpful at Dubare crossing, Mandalpatti jeeps & stalls' },
+      { label: 'Footwear', value: 'Wet-grip walking shoes + quick-dry sandals' }
     ],
     relatedSlugs: [
       'complete-coorg-travel-guide',
@@ -523,12 +561,36 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
       'how-to-reach-coorg',
       'bylakuppe-tibetan-settlement-guide'
     ],
-    conclusion: 'Good Coorg planning isn’t complicated: dress for layered terrain, start early at popular sites, keep offline maps handy, and honor local monastic and estate spaces.',
+    stayRecommendation: {
+      heading: 'Start Your First Coorg Trip on Calm Eastern Roads',
+      text: 'Staying at Dreamy Vacations in Chikkathur Village near Kushalnagar spares first-time visitors narrow late-night mountain climbs while keeping Bylakuppe, Dubare, Nisargadhama, and Madikeri easy to plan.',
+      links: [
+        { label: 'Where to Stay in Coorg', to: '/travel-guide/best-place-to-stay-in-coorg' },
+        { label: 'View Rooms', to: '/rooms' }
+      ]
+    },
+    conclusion: 'Good Coorg planning isn’t complicated: dress for layered terrain, start early at popular sites, keep offline maps and small cash handy, and honor local monastic and estate spaces.',
     faqs: [
       {
         q: 'Is there good mobile network coverage in Coorg?',
-        a: 'Major carriers work reliably in Kushalnagar, Bylakuppe, and Madikeri town, while remote valleys like Mandalpatti and Chiklihole have patchy signal.'
+        a: 'Major carriers work reliably in Kushalnagar, Bylakuppe, and Madikeri town, while remote valleys like Mandalpatti, Dubare’s riverbank, and Chiklihole have patchy signal.'
+      },
+      {
+        q: 'Do Uber or Ola cabs work inside Coorg?',
+        a: 'No. App-based ride-hailing does not operate reliably across Kodagu. Plan to drive your own vehicle or pre-arrange a local sightseeing cab or Kushalnagar auto-rickshaw.'
+      },
+      {
+        q: 'What dress code applies at Namdroling Monastery and Coorg temples?',
+        a: 'Modest clothing covering shoulders and knees is expected inside Namdroling Monastery, Omkareshwara Temple, and Talacauvery; footwear is removed outside main prayer halls.'
+      },
+      {
+        q: 'Should first-time visitors stay in Kushalnagar or Madikeri?',
+        a: 'Kushalnagar offers flat highway arrival, minimal parking hassle, and 10–25 minute access to Golden Temple, Dubare, Nisargadhama, and Harangi Dam, with Madikeri just 45 minutes west for a dedicated day loop.'
       }
+    ],
+    sources: [
+      { label: 'Karnataka Tourism — Kodagu', url: 'https://karnatakatourism.org/' },
+      { label: 'Kodagu District Official Portal', url: 'https://kodagu.nic.in/' }
     ],
     structuredType: 'Article'
   },
@@ -536,7 +598,7 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
   'coorg-road-trip': {
     title: 'Coorg Road Trip Guide: Expressways, Fuel Stops & Safe Hill Driving',
     seoTitle: 'Coorg Road Trip Guide: Bangalore–Mysore Expressway & Kushalnagar Route',
-    metaDesc: 'Plan a smooth road trip to Coorg from Bangalore or Mysore. Detailed route via the expressway, Hunsur–Kushalnagar stretches, fuel stops, parking and monsoon road notes.',
+    metaDesc: 'Plan a smooth road trip to Coorg from Bangalore or Mysore. Route via Bengaluru–Mysuru Expressway, Hunsur–Kushalnagar stretches, fuel stops, parking & monsoon road notes.',
     primaryKeyword: 'Coorg road trip guide',
     secondaryKeywords: ['Bangalore to Coorg road trip', 'road condition Bangalore to Kushalnagar', 'Coorg highway stops'],
     category: 'Complete Travel Guides',
@@ -544,33 +606,68 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
     heroAlt: 'Winding green Western Ghats ridge horizon above Coorg driving corridors',
     heroCaption: 'Smooth expressway lanes bring travelers to Kushalnagar’s green corridors before ascending west toward Madikeri.',
     publishedDate: '2026-07-15',
-    updatedDate: '2026-11-12',
-    readTime: '9 min read',
+    updatedDate: '2026-12-05',
+    lastVerifiedDate: '2026-12-05',
+    readTime: '5 min read',
     intro: [
-      'Few drives in southern India transition so cleanly from high-speed six-lane expressway to shaded banyan highways and spice-scented country lanes as a road trip into Coorg. With the Bengaluru–Mysuru Expressway trimming highway delays substantially, eastern Kushalnagar now sits barely four and a half hours from Bengaluru—turning what once required dawn departures into a comfortable half-day drive.'
+      'Few drives in southern India transition so cleanly from high-speed six-lane expressway to shaded banyan highways and spice-scented country lanes as a road trip into Coorg.',
+      'With the Bengaluru–Mysuru Expressway trimming highway delays substantially, eastern Kushalnagar now sits roughly 4 to 4.5 hours from Bengaluru—turning what once required dawn departures into a comfortable half-day drive without steep mountain hairpins on arrival.'
     ],
     sections: [
       {
         id: 'preferred-highway-corridor',
-        heading: 'Primary Driving Corridor via Bengaluru–Mysuru Expressway',
+        heading: '1. Primary Driving Corridors into Coorg',
         paragraphs: [
-          'Departing Bengaluru along NICE Road toward the Mysuru Expressway corridor lets drivers cruise smoothly toward Srirangapatna and take the Ring Road / Ilavala exit onto NH 275 toward Hunsur, Periyapatna, and Bylakuppe—entering Kushalnagar first before any steep gradient begins.',
-          'Between Hunsur and Kushalnagar, watch carefully for unmarked speed breakers near village schools, livestock crossings, and slow-moving tractors during harvest mornings.'
-        ]
+          'Departing Bengaluru along NICE Road toward the Bengaluru–Mysuru Expressway lets drivers cruise smoothly toward Srirangapatna and take the Mysuru Outer Ring Road / Ilavala exit onto NH 275 toward Hunsur, Periyapatna, and Bylakuppe—entering Kushalnagar first before any steep hill gradient begins.',
+          'Between Hunsur and Kushalnagar, stay alert for unmarked speed breakers near village schools, livestock crossings, and slow agricultural vehicles during morning hours.'
+        ],
+        table: {
+          caption: 'Key Road Corridors into Kushalnagar & Madikeri',
+          headers: ['Origin', 'Primary Route', 'Approx. Distance & Time to Kushalnagar', 'Road Character'],
+          rows: [
+            ['Bengaluru', 'Mysuru Expressway → Mysuru ORR → Hunsur → NH 275', '220–235 km (~4–4.5 hrs)', 'Six-lane expressway + level 2-lane highway'],
+            ['Mysuru', 'Hunsur Road (NH 275) → Periyapatna → Bylakuppe', '85 km (~1.5–2 hrs)', 'Smooth plains & rolling plateau'],
+            ['Mangaluru', 'NH 275 via Puttur → Sullia → Sampaje Ghat → Madikeri', '170 km (~4–4.5 hrs)', 'Curving Western Ghats climb; drive in daylight']
+          ]
+        }
       },
       {
         id: 'pitstops-and-parking',
-        heading: 'Breakfast Stops, Fuel & Resort Parking Matters',
+        heading: '2. Breakfast Stops, Fuel & Resort Parking Matters',
         paragraphs: [
-          'Classic breakfast stops line Maddur, Channapatna, and Ramanagara along the service corridors before the Hunsur stretch, while Kushalnagar town offers reliable fuel stations, tyre puncture repair, and EV/charging stops before venturing toward Madikeri.',
-          'Once inside Madikeri town on weekend afternoons, hillside street parking gets cramped quickly. Choosing a countryside resort in Kushalnagar with dedicated on-site parking lets you park effortlessly after your highway stint and plan morning drives west in daylight.'
+          'Classic breakfast stops line Maddur, Channapatna, and Ramanagara along the expressway service corridors before the Hunsur stretch, while Kushalnagar town offers reliable fuel stations, tyre repair, and basic highway services before venturing toward Madikeri.',
+          'Once inside Madikeri town on weekend afternoons, hillside street parking fills rapidly. Choosing a countryside resort in Kushalnagar with dedicated on-site parking lets you park effortlessly after your highway stint and start Madikeri loops fresh the next morning.'
+        ]
+      },
+      {
+        id: 'hill-and-monsoon-driving',
+        heading: '3. Hill-Driving Etiquette & Monsoon Road Notes',
+        paragraphs: [
+          'While eastern Coorg around Kushalnagar stays level, driving west past Suntikoppa toward Madikeri, Abbey Falls, and Talacauvery introduces curves, elevation gains, and occasional mist:'
+        ],
+        bullets: [
+          'Keep steep climbs and the Sampaje Ghat / Talacauvery corridors for daylight hours, especially between June and September.',
+          'Use lower gears on descents, honour blind curves without overtaking, and keep low-beam headlights on during sudden valley fog.',
+          'Do not attempt Mandalpatti’s final rocky jeep track in a low-clearance hatchback or sedan—park at the designated base and hire a local 4x4 jeep.'
+        ]
+      },
+      {
+        id: 'local-road-loops',
+        heading: '4. Best Scenic Driving Loops Inside Coorg',
+        paragraphs: [
+          'Once checked in, split driving into two clean days: Day 1 covers Kushalnagar’s flat loop (Dubare, Chiklihole, Bylakuppe, Nisargadhama, Harangi Dam—around 55–65 km total), while Day 2 ascends NH 275 to Madikeri for Mandalpatti, Abbey Falls, and Raja’s Seat (approx. 30 km each way).'
+        ],
+        links: [
+          { label: 'How to Reach Coorg (All Modes)', to: '/blog/how-to-reach-coorg' },
+          { label: 'Best Places to Visit in Coorg', to: '/blog/places-to-visit-in-coorg' },
+          { label: 'Where to Stay with Free Gated Parking', to: '/travel-guide/best-place-to-stay-in-coorg' }
         ]
       }
     ],
     highlights: [
       { label: 'Bangalore to Kushalnagar', value: 'Approx. 220–235 km (4 – 4.5 hours)' },
-      { label: 'Kushalnagar to Madikeri', value: '30 km (45 mins gentle highway climb)' },
-      { label: 'Parking Advantage', value: 'Spacious open on-site lot at Dreamy Vacations' }
+      { label: 'Kushalnagar to Madikeri', value: 'Approx. 30 km (~45–55 mins gentle climb)' },
+      { label: 'Parking Advantage', value: 'Gated on-site parking at Dreamy Vacations' }
     ],
     relatedSlugs: [
       'coorg-from-bangalore',
@@ -582,6 +679,7 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
       heading: 'Stress-Free Parking & Highway Proximity',
       text: 'Dreamy Vacations in Chikkathur Village offers spacious private on-site parking for SUVs, sedans, and group tempo travellers just off the main Kushalnagar corridor—saving drivers from tight town parking.',
       links: [
+        { label: 'Where to Stay in Coorg', to: '/travel-guide/best-place-to-stay-in-coorg' },
         { label: 'Check Contact & GPS Pin', to: '/contact' },
         { label: 'Explore Rooms', to: '/rooms' }
       ]
@@ -591,7 +689,23 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
       {
         q: 'Are there steep hairpin bends between Bangalore and Kushalnagar?',
         a: 'No. The road all the way through Mysuru, Hunsur, and Bylakuppe to Kushalnagar consists of plains and gentle plateaus without steep ghat hairpins.'
+      },
+      {
+        q: 'Can a hatchback or sedan handle Coorg roads comfortably?',
+        a: 'Yes. Regular hatchbacks and sedans handle NH 275, Kushalnagar, Bylakuppe, Dubare, Harangi, Abbey Falls, and Talacauvery smoothly. Only Mandalpatti Peak’s rough summit track requires a hired 4x4 jeep.'
+      },
+      {
+        q: 'Where should I refuel on a Coorg road trip?',
+        a: 'Fuel stations are plentiful along the Mysuru bypass, Hunsur, Kushalnagar town, and Madikeri. Refuel in Kushalnagar or Madikeri before driving toward forest reservoirs or Talacauvery.'
+      },
+      {
+        q: 'Is night driving recommended inside Coorg?',
+        a: 'Highway driving to Kushalnagar is straightforward, though rural roads beyond Hunsur have unlit speed humps and occasional livestock. Avoid driving western hill bends around Madikeri after dark, especially in mist or rain.'
       }
+    ],
+    sources: [
+      { label: 'Karnataka Tourism — Kodagu', url: 'https://karnatakatourism.org/' },
+      { label: 'Kodagu District Official Portal', url: 'https://kodagu.nic.in/' }
     ],
     structuredType: 'Article'
   },
@@ -599,40 +713,75 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
   'coorg-from-bangalore': {
     title: 'Coorg Trip from Bangalore: Beating Weekend Traffic & Smart Departure Windows',
     seoTitle: 'Coorg Trip from Bangalore: Best Departure Time, Distance & Weekend Plan',
-    metaDesc: 'Practical guide for planning a Coorg trip from Bangalore. Learn exact drive time, avoiding NICE Road & Friday bottlenecks, and why Kushalnagar makes Friday check-ins easy.',
+    metaDesc: 'Practical guide for planning a Coorg trip from Bangalore: distance (220–235 km to Kushalnagar), avoiding Friday & Sunday toll bottlenecks, and easy 2-day weekend pacing.',
     primaryKeyword: 'Coorg trip from Bangalore',
     secondaryKeywords: ['Bangalore to Coorg distance', 'Bangalore to Kushalnagar weekend trip', 'Coorg weekend from Bangalore'],
     category: 'Complete Travel Guides',
-    heroImg: '/images/gallery/unnamed (4).webp',
+    heroImg: '/images/resort/dreamy-vacations-swimming-pool.webp',
     heroAlt: 'Outdoor illuminated swimming pool and palm foliage at Dreamy Vacations resort in Kushalnagar',
     heroCaption: 'Reaching Kushalnagar directly from Bengaluru leaves time for a calm evening swim rather than late-night hill driving.',
     publishedDate: '2026-07-15',
-    updatedDate: '2026-11-12',
-    readTime: '8 min read',
+    updatedDate: '2026-12-05',
+    lastVerifiedDate: '2026-12-05',
+    readTime: '5 min read',
     intro: [
-      'For Bengaluru residents, Coorg sits right inside that sweet weekend radius where leaving Friday afternoon—or dawn Saturday—yields two full days among coffee country and riverside monasteries. Yet poor departure timing easily adds two hours at city toll exits or puts tired drivers on unlit mountain roads near Madikeri after sunset.'
+      'For Bengaluru residents, Coorg sits right inside that sweet weekend radius where leaving Friday afternoon—or dawn Saturday—yields two full days among coffee country, Tibetan monasteries, and riverside forests.',
+      'Yet poor departure timing easily adds two hours at city toll exits or puts tired drivers on unlit mountain roads near Madikeri after sunset. Planning around Kushalnagar as your gateway solves both problems.'
     ],
     sections: [
       {
         id: 'departure-windows',
-        heading: 'When to Leave Bengaluru (Friday Afternoon vs Saturday Dawn)',
+        heading: '1. When to Leave Bengaluru (Friday Afternoon vs Saturday Dawn)',
         paragraphs: [
-          'If leaving Friday, aiming to clear Kengeri / NICE Road before 2:30 PM usually lets you glide onto the Mysuru Expressway before weekend commuter surges, arriving in Kushalnagar around dinner time without ever climbing dark misty hills.',
-          'For Saturday morning departures, clearing Bengaluru South by 5:30 AM puts you across Hunsur in time for crisp morning filter coffee and a 10:30 AM arrival straight into eastern Coorg sightseeing.'
+          'If leaving Friday, aiming to clear Kengeri / NICE Road before 2:30 PM usually lets you glide onto the Bengaluru–Mysuru Expressway before weekend commuter surges, arriving in Kushalnagar around dinner time without ever climbing dark misty hills.',
+          'For Saturday morning departures, clearing Bengaluru South by 5:30 AM puts you past Mysuru and Hunsur in time for crisp morning filter coffee and a 10:00–10:30 AM arrival straight into Bylakuppe or Kushalnagar sightseeing.'
+        ],
+        table: {
+          caption: 'Bengaluru to Kushalnagar Weekend Departure Windows',
+          headers: ['Departure Option', 'Leave Bengaluru', 'Approx. Arrival in Kushalnagar', 'Best Fit'],
+          rows: [
+            ['Friday Early Exit', '2:00 PM – 2:30 PM', '6:30 PM – 7:00 PM', 'Families & groups wanting full Saturday morning'],
+            ['Saturday Dawn Exit', '5:15 AM – 5:45 AM', '9:45 AM – 10:30 AM', 'Classic 2-day weekend road trippers'],
+            ['Overnight KSRTC Bus', '10:00 PM – 11:30 PM', '4:30 AM – 6:00 AM', 'Travellers without a personal car']
+          ]
+        }
+      },
+      {
+        id: 'weekend-flow-from-bangalore',
+        heading: '2. Sample Saturday–Sunday Flow Without Rush',
+        paragraphs: [
+          'Keep Saturday focused on eastern Coorg around Kushalnagar—Namdroling Monastery (7:00 AM – 7:00 PM, Free), Tibetan lunch in Bylakuppe, Cauvery Nisargadhama (9:00 AM – 5:00 PM; ₹60/₹80), and Harangi Dam’s 7:00 PM musical fountain (₹30)—or pair Dubare’s 9:00 AM session if you checked in Friday night.',
+          'On Sunday, start early for Madikeri’s Abbey Falls and Raja’s Seat (or enjoy a relaxed morning at Dubare and Chiklihole Reservoir) so you begin your return comfortably after lunch.'
+        ],
+        links: [
+          { label: 'Full 2-Day Coorg Trip Plan + Printable PDF', to: '/travel-guide/coorg-trip-plan-2-days' },
+          { label: 'Best Places to Visit in Coorg', to: '/blog/places-to-visit-in-coorg' }
         ]
       },
       {
         id: 'sunday-return-tip',
-        heading: 'Sunday Return Strategy to Avoid Toll Queues',
+        heading: '3. Sunday Return Strategy to Avoid Toll Queues',
         paragraphs: [
-          'Returning from Madikeri at 4:00 PM on Sunday traps drivers in both Madikeri exit queues and evening Mysuru Expressway inflows around Bidadi. Staying in Kushalnagar lets you finish Sunday brunch or morning Dubare/Nisargadhama visits calmly and hit the highway back toward Bengaluru around 2:30 PM.'
+          'Returning from Madikeri at 4:00 PM on Sunday traps drivers in both Madikeri exit queues and evening Mysuru Expressway inflows around Bidadi and Kengeri. Staying in Kushalnagar trims nearly an hour off your return leg and lets you hit the highway back toward Bengaluru by 2:00 PM – 2:30 PM.'
+        ]
+      },
+      {
+        id: 'car-vs-bus-bangalore',
+        heading: '4. Driving vs KSRTC Bus from Bengaluru',
+        paragraphs: [
+          'Self-driving offers the easiest reach to Dubare, Chiklihole, and Mandalpatti’s jeep base. If you prefer not to drive, frequent KSRTC Airavat and Rajahamsa coaches depart Bengaluru’s Satellite Bus Stand straight to Kushalnagar Bus Stand, where local autos and pre-booked sightseeing cabs handle day trips.'
+        ],
+        links: [
+          { label: 'Where to Stay in Kushalnagar & Coorg', to: '/travel-guide/best-place-to-stay-in-coorg' },
+          { label: 'How to Reach Coorg by Bus, Train & Car', to: '/blog/how-to-reach-coorg' }
         ]
       }
     ],
     highlights: [
       { label: 'Distance (BLR–Kushalnagar)', value: 'Approx. 220–235 km via Mysuru Expressway' },
       { label: 'Ideal Friday Exit', value: 'Before 2:30 PM' },
-      { label: 'Ideal Saturday Dawn Exit', value: '5:30 AM' }
+      { label: 'Ideal Saturday Dawn Exit', value: '5:30 AM' },
+      { label: 'Recommended Sunday Return', value: 'Depart Kushalnagar by 2:00 – 2:30 PM' }
     ],
     relatedSlugs: [
       'coorg-road-trip',
@@ -640,12 +789,37 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
       'best-place-to-stay-in-coorg',
       'kushalnagar-vs-madikeri'
     ],
+    stayRecommendation: {
+      heading: 'Check In Effortlessly on Friday Evening',
+      text: 'Dreamy Vacations in Chikkathur Village sits right off Kushalnagar’s Bengaluru–Mysuru approach—giving weekend travellers gated parking, spacious family rooms, a swimming pool, and quick morning starts.',
+      links: [
+        { label: 'Where to Stay in Coorg', to: '/travel-guide/best-place-to-stay-in-coorg' },
+        { label: 'View Rooms & Suites', to: '/rooms' },
+        { label: 'Enquire for Weekend Dates', to: '/booking' }
+      ]
+    },
     conclusion: 'Treat Kushalnagar as your Friday check-in and Sunday launchpad, and a short Bengaluru-to-Coorg weekend immediately loses its highway fatigue.',
     faqs: [
       {
         q: 'How long does it take to drive from Bangalore to Kushalnagar?',
         a: 'Typically 4 to 4.5 hours depending on where in Bengaluru you start and weekend toll traffic near Kengeri and Mysuru.'
+      },
+      {
+        q: 'Is 2 days enough for a Coorg trip from Bangalore?',
+        a: 'Yes—leaving Friday afternoon or Saturday dawn gives you enough time for eastern Coorg (Golden Temple, Dubare, Nisargadhama, Harangi) plus a focused Madikeri day loop.'
+      },
+      {
+        q: 'Which route is fastest from Bangalore to Coorg?',
+        a: 'The Bengaluru–Mysuru Expressway exiting via Mysuru Outer Ring Road onto NH 275 through Hunsur and Periyapatna straight into Bylakuppe and Kushalnagar is the fastest and smoothest route.'
+      },
+      {
+        q: 'Are there direct overnight buses from Bangalore to Kushalnagar?',
+        a: 'Yes. KSRTC operates daily Airavat, Rajahamsa, and express buses from Bengaluru to Kushalnagar Bus Stand, continuing onward toward Madikeri.'
       }
+    ],
+    sources: [
+      { label: 'KSRTC Official Website', url: 'https://ksrtc.in/' },
+      { label: 'Karnataka Tourism — Kodagu', url: 'https://karnatakatourism.org/' }
     ],
     structuredType: 'Article'
   },
@@ -653,7 +827,7 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
   'coorg-from-mysore': {
     title: 'Coorg Trip from Mysore: 90-Minute Highway Escapes, Buses & Day Loops',
     seoTitle: 'Coorg Trip from Mysore: Distance, Bus Timings & Easy Stay Guide',
-    metaDesc: 'Planning a Coorg trip from Mysore? Check driving times (1.5–2 hrs to Kushalnagar), KSRTC bus frequency, 1-day vs overnight loops and Bylakuppe stops.',
+    metaDesc: 'Planning a Coorg trip from Mysore? Check driving time (85 km / 1.5–2 hrs to Kushalnagar), KSRTC bus frequency, 1-day vs overnight loops, and Bylakuppe & Dubare stops.',
     primaryKeyword: 'Coorg trip from Mysore',
     secondaryKeywords: ['Mysore to Kushalnagar distance', 'Mysore to Coorg one day trip', 'Mysore to Bylakuppe bus'],
     category: 'Complete Travel Guides',
@@ -661,31 +835,65 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
     heroAlt: 'Green bamboo pathways at Kaveri Nisargadhama just 85 km west of Mysore',
     heroCaption: 'Mysuru sits just 85 km east of Kushalnagar, turning eastern Coorg into an effortless quick escape.',
     publishedDate: '2026-07-15',
-    updatedDate: '2026-11-12',
-    readTime: '7 min read',
+    updatedDate: '2026-12-05',
+    lastVerifiedDate: '2026-12-05',
+    readTime: '5 min read',
     intro: [
-      'Mysuru is Kodagu’s closest urban neighbor, sitting barely 85 km from Kushalnagar along the well-paved Hunsur–Periyapatna highway. Whether you live in Mysuru or you are extending a Mysuru palace vacation by two nights, eastern Coorg sits close enough for a smooth 90-to-120-minute transfer.'
+      'Mysuru is Kodagu’s closest urban neighbor, sitting barely 85 km from Kushalnagar along the well-paved Hunsur–Periyapatna highway (NH 275).',
+      'Whether you live in Mysuru, arrive by train at Mysuru Junction, or are extending a Mysuru palace vacation by one or two nights, eastern Coorg sits close enough for a smooth 90-to-120-minute transfer.'
     ],
     sections: [
       {
         id: 'transit-options-mysore',
-        heading: 'Getting from Mysuru to Kushalnagar (Car vs Bus)',
+        heading: '1. Getting from Mysuru to Kushalnagar (Car, Cab & KSRTC Bus)',
         paragraphs: [
-          'By car or cab, drive west along Bogadi / Hunsur Road (NH 275), passing Hunsur town and Periyapatna before reaching Bylakuppe’s Tibetan settlement gates and Kushalnagar.',
+          'By car or hired taxi, drive west along Bogadi / Hunsur Road (NH 275), passing Hunsur town and Periyapatna before reaching Bylakuppe’s Tibetan settlement gates and Kushalnagar in 1.5 to 2 hours.',
           'Without a private vehicle, KSRTC express and Sarige buses depart Mysuru Rural / Suburban Bus Stand frequently throughout the morning and afternoon, reaching Kushalnagar in roughly 2 hours.'
-        ]
+        ],
+        table: {
+          caption: 'Mysuru to Coorg Travel Options Compared',
+          headers: ['Transport Mode', 'Approx. Duration to Kushalnagar', 'Best For'],
+          rows: [
+            ['Self-Drive Car / Taxi', '1.5 – 2 hours (85 km)', 'Families & groups planning Dubare, Chiklihole & Madikeri'],
+            ['KSRTC Bus (from Suburban Stand)', '~2 hours', 'Budget travellers heading directly to Kushalnagar or Bylakuppe'],
+            ['Mysuru Junction Train + Cab', '~1.75 – 2 hours (90 km)', 'Outstation travellers arriving by rail']
+          ]
+        }
       },
       {
         id: 'one-day-vs-overnight',
-        heading: 'One-Day Excursion vs One-Night Stay',
+        heading: '2. One-Day Excursion vs One-Night Stay from Mysuru',
         paragraphs: [
-          'A fast one-day Mysuru excursion comfortably covers Namdroling Monastery, Tibetan lunch, Kaveri Nisargadhama, and Dubare Elephant Camp before returning by dusk. Adding a single overnight stay at a resort in Kushalnagar slows the pace dramatically and lets you climb up to Mandalpatti and Abbey Falls fresh the next morning.'
+          'A fast one-day Mysuru excursion comfortably covers Namdroling Monastery (7:00 AM – 7:00 PM, Free), Tibetan lunch in Bylakuppe, Cauvery Nisargadhama (9:00 AM – 5:00 PM; ₹60/₹80), and either Dubare Elephant Camp or Harangi Dam before returning by dusk.',
+          'Adding a single overnight stay at a resort in Kushalnagar slows the pace dramatically—letting you enjoy Harangi Dam’s 7:00 PM – 7:30 PM musical fountain, wake up fresh for Dubare’s 9:00 AM session, or climb up to Madikeri’s Abbey Falls and Raja’s Seat on Day 2.'
+        ],
+        links: [
+          { label: '1-Day Coorg Itinerary (Eastern Loop)', to: '/blog/1-day-coorg-itinerary' },
+          { label: '2-Day Coorg Trip Plan', to: '/travel-guide/coorg-trip-plan-2-days' }
+        ]
+      },
+      {
+        id: 'first-stops-on-arrival',
+        heading: '3. Smart En-Route Stops Between Mysuru and Kushalnagar',
+        paragraphs: [
+          'Because Bylakuppe sits just east of Kushalnagar along NH 275, visitors driving from Mysuru pass the turnoff for Namdroling Monastery (Golden Temple) before even entering Kushalnagar town—making it effortless to stop for a morning temple walk or Tibetan lunch on arrival day.'
+        ]
+      },
+      {
+        id: 'combining-mysore-and-coorg',
+        heading: '4. Combining Mysuru Palace & Coorg in a 3-Day Holiday',
+        paragraphs: [
+          'For outstation families flying into Bengaluru or arriving by train at Mysuru Junction, pairing 1 day in Mysuru (Palace, Chamundi Hill, Devaraja Market) with 2 nights in Kushalnagar gives a balanced heritage-and-nature circuit with short, comfortable road transfers.'
+        ],
+        links: [
+          { label: 'Best Places to Visit in Coorg', to: '/blog/places-to-visit-in-coorg' },
+          { label: 'Where to Stay in Kushalnagar', to: '/travel-guide/best-place-to-stay-in-coorg' }
         ]
       }
     ],
     highlights: [
-      { label: 'Mysore to Kushalnagar', value: '85 km (1.5 – 2 hours drive)' },
-      { label: 'Public Transport', value: 'Frequent KSRTC buses from Mysuru Bus Stand' },
+      { label: 'Mysore to Kushalnagar', value: 'Approx. 85 km (1.5 – 2 hours drive)' },
+      { label: 'Public Transport', value: 'Frequent KSRTC buses from Mysuru Suburban Stand' },
       { label: 'First Major Landmark', value: 'Bylakuppe & Namdroling Monastery' }
     ],
     relatedSlugs: [
@@ -694,12 +902,36 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
       'kushalnagar-tourist-places',
       'how-to-reach-coorg'
     ],
+    stayRecommendation: {
+      heading: 'Turn Your Mysuru Day Drive into a Relaxed Overnight Stay',
+      text: 'Dreamy Vacations in Chikkathur Village lies barely 90 minutes from Mysuru, giving families clean rooms, poolside afternoons, and effortless morning access to Dubare, Golden Temple, and Madikeri.',
+      links: [
+        { label: 'Where to Stay in Coorg', to: '/travel-guide/best-place-to-stay-in-coorg' },
+        { label: 'Explore Rooms', to: '/rooms' }
+      ]
+    },
     conclusion: 'Proximity to Mysuru makes eastern Coorg the simplest hill-and-culture break in Karnataka—especially when paired with an unhurried overnight stay in Kushalnagar.',
     faqs: [
       {
         q: 'Can I combine Mysore and Coorg in a 3-day trip?',
         a: 'Yes. Spend Day 1 in Mysuru, drive 90 minutes to Kushalnagar on Day 2 morning for Bylakuppe, Nisargadhama, and Dubare, and explore Madikeri viewpoints on Day 3 before heading back.'
+      },
+      {
+        q: 'How far is Golden Temple Bylakuppe from Mysore?',
+        a: 'Namdroling Monastery (Golden Temple) in Bylakuppe is approximately 80 km west of Mysuru along NH 275—about a 1.5-to-2-hour drive.'
+      },
+      {
+        q: 'Are buses easily available from Mysore to Kushalnagar?',
+        a: 'Yes. KSRTC runs frequent daily buses from Mysuru Suburban Bus Stand to Kushalnagar and onward to Madikeri.'
+      },
+      {
+        q: 'Is a 1-day trip from Mysore to Coorg worth doing?',
+        a: 'Yes, if you keep your loop focused on eastern Coorg—Golden Temple, Bylakuppe Tibetan lunch, Cauvery Nisargadhama, and either Dubare or Harangi Dam—rather than trying to rush all the way to Madikeri and back.'
       }
+    ],
+    sources: [
+      { label: 'KSRTC Official Bus Services', url: 'https://ksrtc.in/' },
+      { label: 'Karnataka Tourism — Kodagu', url: 'https://karnatakatourism.org/' }
     ],
     structuredType: 'Article'
   },
@@ -707,7 +939,7 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
   'coorg-trip-planner': {
     title: 'Coorg Trip Planner Framework: How to Sequence 1 to 4 Days Without Backtracking',
     seoTitle: 'Coorg Trip Planner: How to Plan a Backtrack-Free Kodagu Itinerary',
-    metaDesc: 'Step-by-step Coorg trip planner covering route clustering, timing windows, seasonal checks, base selection and access to our interactive PDF itinerary builder.',
+    metaDesc: 'Step-by-step Coorg trip planner covering route clustering, timing windows, seasonal checks, base selection, and access to our interactive PDF itinerary builder.',
     primaryKeyword: 'Coorg trip plan',
     secondaryKeywords: ['Coorg trip planner', 'how to plan a trip to Coorg', 'Coorg itinerary planning tips'],
     category: 'Complete Travel Guides',
@@ -715,34 +947,74 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
     heroAlt: 'Visitors observing elephants by the river at Dubare Elephant Camp in eastern Coorg',
     heroCaption: 'Morning-sensitive spots like Dubare Elephant Camp and Mandalpatti determine how the rest of your daily route should flow.',
     publishedDate: '2026-07-15',
-    updatedDate: '2026-11-12',
-    readTime: '9 min read',
+    updatedDate: '2026-12-05',
+    lastVerifiedDate: '2026-12-05',
+    readTime: '5 min read',
     intro: [
-      'A reliable Coorg trip plan isn’t built by cramming ten pins onto one map—it starts by respecting morning-only wildlife windows, elevation changes between Kushalnagar and Madikeri, and realistic rest periods. Follow this five-step planning framework (or customize dates inside our interactive Trip Planner tool) to build a stress-free schedule.'
+      'A reliable Coorg trip plan isn’t built by cramming ten pins onto one map—it starts by respecting morning-only wildlife windows, elevation changes between Kushalnagar and Madikeri, and realistic rest periods.',
+      'Follow this structured planning framework to pick the right trip length, anchor fixed timings, and export a printable schedule using our interactive Trip Planner tool.'
     ],
     sections: [
       {
+        id: 'match-duration-to-zones',
+        heading: '1. Match Your Trip Length to Coorg’s Regions',
+        paragraphs: [
+          'Coorg’s attractions sit in distinct geographic clusters. Matching your days honestly to those clusters eliminates backtracking:'
+        ],
+        table: {
+          caption: 'Choosing Your Coorg Itinerary by Trip Duration',
+          headers: ['Duration', 'Recommended Scope', 'Dedicated Guide'],
+          rows: [
+            ['1 Day', 'Eastern Coorg loop (Bylakuppe, Dubare, Nisargadhama, Harangi)', '1-Day Coorg Itinerary'],
+            ['2 Days', 'Day 1 Eastern Coorg + Day 2 Madikeri & Mandalpatti highlands', '2-Day Coorg Trip Plan'],
+            ['3 Days', 'Balanced East + West + relaxed estate, Chiklihole & resort time', '3-Day Coorg Trip Plan'],
+            ['4 Days', 'Full district circuit adding Talacauvery, Bhagamandala & heritage', '4-Day Coorg Itinerary']
+          ]
+        },
+        links: [
+          { label: '1-Day Itinerary', to: '/blog/1-day-coorg-itinerary' },
+          { label: '2-Day Trip Plan', to: '/travel-guide/coorg-trip-plan-2-days' },
+          { label: '3-Day Trip Plan', to: '/travel-guide/coorg-trip-plan-3-days' },
+          { label: '4-Day Itinerary', to: '/blog/4-day-coorg-itinerary' }
+        ]
+      },
+      {
         id: 'five-step-planning-method',
-        heading: 'Five Steps to Lock Your Coorg Itinerary',
+        heading: '2. Five Rules for a Backtrack-Free Schedule',
         bullets: [
-          '1. Pick Trip Length Honestly: 1 day = Kushalnagar & Bylakuppe only; 2 days = Eastern Coorg + Madikeri loop; 3 days = adds relaxed resort/countryside day; 4 days = adds Talacauvery & Bhagamandala.',
-          '2. Anchor Time-Sensitive Sessions First: Dubare Elephant Camp sessions (Morning: 9:00 AM – 11:00 AM; Evening: 4:00 PM – 5:30 PM) and Mandalpatti jeep sunrise/mist views (6:00–10:30 AM) belong at the start of separate mornings.',
-          '3. Keep One Accommodation Base for 1–3 Nights: Packing mid-holiday burns 3+ hours. Kushalnagar sits flat by the highway entry while keeping Madikeri 45 minutes west.',
-          '4. Respect Closing Hours & Evening Highlights: Visit Cauvery Nisargadhama and Chiklihole Dam within their 9:00 AM – 5:00 PM window, Namdroling Monastery within 7:00 AM – 7:00 PM, and save Harangi Dam (9:00 AM – 7:30 PM) for its 7:00 PM – 7:30 PM musical fountain.',
-          '5. Confirm Seasonal Adjustments: Check monsoon river/jeep advisories between June and August before locking water rafting or mountain trails.'
+          'Anchor Time-Sensitive Sessions First: Dubare Elephant Camp sessions (9:00–11:00 AM & 4:00–5:30 PM) and Mandalpatti sunrise/mist views (6:00–10:30 AM) belong at the start of separate mornings.',
+          'Keep One Accommodation Base for 1–3 Nights: Packing mid-holiday burns 3+ hours. Kushalnagar sits flat by the highway entry while keeping Madikeri 45 minutes west.',
+          'Respect Closing Hours: Visit Cauvery Nisargadhama and Chiklihole Reservoir within 9:00 AM – 5:00 PM, Namdroling Monastery within 7:00 AM – 7:00 PM, and save Harangi Dam (9:00 AM – 7:30 PM) for its 7:00 PM – 7:30 PM musical fountain.',
+          'Build Midday Shade & Pool Buffers: Between 12:30 PM and 3:00 PM, pair lunch with shaded Nisargadhama trails or resort rest rather than exposed viewpoints.',
+          'Adjust for Monsoon Reality: Between June and August, verify local river levels at Dubare and jeep access at Mandalpatti before locking schedules.'
+        ]
+      },
+      {
+        id: 'tailor-by-traveller-type',
+        heading: '3. Adjusting the Plan for Families, Kids or Couples',
+        paragraphs: [
+          'Travelling with toddlers or grandparents? Prioritise flat eastern Coorg walks (Namdroling Monastery, Nisargadhama, Harangi Dam) and skip bumpy 4x4 climbs up Mandalpatti. Couples seeking quiet scenic drives can swap busy midday markets for Chiklihole Reservoir, coffee country roads, and early sunrise departures.'
+        ],
+        links: [
+          { label: 'Best Places to Visit in Coorg', to: '/blog/places-to-visit-in-coorg' },
+          { label: 'Where to Stay in Coorg', to: '/travel-guide/best-place-to-stay-in-coorg' }
         ]
       },
       {
         id: 'interactive-tool-callout',
-        heading: 'Generate a Printable Day-by-Day Plan',
+        heading: '4. Generate a Printable Day-by-Day Plan',
         paragraphs: [
           'Once you know your travel dates and group size (adults and children), use Dreamy Vacations’ interactive Coorg Trip Planner to generate a tailored schedule based on Kushalnagar–Madikeri geography and export a clean printable PDF copy.'
+        ],
+        links: [
+          { label: 'Launch Interactive Coorg Trip Planner', to: '/trip-planner' }
         ]
       }
     ],
     highlights: [
       { label: 'Morning Anchors', value: 'Dubare (8:30 AM) & Mandalpatti (7:00 AM)' },
       { label: 'Afternoon Anchors', value: 'Nisargadhama shade, Abbey Falls & resort pool' },
+      { label: 'Evening Finale', value: 'Harangi Dam musical fountain (7:00–7:30 PM)' },
       { label: 'Interactive Builder', value: 'Available free at /trip-planner' }
     ],
     relatedSlugs: [
@@ -757,6 +1029,7 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
       text: 'Test different arrival dates and group sizes using our free Trip Planner tool, or enquire directly about family and multi-bed stays at Dreamy Vacations in Kushalnagar.',
       links: [
         { label: 'Open Trip Planner', to: '/trip-planner' },
+        { label: 'Where to Stay in Coorg', to: '/travel-guide/best-place-to-stay-in-coorg' },
         { label: 'View Room Options', to: '/rooms' }
       ]
     },
@@ -765,7 +1038,23 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
       {
         q: 'Can I customize a Coorg itinerary for kids or grandparents?',
         a: 'Yes—keeping eastern Coorg stops (Golden Temple, Nisargadhama, Harangi Dam) as your core and skipping bumpy 4x4 climbs at Mandalpatti makes the plan very comfortable for young children and seniors.'
+      },
+      {
+        q: 'How many attractions should I plan per day in Coorg?',
+        a: 'Three to four well-clustered stops per day is the comfortable maximum. Trying to combine Dubare, Golden Temple, Abbey Falls, and Mandalpatti on a single day leads to rushed driving and missed closing gates.'
+      },
+      {
+        q: 'Do I need to stay in two different towns for a 3-day Coorg trip?',
+        a: 'No. Staying in Kushalnagar for all nights avoids mid-trip packing and keeps both eastern sights (10–25 mins) and Madikeri (45–55 mins) easily accessible.'
+      },
+      {
+        q: 'Does Dreamy Vacations offer a printable itinerary PDF?',
+        a: 'Yes—you can download a ready-made 3-page PDF on our 2-Day Coorg Trip Plan page or generate a custom printable schedule via the interactive Trip Planner.'
       }
+    ],
+    sources: [
+      { label: 'Karnataka Tourism — Kodagu', url: 'https://karnatakatourism.org/' },
+      { label: 'Kodagu District Official Portal', url: 'https://kodagu.nic.in/' }
     ],
     structuredType: 'Article'
   }

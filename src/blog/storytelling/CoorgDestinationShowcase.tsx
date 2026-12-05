@@ -1,5 +1,6 @@
 import { memo, useState } from 'react';
-import { ChevronDown, Clock, MapPin, Maximize2, Navigation, Ticket } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowUpRight, ChevronDown, Clock, MapPin, Maximize2, Navigation, Ticket } from 'lucide-react';
 import type { BlogAttraction } from '../types';
 
 export interface GuideDestinationEntry {
@@ -258,8 +259,19 @@ const CoorgDestinationShowcase = memo(function CoorgDestinationShowcase({
                     </button>
                   </div>
 
-                  {/* Compact Action Row (Directions only — no jump links to removed sections) */}
-                  <div className="order-3 pt-2.5 md:pt-3 border-t border-[#E3EAE1] flex items-center justify-end gap-2.5">
+                  {/* Compact Action Row: Dedicated Detailed Guide Link + Directions */}
+                  <div className="order-3 pt-2.5 md:pt-3 border-t border-[#E3EAE1] flex flex-wrap items-center justify-between gap-2.5">
+                    {attraction.guideLink ? (
+                      <Link
+                        to={attraction.guideLink.to}
+                        className="min-h-[38px] md:min-h-[40px] inline-flex items-center gap-1.5 text-xs md:text-[13px] font-semibold text-[#1A3C2B] hover:text-[#122A1E] underline decoration-[#1A3C2B]/40 underline-offset-4 hover:decoration-[#1A3C2B] transition-colors"
+                      >
+                        <span>{attraction.guideLink.label}</span>
+                        <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      </Link>
+                    ) : (
+                      <span />
+                    )}
                     <a
                       href={directionsUrl}
                       target="_blank"
@@ -275,6 +287,64 @@ const CoorgDestinationShowcase = memo(function CoorgDestinationShowcase({
               </article>
             );
           })}
+        </div>
+
+        {/* 10-Destination Comparison Table: Distances, Suggested Duration, Timings & Entry Fees */}
+        <div
+          id="coorg-places-comparison-table"
+          className="pt-4 sm:pt-6 space-y-3 sm:space-y-4"
+        >
+          <div className="space-y-1">
+            <p className="text-xs font-medium tracking-[0.06em] text-[#2E4A36]">
+              Quick Distance &amp; Duration Planner
+            </p>
+            <h3 className="text-xl sm:text-2xl font-display font-semibold text-[#1D231F] tracking-tight leading-snug">
+              Top 10 Coorg Attractions Compared: Distances, Visit Duration &amp; Timings
+            </h3>
+            <p className="text-xs sm:text-sm text-[#4A554E] max-w-3xl leading-relaxed">
+              Compare approximate road distances from Kushalnagar and Madikeri alongside realistic visit durations and verified visiting windows.
+            </p>
+          </div>
+
+          <div className="overflow-x-auto rounded-2xl border border-[#D3DDD0] bg-[#FCFBF7]">
+            <table className="w-full min-w-[680px] text-left border-collapse text-xs sm:text-[13.5px]">
+              <thead>
+                <tr className="bg-[#EEF2EC] border-b border-[#D3DDD0] text-[#1D231F]">
+                  <th className="py-3 px-3.5 font-semibold">Destination</th>
+                  <th className="py-3 px-3.5 font-semibold">From Kushalnagar</th>
+                  <th className="py-3 px-3.5 font-semibold">From Madikeri</th>
+                  <th className="py-3 px-3.5 font-semibold">Visit Duration</th>
+                  <th className="py-3 px-3.5 font-semibold">Timings &amp; Entry Fee</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#E3EAE1] text-[#353E38]">
+                {destinations.map(({ attraction }) => (
+                  <tr key={`row-${attraction.id}`} className="hover:bg-[#F4F7F2]/80 transition-colors">
+                    <td className="py-3 px-3.5 font-medium text-[#1D231F]">
+                      {attraction.guideLink ? (
+                        <Link
+                          to={attraction.guideLink.to}
+                          className="text-[#1A3C2B] hover:underline underline-offset-4"
+                        >
+                          {attraction.name}
+                        </Link>
+                      ) : (
+                        attraction.name
+                      )}
+                    </td>
+                    <td className="py-3 px-3.5 tabular-nums">{attraction.details.distance}</td>
+                    <td className="py-3 px-3.5 tabular-nums">
+                      {attraction.details.distanceMadikeri || '—'}
+                    </td>
+                    <td className="py-3 px-3.5">{attraction.details.duration}</td>
+                    <td className="py-3 px-3.5 tabular-nums">
+                      {attraction.details.quickTimingFee || 'Verify locally'}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>

@@ -16,6 +16,12 @@ import { getWhatsAppEnquiryUrl } from '../lib/whatsapp';
 const SITE_ORIGIN = 'https://www.dreamyvacations.in';
 const GOOGLE_MAPS_URL = 'https://maps.app.goo.gl/4BtwEt1ggcWm6x5v9';
 const WHATSAPP_URL = getWhatsAppEnquiryUrl('/');
+const REDIRECTED_TRAVEL_GUIDE_SLUGS = new Set(['resorts-near-kushalnagar']);
+
+function toAbsoluteEncodedImageUrl(imgPath: string): string {
+  const fullUrl = imgPath.startsWith('http') ? imgPath : `${SITE_ORIGIN}${imgPath}`;
+  return encodeURI(fullUrl);
+}
 
 const ORGANIZATION_SCHEMA = {
   '@type': 'Organization',
@@ -72,8 +78,8 @@ const LODGING_SCHEMA = {
   logo: `${SITE_ORIGIN}/images/logo/logo.png`,
   image: [
     `${SITE_ORIGIN}/images/rooms/df1/df1.jpeg`,
-    `${SITE_ORIGIN}/images/gallery/unnamed (1).webp`,
-    `${SITE_ORIGIN}/images/gallery/unnamed (4).webp`,
+    `${SITE_ORIGIN}/images/resort/dreamy-vacations-cottage-porch.webp`,
+    `${SITE_ORIGIN}/images/resort/dreamy-vacations-swimming-pool.webp`,
   ],
   description:
     'Family and group accommodation property in Chikkathur Village near Kushalnagar, Coorg with couples rooms, multi-bed family rooms, group stays, outdoor swimming pool, rain dance, indoor games, Wi-Fi, and on-site parking.',
@@ -158,7 +164,7 @@ const STATIC_ROOMS: StaticRoomMeta[] = [
       'Two-double-bed family room with custom wooden ceiling details, warm ambient lighting, and comfortable sleeping capacity for up to four guests.',
     longDescription:
       'Designed for families of three to four guests who prefer staying together in one room, the Superior Deluxe Double features two double beds, custom wood headboards, ambient lighting, seating area, and attached bathroom.',
-    image: '/images/gallery/unnamed (1).webp',
+    image: '/images/resort/dreamy-vacations-cottage-porch.webp',
     amenities: ['2 Double Beds', 'Custom wood ceiling & ambient lighting', 'Attached modern bathroom', 'Tea & Coffee maker', 'LED TV'],
     facilities: ['Swimming Pool Access', 'Rain Dance', 'Indoor Games', 'Free Wi-Fi', 'On-site Parking'],
   },
@@ -171,7 +177,7 @@ const STATIC_ROOMS: StaticRoomMeta[] = [
       'Three-double-bed multi-guest room ideal for larger joint families, friends traveling together, or group stays in Coorg.',
     longDescription:
       'Configured with three comfortable double beds and orthopaedic mattresses, the Triple Room accommodates up to six guests together with ensuite washroom, 24-hour hot water, seating space, and full access to resort facilities.',
-    image: '/images/gallery/unnamed (3).webp',
+    image: '/images/resort/dreamy-vacations-evening-dining.webp',
     amenities: ['3 Double Beds', 'Orthopaedic mattresses', 'Modern ensuite washroom', '24-hour hot water', 'LED TV'],
     facilities: ['Swimming Pool Access', 'Rain Dance', 'Indoor Games', 'Free Wi-Fi', 'On-site Parking'],
   },
@@ -366,6 +372,7 @@ function buildBlogIndexHtml(gtmBlock: string, assetTags: string): string {
   };
 
   const pillarPosts = postsArray.filter((p) => (p.featuredRank ?? 999) <= 4);
+  const pillarPaths = new Set(pillarPosts.map((p) => p.path));
   const pillarHtml = pillarPosts
     .map(
       (p) => `<article class="bg-[#121212] border border-white/10 rounded-xl p-5 space-y-2">
@@ -379,7 +386,8 @@ function buildBlogIndexHtml(gtmBlock: string, assetTags: string): string {
     .join('\n          ');
 
   const categorySectionsHtml = BLOG_CATEGORIES.map((category) => {
-    const items = postsArray.filter((p) => p.category === category);
+    const items = postsArray.filter((p) => p.category === category && !pillarPaths.has(p.path));
+    if (items.length === 0) return '';
     const cardsHtml = items
       .map(
         (p) => `<article class="bg-[#121212] border border-white/10 rounded-xl p-5 space-y-2">
@@ -398,7 +406,9 @@ function buildBlogIndexHtml(gtmBlock: string, assetTags: string): string {
           ${cardsHtml}
         </div>
       </section>`;
-  }).join('\n      ');
+  })
+    .filter(Boolean)
+    .join('\n      ');
 
   const bodyHtml = `<main class="max-w-5xl mx-auto px-6 py-16 space-y-12">
         <header class="space-y-4 text-center">
@@ -443,7 +453,7 @@ function buildBlogPostHtml(
     : `/blog/${canonicalSlug}`;
   const canonical = `${SITE_ORIGIN}${canonicalPath}`;
   const fullTitle = post.seoTitle;
-  const ogImage = post.heroImg.startsWith('http') ? post.heroImg : `${SITE_ORIGIN}${post.heroImg}`;
+  const ogImage = toAbsoluteEncodedImageUrl(post.heroImg);
 
   const articleSchema = isFlagshipPlacesGuide
     ? {
@@ -472,7 +482,7 @@ function buildBlogPostHtml(
         author: {
           '@type': 'Organization',
           '@id': `${SITE_ORIGIN}/#organization`,
-          name: 'Dreamy Vacations Editorial Team',
+          name: 'Dreamy Vacations Local Hospitality Team',
           url: `${SITE_ORIGIN}/`,
         },
         publisher: {
@@ -497,7 +507,7 @@ function buildBlogPostHtml(
         author: {
           '@type': 'Organization',
           '@id': `${SITE_ORIGIN}/#organization`,
-          name: 'Dreamy Vacations Editorial Team',
+          name: 'Dreamy Vacations Local Hospitality Team',
           url: `${SITE_ORIGIN}/`,
         },
         publisher: {
@@ -530,6 +540,33 @@ function buildBlogPostHtml(
     breadcrumbSchema,
   ];
 
+  if (post.isAccommodationGuide) {
+    postSchemas.push(LODGING_SCHEMA);
+  }
+
+  if (post.attractionSchema) {
+    postSchemas.push({
+      '@type': 'TouristAttraction',
+      '@id': `${canonical}#attraction`,
+      name: post.attractionSchema.name,
+      description: post.attractionSchema.description,
+      image: ogImage,
+      url: canonical,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: post.attractionSchema.addressLocality,
+        addressRegion: 'Karnataka',
+        addressCountry: 'IN',
+      },
+      ...(post.attractionSchema.openingHours
+        ? { openingHours: post.attractionSchema.openingHours }
+        : {}),
+      ...(typeof post.attractionSchema.isAccessibleForFree === 'boolean'
+        ? { isAccessibleForFree: post.attractionSchema.isAccessibleForFree }
+        : {}),
+    });
+  }
+
   if (isFlagshipPlacesGuide) {
     const orderedAttractions = post.sections.flatMap((sec) => sec.attractions || []);
     if (orderedAttractions.length > 0) {
@@ -543,9 +580,7 @@ function buildBlogPostHtml(
         numberOfItems: orderedAttractions.length,
         itemListElement: orderedAttractions.map((attr, idx) => {
           const attrImage = attr.image?.src
-            ? attr.image.src.startsWith('http')
-              ? attr.image.src
-              : `${SITE_ORIGIN}${attr.image.src}`
+            ? toAbsoluteEncodedImageUrl(attr.image.src)
             : undefined;
           return {
             '@type': 'ListItem',
@@ -612,17 +647,26 @@ function buildBlogPostHtml(
         </section>`
     : '';
 
-  const tocHtml = post.tocGroups?.length
-    ? post.tocGroups
-        .map(
-          (g) => `<div><h3><a href="#${escapeHtml(g.sectionId)}">${escapeHtml(g.region)}</a></h3><ul>${g.items
-            .map((item) => `<li><a href="#${escapeHtml(item.id)}">${escapeHtml(item.label)}</a></li>`)
-            .join('')}</ul></div>`
-        )
-        .join('\n          ')
-    : `<ol>${post.sections
-        .map((s) => `<li><a href="#${escapeHtml(s.id)}">${escapeHtml(s.heading)}</a></li>`)
-        .join('\n          ')}</ol>`;
+  const shouldShowToc = Boolean((post.tocGroups && post.tocGroups.length > 0) || post.sections.length >= 4);
+  const tocHtml = shouldShowToc
+    ? post.tocGroups?.length
+      ? `<nav aria-label="Article table of contents">
+            <h2>In This Guide</h2>
+            ${post.tocGroups
+              .map(
+                (g) => `<div><h3><a href="#${escapeHtml(g.sectionId)}">${escapeHtml(g.region)}</a></h3><ul>${g.items
+                  .map((item) => `<li><a href="#${escapeHtml(item.id)}">${escapeHtml(item.label)}</a></li>`)
+                  .join('')}</ul></div>`
+              )
+              .join('\n          ')}
+          </nav>`
+      : `<nav aria-label="Article table of contents">
+            <h2>In This Guide</h2>
+            <ol>${post.sections
+              .map((s) => `<li><a href="#${escapeHtml(s.id)}">${escapeHtml(s.heading)}</a></li>`)
+              .join('\n          ')}</ol>
+          </nav>`
+    : '';
 
   const sectionsHtml = post.sections
     .map((sec) => {
@@ -737,7 +781,7 @@ function buildBlogPostHtml(
         ? `<aside><strong>${escapeHtml(sec.callout.title)}:</strong> ${escapeHtml(sec.callout.text)}</aside>`
         : '';
       const image = sec.image
-        ? `<figure><img src="${escapeHtml(sec.image.src)}" alt="${escapeHtml(sec.image.alt)}" loading="lazy" />${
+        ? `<figure><img src="${escapeHtml(sec.image.src)}" alt="${escapeHtml(sec.image.alt)}" width="960" height="540" loading="lazy" decoding="async" />${
             sec.image.caption ? `<figcaption>${escapeHtml(sec.image.caption)}</figcaption>` : ''
           }</figure>`
         : '';
@@ -798,11 +842,61 @@ function buildBlogPostHtml(
     .map((entry) => `<li><a href="${escapeHtml(entry.path)}">${escapeHtml(entry.data.title)}</a></li>`)
     .join('\n            ');
 
+  const flagshipAttractions = isFlagshipPlacesGuide
+    ? post.sections.flatMap((sec) => sec.attractions || [])
+    : [];
+
+  const flagshipComparisonTableHtml =
+    isFlagshipPlacesGuide && flagshipAttractions.length > 0
+      ? `<section id="coorg-places-comparison" class="space-y-3">
+            <h2>Coorg Attractions Quick Comparison: Distance, Timings &amp; Visit Duration</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>Destination</th>
+                  <th>From Kushalnagar</th>
+                  <th>From Madikeri</th>
+                  <th>Suggested Visit</th>
+                  <th>Timings &amp; Entry Fee</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${flagshipAttractions
+                  .map((a) => {
+                    const timingParts: string[] = [];
+                    if (a.details.visitingHours) timingParts.push(a.details.visitingHours);
+                    if (a.details.sessions?.length) {
+                      timingParts.push(a.details.sessions.map((s) => `${s.label}: ${s.time}`).join(' · '));
+                    }
+                    if (a.details.entryFee) timingParts.push(`Entry: ${a.details.entryFee}`);
+                    if (a.details.entryFees?.length) {
+                      timingParts.push(
+                        `Entry: ${a.details.entryFees.map((f) => `${f.label} ${f.value}`).join(' · ')}`
+                      );
+                    }
+                    const timingSummary =
+                      timingParts.join(' | ') || a.details.quickTimingFee || 'Check locally on arrival';
+                    const destCell = a.guideLink
+                      ? `<a href="${escapeHtml(a.guideLink.to)}">${escapeHtml(a.name)}</a>`
+                      : escapeHtml(a.name);
+                    return `<tr>
+                  <td>${destCell}</td>
+                  <td>${escapeHtml(a.details.distance)}</td>
+                  <td>${escapeHtml(a.details.distanceMadikeri || '—')}</td>
+                  <td>${escapeHtml(a.details.duration)}</td>
+                  <td>${escapeHtml(timingSummary)}</td>
+                </tr>`;
+                  })
+                  .join('\n                ')}
+              </tbody>
+            </table>
+          </section>`
+      : '';
+
   const flagshipDestinationsHtml = isFlagshipPlacesGuide
     ? `<section aria-labelledby="coorg-visual-journey-heading" class="space-y-6">
             <h2 id="coorg-visual-journey-heading">Top 10 Places to Visit in Coorg</h2>
-            ${post.sections
-              .flatMap((sec) => sec.attractions || [])
+            ${flagshipAttractions
               .map((a) => {
                 const imgDims = a.image ? PLACE_IMAGE_DIMENSIONS[a.image.src] : undefined;
                 const dimAttrs = imgDims
@@ -843,14 +937,20 @@ function buildBlogPostHtml(
                     : ''
                 }
               </dl>
+              ${
+                a.guideLink
+                  ? `<p><a href="${escapeHtml(a.guideLink.to)}">${escapeHtml(a.guideLink.label)}</a></p>`
+                  : ''
+              }
             </article>`;
               })
               .join('\n            ')}
           </section>
+          ${flagshipComparisonTableHtml}
           <section id="dreamy-vacations-accommodation" class="space-y-3">
             <h2>Where to Stay in Coorg? Discover Dreamy Vacations, Kushalnagar</h2>
             <p>Choosing one comfortable base makes a multi-day Coorg itinerary far smoother than changing hotels mid-trip. Set in quiet Chikkathur Village near Kushalnagar, Dreamy Vacations places families, couples, and travel groups minutes away from Eastern Coorg&apos;s headline stops—Namdroling Monastery (Golden Temple), Cauvery Nisargadhama, Dubare Elephant Camp, Harangi Dam, and Chiklihole Reservoir—while keeping Madikeri&apos;s waterfalls and viewpoints an easy ~30 km day drive west along NH 275.</p>
-            <p><a href="/booking">Book Your Stay</a> | <a href="/rooms">Explore All Rooms</a> | <a href="/rooms/families">Rooms for Families</a> | <a href="/rooms/couples">Rooms for Couples</a> | <a href="/rooms/group-booking">Group Booking</a> | <a href="/contact">Contact &amp; Directions</a> | <a href="/gallery">Property Gallery</a></p>
+            <p><a href="/travel-guide/best-place-to-stay-in-coorg">Where to Stay in Coorg Guide</a> | <a href="/booking">Book Your Stay</a> | <a href="/rooms">Explore All Rooms</a> | <a href="/rooms/families">Rooms for Families</a> | <a href="/rooms/couples">Rooms for Couples</a> | <a href="/rooms/group-booking">Group Booking</a> | <a href="/contact">Contact &amp; Directions</a> | <a href="/gallery">Property Gallery</a></p>
           </section>`
     : '';
 
@@ -881,10 +981,30 @@ function buildBlogPostHtml(
           ${quickSummaryHtml}
           ${post.intro.map((p) => `<p>${escapeHtml(p)}</p>`).join('\n          ')}
           ${coorg2DaySummaryHtml}
-          <nav aria-label="Article table of contents">
-            <h2>In This Guide</h2>
-            ${tocHtml}
-          </nav>`;
+          ${tocHtml}`;
+
+  const authorshipDisclosureHtml = `<section id="editorial-authorship-disclosure" class="space-y-3">
+            <h2>Authorship &amp; Verification</h2>
+            <p><strong>Author:</strong> Dreamy Vacations Local Hospitality Team — Chikkathur Village, Kushalnagar, Kodagu (Coorg), Karnataka</p>
+            <dl>
+              <dt>Published</dt><dd>${escapeHtml(post.publishedDate)}</dd>
+              <dt>Updated</dt><dd>${escapeHtml(post.updatedDate)}</dd>
+              <dt>Visitor Info Verified</dt><dd>${escapeHtml(post.lastVerifiedDate || post.updatedDate)}</dd>
+            </dl>
+            ${
+              post.sources?.length
+                ? `<div><h3>Official Reference Sources</h3><ul>${post.sources
+                    .map(
+                      (src) =>
+                        `<li><a href="${escapeHtml(src.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(
+                          src.label
+                        )}</a></li>`
+                    )
+                    .join('')}</ul></div>`
+                : ''
+            }
+            <p><strong>Disclosure:</strong> Dreamy Vacations operates an accommodation property in Chikkathur Village near Kushalnagar, Coorg. Attraction timings, entry fees, and distances are compiled from official sources and local checks for traveller convenience; please verify current local timings before setting out.</p>
+          </section>`;
 
   const heroImgAttrs = isFlagshipPlacesGuide
     ? 'width="1440" height="960" fetchpriority="high"'
@@ -922,6 +1042,7 @@ function buildBlogPostHtml(
           </section>`
           }
           ${isFlagshipPlacesGuide ? '' : faqsHtml}
+          ${authorshipDisclosureHtml}
           <section class="space-y-2">
             <h2>Related Travel Guides</h2>
             <ul>
@@ -939,11 +1060,9 @@ function buildBlogPostHtml(
     <meta property="og:image:height" content="960" />
     <link rel="preload" as="image" media="(max-width: 767px)" href="/images/places/md-480.webp" imagesrcset="/images/places/md-480.webp 480w, /images/places/md.webp 960w" imagesizes="100vw" type="image/webp" fetchpriority="high" />
     <link rel="preload" as="image" media="(min-width: 768px)" href="/images/places/md.webp" imagesrcset="/images/places/md-480.webp 480w, /images/places/md.webp 960w" imagesizes="100vw" type="image/webp" fetchpriority="high" />`
-    : isTravelGuideRoute
-      ? `<meta property="article:published_time" content="${escapeHtml(post.publishedDate)}T08:00:00+05:30" />
+    : `<meta property="article:published_time" content="${escapeHtml(post.publishedDate)}T08:00:00+05:30" />
     <meta property="article:modified_time" content="${escapeHtml(post.updatedDate)}T09:00:00+05:30" />
-    <meta property="article:section" content="${escapeHtml(post.category)}" />`
-      : '';
+    <meta property="article:section" content="${escapeHtml(post.category)}" />`;
 
   return renderHtmlDocument({
     title: fullTitle,
@@ -1065,7 +1184,7 @@ function buildRoomCategoryHtml(
         'Explore family accommodation at Dreamy Vacations near Kushalnagar, Coorg, with spacious room options, pool access and family-friendly facilities.',
       h1: 'Family Rooms in Coorg',
       breadcrumbName: 'Family Rooms in Coorg',
-      ogImage: `${SITE_ORIGIN}/images/gallery/unnamed (1).webp`,
+      ogImage: `${SITE_ORIGIN}/images/resort/dreamy-vacations-cottage-porch.webp`,
       intro:
         'Spacious ground-level cottages and multi-bed rooms built for parents, children, and multi-generational families visiting Coorg. Enjoy flat grounds, an outdoor swimming pool, rain dance, indoor games, and easy highway access near Kushalnagar.',
       roomSummaries: [
@@ -1084,7 +1203,7 @@ function buildRoomCategoryHtml(
         'Group accommodations near Kushalnagar, Coorg for friends, reunions, and corporate teams with multi-bed rooms, adjoining cottages, custom dining, campfire, and coach parking.',
       h1: 'Group Booking & Multi-Bed Stays in Coorg',
       breadcrumbName: 'Group Booking',
-      ogImage: `${SITE_ORIGIN}/images/gallery/unnamed (3).webp`,
+      ogImage: `${SITE_ORIGIN}/images/resort/dreamy-vacations-evening-dining.webp`,
       intro:
         'Adjoining cottages and multi-bed rooms arranged around our private courtyard in Chikkathur Village near Kushalnagar, tailored for friends trips, family reunions, college groups, and corporate retreats.',
       roomSummaries: [
@@ -1164,7 +1283,7 @@ function buildIndividualRoomHtml(room: StaticRoomMeta, gtmBlock: string, assetTa
   const canonical = `${SITE_ORIGIN}/rooms/${room.id}`;
   const title = `${room.name} | Dreamy Vacations Kushalnagar, Coorg`;
   const description = `${room.description} Capacity: ${room.occupancy}. Enquire via WhatsApp for availability at Dreamy Vacations in Kushalnagar, Coorg.`;
-  const ogImage = `${SITE_ORIGIN}${room.image}`;
+  const ogImage = toAbsoluteEncodedImageUrl(room.image);
 
   const roomSchema = {
     '@type': 'HotelRoom',
@@ -1314,7 +1433,7 @@ function buildStaticMarketingPages(gtmBlock: string, assetTags: string): Array<{
       title: 'About Dreamy Vacations | Kushalnagar, Coorg Stay',
       description:
         'Learn about Dreamy Vacations in Chikkathur Village near Kushalnagar, Coorg—our family-friendly accommodation, on-site facilities, and location near Bylakuppe and Madikeri.',
-      ogImage: `${SITE_ORIGIN}/images/gallery/unnamed (1).webp`,
+      ogImage: `${SITE_ORIGIN}/images/resort/dreamy-vacations-cottage-porch.webp`,
       h1: 'About Dreamy Vacations in Kushalnagar, Coorg',
       breadcrumbName: 'About',
       schemas: [ORGANIZATION_SCHEMA, LODGING_SCHEMA],
@@ -1368,7 +1487,7 @@ function buildStaticMarketingPages(gtmBlock: string, assetTags: string): Array<{
       title: 'Group Booking & Corporate Retreats in Coorg | Dreamy Vacations',
       description:
         'Enquire for group stays, family reunions, and corporate retreats at Dreamy Vacations near Kushalnagar, Coorg—with multi-bed rooms, custom dining, campfire, and coach parking.',
-      ogImage: `${SITE_ORIGIN}/images/gallery/unnamed (3).webp`,
+      ogImage: `${SITE_ORIGIN}/images/resort/dreamy-vacations-evening-dining.webp`,
       h1: 'Group Booking & Corporate Retreats in Kushalnagar, Coorg',
       breadcrumbName: 'Group Booking',
       schemas: [LODGING_SCHEMA],
@@ -1485,7 +1604,7 @@ export function prerenderBlogPlugin(): Plugin {
         );
       }
       for (const [slug, guide] of Object.entries(GUIDES_DATA)) {
-        if (MIGRATED_TRAVEL_GUIDES[slug]) continue;
+        if (MIGRATED_TRAVEL_GUIDES[slug] || REDIRECTED_TRAVEL_GUIDE_SLUGS.has(slug)) continue;
         writeRouteHtml(distDir, `travel-guide/${slug}`, buildTravelGuideHtml(slug, guide, gtmBlock, assetTags));
       }
 

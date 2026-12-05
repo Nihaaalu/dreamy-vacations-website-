@@ -126,7 +126,7 @@ export function getRoomImages(folderName: string, coverFilename: string): string
         resolveRoomPhoto('604426551.jpg'),
         resolveRoomPhoto('df1.jpeg'),
         resolveRoomPhoto('604426481.jpg'),
-        resolveGalleryPhoto('unnamed (1).webp'),
+        '/images/resort/dreamy-vacations-cottage-porch.webp',
       ];
     }
     if (folderName === 'sd2') {
@@ -135,7 +135,7 @@ export function getRoomImages(folderName: string, coverFilename: string): string
         resolveRoomPhoto('df1.jpeg'),
         resolveRoomPhoto('604426551.jpg'),
         resolveGalleryPhoto('WhatsApp Image 2026-07-14 at 9.44.27 AM (3).jpeg'),
-        resolveGalleryPhoto('unnamed (4).webp'),
+        '/images/resort/dreamy-vacations-swimming-pool.webp',
       ];
     }
     if (folderName === 't3') {

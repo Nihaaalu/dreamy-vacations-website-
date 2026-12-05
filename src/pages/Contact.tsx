@@ -209,7 +209,7 @@ export default function Contact() {
             to="/blog/places-to-visit-in-coorg"
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-white/80 hover:text-[#e2d7c5] transition-colors"
           >
-            25 Places to Visit in Coorg <ArrowRight className="w-3.5 h-3.5" />
+            Best Places to Visit in Coorg <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 

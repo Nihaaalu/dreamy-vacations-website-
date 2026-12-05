@@ -10,6 +10,8 @@ import {
   Maximize2,
   Route,
   Navigation,
+  ShieldCheck,
+  ExternalLink,
 } from 'lucide-react';
 import {
   BLOG_POSTS,
@@ -526,8 +528,8 @@ export default function BlogPostDetail({ travelGuideSlug }: BlogPostDetailProps 
             {/* 2-Day Coorg Summary & Downloadable PDF (Only on /blog/coorg-trip-plan-2-days) */}
             {canonicalSlug === 'coorg-trip-plan-2-days' && <Coorg2DaySummaryBlock />}
 
-            {/* Interactive Table of Contents */}
-            {(post.tocGroups && post.tocGroups.length > 0) || post.sections.length > 1 ? (
+            {/* Interactive Table of Contents (Rendered only for guides with 4+ sections or grouped TOC) */}
+            {(post.tocGroups && post.tocGroups.length > 0) || post.sections.length >= 4 ? (
               <nav
                 aria-label="Guide table of contents"
                 className={`${t.card} rounded-2xl overflow-hidden`}
@@ -1205,6 +1207,72 @@ export default function BlogPostDetail({ travelGuideSlug }: BlogPostDetailProps 
               </div>
             </section>
           )}
+
+          {/* Consistent Editorial Authorship, Verification Dates, Sources & Disclosure */}
+          <section
+            aria-labelledby="editorial-trust-disclosure-heading"
+            className={`${t.card} rounded-2xl p-4 sm:p-6 space-y-4`}
+            id="editorial-authorship-disclosure"
+          >
+            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#DFE6DC] pb-3.5">
+              <div className="space-y-1">
+                <span className={`text-xs font-medium tracking-[0.06em] uppercase ${t.eyebrow} inline-flex items-center gap-1.5`}>
+                  <ShieldCheck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>Authorship &amp; Verification</span>
+                </span>
+                <h2
+                  id="editorial-trust-disclosure-heading"
+                  className={`text-lg sm:text-xl font-display font-semibold ${t.heading} leading-snug`}
+                >
+                  Dreamy Vacations Local Hospitality Team
+                </h2>
+                <p className={`text-xs sm:text-sm ${t.muted}`}>
+                  Chikkathur Village, Kushalnagar, Kodagu (Coorg), Karnataka
+                </p>
+              </div>
+              <dl className={`flex flex-wrap gap-x-5 gap-y-2 text-xs ${t.muted} tabular-nums`}>
+                <div>
+                  <dt className="font-medium text-[#2E4A36]">Published</dt>
+                  <dd className={t.heading}>{formatEditorialDate(post.publishedDate)}</dd>
+                </div>
+                <div>
+                  <dt className="font-medium text-[#2E4A36]">Updated</dt>
+                  <dd className={t.heading}>{formatEditorialDate(post.updatedDate)}</dd>
+                </div>
+                <div>
+                  <dt className="font-medium text-[#2E4A36]">Visitor Info Verified</dt>
+                  <dd className={t.heading}>{formatEditorialDate(post.lastVerifiedDate || post.updatedDate)}</dd>
+                </div>
+              </dl>
+            </div>
+
+            {post.sources && post.sources.length > 0 && (
+              <div className="space-y-1.5">
+                <h3 className={`text-xs font-semibold uppercase tracking-[0.06em] ${t.eyebrow}`}>
+                  Official Reference Sources
+                </h3>
+                <ul className="flex flex-wrap gap-x-5 gap-y-1.5 text-xs sm:text-sm">
+                  {post.sources.map((src) => (
+                    <li key={src.url + src.label}>
+                      <a
+                        href={src.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`inline-flex items-center gap-1 ${t.linkStyle}`}
+                      >
+                        <span>{src.label}</span>
+                        <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <p className={`text-xs sm:text-[13px] ${t.muted} leading-relaxed bg-[#EEF2EC]/70 border border-[#D8E1D5] rounded-xl px-3.5 py-2.5`}>
+              <strong className={t.heading}>Disclosure:</strong> Dreamy Vacations operates an accommodation property in Chikkathur Village near Kushalnagar, Coorg. Attraction timings, entry fees, and distances are compiled from official sources and local checks for traveller convenience; please verify current local timings before setting out.
+            </p>
+          </section>
 
           {/* Related Travel Guides / Other Suggested Blogs */}
           {relatedArticles.length > 0 && (

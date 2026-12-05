@@ -17,6 +17,11 @@ export function getProductionOrigin(): string {
   return PRIMARY_ORIGIN;
 }
 
+function toAbsoluteEncodedImageUrl(origin: string, imgPath: string): string {
+  const fullUrl = imgPath.startsWith('http') ? imgPath : `${origin}${imgPath}`;
+  return encodeURI(fullUrl);
+}
+
 function updateOrCreateMeta(attribute: 'name' | 'property', attrValue: string, content: string) {
   let element = document.querySelector(`meta[${attribute}="${attrValue}"]`);
   if (!element) {
@@ -99,8 +104,8 @@ export default function SEOManager() {
       logo: `${origin}/images/logo/logo.png`,
       image: [
         `${origin}/images/rooms/df1/df1.jpeg`,
-        `${origin}/images/gallery/unnamed (1).webp`,
-        `${origin}/images/gallery/unnamed (4).webp`,
+        `${origin}/images/resort/dreamy-vacations-cottage-porch.webp`,
+        `${origin}/images/resort/dreamy-vacations-swimming-pool.webp`,
       ],
       description:
         'Family and group accommodation property in Chikkathur Village near Kushalnagar, Coorg with couples rooms, multi-bed family rooms, group stays, outdoor swimming pool, rain dance, indoor games, Wi-Fi, and on-site parking.',
@@ -165,13 +170,13 @@ export default function SEOManager() {
           title: 'Family Rooms in Coorg | Dreamy Vacations, Kushalnagar',
           desc: 'Explore family accommodation at Dreamy Vacations near Kushalnagar, Coorg, with spacious room options, pool access and family-friendly facilities.',
           name: 'Family Rooms in Coorg',
-          img: `${origin}/images/gallery/unnamed (1).webp`,
+          img: `${origin}/images/resort/dreamy-vacations-cottage-porch.webp`,
         },
         '/rooms/group-booking': {
           title: 'Group Accommodation & Cottage Stays in Coorg | Dreamy Vacations',
           desc: 'Group accommodations near Kushalnagar, Coorg for friends, reunions, and corporate teams with multi-bed rooms, adjoining cottages, custom dining, campfire, and coach parking.',
           name: 'Group Booking',
-          img: `${origin}/images/gallery/unnamed (3).webp`,
+          img: `${origin}/images/resort/dreamy-vacations-evening-dining.webp`,
         },
       };
       const catMeta = categoryMetaMap[path];
@@ -199,9 +204,9 @@ export default function SEOManager() {
       if (matchedRoom) {
         title = `${matchedRoom.name} | Dreamy Vacations Kushalnagar, Coorg`;
         description = `${matchedRoom.description} Capacity: ${matchedRoom.occupancy}. Enquire via WhatsApp for availability at Dreamy Vacations in Kushalnagar, Coorg.`;
-        ogImage = matchedRoom.images[0]?.startsWith('http')
-          ? matchedRoom.images[0]
-          : `${origin}${matchedRoom.images[0]}`;
+        ogImage = matchedRoom.images[0]
+          ? toAbsoluteEncodedImageUrl(origin, matchedRoom.images[0])
+          : `${origin}/images/rooms/df1/df1.jpeg`;
 
         const roomSchema = {
           '@type': 'HotelRoom',
@@ -236,7 +241,7 @@ export default function SEOManager() {
       title = 'Group Booking & Corporate Retreats in Coorg | Dreamy Vacations';
       description =
         'Enquire for group stays, family reunions, and corporate retreats at Dreamy Vacations near Kushalnagar, Coorg—with multi-bed rooms, custom dining, campfire, and coach parking.';
-      ogImage = `${origin}/images/gallery/unnamed (3).webp`;
+      ogImage = `${origin}/images/resort/dreamy-vacations-evening-dining.webp`;
       schemas = [
         lodgingBusinessSchema,
         {
@@ -265,7 +270,7 @@ export default function SEOManager() {
       title = 'About Dreamy Vacations | Kushalnagar, Coorg Stay';
       description =
         'Learn about Dreamy Vacations in Chikkathur Village near Kushalnagar, Coorg—our family-friendly accommodation, on-site facilities, and location near Bylakuppe and Madikeri.';
-      ogImage = `${origin}/images/gallery/unnamed (1).webp`;
+      ogImage = `${origin}/images/resort/dreamy-vacations-cottage-porch.webp`;
       schemas = [
         organizationSchema,
         lodgingBusinessSchema,
@@ -318,9 +323,7 @@ export default function SEOManager() {
         canonical = `${origin}${migratedPost.canonicalPath || `/travel-guide/${guideSlug}`}`;
         title = migratedPost.seoTitle;
         description = migratedPost.metaDesc;
-        ogImage = migratedPost.heroImg.startsWith('http')
-          ? migratedPost.heroImg
-          : `${origin}${migratedPost.heroImg}`;
+        ogImage = toAbsoluteEncodedImageUrl(origin, migratedPost.heroImg);
         ogImageAlt = migratedPost.heroAlt || migratedPost.title;
         ogType = 'article';
         articleMeta = {
@@ -343,7 +346,7 @@ export default function SEOManager() {
           author: {
             '@type': 'Organization',
             '@id': `${origin}/#organization`,
-            name: 'Dreamy Vacations Editorial Team',
+            name: 'Dreamy Vacations Local Hospitality Team',
             url: `${origin}/`,
           },
           publisher: {
@@ -370,6 +373,33 @@ export default function SEOManager() {
           articleSchema,
           breadcrumbs,
         ];
+
+        if (migratedPost.isAccommodationGuide) {
+          migratedSchemas.push(lodgingBusinessSchema);
+        }
+
+        if (migratedPost.attractionSchema) {
+          migratedSchemas.push({
+            '@type': 'TouristAttraction',
+            '@id': `${canonical}#attraction`,
+            name: migratedPost.attractionSchema.name,
+            description: migratedPost.attractionSchema.description,
+            image: ogImage,
+            url: canonical,
+            address: {
+              '@type': 'PostalAddress',
+              addressLocality: migratedPost.attractionSchema.addressLocality,
+              addressRegion: 'Karnataka',
+              addressCountry: 'IN',
+            },
+            ...(migratedPost.attractionSchema.openingHours
+              ? { openingHours: migratedPost.attractionSchema.openingHours }
+              : {}),
+            ...(typeof migratedPost.attractionSchema.isAccessibleForFree === 'boolean'
+              ? { isAccessibleForFree: migratedPost.attractionSchema.isAccessibleForFree }
+              : {}),
+          });
+        }
 
         if (migratedPost.faqs && migratedPost.faqs.length > 0) {
           migratedSchemas.push({
@@ -464,19 +494,21 @@ export default function SEOManager() {
         canonical = `${origin}/blog/${canonicalSlug}`;
         title = post.seoTitle;
         description = post.metaDesc;
-        ogImage = post.heroImg.startsWith('http') ? post.heroImg : `${origin}${post.heroImg}`;
+        ogImage = toAbsoluteEncodedImageUrl(origin, post.heroImg);
         ogImageAlt = post.heroAlt || post.title;
         ogType = 'article';
 
-        if (isFlagshipPlacesPage) {
-          articleMeta = {
-            publishedTime: `${post.publishedDate}T08:00:00+05:30`,
-            modifiedTime: `${post.updatedDate}T09:00:00+05:30`,
-            section: post.category,
-            imageWidth: '1440',
-            imageHeight: '960',
-          };
-        }
+        articleMeta = {
+          publishedTime: `${post.publishedDate}T08:00:00+05:30`,
+          modifiedTime: `${post.updatedDate}T09:00:00+05:30`,
+          section: post.category,
+          ...(isFlagshipPlacesPage
+            ? {
+                imageWidth: '1440',
+                imageHeight: '960',
+              }
+            : {}),
+        };
 
         const articleSchema = isFlagshipPlacesPage
           ? {
@@ -505,7 +537,7 @@ export default function SEOManager() {
               author: {
                 '@type': 'Organization',
                 '@id': `${origin}/#organization`,
-                name: 'Dreamy Vacations Editorial Team',
+                name: 'Dreamy Vacations Local Hospitality Team',
                 url: `${origin}/`,
               },
               publisher: {
@@ -530,7 +562,7 @@ export default function SEOManager() {
               author: {
                 '@type': 'Organization',
                 '@id': `${origin}/#organization`,
-                name: 'Dreamy Vacations Editorial Team',
+                name: 'Dreamy Vacations Local Hospitality Team',
                 url: `${origin}/`,
               },
               publisher: {
@@ -546,7 +578,7 @@ export default function SEOManager() {
           '@type': 'BreadcrumbList',
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
-            { '@type': 'ListItem', position: 2, name: 'Travel Guides', item: `${origin}/blog` },
+            { '@type': 'ListItem', position: 2, name: 'Blog & Travel Guides', item: `${origin}/blog` },
             { '@type': 'ListItem', position: 3, name: post.title, item: canonical },
           ],
         };
@@ -557,6 +589,33 @@ export default function SEOManager() {
           articleSchema,
           breadcrumbs,
         ];
+
+        if (post.isAccommodationGuide) {
+          postSchemas.push(lodgingBusinessSchema);
+        }
+
+        if (post.attractionSchema) {
+          postSchemas.push({
+            '@type': 'TouristAttraction',
+            '@id': `${canonical}#attraction`,
+            name: post.attractionSchema.name,
+            description: post.attractionSchema.description,
+            image: ogImage,
+            url: canonical,
+            address: {
+              '@type': 'PostalAddress',
+              addressLocality: post.attractionSchema.addressLocality,
+              addressRegion: 'Karnataka',
+              addressCountry: 'IN',
+            },
+            ...(post.attractionSchema.openingHours
+              ? { openingHours: post.attractionSchema.openingHours }
+              : {}),
+            ...(typeof post.attractionSchema.isAccessibleForFree === 'boolean'
+              ? { isAccessibleForFree: post.attractionSchema.isAccessibleForFree }
+              : {}),
+          });
+        }
 
         // ItemList structured data for the 10 destinations on the flagship Coorg guide
         if (isFlagshipPlacesPage) {
@@ -572,9 +631,7 @@ export default function SEOManager() {
               numberOfItems: orderedAttractions.length,
               itemListElement: orderedAttractions.map((attr, idx) => {
                 const attrImage = attr.image?.src
-                  ? attr.image.src.startsWith('http')
-                    ? attr.image.src
-                    : `${origin}${attr.image.src}`
+                  ? toAbsoluteEncodedImageUrl(origin, attr.image.src)
                   : undefined;
                 return {
                   '@type': 'ListItem',

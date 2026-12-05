@@ -77,6 +77,7 @@ export interface BlogAttraction {
     mapsQuery?: string;
   };
   tip: string;
+  guideLink?: BlogLink;
   layout?: 'split-left' | 'split-right' | 'wide' | 'editorial';
 }
 
@@ -170,6 +171,16 @@ export interface BlogPost {
   conclusion: string;
   faqs: BlogFAQ[];
   structuredType: 'Article' | 'BlogPosting';
+  lastVerifiedDate?: string;
+  sources?: { label: string; url: string }[];
+  attractionSchema?: {
+    name: string;
+    description: string;
+    addressLocality: string;
+    isAccessibleForFree?: boolean;
+    openingHours?: string;
+  };
+  isAccommodationGuide?: boolean;
   canonicalSlug?: string;
   canonicalPath?: string;
 }

@@ -568,7 +568,7 @@ export default function About() {
               to="/blog/places-to-visit-in-coorg"
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-white/10 hover:border-[#e2d7c5]/40 text-white/80 hover:text-[#e2d7c5] transition-colors"
             >
-              25 Places to Visit in Coorg
+              Best Places to Visit in Coorg
             </Link>
             <Link
               to="/travel-guide/coorg-trip-plan-2-days"

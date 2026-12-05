@@ -78,6 +78,10 @@ function AppContent() {
               path="/travel-guide/best-place-to-stay-in-coorg"
               element={<BlogPostDetail travelGuideSlug="best-place-to-stay-in-coorg" />}
             />
+            <Route
+              path="/travel-guide/resorts-near-kushalnagar"
+              element={<Navigate to="/travel-guide/best-place-to-stay-in-coorg" replace />}
+            />
             <Route path="/travel-guide/:slug" element={<TravelGuide />} />
             <Route path="/blog" element={<BlogList />} />
             <Route
@@ -106,6 +110,18 @@ function AppContent() {
             />
             <Route
               path="/blog/best-place-to-stay-in-coorg"
+              element={<Navigate to="/travel-guide/best-place-to-stay-in-coorg" replace />}
+            />
+            <Route
+              path="/blog/best-hotels-in-kushalnagar"
+              element={<Navigate to="/travel-guide/best-place-to-stay-in-coorg" replace />}
+            />
+            <Route
+              path="/blog/best-resorts-in-kushalnagar"
+              element={<Navigate to="/travel-guide/best-place-to-stay-in-coorg" replace />}
+            />
+            <Route
+              path="/blog/coorg-luxury-stay"
               element={<Navigate to="/travel-guide/best-place-to-stay-in-coorg" replace />}
             />
             <Route path="/blog/:slug" element={<BlogPostDetail />} />
