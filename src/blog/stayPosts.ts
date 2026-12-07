@@ -8,7 +8,7 @@ import { BlogPost } from './types';
 export const STAY_POSTS: Record<string, BlogPost> = {
   'kushalnagar-vs-madikeri': {
     title: 'Kushalnagar vs Madikeri: An Honest Side-by-Side Comparison',
-    seoTitle: 'Kushalnagar vs Madikeri: Honest Stay & Route Comparison (2026)',
+    seoTitle: 'Kushalnagar vs Madikeri: Honest Stay & Route Comparison',
     metaDesc:
       'Kushalnagar vs Madikeri compared fairly: elevation, weather, road gradients, attraction distances, parking, dining, and which Coorg base fits your trip.',
     primaryKeyword: 'Kushalnagar vs Madikeri',
@@ -147,7 +147,7 @@ export const STAY_POSTS: Record<string, BlogPost> = {
 
   'coorg-budget-trip': {
     title: 'Smart Budget Planning for Coorg: Transit, Verified Entry Fees & Saving Tips',
-    seoTitle: 'Coorg Budget Trip Guide: Free Sights, Verified Entry Fees & Transit Tips',
+    seoTitle: 'Coorg Budget Trip Guide: Free Sights, Fees & Transit Tips',
     metaDesc:
       'Plan an affordable Coorg trip without cutting comfort: verified entry fees, free Kushalnagar sights, KSRTC bus routes, multi-bed rooms & weekday savings.',
     primaryKeyword: 'Coorg budget trip planning',

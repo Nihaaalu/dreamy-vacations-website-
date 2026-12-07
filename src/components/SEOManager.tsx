@@ -346,7 +346,7 @@ export default function SEOManager() {
           author: {
             '@type': 'Organization',
             '@id': `${origin}/#organization`,
-            name: 'Dreamy Vacations Local Hospitality Team',
+            name: 'Dreamy Vacations Travel Team',
             url: `${origin}/`,
           },
           publisher: {
@@ -537,7 +537,7 @@ export default function SEOManager() {
               author: {
                 '@type': 'Organization',
                 '@id': `${origin}/#organization`,
-                name: 'Dreamy Vacations Local Hospitality Team',
+                name: 'Dreamy Vacations Travel Team',
                 url: `${origin}/`,
               },
               publisher: {
@@ -562,7 +562,7 @@ export default function SEOManager() {
               author: {
                 '@type': 'Organization',
                 '@id': `${origin}/#organization`,
-                name: 'Dreamy Vacations Local Hospitality Team',
+                name: 'Dreamy Vacations Travel Team',
                 url: `${origin}/`,
               },
               publisher: {

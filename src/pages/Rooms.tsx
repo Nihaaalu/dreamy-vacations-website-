@@ -41,7 +41,7 @@ const KUSHALNAGAR_DISTANCES = [
 ];
 
 const PLANNING_GUIDES = [
-  { label: '25 Best Places to Visit in Coorg', to: '/blog/places-to-visit-in-coorg' },
+  { label: 'Best Places to Visit in Coorg', to: '/blog/places-to-visit-in-coorg' },
   { label: 'Coorg Trip Plan for 2 Days', to: '/travel-guide/coorg-trip-plan-2-days' },
   { label: 'Best Time to Visit Coorg', to: '/blog/best-time-to-visit-coorg' },
   { label: 'Where to Stay in Coorg', to: '/travel-guide/best-place-to-stay-in-coorg' },

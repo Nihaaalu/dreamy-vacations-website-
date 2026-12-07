@@ -5,7 +5,7 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
     title: 'Bylakuppe Tibetan Settlement: History, Culture, Monasteries & Visitor Guide',
     heroSubtitle: 'Discover India’s oldest Tibetan settlement near Kushalnagar: the 1961 founding of Lugsung Samdupling, Dickyi Larsoe, Sera Jey and Namdroling monasteries, daily settlement life, etiquette, and directions.',
     seoTitle: 'Bylakuppe Tibetan Settlement: History, Culture & Guide',
-    metaDesc: 'Explore Bylakuppe Tibetan Settlement near Kushalnagar, Coorg: 1961 origins, Lugsung Samdupling, Dickyi Larsoe, monasteries, markets, etiquette & directions.',
+    metaDesc: 'Explore Bylakuppe Tibetan Settlement near Kushalnagar: 1961 origins, Lugsung Samdupling, Dickyi Larsoe, monasteries, markets, etiquette & directions.',
     primaryKeyword: 'Bylakuppe Tibetan Settlement',
     secondaryKeywords: [
       'Tibetan settlement in Coorg',
@@ -134,7 +134,9 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
           mapsQuery: 'Bylakuppe Tibetan Settlement, Lugsung Samdupling, Karnataka'
         },
         links: [
-          { label: 'See Top Places Near Golden Temple for Half-Day & Full-Day Loops', to: '/blog/places-near-golden-temple' }
+          { label: 'See Top Places Near Golden Temple for Half-Day & Full-Day Loops', to: '/blog/places-near-golden-temple' },
+          { label: 'Kushalnagar Tourist Places Directory', to: '/blog/kushalnagar-tourist-places' },
+          { label: 'Where to Stay in Coorg & Kushalnagar', to: '/travel-guide/best-place-to-stay-in-coorg' }
         ]
       }
     ],
@@ -389,7 +391,7 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
     title: 'Tibetan Food in Bylakuppe: Best Dishes, Local Cafés & Handicraft Shopping',
     heroSubtitle: 'A focused local food and market guide to Bylakuppe near Kushalnagar: momos, thukpa, thenthuk, tingmo, shyaphaley, butter tea, vegetarian dishes, trusted Tibetan cafés, and handicraft arcades.',
     seoTitle: 'Tibetan Food in Bylakuppe: Dishes, Local Cafés & Markets',
-    metaDesc: 'Taste authentic Tibetan food in Bylakuppe near Kushalnagar: momos, thukpa, thenthuk, tingmo, shyaphaley, butter tea, veg options, top cafés & craft markets.',
+    metaDesc: 'Taste authentic Tibetan food in Bylakuppe near Kushalnagar: momos, thukpa, thenthuk, tingmo, shyaphaley, butter tea, veg dishes, cafés & craft markets.',
     primaryKeyword: 'Tibetan Food in Bylakuppe',
     secondaryKeywords: [
       'best restaurants in Bylakuppe',
@@ -506,7 +508,9 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
         links: [
           { label: 'Planning the Temple Before Lunch? Read Our Namdroling Monastery Guide', to: '/blog/namdroling-monastery-golden-temple-guide' },
           { label: 'Explore the Wider Bylakuppe Tibetan Settlement Story & Etiquette', to: '/blog/bylakuppe-tibetan-settlement-guide' },
-          { label: 'Continue Your Loop: Places Near Golden Temple', to: '/blog/places-near-golden-temple' }
+          { label: 'Continue Your Loop: Places Near Golden Temple', to: '/blog/places-near-golden-temple' },
+          { label: 'All Kushalnagar Tourist Places', to: '/blog/kushalnagar-tourist-places' },
+          { label: 'Where to Stay Near Bylakuppe & Kushalnagar', to: '/travel-guide/best-place-to-stay-in-coorg' }
         ]
       }
     ],
@@ -554,8 +558,8 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
 
   'kushalnagar-tourist-places': {
     title: 'Kushalnagar Tourist Places: Complete Guide to Eastern Coorg Attractions, Timings & Distances',
-    seoTitle: 'Kushalnagar Tourist Places: Top Attractions, Timings & Entry Fees',
-    metaDesc: 'Explore the top Kushalnagar tourist places in eastern Coorg—Namdroling Golden Temple, Cauvery Nisargadhama, Dubare Elephant Camp, Harangi Dam & Chiklihole with verified timings and fees.',
+    seoTitle: 'Kushalnagar Tourist Places: Top Sights, Timings & Fees',
+    metaDesc: 'Explore the best Kushalnagar tourist places in eastern Coorg: Golden Temple, Cauvery Nisargadhama, Dubare, Harangi Dam & Chiklihole with timings & fees.',
     primaryKeyword: 'Kushalnagar tourist places',
     secondaryKeywords: ['places to visit in Kushalnagar', 'eastern Coorg attractions', 'Kushalnagar sightseeing', 'Kushalnagar near Coorg'],
     category: 'Kushalnagar & Tibetan Culture',
@@ -743,8 +747,8 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
 
   'things-to-do-in-kushalnagar': {
     title: 'Things to Do in Kushalnagar Beyond Quick Sightseeing Checklists',
-    seoTitle: 'Things to Do in Kushalnagar: Culture, Rivers, Coffee & Slow Travel',
-    metaDesc: 'Looking for memorable things to do in Kushalnagar? Plan morning monastery walks, Cauvery river trails, spice shopping, Harangi fountain evenings, and relaxed stays.',
+    seoTitle: 'Things to Do in Kushalnagar: Culture, Rivers & Slow Travel',
+    metaDesc: 'Discover the best things to do in Kushalnagar: morning monastery walks, Cauvery river trails, Tibetan cafés, Harangi fountain evenings & relaxed stays.',
     primaryKeyword: 'Things to do in Kushalnagar',
     secondaryKeywords: ['eastern Coorg activities', 'Kushalnagar offbeat experiences', 'what to do in Kushalnagar at night'],
     category: 'Kushalnagar & Tibetan Culture',
@@ -864,7 +868,7 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
     title: 'Places Near Golden Temple, Bylakuppe: Nearby Attractions, Distances & Day Plans',
     heroSubtitle: 'Discover the best places near Namdroling Monastery (Golden Temple) in Bylakuppe: Tibetan markets, Sera Jey & nearby monasteries, Cauvery Nisargadhama, Harangi Dam, Dubare Elephant Camp, and Chiklihole Reservoir with timings and directions.',
     seoTitle: 'Places Near Golden Temple, Bylakuppe: Sights & Day Plans',
-    metaDesc: 'Explore the best places near Golden Temple in Bylakuppe: Tibetan markets, Nisargadhama, Harangi Dam, Dubare Elephant Camp & Chiklihole with timings & routes.',
+    metaDesc: 'Discover top places near Golden Temple in Bylakuppe: Tibetan markets, Nisargadhama, Harangi Dam, Dubare Elephant Camp & Chiklihole with routes & hours.',
     primaryKeyword: 'Places Near Golden Temple',
     secondaryKeywords: [
       'places to visit near Namdroling Monastery',
@@ -934,7 +938,10 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
         directions: {
           label: 'Get Directions to Cauvery Nisargadhama',
           mapsQuery: 'Cauvery Nisargadhama, Kushalnagar, Karnataka'
-        }
+        },
+        links: [
+          { label: 'Read the Full Cauvery Nisargadhama Visitor Guide', to: '/blog/nisargadhama-guide' }
+        ]
       },
       {
         id: 'harangi-dam-near-golden-temple',
@@ -951,7 +958,10 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
         directions: {
           label: 'Get Directions to Harangi Dam',
           mapsQuery: 'Harangi Dam, Hudgur, Kushalnagar, Karnataka'
-        }
+        },
+        links: [
+          { label: 'Read the Harangi Dam & Musical Fountain Guide', to: '/blog/harangi-dam-guide' }
+        ]
       },
       {
         id: 'dubare-elephant-camp-near-golden-temple',
@@ -968,7 +978,10 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
         directions: {
           label: 'Get Directions to Dubare Elephant Camp',
           mapsQuery: 'Dubare Elephant Camp, Kushalnagar, Karnataka'
-        }
+        },
+        links: [
+          { label: 'Read the Dubare Elephant Camp Timings & Crossing Guide', to: '/blog/dubare-elephant-camp-guide' }
+        ]
       },
       {
         id: 'chiklihole-reservoir-near-golden-temple',
@@ -985,7 +998,10 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
         directions: {
           label: 'Get Directions to Chiklihole Reservoir',
           mapsQuery: 'Chiklihole Reservoir, Kushalnagar, Karnataka'
-        }
+        },
+        links: [
+          { label: 'Read the Chiklihole Reservoir Visitor Guide', to: '/blog/chiklihole-guide' }
+        ]
       },
       {
         id: 'half-day-full-day-plans',
@@ -1034,7 +1050,12 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
             ['Dubare Elephant Camp', 'Approx. 18–20 km (~25–30 mins)', '9:00–11:00 AM & 4:00–5:30 PM', '₹170 wkdays / ₹275 wkends'],
             ['Chiklihole Reservoir', 'Approx. 20–22 km (~25–30 mins)', '9:00 AM – 5:00 PM', 'Free']
           ]
-        }
+        },
+        links: [
+          { label: 'All Kushalnagar Tourist Places', to: '/blog/kushalnagar-tourist-places' },
+          { label: '2-Day Coorg Trip Plan (With PDF)', to: '/travel-guide/coorg-trip-plan-2-days' },
+          { label: 'Where to Stay Near Golden Temple & Kushalnagar', to: '/travel-guide/best-place-to-stay-in-coorg' }
+        ]
       }
     ],
     highlights: [
@@ -1088,8 +1109,8 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
   'dubare-elephant-camp-guide': {
     title: 'Dubare Elephant Camp Timings, Entry Fee & Visitor Guide (Coorg)',
     heroSubtitle: 'Morning (9:00 AM – 11:00 AM) and evening (4:00 PM – 5:30 PM) session timings, weekday/weekend entry fees (₹170 / ₹275), Cauvery river crossing logistics, and responsible visitor conduct.',
-    seoTitle: 'Dubare Elephant Camp Timings, Entry Fee & Visitor Guide (Coorg)',
-    metaDesc: 'Plan your visit to Dubare Elephant Camp near Kushalnagar: verified timings (9:00–11:00 AM & 4:00–5:30 PM), entry fee (₹170 weekdays / ₹275 weekends), directions & river crossing tips.',
+    seoTitle: 'Dubare Elephant Camp: Timings, Entry Fee & Visitor Guide',
+    metaDesc: 'Plan your Dubare Elephant Camp visit near Kushalnagar: verified timings (9–11 AM & 4–5:30 PM), ₹170/₹275 entry fees, river crossing tips & directions.',
     primaryKeyword: 'Dubare Elephant Camp timings',
     secondaryKeywords: ['Dubare Elephant Camp entry fee', 'Dubare Elephant Camp visitor guide', 'Cauvery river rafting Dubare', 'Kushalnagar to Dubare distance'],
     category: 'Kushalnagar & Tibetan Culture',
@@ -1187,6 +1208,8 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
           'Harangi Dam (approx. 20 km away; 9:00 AM – 7:30 PM; ₹30): Finish with the 7:00 PM – 7:30 PM musical fountain.'
         ],
         links: [
+          { label: 'Chiklihole Reservoir Guide (~7 km away)', to: '/blog/chiklihole-guide' },
+          { label: 'Cauvery Nisargadhama Guide (~12 km away)', to: '/blog/nisargadhama-guide' },
           { label: 'All Kushalnagar Tourist Places', to: '/blog/kushalnagar-tourist-places' },
           { label: 'Best Places to Visit in Coorg', to: '/blog/places-to-visit-in-coorg' },
           { label: 'Where to Stay in Coorg & Kushalnagar', to: '/travel-guide/best-place-to-stay-in-coorg' }
@@ -1256,8 +1279,8 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
   'nisargadhama-guide': {
     title: 'Cauvery Nisargadhama Timings, Entry Fee & Visitor Guide (Kushalnagar)',
     heroSubtitle: 'Verified visiting hours (9:00 AM – 5:00 PM), weekday & weekend entry fees (₹60 / ₹80), rope hanging bridge, bamboo forest trails, deer park, and family visitor tips.',
-    seoTitle: 'Cauvery Nisargadhama Timings, Entry Fee & Visitor Guide (Coorg)',
-    metaDesc: 'Visit Cauvery Nisargadhama near Kushalnagar: verified timings (9:00 AM – 5:00 PM), entry fee (₹60 weekdays / ₹80 weekends), hanging bridge, bamboo trails & directions.',
+    seoTitle: 'Cauvery Nisargadhama: Timings, Entry Fee & Visitor Guide',
+    metaDesc: 'Visit Cauvery Nisargadhama near Kushalnagar: verified 9 AM–5 PM timings, ₹60/₹80 entry fees, suspension bridge, bamboo trails, deer park & directions.',
     primaryKeyword: 'Cauvery Nisargadhama timings',
     secondaryKeywords: ['Nisargadhama entry fee', 'Kaveri Nisargadhama Kushalnagar', 'Nisargadhama travel guide', 'Kushalnagar hanging bridge'],
     category: 'Kushalnagar & Tibetan Culture',
@@ -1353,6 +1376,8 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
           'Harangi Dam & Musical Fountain (approx. 10 km north; 9:00 AM – 7:30 PM; ₹30): Head here after exiting Nisargadhama at 4:30 PM.'
         ],
         links: [
+          { label: 'Namdroling Monastery (Golden Temple) Guide', to: '/blog/namdroling-monastery-golden-temple-guide' },
+          { label: 'Dubare Elephant Camp Guide', to: '/blog/dubare-elephant-camp-guide' },
           { label: 'All Kushalnagar Tourist Places', to: '/blog/kushalnagar-tourist-places' },
           { label: 'Best Places to Visit in Coorg', to: '/blog/places-to-visit-in-coorg' },
           { label: 'Where to Stay in Coorg & Kushalnagar', to: '/travel-guide/best-place-to-stay-in-coorg' }
@@ -1422,8 +1447,8 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
   'harangi-dam-guide': {
     title: 'Harangi Dam Timings, Entry Fee, Musical Fountain & Tree Park Guide',
     heroSubtitle: 'Verified visiting hours (9:00 AM – 7:30 PM), ₹30 entry fee, evening musical fountain (7:00 PM – 7:30 PM), Harangi Tree Park, nearby Harangi Elephant Camp, and best monsoon months.',
-    seoTitle: 'Harangi Dam Kushalnagar: Timings, Entry Fee & Musical Fountain',
-    metaDesc: 'Plan your visit to Harangi Dam near Kushalnagar: verified timings (9:00 AM – 7:30 PM), ₹30 entry fee, musical fountain (7:00–7:30 PM), Tree Park & Harangi Elephant Camp info.',
+    seoTitle: 'Harangi Dam Kushalnagar: Timings, Fee & Musical Fountain',
+    metaDesc: 'Visit Harangi Dam near Kushalnagar: 9 AM–7:30 PM timings, ₹30 entry fee, 7:00 PM musical fountain, Tree Park, Harangi Elephant Camp & monsoon tips.',
     primaryKeyword: 'Harangi Dam timings',
     secondaryKeywords: ['Harangi Dam entry fee', 'Harangi Dam musical fountain timings', 'Harangi Tree Park Coorg', 'Harangi Elephant Camp timings'],
     category: 'Kushalnagar & Tibetan Culture',
@@ -1515,6 +1540,8 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
           'Evening (5:30 PM – 7:30 PM): Harangi Dam embankment, Tree Park, and the 7:00 PM – 7:30 PM musical fountain.'
         ],
         links: [
+          { label: 'Cauvery Nisargadhama Guide (~10 km away)', to: '/blog/nisargadhama-guide' },
+          { label: 'Chiklihole Reservoir Guide', to: '/blog/chiklihole-guide' },
           { label: 'All Kushalnagar Tourist Places', to: '/blog/kushalnagar-tourist-places' },
           { label: 'Best Places to Visit in Coorg', to: '/blog/places-to-visit-in-coorg' },
           { label: 'Where to Stay in Coorg & Kushalnagar', to: '/travel-guide/best-place-to-stay-in-coorg' }
@@ -1583,8 +1610,8 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
   'chiklihole-guide': {
     title: 'Chiklihole Reservoir Timings, Entry Fee & Offbeat Visitor Guide (Coorg)',
     heroSubtitle: 'Verified timings (9:00 AM – 5:00 PM), free entry, directions via Dubare/Nanjarayapatna, best monsoon-to-autumn overflow months, and practical tips for Coorg’s quiet semi-circular dam.',
-    seoTitle: 'Chiklihole Dam Coorg: Timings, Entry Fee, Directions & Best Season',
-    metaDesc: 'Visit Chiklihole Reservoir near Kushalnagar: verified timings (9:00 AM – 5:00 PM), free entry, directions from Kushalnagar & Dubare, best season to see the curved spillway & tips.',
+    seoTitle: 'Chiklihole Dam Coorg: Timings, Entry Fee & Visitor Guide',
+    metaDesc: 'Visit Chiklihole Reservoir near Kushalnagar: verified 9 AM–5 PM timings, free entry, directions via Dubare, curved spillway overflow season & tips.',
     primaryKeyword: 'Chiklihole Reservoir timings',
     secondaryKeywords: ['Chiklihole Dam entry fee', 'Chiklihole Dam Coorg', 'offbeat places in Coorg', 'places near Dubare Elephant Camp'],
     category: 'Kushalnagar & Tibetan Culture',
@@ -1680,6 +1707,8 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
           'Namdroling Monastery / Golden Temple (approx. 20–22 km; 7:00 AM – 7:00 PM; Free): Pair with Tibetan lunch in Bylakuppe.'
         ],
         links: [
+          { label: 'Dubare Elephant Camp Guide (~7 km away)', to: '/blog/dubare-elephant-camp-guide' },
+          { label: 'Harangi Dam & Musical Fountain Guide', to: '/blog/harangi-dam-guide' },
           { label: 'All Kushalnagar Tourist Places', to: '/blog/kushalnagar-tourist-places' },
           { label: 'Best Places to Visit in Coorg', to: '/blog/places-to-visit-in-coorg' },
           { label: 'Where to Stay in Coorg & Kushalnagar', to: '/travel-guide/best-place-to-stay-in-coorg' }

@@ -1049,99 +1049,7 @@ export default function BlogPostDetail({ travelGuideSlug }: BlogPostDetailProps 
           </div>
         )}
 
-        {/* Kushalnagar Distances & Quick Stay Reference (Non-Flagship Articles) */}
-        {!isFlagshipPlacesGuide && (
-          <section className="max-w-5xl mx-auto px-4 sm:px-8 pt-8 sm:pt-10 pb-8 sm:pb-12">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-              <div className={`${t.card} rounded-2xl p-4 sm:p-6 space-y-3.5`}>
-                <div className="space-y-1">
-                  <h2 className={`text-xs font-medium tracking-[0.06em] uppercase ${t.eyebrow}`}>
-                    Approximate Distances From Kushalnagar
-                  </h2>
-                  <p className={`text-xs ${t.muted}`}>
-                    Driving times vary with weekend traffic and weather.
-                  </p>
-                </div>
-                <ul className={`space-y-2.5 text-sm ${t.body}`}>
-                  <li className={`flex justify-between gap-3 border-b ${t.borderSoft} pb-2`}>
-                    <span>Cauvery Nisargadhama</span>
-                    <span className={`${t.accent} font-semibold tabular-nums shrink-0`}>~4 km</span>
-                  </li>
-                  <li className={`flex justify-between gap-3 border-b ${t.borderSoft} pb-2`}>
-                    <span>Golden Temple (Bylakuppe)</span>
-                    <span className={`${t.accent} font-semibold tabular-nums shrink-0`}>~6 km</span>
-                  </li>
-                  <li className={`flex justify-between gap-3 border-b ${t.borderSoft} pb-2`}>
-                    <span>Harangi Dam &amp; Tree Park</span>
-                    <span className={`${t.accent} font-semibold tabular-nums shrink-0`}>~9 km</span>
-                  </li>
-                  <li className={`flex justify-between gap-3 border-b ${t.borderSoft} pb-2`}>
-                    <span>Dubare Elephant Camp</span>
-                    <span className={`${t.accent} font-semibold tabular-nums shrink-0`}>~14 km</span>
-                  </li>
-                  <li className={`flex justify-between gap-3 border-b ${t.borderSoft} pb-2`}>
-                    <span>Chiklihole Reservoir</span>
-                    <span className={`${t.accent} font-semibold tabular-nums shrink-0`}>~15 km</span>
-                  </li>
-                  <li className="flex justify-between gap-3">
-                    <span>Madikeri Town &amp; Omkareshwara Temple</span>
-                    <span className={`${t.accent} font-semibold tabular-nums shrink-0`}>~31 km</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div className={`${t.cardAccentBorder} rounded-2xl p-4 sm:p-6 flex flex-col justify-between space-y-4`}>
-                <div className="space-y-2.5">
-                  <span className={`text-xs font-medium tracking-[0.06em] ${t.eyebrow} block`}>
-                    Planning Tools &amp; Direct Desk
-                  </span>
-                  <h2 className={`text-2xl font-display font-semibold ${t.heading} leading-tight`}>
-                    Dreamy Vacations, Kushalnagar
-                  </h2>
-                  <p className={`text-sm ${t.body} leading-[1.72]`}>
-                    Quiet village accommodation in Chikkathur near Kushalnagar—convenient for
-                    Bylakuppe’s Golden Temple, Nisargadhama, Dubare, and scenic day drives west to
-                    Madikeri.
-                  </p>
-                </div>
-
-                <div className="space-y-3 pt-1">
-                  <div className="flex flex-wrap gap-2.5">
-                    <Link
-                      to="/trip-planner"
-                      className={`inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-lg ${t.primaryBtn} text-xs sm:text-sm font-medium transition-colors`}
-                    >
-                      <BookOpen className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                      <span>Open Trip Planner</span>
-                    </Link>
-                    <Link
-                      to="/rooms"
-                      className={`inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-lg ${t.secondaryBtn} text-xs sm:text-sm font-medium transition-colors`}
-                    >
-                      <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                      <span>All Rooms</span>
-                    </Link>
-                  </div>
-
-                  <div className={`border-t ${t.borderSoft} pt-3 text-xs ${t.muted} flex flex-wrap items-center justify-between gap-2 tabular-nums`}>
-                    <span>
-                      Phone / WhatsApp:{' '}
-                      <a
-                        href="tel:+919902960484"
-                        className={`${t.accent} font-semibold hover:underline`}
-                      >
-                        +91 99029 60484
-                      </a>
-                    </span>
-                    <span>Check-in 12:00 PM · Check-out 11:00 AM</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-        )}
-
-        {/* Dreamy Vacations Accommodation Section (For Non-Flagship Articles) */}
+        {/* Unified Dreamy Vacations Accommodation & Conversion Card (For Non-Flagship Articles) */}
         {!isFlagshipPlacesGuide && (
           <DreamyBaseFinale
             stayRecommendation={post.stayRecommendation}
@@ -1211,44 +1119,44 @@ export default function BlogPostDetail({ travelGuideSlug }: BlogPostDetailProps 
           {/* Consistent Editorial Authorship, Verification Dates, Sources & Disclosure */}
           <section
             aria-labelledby="editorial-trust-disclosure-heading"
-            className={`${t.card} rounded-2xl p-4 sm:p-6 space-y-4`}
+            className="bg-[#FCFBF7] border border-[#d6cab6] rounded-2xl p-4 sm:p-6 space-y-4"
             id="editorial-authorship-disclosure"
           >
-            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#DFE6DC] pb-3.5">
-              <div className="space-y-1">
-                <span className={`text-xs font-medium tracking-[0.06em] uppercase ${t.eyebrow} inline-flex items-center gap-1.5`}>
+            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#e2d7c5] pb-4">
+              <div className="space-y-1.5 max-w-xl">
+                <span className="text-xs font-semibold tracking-[0.06em] uppercase text-[#6b5b4b] inline-flex items-center gap-1.5">
                   <ShieldCheck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>Authorship &amp; Verification</span>
+                  <span>Editorial Accuracy &amp; Verification</span>
                 </span>
                 <h2
                   id="editorial-trust-disclosure-heading"
-                  className={`text-lg sm:text-xl font-display font-semibold ${t.heading} leading-snug`}
+                  className="text-lg sm:text-xl font-display font-semibold text-[#111111] leading-snug"
                 >
-                  Dreamy Vacations Local Hospitality Team
+                  Written by: Dreamy Vacations Travel Team
                 </h2>
-                <p className={`text-xs sm:text-sm ${t.muted}`}>
-                  Chikkathur Village, Kushalnagar, Kodagu (Coorg), Karnataka
+                <p className="text-xs sm:text-[13px] text-[#3b332c] leading-relaxed">
+                  Prepared by the hospitality team at Dreamy Vacations, Harangi Reservoir Road, Chikkathur Village, Kushalnagar, Karnataka 571232, India. Travel information is compiled from official Karnataka tourism portals, monastic resources, and local Kodagu route familiarity.
                 </p>
               </div>
-              <dl className={`flex flex-wrap gap-x-5 gap-y-2 text-xs ${t.muted} tabular-nums`}>
+              <dl className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-[#5d5044] tabular-nums">
                 <div>
-                  <dt className="font-medium text-[#2E4A36]">Published</dt>
-                  <dd className={t.heading}>{formatEditorialDate(post.publishedDate)}</dd>
+                  <dt className="font-semibold text-[#6b5b4b]">Published</dt>
+                  <dd className="text-[#111111]">{formatEditorialDate(post.publishedDate)}</dd>
                 </div>
                 <div>
-                  <dt className="font-medium text-[#2E4A36]">Updated</dt>
-                  <dd className={t.heading}>{formatEditorialDate(post.updatedDate)}</dd>
+                  <dt className="font-semibold text-[#6b5b4b]">Last Updated</dt>
+                  <dd className="text-[#111111]">{formatEditorialDate(post.updatedDate)}</dd>
                 </div>
                 <div>
-                  <dt className="font-medium text-[#2E4A36]">Visitor Info Verified</dt>
-                  <dd className={t.heading}>{formatEditorialDate(post.lastVerifiedDate || post.updatedDate)}</dd>
+                  <dt className="font-semibold text-[#6b5b4b]">Visitor Info Verified</dt>
+                  <dd className="text-[#111111]">{formatEditorialDate(post.lastVerifiedDate || post.updatedDate)}</dd>
                 </div>
               </dl>
             </div>
 
             {post.sources && post.sources.length > 0 && (
               <div className="space-y-1.5">
-                <h3 className={`text-xs font-semibold uppercase tracking-[0.06em] ${t.eyebrow}`}>
+                <h3 className="text-xs font-semibold uppercase tracking-[0.06em] text-[#6b5b4b]">
                   Official Reference Sources
                 </h3>
                 <ul className="flex flex-wrap gap-x-5 gap-y-1.5 text-xs sm:text-sm">
@@ -1269,8 +1177,11 @@ export default function BlogPostDetail({ travelGuideSlug }: BlogPostDetailProps 
               </div>
             )}
 
-            <p className={`text-xs sm:text-[13px] ${t.muted} leading-relaxed bg-[#EEF2EC]/70 border border-[#D8E1D5] rounded-xl px-3.5 py-2.5`}>
-              <strong className={t.heading}>Disclosure:</strong> Dreamy Vacations operates an accommodation property in Chikkathur Village near Kushalnagar, Coorg. Attraction timings, entry fees, and distances are compiled from official sources and local checks for traveller convenience; please verify current local timings before setting out.
+            <p className="text-xs sm:text-[13px] text-[#3b332c] leading-relaxed bg-[#F7F5EE] border border-[#e2d7c5] rounded-xl px-3.5 py-2.5">
+              <strong className="text-[#111111]">Accommodation &amp; Accuracy Disclosure:</strong>{' '}
+              {post.isAccommodationGuide || canonicalSlug === 'kushalnagar-vs-madikeri'
+                ? 'Dreamy Vacations operates an accommodation property at Harangi Reservoir Road, Chikkathur Village, Kushalnagar, Karnataka 571232, India. Area comparisons on this page are written honestly to help travellers choose the base that best fits their itinerary, and approximate distances, timings, or seasonal fees should be confirmed locally before travelling.'
+                : 'Dreamy Vacations operates an accommodation property at Harangi Reservoir Road, Chikkathur Village, Kushalnagar, Karnataka 571232, India. Attraction timings, entry fees, and road distances are compiled from official references and local checks; unverified or seasonal details are marked approximate and should be confirmed locally before setting out.'}
             </p>
           </section>
 
@@ -1336,32 +1247,32 @@ export default function BlogPostDetail({ travelGuideSlug }: BlogPostDetailProps 
 
           {/* Final Booking Call to Action (Non-Flagship Guides Only — Flagship Ends Cleanly With Related Blogs) */}
           {!isFlagshipPlacesGuide && (
-            <section className="rounded-2xl bg-[#1A3C2B] text-[#FAF8F3] p-5 sm:p-9 space-y-4">
-              <p className="text-xs font-medium tracking-[0.06em] text-[#C7D6C4]">
+            <section className="rounded-2xl bg-[#111111] border border-[#6b5b4b]/60 text-[#FAF8F3] p-5 sm:p-9 space-y-4">
+              <p className="text-xs font-semibold tracking-[0.12em] uppercase text-[#e2d7c5]">
                 Ready to Plan Your Coorg Stay?
               </p>
               <h2 className="text-2xl sm:text-3xl font-display font-semibold text-[#FAF8F3] leading-snug">
                 Reserve Your Quiet Base Near Kushalnagar
               </h2>
-              <p className="text-sm sm:text-base text-[#E3ECE1] leading-[1.76] max-w-[62ch]">
+              <p className="text-sm sm:text-base text-[#e2d7c5]/85 leading-[1.76] max-w-[62ch]">
                 Have dates in mind for your family, couple, or group trip? Reach out directly on
-                WhatsApp or phone for current room availability at Dreamy Vacations in Chikkathur
-                Village.
+                WhatsApp or via our enquiry form for current room availability at Dreamy Vacations,
+                Harangi Reservoir Road, Chikkathur Village, Kushalnagar, Karnataka 571232, India.
               </p>
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <a
                   href={whatsappEnquiryUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[44px] px-5 sm:px-6 py-2.5 rounded-lg bg-[#F7F5EE] hover:bg-white text-[#1A3C2B] text-sm font-medium transition-colors"
+                  className="inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[44px] px-5 sm:px-6 py-2.5 rounded-lg bg-[#e2d7c5] hover:bg-[#d6c8b1] text-[#111111] text-sm font-semibold transition-colors"
                   id="btn-final-cta-book"
                 >
-                  <span>Book or Enquire via WhatsApp</span>
+                  <span>Enquire via WhatsApp</span>
                   <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                 </a>
                 <Link
                   to="/booking"
-                  className="inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-lg border border-white/30 hover:bg-[#132E21] text-sm text-[#FAF8F3] font-medium transition-colors"
+                  className="inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-lg border border-[#e2d7c5]/35 hover:bg-[#2a221c] text-sm text-[#FAF8F3] font-medium transition-colors"
                 >
                   <span>Open Enquiry Form</span>
                 </Link>

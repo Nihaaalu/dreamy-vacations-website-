@@ -3,9 +3,9 @@ import { BlogPost } from './types';
 export const ITINERARY_POSTS: Record<string, BlogPost> = {
   '1-day-coorg-itinerary': {
     title: '1-Day Coorg Itinerary: Kushalnagar & Bylakuppe Day Plan Without Rushing',
-    seoTitle: '1-Day Coorg Itinerary: Realistic Kushalnagar & Bylakuppe Route',
+    seoTitle: '1-Day Coorg Itinerary: Kushalnagar & Bylakuppe Day Plan',
     metaDesc:
-      'Only have 1 day in Coorg? Follow this realistic single-zone 1-day itinerary covering Dubare, Golden Temple, Cauvery Nisargadhama & Harangi Dam with verified timings.',
+      'Only have 1 day in Coorg? Follow this realistic eastern Coorg route covering Dubare, Golden Temple, Nisargadhama & Harangi Dam with verified timings.',
     primaryKeyword: '1 day Coorg itinerary',
     secondaryKeywords: [
       'one day Coorg trip plan',
@@ -158,9 +158,9 @@ export const ITINERARY_POSTS: Record<string, BlogPost> = {
 
   '4-day-coorg-itinerary': {
     title: '4-Day Coorg Itinerary: Kushalnagar, Madikeri, Talacauvery & South Coorg',
-    seoTitle: '4-Day Coorg Itinerary: Complete East-to-West Kodagu Trip Plan',
+    seoTitle: '4-Day Coorg Itinerary: Kushalnagar, Madikeri & Talacauvery',
     metaDesc:
-      'Planning 4 days in Coorg? Build on Kushalnagar and Madikeri highlights by adding Talacauvery, Bhagamandala Sangam, coffee estate drives & optional South Coorg.',
+      'Planning 4 days in Coorg? Combine Kushalnagar and Madikeri with Talacauvery, Bhagamandala Sangam, coffee estate drives and optional South Coorg stops.',
     primaryKeyword: '4 day Coorg itinerary',
     secondaryKeywords: [
       '4 days in Coorg trip plan',
@@ -307,9 +307,9 @@ export const ITINERARY_POSTS: Record<string, BlogPost> = {
 
   'coorg-family-trip': {
     title: 'Coorg Family Trip Guide: Multi-Generational Comfort for Seniors, Parents & Kids',
-    seoTitle: 'Coorg Family Trip Guide: Senior-Friendly Places, Pacing & Family Rooms',
+    seoTitle: 'Coorg Family Trip Guide: Senior-Friendly Stops & Stays',
     metaDesc:
-      'Plan a relaxed multi-generational Coorg family trip with parents, seniors & kids. Compare flat Kushalnagar walks vs steep Madikeri steps, motion sickness tips & multi-bed rooms.',
+      'Plan a relaxed Coorg family trip with parents, seniors and kids: compare flat Kushalnagar walks vs Madikeri stairs, motion sickness tips & family rooms.',
     primaryKeyword: 'Coorg family trip',
     secondaryKeywords: [
       'family resort in Kushalnagar',
@@ -439,9 +439,9 @@ export const ITINERARY_POSTS: Record<string, BlogPost> = {
 
   'coorg-with-kids': {
     title: 'Coorg with Kids: Elephants, Hanging Bridges, Pool Time & Parent Packing Guide',
-    seoTitle: 'Coorg with Kids: Best Child-Friendly Activities, Safety & Packing List',
+    seoTitle: 'Coorg with Kids: Best Activities, Safety & Packing Guide',
     metaDesc:
-      'Parent-tested guide to visiting Coorg with toddlers and kids: Dubare elephants, Nisargadhama deer & hanging bridge, Harangi fountain, shallow pools & nap-friendly pacing.',
+      'Parent-friendly guide to Coorg with toddlers and kids: Dubare elephants, Nisargadhama hanging bridge, Harangi fountain, pool breaks & packing checklist.',
     primaryKeyword: 'Coorg trip with kids',
     secondaryKeywords: [
       'kid friendly places in Coorg',
@@ -562,9 +562,9 @@ export const ITINERARY_POSTS: Record<string, BlogPost> = {
 
   'coorg-couple-trip': {
     title: 'Coorg Couple Trip: Quiet Reservoirs, Misty Sunsets & Unhurried Escapes',
-    seoTitle: 'Coorg Couple Trip Guide: Quiet Spots, Coffee Drives & Balcony Stays',
+    seoTitle: 'Coorg Couple Trip: Quiet Reservoirs, Drives & Balcony Stays',
     metaDesc:
-      'Plan a tranquil Coorg couple trip away from noisy crowds: late-afternoon Chiklihole Reservoir, early Namdroling calm, coffee estate drives, Raja’s Seat & balcony rooms.',
+      'Plan a quiet Coorg couple trip away from noon crowds: late-afternoon Chiklihole Reservoir, early Namdroling calm, coffee drives, Raja’s Seat & balconies.',
     primaryKeyword: 'Coorg couple trip',
     secondaryKeywords: [
       'romantic places in Coorg',

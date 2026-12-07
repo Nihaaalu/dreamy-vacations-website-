@@ -13,9 +13,9 @@ import type { BlogPost } from './types';
 export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
   'coorg-trip-plan-2-days': {
     title: 'Coorg Trip Plan for 2 Days: Complete Itinerary, Timings & Route Guide',
-    seoTitle: 'Coorg Trip Plan for 2 Days: Complete Itinerary & Travel Guide',
+    seoTitle: 'Coorg Trip Plan for 2 Days: Itinerary, Timings & PDF Guide',
     metaDesc:
-      'Plan a 2-day Coorg trip with Kushalnagar, Bylakuppe, Dubare, Nisargadhama, Mandalpatti, Abbey Falls and Raja’s Seat—complete with timings, entry fees, and a 3-page PDF.',
+      'Follow this 2-day Coorg itinerary covering Dubare, Golden Temple, Nisargadhama, Mandalpatti, Abbey Falls & Raja’s Seat with timings, fees & a PDF.',
     primaryKeyword: '2 day Coorg itinerary',
     secondaryKeywords: [
       'Coorg trip plan for 2 days',
@@ -396,9 +396,9 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
 
   'coorg-trip-plan-3-days': {
     title: 'Coorg Itinerary for 3 Days: Slow Travel Through Kushalnagar, Bylakuppe & Madikeri',
-    seoTitle: '3-Day Coorg Itinerary: Complete Kushalnagar, Bylakuppe & Madikeri Plan',
+    seoTitle: '3-Day Coorg Itinerary: Kushalnagar, Bylakuppe & Madikeri',
     metaDesc:
-      'The complete 3-day Coorg itinerary: Day 1 Kushalnagar & Bylakuppe highlights, Day 2 relaxed eastern Coorg & resort leisure, Day 3 Madikeri viewpoints from a single Kushalnagar base.',
+      'Plan a relaxed 3-day Coorg itinerary from one Kushalnagar base: Dubare, Golden Temple, Tibetan lunch, Harangi Dam, Mandalpatti, Abbey Falls & Raja’s Seat.',
     primaryKeyword: '3 day Coorg itinerary',
     secondaryKeywords: [
       'Coorg itinerary for 3 days',
@@ -562,9 +562,11 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
           'Protect Day 2 for genuine rest: Rushing to distant spots every single day causes travel burnout—pair light Kushalnagar sightseeing with afternoon pool, rain dance, and indoor games.',
           'Pack slip-resistant walking shoes: Concrete steps at Abbey Falls (~150–200 steps) and river-island paths at Cauvery Nisargadhama are far more comfortable in sturdy wet-grip footwear.',
           'Pre-arrange Mandalpatti 4x4 jeeps: Personal cars cannot ascend past the forest checkpost; skip the bumpy jeep trail if travelling with infants or seniors with back sensitivity.',
-          'Have 4 days instead? Extend this plan southwest past Madikeri to Bhagamandala and Talacauvery.',
+          'Shorter or longer schedule? A 1-day trip focuses strictly on Eastern Coorg, a 2-day plan pairs East + Madikeri briskly, 3 days adds slow Bylakuppe dining and resort downtime, and 4 days extends to Talacauvery and Bhagamandala.',
         ],
         links: [
+          { label: '1-Day Coorg Itinerary (Eastern Loop)', to: '/blog/1-day-coorg-itinerary' },
+          { label: '2-Day Coorg Trip Plan (With PDF)', to: '/travel-guide/coorg-trip-plan-2-days' },
           { label: '4-Day Coorg Itinerary (With Talacauvery)', to: '/blog/4-day-coorg-itinerary' },
           { label: 'Best Time to Visit Coorg', to: '/blog/best-time-to-visit-coorg' },
         ],
@@ -630,9 +632,9 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
 
   'best-place-to-stay-in-coorg': {
     title: 'Where to Stay in Coorg: Best Areas, Kushalnagar Resorts & Accommodation Guide',
-    seoTitle: 'Where to Stay in Coorg: Best Areas, Kushalnagar Resorts & Rooms',
+    seoTitle: 'Where to Stay in Coorg: Best Areas & Kushalnagar Resorts',
     metaDesc:
-      'Compare the best places to stay in Coorg: Kushalnagar vs Madikeri, coffee estates, family rooms, group stays, swimming pool facilities, attraction distances & direct enquiry.',
+      'Compare the best places to stay in Coorg: Kushalnagar vs Madikeri, coffee estates, family and group rooms, pool facilities, distances & direct enquiry.',
     primaryKeyword: 'Best place to stay in Coorg',
     secondaryKeywords: [
       'Where to stay in Coorg',

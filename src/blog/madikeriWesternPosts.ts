@@ -5,9 +5,9 @@ export const MADIKERI_WESTERN_POSTS: Record<string, BlogPost> = {
     title: 'Mandalpatti Peak Coorg: 4x4 Jeep Safari, Timings, Distance & Safety Guide',
     heroSubtitle:
       'Complete practical guide to Mandalpatti Viewpoint north of Madikeri: why 4x4 jeeps are mandatory past the checkpost, best morning clarity hours, monsoon rules, and route from Kushalnagar.',
-    seoTitle: 'Mandalpatti Peak Coorg: 4x4 Jeep Safari, Timings & Season Guide',
+    seoTitle: 'Mandalpatti Peak Coorg: 4x4 Jeep Safari, Timings & Guide',
     metaDesc:
-      'Plan your Mandalpatti Peak visit in Coorg: mandatory local 4x4 jeep logistics, best morning mist window (6:30–10:30 AM), distance from Madikeri & Kushalnagar, and safety tips.',
+      'Plan your Mandalpatti Peak visit in Coorg: mandatory 4x4 jeep logistics, best 6:30–10:30 AM mist window, distances from Madikeri & Kushalnagar & safety.',
     primaryKeyword: 'Mandalpatti jeep safari guide',
     secondaryKeywords: [
       'Mandalpatti Peak Coorg',
@@ -105,6 +105,7 @@ export const MADIKERI_WESTERN_POSTS: Record<string, BlogPost> = {
           { label: 'Raja’s Seat Sunset Guide', to: '/blog/rajas-seat-madikeri-guide' },
           { label: 'Best Places to Visit in Coorg', to: '/blog/places-to-visit-in-coorg' },
           { label: '2-Day Coorg Trip Plan', to: '/travel-guide/coorg-trip-plan-2-days' },
+          { label: 'Where to Stay in Coorg & Kushalnagar', to: '/travel-guide/best-place-to-stay-in-coorg' },
         ],
       },
     ],
@@ -156,9 +157,9 @@ export const MADIKERI_WESTERN_POSTS: Record<string, BlogPost> = {
     title: 'Abbey Falls Coorg: Timings, Steps, Hanging Bridge, Season & Visitor Guide',
     heroSubtitle:
       'Practical guide to Abbey Falls near Madikeri: approx. 9:00 AM–5:00 PM visiting window, ~150–200 concrete coffee-estate steps, peak waterfall months, safety rules & directions.',
-    seoTitle: 'Abbey Falls Madikeri, Coorg: Timings, Steps & Best Season Guide',
+    seoTitle: 'Abbey Falls Madikeri, Coorg: Timings, Steps & Season Guide',
     metaDesc:
-      'Plan your visit to Abbey Falls near Madikeri (~8 km from town, ~37 km from Kushalnagar): approx. 9 AM–5 PM timings, ~200 estate steps, best waterfall months & safety rules.',
+      'Visit Abbey Falls near Madikeri (~8 km from town, ~37 km from Kushalnagar): approx. 9 AM–5 PM hours, ~200 estate steps, peak monsoon flow & safety tips.',
     primaryKeyword: 'Abbey Falls visitor guide',
     secondaryKeywords: [
       'Abbey Falls Madikeri timings',
@@ -248,6 +249,7 @@ export const MADIKERI_WESTERN_POSTS: Record<string, BlogPost> = {
           { label: 'Madikeri Fort & Omkareshwara Temple Guide', to: '/blog/madikeri-fort-and-omkareshwara-temple-guide' },
           { label: 'Raja’s Seat Sunset Guide', to: '/blog/rajas-seat-madikeri-guide' },
           { label: 'Best Places to Visit in Coorg', to: '/blog/places-to-visit-in-coorg' },
+          { label: 'Where to Stay in Coorg & Kushalnagar', to: '/travel-guide/best-place-to-stay-in-coorg' },
         ],
       },
     ],
@@ -298,9 +300,9 @@ export const MADIKERI_WESTERN_POSTS: Record<string, BlogPost> = {
     title: 'Raja’s Seat Madikeri: Sunrise & Sunset Timings, Valley Views & Family Guide',
     heroSubtitle:
       'Complete visitor guide to Raja’s Seat in central Madikeri: approx. 5:30 AM–7:30 PM garden hours, best sunrise mist vs sunset golden-hour windows, toy train, and accessibility.',
-    seoTitle: 'Raja’s Seat Madikeri, Coorg: Timings, Sunset Window & Visitor Guide',
+    seoTitle: 'Raja’s Seat Madikeri, Coorg: Timings, Sunset & Guide',
     metaDesc:
-      'Visit Raja’s Seat in Madikeri, Coorg: approx. 5:30 AM–7:30 PM hours, best sunrise & sunset windows, senior-friendly paved paths, toy train & nearby heritage stops.',
+      'Visit Raja’s Seat in Madikeri, Coorg: approx. 5:30 AM–7:30 PM hours, best sunrise & sunset windows, senior-friendly paths, toy train & nearby sights.',
     primaryKeyword: 'Raja’s Seat guide',
     secondaryKeywords: [
       'Rajas Seat Madikeri timings',
@@ -382,6 +384,7 @@ export const MADIKERI_WESTERN_POSTS: Record<string, BlogPost> = {
           { label: 'Madikeri Fort & Omkareshwara Temple Guide', to: '/blog/madikeri-fort-and-omkareshwara-temple-guide' },
           { label: 'Abbey Falls Practical Guide', to: '/blog/abbey-falls-guide' },
           { label: 'Best Places to Visit in Coorg', to: '/blog/places-to-visit-in-coorg' },
+          { label: 'Where to Stay in Coorg & Kushalnagar', to: '/travel-guide/best-place-to-stay-in-coorg' },
         ],
       },
     ],
@@ -432,9 +435,9 @@ export const MADIKERI_WESTERN_POSTS: Record<string, BlogPost> = {
     title: 'Omkareshwara Temple & Madikeri Fort: Architecture, Timings & Heritage Guide',
     heroSubtitle:
       'Explore central Madikeri’s two walkable heritage landmarks: the 1820 Indo-Islamic & Kodava Omkareshwara Temple (with midday break timings) and 17th-century Madikeri Fort & museum.',
-    seoTitle: 'Omkareshwara Temple & Madikeri Fort: Timings, History & Visitor Guide',
+    seoTitle: 'Omkareshwara Temple & Madikeri Fort: Timings & Guide',
     metaDesc:
-      'Visit Omkareshwara Temple (1820, free entry, closes midday ~12–5 PM) and 17th-century Madikeri Fort in Coorg. Timings, museum closures, architecture & pairing tips.',
+      'Visit Omkareshwara Temple (1820, free entry, midday break ~12–5 PM) and 17th-century Madikeri Fort in Coorg: timings, museum closures & pairing tips.',
     primaryKeyword: 'Omkareshwara Temple and Madikeri Fort',
     secondaryKeywords: [
       'Omkareshwara Temple Madikeri timings',
@@ -520,6 +523,7 @@ export const MADIKERI_WESTERN_POSTS: Record<string, BlogPost> = {
           { label: 'Raja’s Seat Sunset Guide (~1 km away)', to: '/blog/rajas-seat-madikeri-guide' },
           { label: 'Abbey Falls Practical Guide (~8 km away)', to: '/blog/abbey-falls-guide' },
           { label: 'Best Places to Visit in Coorg', to: '/blog/places-to-visit-in-coorg' },
+          { label: 'Where to Stay in Coorg & Kushalnagar', to: '/travel-guide/best-place-to-stay-in-coorg' },
         ],
       },
     ],
@@ -570,9 +574,9 @@ export const MADIKERI_WESTERN_POSTS: Record<string, BlogPost> = {
     title: 'Talacauvery & Bhagamandala Travel Guide: Timings, Cauvery Origin & Route',
     heroSubtitle:
       'Complete guide to Bhagamandala Triveni Sangam and Talacauvery in the Brahmagiri Hills: approx. 6:00 AM–6:30 PM temple hours, free entry, dress code, Brahmagiri steps & driving route.',
-    seoTitle: 'Talacauvery & Bhagamandala Guide: Timings, Route & Temple Etiquette',
+    seoTitle: 'Talacauvery & Bhagamandala Guide: Timings, Route & Rules',
     metaDesc:
-      'Plan a trip to Bhagamandala Triveni Sangam & Talacauvery (Cauvery origin) in Coorg: approx. 6 AM–6:30 PM hours, free temple entry, distances from Madikeri & Kushalnagar, and etiquette.',
+      'Plan a visit to Bhagamandala Triveni Sangam & Talacauvery in Coorg: approx. 6 AM–6:30 PM hours, free temple entry, driving distances & dress etiquette.',
     primaryKeyword: 'Talacauvery and Bhagamandala travel guide',
     secondaryKeywords: [
       'Talakaveri Coorg timings',
@@ -660,6 +664,7 @@ export const MADIKERI_WESTERN_POSTS: Record<string, BlogPost> = {
           { label: '4-Day Coorg Itinerary (Includes Talacauvery)', to: '/blog/4-day-coorg-itinerary' },
           { label: 'Best Places to Visit in Coorg', to: '/blog/places-to-visit-in-coorg' },
           { label: 'Madikeri Fort & Omkareshwara Temple Guide', to: '/blog/madikeri-fort-and-omkareshwara-temple-guide' },
+          { label: 'Where to Stay in Coorg & Kushalnagar', to: '/travel-guide/best-place-to-stay-in-coorg' },
         ],
       },
     ],
@@ -708,9 +713,9 @@ export const MADIKERI_WESTERN_POSTS: Record<string, BlogPost> = {
 
   'coffee-estates-and-scenic-drives-coorg': {
     title: 'Coffee Estates & Scenic Drives in Coorg: Robusta, Arabica & Best Loops',
-    seoTitle: 'Coffee Estates & Scenic Drives in Coorg: Blossom Season & Routes',
+    seoTitle: 'Coffee Estates & Scenic Drives in Coorg: Seasons & Routes',
     metaDesc:
-      'Discover Coorg’s shade-grown coffee culture and calm country driving loops linking Kushalnagar, Siddapur, Suntikoppa & Madikeri—blossom season, harvest & etiquette.',
+      'Explore Coorg’s shade-grown coffee culture and scenic driving loops linking Kushalnagar, Siddapur, Suntikoppa & Madikeri—blossom season, harvest & tips.',
     primaryKeyword: 'Coffee estates Coorg scenic drives',
     secondaryKeywords: [
       'coffee plantations around Kushalnagar',
@@ -781,6 +786,7 @@ export const MADIKERI_WESTERN_POSTS: Record<string, BlogPost> = {
           { label: 'Best Time to Visit Coorg (Month-by-Month)', to: '/blog/best-time-to-visit-coorg' },
           { label: 'Best Places to Visit in Coorg', to: '/blog/places-to-visit-in-coorg' },
           { label: 'Chiklihole Reservoir Guide', to: '/blog/chiklihole-guide' },
+          { label: 'Where to Stay in Coorg & Kushalnagar', to: '/travel-guide/best-place-to-stay-in-coorg' },
         ],
       },
     ],

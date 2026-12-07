@@ -482,7 +482,7 @@ function buildBlogPostHtml(
         author: {
           '@type': 'Organization',
           '@id': `${SITE_ORIGIN}/#organization`,
-          name: 'Dreamy Vacations Local Hospitality Team',
+          name: 'Dreamy Vacations Travel Team',
           url: `${SITE_ORIGIN}/`,
         },
         publisher: {
@@ -507,7 +507,7 @@ function buildBlogPostHtml(
         author: {
           '@type': 'Organization',
           '@id': `${SITE_ORIGIN}/#organization`,
-          name: 'Dreamy Vacations Local Hospitality Team',
+          name: 'Dreamy Vacations Travel Team',
           url: `${SITE_ORIGIN}/`,
         },
         publisher: {
@@ -949,8 +949,8 @@ function buildBlogPostHtml(
           ${flagshipComparisonTableHtml}
           <section id="dreamy-vacations-accommodation" class="space-y-3">
             <h2>Where to Stay in Coorg? Discover Dreamy Vacations, Kushalnagar</h2>
-            <p>Choosing one comfortable base makes a multi-day Coorg itinerary far smoother than changing hotels mid-trip. Set in quiet Chikkathur Village near Kushalnagar, Dreamy Vacations places families, couples, and travel groups minutes away from Eastern Coorg&apos;s headline stops—Namdroling Monastery (Golden Temple), Cauvery Nisargadhama, Dubare Elephant Camp, Harangi Dam, and Chiklihole Reservoir—while keeping Madikeri&apos;s waterfalls and viewpoints an easy ~30 km day drive west along NH 275.</p>
-            <p><a href="/travel-guide/best-place-to-stay-in-coorg">Where to Stay in Coorg Guide</a> | <a href="/booking">Book Your Stay</a> | <a href="/rooms">Explore All Rooms</a> | <a href="/rooms/families">Rooms for Families</a> | <a href="/rooms/couples">Rooms for Couples</a> | <a href="/rooms/group-booking">Group Booking</a> | <a href="/contact">Contact &amp; Directions</a> | <a href="/gallery">Property Gallery</a></p>
+            <p>Choosing one comfortable base makes a multi-day Coorg itinerary far smoother than changing hotels mid-trip. Located at Harangi Reservoir Road, Chikkathur Village, Kushalnagar, Karnataka 571232, India, Dreamy Vacations places families, couples, and travel groups minutes from Eastern Coorg&apos;s headline stops—Cauvery Nisargadhama (~4 km), Namdroling Monastery / Golden Temple (~6 km), Harangi Dam (~9 km), Dubare Elephant Camp (~14 km), and Chiklihole Reservoir (~15 km)—while keeping Madikeri an easy ~31 km day drive west along NH 275. Phone / WhatsApp: +91 99029 60484.</p>
+            <p><a href="/travel-guide/best-place-to-stay-in-coorg">Where to Stay in Coorg Guide</a> | <a href="/booking">Book Your Stay</a> | <a href="/">Visit Website</a> | <a href="/rooms">Explore All Rooms</a> | <a href="/rooms/families">Rooms for Families</a> | <a href="/rooms/couples">Rooms for Couples</a> | <a href="/rooms/group-booking">Group Booking</a> | <a href="/contact">Contact &amp; Directions</a> | <a href="/gallery">Property Gallery</a></p>
           </section>`
     : '';
 
@@ -984,11 +984,11 @@ function buildBlogPostHtml(
           ${tocHtml}`;
 
   const authorshipDisclosureHtml = `<section id="editorial-authorship-disclosure" class="space-y-3">
-            <h2>Authorship &amp; Verification</h2>
-            <p><strong>Author:</strong> Dreamy Vacations Local Hospitality Team — Chikkathur Village, Kushalnagar, Kodagu (Coorg), Karnataka</p>
+            <h2>Written by: Dreamy Vacations Travel Team</h2>
+            <p>Prepared by the hospitality team at Dreamy Vacations, Harangi Reservoir Road, Chikkathur Village, Kushalnagar, Karnataka 571232, India. Travel information is compiled from official Karnataka tourism portals, monastic resources, and local Kodagu route familiarity.</p>
             <dl>
               <dt>Published</dt><dd>${escapeHtml(post.publishedDate)}</dd>
-              <dt>Updated</dt><dd>${escapeHtml(post.updatedDate)}</dd>
+              <dt>Last Updated</dt><dd>${escapeHtml(post.updatedDate)}</dd>
               <dt>Visitor Info Verified</dt><dd>${escapeHtml(post.lastVerifiedDate || post.updatedDate)}</dd>
             </dl>
             ${
@@ -1003,7 +1003,7 @@ function buildBlogPostHtml(
                     .join('')}</ul></div>`
                 : ''
             }
-            <p><strong>Disclosure:</strong> Dreamy Vacations operates an accommodation property in Chikkathur Village near Kushalnagar, Coorg. Attraction timings, entry fees, and distances are compiled from official sources and local checks for traveller convenience; please verify current local timings before setting out.</p>
+            <p><strong>Accommodation &amp; Accuracy Disclosure:</strong> Dreamy Vacations operates an accommodation property at Harangi Reservoir Road, Chikkathur Village, Kushalnagar, Karnataka 571232, India. Attraction timings, entry fees, and road distances are compiled from official references and local checks; unverified or seasonal details are marked approximate and should be confirmed locally before setting out.</p>
           </section>`;
 
   const heroImgAttrs = isFlagshipPlacesGuide
