@@ -2,8 +2,14 @@ import { GUIDES_POSTS } from './blog/guidesPosts';
 import { ITINERARY_POSTS } from './blog/itineraryPosts';
 import { KUSHALNAGAR_TIBETAN_POSTS } from './blog/kushalnagarTibetanPosts';
 import { MADIKERI_WESTERN_POSTS } from './blog/madikeriWesternPosts';
-import { MIGRATED_TRAVEL_GUIDES } from './blog/migratedTravelGuides';
+import { MIGRATED_TRAVEL_GUIDES as RAW_MIGRATED_TRAVEL_GUIDES } from './blog/migratedTravelGuides';
 import { PLACES_TO_VISIT_POST } from './blog/placesToVisitPost';
+import {
+  calculateArticleWordCount,
+  calculateReadTimeMinutes,
+  getArticleReadTime,
+  withCalculatedReadTime,
+} from './blog/readTime';
 import { STAY_POSTS } from './blog/stayPosts';
 import type {
   BlogCategory,
@@ -25,9 +31,13 @@ export type {
   BlogTable,
 };
 
-export { MIGRATED_TRAVEL_GUIDES };
+export { calculateArticleWordCount, calculateReadTimeMinutes, getArticleReadTime };
+
+export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> =
+  withCalculatedReadTime(RAW_MIGRATED_TRAVEL_GUIDES);
 
 export const BLOG_CATEGORIES: BlogCategory[] = [
+  'Places & Attractions',
   'Complete Travel Guides',
   'Itineraries',
   'Kushalnagar & Tibetan Culture',
@@ -35,14 +45,14 @@ export const BLOG_CATEGORIES: BlogCategory[] = [
   'Where to Stay',
 ];
 
-export const CANONICAL_BLOG_POSTS: Record<string, BlogPost> = {
+export const CANONICAL_BLOG_POSTS: Record<string, BlogPost> = withCalculatedReadTime({
   ...PLACES_TO_VISIT_POST,
   ...GUIDES_POSTS,
   ...ITINERARY_POSTS,
   ...KUSHALNAGAR_TIBETAN_POSTS,
   ...MADIKERI_WESTERN_POSTS,
   ...STAY_POSTS,
-};
+});
 
 export const MIGRATED_BLOG_REDIRECTS: Record<string, string> = {
   'coorg-trip-plan-2-days': '/travel-guide/coorg-trip-plan-2-days',

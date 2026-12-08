@@ -418,6 +418,7 @@ export default function BlogPostDetail({ travelGuideSlug }: BlogPostDetailProps 
             <CoorgDestinationShowcase
               intro={post.intro}
               destinations={flagshipDestinations}
+              sources={post.sources}
               onOpenPhoto={openPhotoBySrc}
             />
 
@@ -579,6 +580,27 @@ export default function BlogPostDetail({ travelGuideSlug }: BlogPostDetailProps 
                     <p className={`text-xs sm:text-[13.5px] ${t.body} leading-relaxed bg-[#EEF2EC]/70 border border-[#D8E1D5] rounded-xl px-3.5 py-2.5`}>
                       {post.visitorInfo.note}
                     </p>
+                  )}
+
+                  {post.sources && post.sources.length > 0 && (
+                    <div className="pt-2 border-t border-[#DFE6DC] flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs">
+                      <span className={`font-semibold ${t.eyebrow}`}>Reference Sources:</span>
+                      {post.sources.map((src) => (
+                        <a
+                          key={src.url + src.label}
+                          href={src.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`inline-flex items-center gap-1 ${t.linkStyle}`}
+                        >
+                          <span>{src.label}</span>
+                          <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
+                        </a>
+                      ))}
+                      <span className={`${t.muted} text-[11.5px]`}>
+                        (Timings and local fees can change seasonally—confirm locally before visiting.)
+                      </span>
+                    </div>
                   )}
                 </div>
               </section>
@@ -778,6 +800,24 @@ export default function BlogPostDetail({ travelGuideSlug }: BlogPostDetailProps 
                     </div>
                   ))}
                 </div>
+
+                {!post.visitorInfo && post.sources && post.sources.length > 0 && (
+                  <div className="pt-3 border-t border-[#D8E1D5] flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs">
+                    <span className={`font-semibold ${t.eyebrow}`}>Reference Sources:</span>
+                    {post.sources.map((src) => (
+                      <a
+                        key={src.url + src.label}
+                        href={src.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`inline-flex items-center gap-1 ${t.linkStyle}`}
+                      >
+                        <span>{src.label}</span>
+                        <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
+                      </a>
+                    ))}
+                  </div>
+                )}
               </section>
             )}
           </div>
@@ -1253,7 +1293,7 @@ export default function BlogPostDetail({ travelGuideSlug }: BlogPostDetailProps 
             {post.sources && post.sources.length > 0 && (
               <div className="space-y-1.5">
                 <h3 className="text-xs font-semibold uppercase tracking-[0.06em] text-[#6b5b4b]">
-                  Official Reference Sources
+                  Reference Sources
                 </h3>
                 <ul className="flex flex-wrap gap-x-5 gap-y-1.5 text-xs sm:text-sm">
                   {post.sources.map((src) => (
@@ -1277,7 +1317,7 @@ export default function BlogPostDetail({ travelGuideSlug }: BlogPostDetailProps 
               <strong className="text-[#111111]">Accommodation &amp; Accuracy Disclosure:</strong>{' '}
               {post.isAccommodationGuide || canonicalSlug === 'kushalnagar-vs-madikeri'
                 ? 'Dreamy Vacations operates an accommodation property at Harangi Reservoir Road, Chikkathur Village, Kushalnagar, Karnataka 571232, India. Area comparisons on this page are provided transparently to help travellers choose the base that best fits their itinerary, and approximate distances, timings, or seasonal fees should be confirmed locally before travelling.'
-                : 'Dreamy Vacations operates an accommodation property at Harangi Reservoir Road, Chikkathur Village, Kushalnagar, Karnataka 571232, India. Attraction timings, entry fees, and road distances are compiled from official references and local checks; unverified or seasonal details are marked approximate and should be confirmed locally before setting out.'}
+                : 'Dreamy Vacations operates an accommodation property at Harangi Reservoir Road, Chikkathur Village, Kushalnagar, Karnataka 571232, India. Attraction timings, entry fees, and road distances are compiled from linked reference sources and local checks; unverified or seasonal details are marked approximate and should be confirmed locally before setting out.'}
             </p>
           </section>
 

@@ -4,9 +4,9 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
   'places-to-visit-in-coorg': {
     title: 'Best Places to Visit in Coorg',
     heroSubtitle: 'A practical 10-attraction directory across Eastern Coorg (Kushalnagar) and Western Coorg (Madikeri) with distances, timings, entry fees, and realistic route clusters.',
-    seoTitle: 'Best Places to Visit in Coorg (10 Attractions Guide)',
+    seoTitle: 'Best Places to Visit in Coorg',
     metaDesc:
-      'Explore the 10 best places to visit in Coorg with a quick comparison table, distances from Kushalnagar, timings, entry fees, and realistic route clusters.',
+      'Discover 10 top landmarks across Kushalnagar and Madikeri with approximate distances, visiting hours, entry fees where confirmed, and practical route clusters.',
     primaryKeyword: 'best places to visit in Coorg',
     secondaryKeywords: [
       'best tourist places in Coorg',
@@ -27,7 +27,7 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
       'Talacauvery and Bhagamandala',
       'Omkareshwara Temple Madikeri',
     ],
-    category: 'Complete Travel Guides',
+    category: 'Places & Attractions',
     heroImg: '/images/places/md.jpeg',
     heroAlt: 'Misty green hills and sweeping valleys of Coorg in the Western Ghats, Karnataka',
     heroCaption:

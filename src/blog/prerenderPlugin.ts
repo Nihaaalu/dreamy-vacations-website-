@@ -371,7 +371,7 @@ function buildBlogIndexHtml(gtmBlock: string, assetTags: string): string {
     ],
   };
 
-  const pillarPosts = postsArray.filter((p) => (p.featuredRank ?? 999) <= 4);
+  const pillarPosts = postsArray.filter((p) => (p.featuredRank ?? 999) <= 4).slice(0, 4);
   const pillarPaths = new Set(pillarPosts.map((p) => p.path));
   const pillarHtml = pillarPosts
     .map(
@@ -1031,7 +1031,7 @@ function buildBlogPostHtml(
             </dl>
             ${
               post.sources?.length
-                ? `<div><h3>Official Reference Sources</h3><ul>${post.sources
+                ? `<div><h3>Reference Sources</h3><ul>${post.sources
                     .map(
                       (src) =>
                         `<li><a href="${escapeHtml(src.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(
@@ -1041,7 +1041,7 @@ function buildBlogPostHtml(
                     .join('')}</ul></div>`
                 : ''
             }
-            <p><strong>Accommodation &amp; Accuracy Disclosure:</strong> Dreamy Vacations operates an accommodation property at Harangi Reservoir Road, Chikkathur Village, Kushalnagar, Karnataka 571232, India. Attraction timings, entry fees, and road distances are compiled from official references and local checks; unverified or seasonal details are marked approximate and should be confirmed locally before setting out.</p>
+            <p><strong>Accommodation &amp; Accuracy Disclosure:</strong> Dreamy Vacations operates an accommodation property at Harangi Reservoir Road, Chikkathur Village, Kushalnagar, Karnataka 571232, India. Attraction timings, entry fees, and road distances are compiled from linked reference sources and local checks; unverified or seasonal details are marked approximate and should be confirmed locally before setting out.</p>
           </section>`;
 
   const heroImgAttrs = isFlagshipPlacesGuide

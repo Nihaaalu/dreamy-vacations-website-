@@ -98,7 +98,7 @@ export default function Coorg2DaySummaryBlock() {
                 Save This 2-Day Plan Offline for Your Trip
               </p>
               <p className="text-xs sm:text-sm text-[#5A655D] leading-relaxed">
-                Includes a 3-page printable itinerary with timings, fees where confirmed, practical route tips, and Kushalnagar stay details.
+                Includes a 3-page printable itinerary with timings, approximate fees where available, practical route tips, and Kushalnagar stay details.
               </p>
             </div>
           </div>

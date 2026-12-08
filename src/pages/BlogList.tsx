@@ -261,15 +261,15 @@ export default function BlogList() {
             type="button"
             onClick={() => {
               setSearchTerm('');
-              setSelectedCategory('Kushalnagar & Tibetan Culture');
+              setSelectedCategory('Places & Attractions');
             }}
             className="text-left rounded-xl border border-[#D3DDD0] bg-[#FCFBF7] hover:border-[#1A3C2B] p-4 transition-colors cursor-pointer space-y-1"
           >
             <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#2E4A36] block">
-              Attractions
+              Places &amp; Attractions
             </span>
             <span className="text-sm font-display font-semibold text-[#1D231F] block">
-              Kushalnagar, Bylakuppe &amp; Madikeri
+              Top 10 Coorg Landmarks
             </span>
             <span className="text-xs text-[#4A554E] leading-relaxed block">
               Golden Temple, Dubare, Nisargadhama, Harangi, Abbey Falls &amp; Mandalpatti.

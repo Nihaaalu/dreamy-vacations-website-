@@ -1,4 +1,5 @@
 export type BlogCategory =
+  | 'Places & Attractions'
   | 'Complete Travel Guides'
   | 'Itineraries'
   | 'Kushalnagar & Tibetan Culture'

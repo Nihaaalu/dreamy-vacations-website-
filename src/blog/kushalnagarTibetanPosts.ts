@@ -23,7 +23,7 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
     updatedDate: '2026-12-05',
     lastVerifiedDate: '2026-12-05',
     readTime: '7 min read',
-    featuredRank: 2,
+    featuredRank: 7,
     sources: [
       { label: 'Namdroling Monastery Official Website', url: 'https://namdroling.net/' },
       { label: 'Karnataka Tourism — Bylakuppe & Kodagu', url: 'https://karnatakatourism.org/' },
@@ -209,7 +209,7 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
     updatedDate: '2026-12-07',
     lastVerifiedDate: '2026-12-07',
     readTime: '8 min read',
-    featuredRank: 3,
+    featuredRank: 8,
     sources: [
       { label: 'Namdroling Monastery Official Website', url: 'https://namdroling.net/' },
       { label: 'Karnataka Tourism — Kodagu', url: 'https://karnatakatourism.org/' },
@@ -576,7 +576,7 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
     updatedDate: '2026-12-08',
     lastVerifiedDate: '2026-12-08',
     readTime: '8 min read',
-    featuredRank: 4,
+    featuredRank: 5,
     visitorInfo: {
       heading: 'Kushalnagar Sightseeing Quick Summary',
       subtitle: 'Key timings and fees for eastern Coorg’s major sights around Kushalnagar',
@@ -914,7 +914,7 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
   },
 
   'places-near-golden-temple': {
-    title: 'Places Near Golden Temple, Bylakuppe: Nearby Attractions, Distances & Day Plans',
+    title: 'Places Near Golden Temple, Bylakuppe: Distances & Day Plans',
     heroSubtitle: 'Discover the best places near Namdroling Monastery (Golden Temple) in Bylakuppe: Tibetan markets, Sera Jey & nearby monasteries, Cauvery Nisargadhama, Harangi Dam, Dubare Elephant Camp, and Chiklihole Reservoir with timings and directions.',
     seoTitle: 'Places Near Golden Temple, Bylakuppe: Sights & Day Plans',
     metaDesc: 'Discover top places near Golden Temple in Bylakuppe: Tibetan markets, Nisargadhama, Harangi Dam, Dubare Elephant Camp & Chiklihole with routes & hours.',

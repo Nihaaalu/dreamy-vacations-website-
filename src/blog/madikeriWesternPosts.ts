@@ -177,10 +177,10 @@ export const MADIKERI_WESTERN_POSTS: Record<string, BlogPost> = {
   },
 
   'abbey-falls-guide': {
-    title: 'Abbey Falls Coorg: Timings, Steps, Hanging Bridge, Season & Visitor Guide',
+    title: 'Abbey Falls, Coorg: Timings, Steps & Season Guide',
     heroSubtitle:
       'Practical guide to Abbey Falls near Madikeri: approx. 9:00 AM–5:00 PM visiting window, ~150–200 concrete coffee-estate steps, peak waterfall months, safety rules & directions.',
-    seoTitle: 'Abbey Falls Madikeri, Coorg: Timings, Steps & Season Guide',
+    seoTitle: 'Abbey Falls, Madikeri: Timings, Steps & Season Guide',
     metaDesc:
       'Visit Abbey Falls near Madikeri (~8 km from town, ~37 km from Kushalnagar): approx. 9 AM–5 PM hours, ~200 estate steps, peak monsoon flow & safety tips.',
     primaryKeyword: 'Abbey Falls visitor guide',

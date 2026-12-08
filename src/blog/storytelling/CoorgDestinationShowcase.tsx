@@ -6,6 +6,7 @@ import {
   Car,
   ChevronDown,
   Clock,
+  ExternalLink,
   Hourglass,
   MapPin,
   Maximize2,
@@ -23,6 +24,7 @@ export interface GuideDestinationEntry {
 interface CoorgDestinationShowcaseProps {
   intro?: string[];
   destinations: GuideDestinationEntry[];
+  sources?: { label: string; url: string }[];
   onOpenPhoto: (src: string) => void;
 }
 
@@ -69,6 +71,7 @@ function getDirectionsUrl(attraction: BlogAttraction): string {
 const CoorgDestinationShowcase = memo(function CoorgDestinationShowcase({
   intro,
   destinations,
+  sources,
   onOpenPhoto,
 }: CoorgDestinationShowcaseProps) {
   const [expandedCards, setExpandedCards] = useState<Record<string, boolean>>({});
@@ -206,6 +209,27 @@ const CoorgDestinationShowcase = memo(function CoorgDestinationShowcase({
                 </div>
               ))}
             </div>
+
+            {sources && sources.length > 0 && (
+              <div className="rounded-xl bg-[#FCFBF7] border border-[#D3DDD0] px-4 py-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs">
+                <span className="font-semibold text-[#2E4A36]">Reference Sources:</span>
+                {sources.map((src) => (
+                  <a
+                    key={src.url + src.label}
+                    href={src.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-[#1A3C2B] hover:underline underline-offset-4"
+                  >
+                    <span>{src.label}</span>
+                    <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
+                  </a>
+                ))}
+                <span className="text-[#5A655D] text-[11.5px]">
+                  (Timings and entry fees can change seasonally—confirm locally before visiting.)
+                </span>
+              </div>
+            )}
           </div>
         </section>
 

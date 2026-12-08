@@ -13,20 +13,20 @@ export const COORG_2_DAY_SUMMARY: ItinerarySummaryDay[] = [
     dayHeading: 'DAY 1 – Eastern Coorg',
     items: [
       { time: '8:30 AM', title: 'Dubare Elephant Camp (optional morning session)' },
-      { time: '11:00 AM', title: 'Namdroling Monastery / Golden Temple' },
+      { time: '11:00 AM', title: 'Namdroling Monastery (Golden Temple)' },
       { time: '12:45 PM', title: 'Tibetan lunch in Bylakuppe' },
-      { time: '2:15 PM', title: 'Kaveri Nisargadhama' },
-      { time: '4:30 PM', title: 'Harangi Dam or Chiklihole' },
+      { time: '2:15 PM', title: 'Cauvery Nisargadhama' },
+      { time: '4:00 PM', title: 'Chiklihole Dam (till 5 PM) or Harangi Dam (5:15–7:30 PM)' },
     ],
   },
   {
     dayHeading: 'DAY 2 – Madikeri & Western Highlands',
     items: [
-      { time: '6:30 AM', title: 'Depart for Mandalpatti' },
-      { time: 'Morning', title: 'Mandalpatti Jeep Safari' },
-      { time: '11:30 AM', title: 'Abbey Falls and Madikeri lunch' },
-      { time: '4:45 PM', title: 'Raja’s Seat' },
-      { time: '6:30 PM', title: 'Return to Kushalnagar' },
+      { time: '6:30 AM', title: 'Depart for Mandalpatti (4x4 Jeep Safari)' },
+      { time: '11:15 AM', title: 'Abbey Falls' },
+      { time: '1:00 PM', title: 'Kodava lunch, Madikeri Fort & Omkareshwara Temple' },
+      { time: '4:45 PM', title: 'Raja’s Seat sunset garden' },
+      { time: '6:15 PM', title: 'Return to Kushalnagar (~45–55 mins)' },
     ],
   },
 ];
@@ -41,55 +41,55 @@ const PDF_DAY_1_STOPS: PdfScheduleStop[] = [
   {
     time: '8:30 AM',
     place: 'Dubare Elephant Camp (Optional Morning Session)',
-    meta: '14 km from Kushalnagar (~20-25 min) | Morning: 9:00-11:00 AM (Evening: 4:00-5:30 PM) | Suggested visit: ~2 hrs | Entry: Rs. 170 (Weekdays) / Rs. 275 (Weekends)',
+    meta: '~14 km from Kushalnagar (~20-25 mins) | Morning: 9:00-11:00 AM (Evening: 4:00-5:30 PM) | Suggested visit: ~2 hrs | Entry: Approx. Rs. 170 (Weekdays) / Rs. 275 (Weekends) - confirm locally',
   },
   {
     time: '11:00 AM',
-    place: 'Namdroling Monastery / Golden Temple',
-    meta: '18 km from Dubare / 6 km from Kushalnagar | Open: 7:00 AM - 7:00 PM | Entry: Free',
+    place: 'Namdroling Monastery (Golden Temple)',
+    meta: '~18 km from Dubare / ~6 km from Kushalnagar (~12-15 mins) | Open: 7:00 AM - 7:00 PM | Entry: Free',
   },
   {
     time: '12:45 PM',
     place: 'Tibetan Lunch in Bylakuppe',
-    meta: 'Camp 1 & Namdroling approach road (The Tibet Kitchen, Kongpo Kitchen, Peace Restaurant) | Suggested time incl. monastery: ~2.5 hrs',
+    meta: 'Camp 1 & Namdroling approach lanes (The Tibet Kitchen, Kongpo Kitchen, Peace Restaurant) | Suggested time incl. monastery: ~2.5 hrs',
   },
   {
     time: '2:15 PM',
-    place: 'Kaveri Nisargadhama',
-    meta: '9 km from Bylakuppe / 4 km from Kushalnagar | Open: 9:00 AM - 5:00 PM | Suggested visit: 1-1.5 hrs | Entry: Rs. 60 (Weekdays) / Rs. 80 (Weekends)',
+    place: 'Cauvery Nisargadhama Bamboo Island',
+    meta: '~9 km from Bylakuppe / ~4 km from Kushalnagar (~8-10 mins) | Open: 9:00 AM - 5:00 PM | Suggested visit: 1-1.5 hrs | Entry: Approx. Rs. 60 (Weekdays) / Rs. 80 (Weekends) - confirm locally',
   },
   {
-    time: '4:30 PM',
-    place: 'Harangi Dam or Chiklihole Dam',
-    meta: 'Chiklihole: 16 km from Kushalnagar (9:00 AM - 5:00 PM, Free) OR Harangi Dam & Tree Park: 9 km from Kushalnagar (9:00 AM - 7:30 PM, Entry: Rs. 30, Fountain: 7:00-7:30 PM) | Suggested visit: 1-1.5 hrs',
+    time: '4:00 PM',
+    place: 'Chiklihole Dam (4:00-5:00 PM) OR Harangi Dam (5:15-7:30 PM)',
+    meta: 'Chiklihole: ~14-16 km from Kushalnagar (9:00 AM - 5:00 PM, Free) OR Harangi Dam & Tree Park: ~9 km (9:00 AM - 7:30 PM, Approx. Rs. 30, Fountain: 7:00-7:30 PM)',
   },
 ];
 
 const PDF_DAY_2_STOPS: PdfScheduleStop[] = [
   {
     time: '6:30 AM',
-    place: 'Depart for Mandalpatti',
-    meta: '~30 km Kushalnagar to Madikeri via NH 275 + ~18 km to Mandalpatti forest checkpost',
+    place: 'Depart for Mandalpatti Peak (4x4 Jeep Safari)',
+    meta: '~30 km Kushalnagar to Madikeri (~45-55 mins via NH 275) + ~18 km to forest checkpost | Licensed 4x4 jeep fare + forest ticket on-site | ~3-3.5 hrs incl. climb',
   },
   {
-    time: 'Morning',
-    place: 'Mandalpatti Jeep Safari',
-    meta: 'Ascend via registered local 4x4 jeep from base checkpost | Suggested time: 3-3.5 hrs (incl. jeep)',
+    time: '11:15 AM',
+    place: 'Abbey Falls',
+    meta: '~8 km from Madikeri (~20 mins) | Approx. 9:00 AM - 5:00 PM | Confirm entry fee locally | ~200 paved steps | Suggested visit: 1-1.5 hrs',
   },
   {
-    time: '11:30 AM',
-    place: 'Abbey Falls & Madikeri Lunch (with Fort & Omkareshwara)',
-    meta: 'Abbey Falls: 8 km from Madikeri (~20 min, 1-1.5 hrs) | Central Madikeri: Kodava lunch, Madikeri Fort & Omkareshwara Temple within 2 km (~2.5-3 hrs)',
+    time: '1:00 PM',
+    place: 'Kodava Lunch, Madikeri Fort & Omkareshwara Temple',
+    meta: 'Central Madikeri (within ~2 km radius) | Fort museum closed Mon/holidays; Omkareshwara midday break ~12:00-5:00 PM | ~2.5-3 hrs',
   },
   {
     time: '4:45 PM',
-    place: "Raja's Seat",
-    meta: '1 km from Madikeri Fort | Cliffside sunset viewpoint garden | Suggested visit: ~1 hr',
+    place: "Raja's Seat Sunset Garden",
+    meta: '~1 km from Madikeri Fort | Approx. 5:30 AM - 7:30 PM | Confirm entry fee locally | Suggested visit: ~1 hr (4:45-6:00 PM)',
   },
   {
-    time: '6:30 PM',
+    time: '6:15 PM',
     place: 'Return to Kushalnagar',
-    meta: '~30 km (~45 min drive east along NH 275 back to Kushalnagar)',
+    meta: '~30 km (~45-55 mins drive east along NH 275 back to Kushalnagar)',
   },
 ];
 
@@ -131,7 +131,7 @@ const PDF_PRACTICAL_TIPS = [
   },
   {
     heading: 'Planning the Return Journey',
-    body: "Reach Raja's Seat by 4:45 PM before sunset crowds peak. Around 6:30 PM, take NH 275 east (~45 min back to Kushalnagar for dinner and rest), or continue directly eastbound toward Mysuru and Bengaluru if driving home the same evening.",
+    body: "Reach Raja's Seat by 4:45 PM before sunset crowds peak. Around 6:15 PM, take NH 275 east (~30 km / ~45-55 mins back to Kushalnagar for dinner and rest), or continue directly eastbound toward Mysuru and Bengaluru if driving home the same evening.",
   },
 ];
 
@@ -139,7 +139,7 @@ export const COORG_2_DAY_PDF_FILENAME = '2-Day-Coorg-Itinerary-Dreamy-Vacations.
 
 /**
  * Generates an exact 3-page A4 PDF for the 2-Day Coorg Itinerary.
- * Uses only verified data from the blog post and Dreamy Vacations brand colours.
+ * Uses locally checked and reference-based data from the guide alongside Dreamy Vacations brand colours.
  */
 export async function buildCoorg2DayItineraryPdf() {
   const { jsPDF } = await import('jspdf');
@@ -333,7 +333,7 @@ export async function buildCoorg2DayItineraryPdf() {
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8.2);
   const noteText =
-    'Visiting hours, seasonal sessions, entry fees, and local availability (including Dubare river crossings and Mandalpatti 4x4 jeeps) can change without notice. Entry fees are listed only where confirmed; driving times vary with traffic and weather.';
+    'Visiting hours, seasonal sessions, entry fees, and local availability (including Dubare river crossings and Mandalpatti 4x4 jeeps) can change without notice. Listed fees are approximate or locally checked—please confirm locally before visiting.';
   const noteLines = doc.splitTextToSize(noteText, CW - 24) as string[];
   const noteBoxH = 26 + noteLines.length * 10.8 + 8;
 

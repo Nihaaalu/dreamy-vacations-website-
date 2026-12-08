@@ -4,7 +4,7 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
   'complete-coorg-travel-guide': {
     title: 'Complete Coorg Travel Guide: Geography, Culture, Itinerary & Planning',
     seoTitle: 'Complete Coorg Travel Guide: Culture, Regions & Planning',
-    metaDesc: 'Complete Coorg (Kodagu) travel guide with a practical cultural travel itinerary covering Kodava heritage, Bylakuppe monasteries, markets, etiquette & seasons.',
+    metaDesc: 'Plan your Kodagu trip with region comparisons, seasonal weather, Kodava and Tibetan heritage notes, transport options, and practical etiquette.',
     primaryKeyword: 'complete Coorg travel guide',
     secondaryKeywords: ['plan a cultural travel itinerary for a trip to Kodagu', 'Kodagu cultural travel itinerary', 'Coorg travel guide', 'Coorg geography and regions'],
     category: 'Complete Travel Guides',
@@ -15,7 +15,7 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
     updatedDate: '2026-12-08',
     lastVerifiedDate: '2026-12-08',
     readTime: '9 min read',
-    featuredRank: 5,
+    featuredRank: 6,
     discoverPoints: [
       'How Eastern Coorg (Kushalnagar) and Western Coorg (Madikeri) differ in elevation, roads, and travel pace.',
       'A practical 2-to-3-day Kodagu cultural travel itinerary pairing Kodava heritage with Bylakuppe’s Tibetan settlements.',
