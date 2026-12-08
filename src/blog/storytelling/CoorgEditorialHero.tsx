@@ -10,7 +10,7 @@ interface CoorgEditorialHeroProps {
   formattedDate: string;
   eyebrow?: string;
   ctaLabel?: string;
-  parentCrumb?: { label: string; to: string };
+  parentCrumb?: { label: string; to: string; state?: unknown };
 }
 
 function getPlacesWebpSrcSet(src: string): string | undefined {
@@ -105,7 +105,11 @@ const CoorgEditorialHero = memo(function CoorgEditorialHero({
             Home
           </Link>
           <span className="text-[#A8B9A6] shrink-0" aria-hidden="true">/</span>
-          <Link to={parentCrumb.to} className="hover:text-white underline-offset-4 hover:underline transition-colors shrink-0">
+          <Link
+            to={parentCrumb.to}
+            state={parentCrumb.state}
+            className="hover:text-white underline-offset-4 hover:underline transition-colors shrink-0"
+          >
             {parentCrumb.label}
           </Link>
           <span className="text-[#A8B9A6] shrink-0" aria-hidden="true">/</span>

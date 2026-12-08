@@ -78,8 +78,8 @@ const LODGING_SCHEMA = {
   logo: `${SITE_ORIGIN}/images/logo/logo.png`,
   image: [
     `${SITE_ORIGIN}/images/rooms/df1/df1.jpeg`,
-    `${SITE_ORIGIN}/images/resort/dreamy-vacations-cottage-porch.webp`,
-    `${SITE_ORIGIN}/images/resort/dreamy-vacations-swimming-pool.webp`,
+    `${SITE_ORIGIN}/images/gallery/unnamed%20(1).webp`,
+    `${SITE_ORIGIN}/images/Act/swim.jpeg`,
   ],
   description:
     'Family and group accommodation property in Chikkathur Village near Kushalnagar, Coorg with couples rooms, multi-bed family rooms, group stays, outdoor swimming pool, rain dance, indoor games, Wi-Fi, and on-site parking.',
@@ -487,9 +487,9 @@ function buildBlogPostHtml(
         },
         author: {
           '@type': 'Organization',
-          '@id': `${SITE_ORIGIN}/#organization`,
+          '@id': `${SITE_ORIGIN}/#editorial-team`,
           name: 'Dreamy Vacations Travel Team',
-          url: `${SITE_ORIGIN}/`,
+          url: `${SITE_ORIGIN}/about`,
         },
         publisher: {
           '@id': `${SITE_ORIGIN}/#organization`,
@@ -512,9 +512,9 @@ function buildBlogPostHtml(
         keywords: [post.primaryKeyword, ...post.secondaryKeywords].join(', '),
         author: {
           '@type': 'Organization',
-          '@id': `${SITE_ORIGIN}/#organization`,
+          '@id': `${SITE_ORIGIN}/#editorial-team`,
           name: 'Dreamy Vacations Travel Team',
-          url: `${SITE_ORIGIN}/`,
+          url: `${SITE_ORIGIN}/about`,
         },
         publisher: {
           '@id': `${SITE_ORIGIN}/#organization`,
@@ -532,7 +532,7 @@ function buildBlogPostHtml(
       {
         '@type': 'ListItem',
         position: 2,
-        name: 'Blog',
+        name: post.category,
         item: `${SITE_ORIGIN}/blog`,
       },
       { '@type': 'ListItem', position: 3, name: post.title, item: canonical },
@@ -1052,7 +1052,7 @@ function buildBlogPostHtml(
         <nav aria-label="Breadcrumb">
           <ol class="flex flex-wrap gap-2 text-xs text-white/60">
             <li><a href="/">Home</a> /</li>
-            <li><a href="/blog">Blog</a> /</li>
+            <li><a href="/blog">${escapeHtml(post.category)}</a> /</li>
             <li>${escapeHtml(post.title)}</li>
           </ol>
         </nav>

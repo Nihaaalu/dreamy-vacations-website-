@@ -26,7 +26,7 @@ export const STAY_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-07-15',
     updatedDate: '2026-12-08',
     lastVerifiedDate: '2026-12-08',
-    readTime: '4 min read',
+    readTime: '5 min read',
     featuredRank: 10,
     sources: [
       { label: 'Karnataka Tourism — Kodagu', url: 'https://karnatakatourism.org/' },

@@ -1,10 +1,10 @@
-import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useMemo, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { Compass, Search, ArrowRight, Clock, BookOpen, MapPin, X } from 'lucide-react';
 import { ALL_CANONICAL_GUIDES, BLOG_CATEGORIES } from '../blogData';
 
 function getPlacesWebpSrcSet(src: string): string | undefined {
-  const match = src.match(/^(\/images\/places\/[^.]+)\.jpeg$/);
+  const match = src.match(/^(\/images\/places\/[^.]+)\.(jpeg|png)$/i);
   return match ? `${match[1]}-480.webp 480w, ${match[1]}.webp 960w` : undefined;
 }
 
@@ -53,8 +53,20 @@ function BlogCardPhoto({
 }
 
 export default function BlogList() {
+  const location = useLocation();
   const [searchTerm, setSearchTerm] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const [selectedCategory, setSelectedCategory] = useState<string>(() => {
+    const incoming = (location.state as { category?: string } | null)?.category;
+    return incoming && (BLOG_CATEGORIES as readonly string[]).includes(incoming) ? incoming : 'All';
+  });
+
+  useEffect(() => {
+    const incoming = (location.state as { category?: string } | null)?.category;
+    if (incoming && (BLOG_CATEGORIES as readonly string[]).includes(incoming)) {
+      setSelectedCategory(incoming);
+      setSearchTerm('');
+    }
+  }, [location.state]);
 
   const categories = ['All', ...BLOG_CATEGORIES];
 

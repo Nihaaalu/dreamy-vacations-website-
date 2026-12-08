@@ -395,7 +395,7 @@ export default function BlogPostDetail({ travelGuideSlug }: BlogPostDetailProps 
         className="absolute top-[520px] left-0 w-px h-px pointer-events-none"
       />
 
-      {/* 1. Clean Photographic Editorial Hero (Consistent Across All 42 Blog Posts) */}
+      {/* 1. Clean Photographic Editorial Hero (Consistent Across All Canonical Guides) */}
       <CoorgEditorialHero
         post={post}
         copied={copied}
@@ -407,7 +407,7 @@ export default function BlogPostDetail({ travelGuideSlug }: BlogPostDetailProps 
             : `Dreamy Vacations Travel Guide · ${post.category}`
         }
         ctaLabel={isFlagshipPlacesGuide ? 'Explore the 10 Places' : 'Read Travel Guide'}
-        parentCrumb={{ label: 'Blog', to: '/blog' }}
+        parentCrumb={{ label: post.category, to: '/blog', state: { category: post.category } }}
       />
 
       {/* Main Article Flow */}

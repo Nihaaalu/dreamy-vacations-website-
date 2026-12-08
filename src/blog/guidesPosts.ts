@@ -14,7 +14,7 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-07-15',
     updatedDate: '2026-12-08',
     lastVerifiedDate: '2026-12-08',
-    readTime: '8 min read',
+    readTime: '9 min read',
     featuredRank: 5,
     discoverPoints: [
       'How Eastern Coorg (Kushalnagar) and Western Coorg (Madikeri) differ in elevation, roads, and travel pace.',
@@ -265,7 +265,7 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-08-05',
     updatedDate: '2026-12-05',
     lastVerifiedDate: '2026-12-05',
-    readTime: '9 min read',
+    readTime: '8 min read',
     featuredRank: 3,
     discoverPoints: [
       'A clear month-by-month Coorg weather, rainfall, and sightseeing chart.',

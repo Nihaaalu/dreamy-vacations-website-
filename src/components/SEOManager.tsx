@@ -6,7 +6,6 @@ import {
   MIGRATED_TRAVEL_GUIDES,
   resolveCanonicalBlogSlug,
 } from '../blogData';
-import { GUIDES_DATA } from '../guidesData';
 import { decodeTrip } from '../lib/tripHelper';
 import { ROOMS } from '../data';
 
@@ -104,8 +103,8 @@ export default function SEOManager() {
       logo: `${origin}/images/logo/logo.png`,
       image: [
         `${origin}/images/rooms/df1/df1.jpeg`,
-        `${origin}/images/resort/dreamy-vacations-cottage-porch.webp`,
-        `${origin}/images/resort/dreamy-vacations-swimming-pool.webp`,
+        `${origin}/images/gallery/unnamed%20(1).webp`,
+        `${origin}/images/Act/swim.jpeg`,
       ],
       description:
         'Family and group accommodation property in Chikkathur Village near Kushalnagar, Coorg with couples rooms, multi-bed family rooms, group stays, outdoor swimming pool, rain dance, indoor games, Wi-Fi, and on-site parking.',
@@ -345,9 +344,9 @@ export default function SEOManager() {
           keywords: [migratedPost.primaryKeyword, ...migratedPost.secondaryKeywords].join(', '),
           author: {
             '@type': 'Organization',
-            '@id': `${origin}/#organization`,
+            '@id': `${origin}/#editorial-team`,
             name: 'Dreamy Vacations Travel Team',
-            url: `${origin}/`,
+            url: `${origin}/about`,
           },
           publisher: {
             '@id': `${origin}/#organization`,
@@ -362,7 +361,7 @@ export default function SEOManager() {
           '@type': 'BreadcrumbList',
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
-            { '@type': 'ListItem', position: 2, name: 'Blog', item: `${origin}/blog` },
+            { '@type': 'ListItem', position: 2, name: migratedPost.category, item: `${origin}/blog` },
             { '@type': 'ListItem', position: 3, name: migratedPost.title, item: canonical },
           ],
         };
@@ -418,27 +417,20 @@ export default function SEOManager() {
 
         schemas = migratedSchemas;
       } else {
-        const matchedGuide = guideSlug && GUIDES_DATA[guideSlug] ? GUIDES_DATA[guideSlug] : null;
-        title = matchedGuide
-          ? `${matchedGuide.title} | Dreamy Vacations Coorg`
-          : 'Coorg Attractions & Travel Guide | Dreamy Vacations, Kushalnagar';
-        description = matchedGuide
-          ? matchedGuide.subtitle
-          : 'Explore Kushalnagar and Coorg attractions with practical distances, best visiting hours, and travel tips for Golden Temple, Dubare Elephant Camp, Nisargadhama, Harangi Dam, and Madikeri.';
+        canonical = `${origin}/blog`;
+        title = 'Coorg Travel Guides & Resources | Dreamy Vacations';
+        description =
+          'Browse Coorg travel guides by destination, itinerary, attractions, and accommodation—covering Kushalnagar, Bylakuppe, Madikeri, and practical trip planning.';
         ogImage = `${origin}/images/places/gold.jpeg`;
         schemas = [
+          organizationSchema,
+          websiteSchema,
           {
             '@type': 'BreadcrumbList',
-            itemListElement: matchedGuide
-              ? [
-                  { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
-                  { '@type': 'ListItem', position: 2, name: 'Blog', item: `${origin}/blog` },
-                  { '@type': 'ListItem', position: 3, name: matchedGuide.title, item: canonical },
-                ]
-              : [
-                  { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
-                  { '@type': 'ListItem', position: 2, name: 'Blog', item: `${origin}/blog` },
-                ],
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+              { '@type': 'ListItem', position: 2, name: 'Blog', item: `${origin}/blog` },
+            ],
           },
         ];
       }
@@ -536,9 +528,9 @@ export default function SEOManager() {
               },
               author: {
                 '@type': 'Organization',
-                '@id': `${origin}/#organization`,
+                '@id': `${origin}/#editorial-team`,
                 name: 'Dreamy Vacations Travel Team',
-                url: `${origin}/`,
+                url: `${origin}/about`,
               },
               publisher: {
                 '@id': `${origin}/#organization`,
@@ -561,9 +553,9 @@ export default function SEOManager() {
               keywords: [post.primaryKeyword, ...post.secondaryKeywords].join(', '),
               author: {
                 '@type': 'Organization',
-                '@id': `${origin}/#organization`,
+                '@id': `${origin}/#editorial-team`,
                 name: 'Dreamy Vacations Travel Team',
-                url: `${origin}/`,
+                url: `${origin}/about`,
               },
               publisher: {
                 '@id': `${origin}/#organization`,
@@ -578,7 +570,7 @@ export default function SEOManager() {
           '@type': 'BreadcrumbList',
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
-            { '@type': 'ListItem', position: 2, name: 'Blog', item: `${origin}/blog` },
+            { '@type': 'ListItem', position: 2, name: post.category, item: `${origin}/blog` },
             { '@type': 'ListItem', position: 3, name: post.title, item: canonical },
           ],
         };
@@ -724,16 +716,14 @@ export default function SEOManager() {
     updateOrCreateMeta('name', 'twitter:image', ogImage);
     updateOrCreateMeta('name', 'twitter:image:alt', ogImageAlt);
 
-    // Apply Structured Data (JSON-LD)
+    // Apply Structured Data (JSON-LD) — remove any prerendered JSON-LD to avoid duplicate schemas
     const existingScript = document.getElementById('dynamic-seo-jsonld');
     if (existingScript) {
       existingScript.remove();
     }
-    if (isFlagshipPlacesPage) {
-      document
-        .querySelectorAll('script[type="application/ld+json"]:not(#dynamic-seo-jsonld)')
-        .forEach((node) => node.remove());
-    }
+    document
+      .querySelectorAll('script[type="application/ld+json"]:not(#dynamic-seo-jsonld)')
+      .forEach((node) => node.remove());
 
     if (schemas.length > 0) {
       const script = document.createElement('script');

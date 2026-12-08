@@ -18,7 +18,6 @@ const Gallery = lazy(() => import('./pages/Gallery'));
 const About = lazy(() => import('./pages/About'));
 const Contact = lazy(() => import('./pages/Contact'));
 const Booking = lazy(() => import('./pages/Booking'));
-const TravelGuide = lazy(() => import('./pages/TravelGuide'));
 const BlogList = lazy(() => import('./pages/BlogList'));
 const BlogPostDetail = lazy(() => import('./pages/BlogPostDetail'));
 const TripPlanner = lazy(() => import('./pages/TripPlanner'));
@@ -82,7 +81,7 @@ function AppContent() {
               path="/travel-guide/resorts-near-kushalnagar"
               element={<Navigate to="/travel-guide/best-place-to-stay-in-coorg" replace />}
             />
-            <Route path="/travel-guide/:slug" element={<TravelGuide />} />
+            <Route path="/travel-guide/*" element={<Navigate to="/blog" replace />} />
             <Route path="/blog" element={<BlogList />} />
             <Route
               path="/blog/coorg-trip-plan-2-days"

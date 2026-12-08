@@ -23,7 +23,7 @@ export const MADIKERI_WESTERN_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-07-15',
     updatedDate: '2026-12-08',
     lastVerifiedDate: '2026-12-08',
-    readTime: '5 min read',
+    readTime: '6 min read',
     sources: [
       { label: 'Karnataka Tourism — Kodagu', url: 'https://karnatakatourism.org/' },
       { label: 'Karnataka Forest Department', url: 'https://aranya.gov.in/' },

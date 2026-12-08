@@ -575,7 +575,7 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-07-15',
     updatedDate: '2026-12-08',
     lastVerifiedDate: '2026-12-08',
-    readTime: '7 min read',
+    readTime: '8 min read',
     featuredRank: 4,
     visitorInfo: {
       heading: 'Kushalnagar Sightseeing Quick Summary',
@@ -933,7 +933,7 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-07-15',
     updatedDate: '2026-12-07',
     lastVerifiedDate: '2026-12-07',
-    readTime: '6 min read',
+    readTime: '7 min read',
     visitorInfo: {
       heading: 'Golden Temple Nearby Sightseeing Quick Info',
       subtitle: 'Distances, timings, and starting logistics for attractions near Namdroling Monastery',
@@ -1670,7 +1670,7 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-07-15',
     updatedDate: '2026-12-07',
     lastVerifiedDate: '2026-12-07',
-    readTime: '5 min read',
+    readTime: '4 min read',
     visitorInfo: {
       heading: 'Chiklihole Reservoir Timings & Entry Fee',
       subtitle: 'Quick visitor facts for eastern Coorg’s uncrowded semi-circular dam',

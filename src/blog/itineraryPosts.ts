@@ -583,7 +583,7 @@ export const ITINERARY_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-07-15',
     updatedDate: '2026-12-05',
     lastVerifiedDate: '2026-12-05',
-    readTime: '3 min read',
+    readTime: '4 min read',
     sources: [
       { label: 'Karnataka Tourism — Kodagu', url: 'https://karnatakatourism.org/' },
       { label: 'Namdroling Monastery Official Website', url: 'https://namdroling.net/' },
