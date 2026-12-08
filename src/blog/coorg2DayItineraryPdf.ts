@@ -24,9 +24,10 @@ export const COORG_2_DAY_SUMMARY: ItinerarySummaryDay[] = [
     items: [
       { time: '6:30 AM', title: 'Depart for Mandalpatti (4x4 Jeep Safari)' },
       { time: '11:15 AM', title: 'Abbey Falls' },
-      { time: '1:00 PM', title: 'Kodava lunch, Madikeri Fort & Omkareshwara Temple' },
-      { time: '4:45 PM', title: 'Raja’s Seat sunset garden' },
-      { time: '6:15 PM', title: 'Return to Kushalnagar (~45–55 mins)' },
+      { time: '1:00 PM', title: 'Kodava lunch & Madikeri Fort (plus coffee/spice break)' },
+      { time: '5:00 PM', title: 'Omkareshwara Temple (reopens after ~12–5 PM break)' },
+      { time: '5:35 PM', title: 'Raja’s Seat sunset garden (~1 km away)' },
+      { time: '6:30 PM', title: 'Return to Kushalnagar (~45–55 mins)' },
     ],
   },
 ];
@@ -41,7 +42,7 @@ const PDF_DAY_1_STOPS: PdfScheduleStop[] = [
   {
     time: '8:30 AM',
     place: 'Dubare Elephant Camp (Optional Morning Session)',
-    meta: '~14 km from Kushalnagar (~20-25 mins) | Morning: 9:00-11:00 AM (Evening: 4:00-5:30 PM) | Suggested visit: ~2 hrs | Entry: Approx. Rs. 170 (Weekdays) / Rs. 275 (Weekends) - confirm locally',
+    meta: '~14 km from Kushalnagar (~20-25 mins) | Morning: 9:00-11:00 AM (Evening: 4:00-5:30 PM) | Suggested visit: ~1.5-2.5 hrs | Entry: Approx. Rs. 170 (Weekdays) / Rs. 275 (Weekends) - confirm locally',
   },
   {
     time: '11:00 AM',
@@ -56,12 +57,12 @@ const PDF_DAY_1_STOPS: PdfScheduleStop[] = [
   {
     time: '2:15 PM',
     place: 'Cauvery Nisargadhama Bamboo Island',
-    meta: '~9 km from Bylakuppe / ~4 km from Kushalnagar (~8-10 mins) | Open: 9:00 AM - 5:00 PM | Suggested visit: 1-1.5 hrs | Entry: Approx. Rs. 60 (Weekdays) / Rs. 80 (Weekends) - confirm locally',
+    meta: '~9 km from Bylakuppe / ~4 km from Kushalnagar (~8-10 mins) | Approx. 9:00 AM - 5:00 PM | Suggested visit: 1-1.5 hrs | Entry: Approx. Rs. 60 (Weekdays) / Rs. 80 (Weekends) - confirm locally',
   },
   {
     time: '4:00 PM',
     place: 'Chiklihole Dam (4:00-5:00 PM) OR Harangi Dam (5:15-7:30 PM)',
-    meta: 'Chiklihole: ~14-16 km from Kushalnagar (9:00 AM - 5:00 PM, Free) OR Harangi Dam & Tree Park: ~9 km (9:00 AM - 7:30 PM, Approx. Rs. 30, Fountain: 7:00-7:30 PM)',
+    meta: 'Chiklihole: ~14-16 km from Kushalnagar (Approx. 9:00 AM - 5:00 PM, Free) OR Harangi Dam & Tree Park: ~9 km (Approx. 9:00 AM - 7:30 PM, Approx. Rs. 30, Fountain: approx. 7:00-7:30 PM - confirm locally)',
   },
 ];
 
@@ -69,27 +70,32 @@ const PDF_DAY_2_STOPS: PdfScheduleStop[] = [
   {
     time: '6:30 AM',
     place: 'Depart for Mandalpatti Peak (4x4 Jeep Safari)',
-    meta: '~30 km Kushalnagar to Madikeri (~45-55 mins via NH 275) + ~18 km to forest checkpost | Licensed 4x4 jeep fare + forest ticket on-site | ~3-3.5 hrs incl. climb',
+    meta: '~30 km Kushalnagar to Madikeri (~45-55 mins via NH 275) + ~18-20 km to forest checkpost | Licensed 4x4 jeep fare + forest ticket on-site | ~2.5-3.5 hrs incl. climb',
   },
   {
     time: '11:15 AM',
     place: 'Abbey Falls',
-    meta: '~8 km from Madikeri (~20 mins) | Approx. 9:00 AM - 5:00 PM | Confirm entry fee locally | ~200 paved steps | Suggested visit: 1-1.5 hrs',
+    meta: '~8 km from Madikeri (~20 mins) | Approx. 9:00 AM - 5:00 PM | Confirm entry fee locally | ~150-200 paved steps | Suggested visit: 45-75 mins',
   },
   {
     time: '1:00 PM',
-    place: 'Kodava Lunch, Madikeri Fort & Omkareshwara Temple',
-    meta: 'Central Madikeri (within ~2 km radius) | Fort museum closed Mon/holidays; Omkareshwara midday break ~12:00-5:00 PM | ~2.5-3 hrs',
+    place: 'Kodava Lunch, Madikeri Fort & Coffee / Spice Break',
+    meta: 'Central Madikeri (within ~2 km radius) | Fort museum closed Mon/holidays | Unhurried lunch, Fort courtyard & spice shopping until ~4:50 PM while Omkareshwara Temple is closed midday',
   },
   {
-    time: '4:45 PM',
+    time: '5:00 PM',
+    place: 'Omkareshwara Temple (Evening Opening)',
+    meta: 'Central Madikeri (~1 km from Fort) | Reopens after approx. 12:00-5:00 PM midday break (approx. 5:00-8:00 PM; confirm locally) | Free entry | Modest attire | ~30 mins',
+  },
+  {
+    time: '5:35 PM',
     place: "Raja's Seat Sunset Garden",
-    meta: '~1 km from Madikeri Fort | Approx. 5:30 AM - 7:30 PM | Confirm entry fee locally | Suggested visit: ~1 hr (4:45-6:00 PM)',
+    meta: '~1 km from Omkareshwara Temple | Approx. 5:30 AM - 7:30 PM | Confirm entry fee locally | Suggested visit: ~45-55 mins for sunset (5:35-6:30 PM)',
   },
   {
-    time: '6:15 PM',
+    time: '6:30 PM',
     place: 'Return to Kushalnagar',
-    meta: '~30 km (~45-55 mins drive east along NH 275 back to Kushalnagar)',
+    meta: '~30 km (~45-55 mins drive east along NH 275 back to Kushalnagar, arriving ~7:15-7:30 PM)',
   },
 ];
 
@@ -130,8 +136,8 @@ const PDF_PRACTICAL_TIPS = [
     body: 'From the parking area, follow roughly 200 paved downward steps with handrails through coffee, cardamom, and pepper plantations to the viewing footbridge facing the 70-ft waterfall. Wear shoes with good grip (steps get slick in mist/rain). Swimming is prohibited for safety.',
   },
   {
-    heading: 'Planning the Return Journey',
-    body: "Reach Raja's Seat by 4:45 PM before sunset crowds peak. Around 6:15 PM, take NH 275 east (~30 km / ~45-55 mins back to Kushalnagar for dinner and rest), or continue directly eastbound toward Mysuru and Bengaluru if driving home the same evening.",
+    heading: 'Omkareshwara Temple & Return Journey',
+    body: "Omkareshwara Temple closes midday (~12:00-5:00 PM), so visit right at 5:00 PM (~30 mins) and step over to nearby Raja's Seat (~1 km away) at 5:35 PM for sunset. Around 6:30 PM, take NH 275 east (~30 km / ~45-55 mins back to Kushalnagar for dinner and rest), or continue eastbound toward Mysuru and Bengaluru.",
   },
 ];
 

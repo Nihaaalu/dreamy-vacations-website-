@@ -124,9 +124,11 @@ export function calculateArticleWordCount(post: BlogPost, slug?: string): number
           countWords(attr.name) +
           countWords(attr.tagline) +
           countWords(attr.summary) +
-          countWords(attr.whyVisit) +
-          countWords(attr.howToReach) +
           countWords(attr.tip);
+
+        if (!isFlagshipPlacesGuide) {
+          words += countWords(attr.whyVisit) + countWords(attr.howToReach);
+        }
 
         const d = attr.details;
         words +=

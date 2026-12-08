@@ -86,28 +86,38 @@ export default function BlogList() {
     return counts;
   }, [postsArray]);
 
-  const featuredPosts = useMemo(
-    () => postsArray.filter((p) => (p.featuredRank ?? 999) <= 4).slice(0, 4),
-    [postsArray]
-  );
+  const featuredPosts = useMemo(() => {
+    const seen = new Set<string>();
+    const list: typeof postsArray = [];
+    for (const post of postsArray) {
+      if ((post.featuredRank ?? 999) > 4 || seen.has(post.path)) continue;
+      seen.add(post.path);
+      list.push(post);
+      if (list.length >= 4) break;
+    }
+    return list;
+  }, [postsArray]);
 
   const isShowingFeaturedStrip = selectedCategory === 'All' && !searchTerm.trim() && featuredPosts.length > 0;
 
   const filteredPosts = useMemo(() => {
     const q = searchTerm.trim().toLowerCase();
-    const featuredPaths = isShowingFeaturedStrip ? new Set(featuredPosts.map((p) => p.path)) : null;
+    const seenPaths = new Set<string>(isShowingFeaturedStrip ? featuredPosts.map((p) => p.path) : []);
     return postsArray.filter((post) => {
-      if (featuredPaths && featuredPaths.has(post.path)) return false;
+      if (seenPaths.has(post.path)) return false;
       const matchesCategory = selectedCategory === 'All' || post.category === selectedCategory;
       if (!matchesCategory) return false;
-      if (!q) return true;
-      return (
-        post.title.toLowerCase().includes(q) ||
-        post.metaDesc.toLowerCase().includes(q) ||
-        post.primaryKeyword.toLowerCase().includes(q) ||
-        post.secondaryKeywords.some((k) => k.toLowerCase().includes(q)) ||
-        post.category.toLowerCase().includes(q)
-      );
+      if (q) {
+        const matchesQuery =
+          post.title.toLowerCase().includes(q) ||
+          post.metaDesc.toLowerCase().includes(q) ||
+          post.primaryKeyword.toLowerCase().includes(q) ||
+          post.secondaryKeywords.some((k) => k.toLowerCase().includes(q)) ||
+          post.category.toLowerCase().includes(q);
+        if (!matchesQuery) return false;
+      }
+      seenPaths.add(post.path);
+      return true;
     });
   }, [postsArray, searchTerm, selectedCategory, isShowingFeaturedStrip, featuredPosts]);
 

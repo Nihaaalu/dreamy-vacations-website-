@@ -105,7 +105,7 @@ const CoorgDestinationShowcase = memo(function CoorgDestinationShowcase({
                 10 Best Places in Coorg: Quick Comparison Table
               </h2>
               <p className="text-xs sm:text-sm text-[#4A554E] max-w-3xl leading-relaxed">
-                Scan region, approximate road distance from Kushalnagar, suggested visit duration, and confirmed entry fees (items without a fixed published tariff are marked to confirm locally).
+                Scan region, approximate road distance from Kushalnagar, suggested visit duration, and approximate entry fees (all timings and fees can change seasonally—confirm locally before visiting).
               </p>
             </div>
 
@@ -127,7 +127,7 @@ const CoorgDestinationShowcase = memo(function CoorgDestinationShowcase({
                       Suggested visit duration
                     </th>
                     <th scope="col" className="py-3 px-3.5 font-semibold">
-                      Entry fee (where confirmed)
+                      Entry fee (approx. — confirm locally)
                     </th>
                   </tr>
                 </thead>
@@ -197,7 +197,7 @@ const CoorgDestinationShowcase = memo(function CoorgDestinationShowcase({
                     </div>
                     <div className="col-span-2">
                       <dt className="text-[11px] font-medium text-[#5A655D]">
-                        Entry fee (where confirmed)
+                        Entry fee (approx. — confirm locally)
                       </dt>
                       <dd className="text-[#1D231F] tabular-nums leading-snug">
                         {attraction.details.tableEntryFee ||

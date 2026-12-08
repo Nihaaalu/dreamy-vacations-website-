@@ -371,8 +371,14 @@ function buildBlogIndexHtml(gtmBlock: string, assetTags: string): string {
     ],
   };
 
-  const pillarPosts = postsArray.filter((p) => (p.featuredRank ?? 999) <= 4).slice(0, 4);
-  const pillarPaths = new Set(pillarPosts.map((p) => p.path));
+  const seenIndexPaths = new Set<string>();
+  const pillarPosts = postsArray
+    .filter((p) => {
+      if ((p.featuredRank ?? 999) > 4 || seenIndexPaths.has(p.path)) return false;
+      seenIndexPaths.add(p.path);
+      return true;
+    })
+    .slice(0, 4);
   const pillarHtml = pillarPosts
     .map(
       (p) => `<article class="bg-[#121212] border border-white/10 rounded-xl p-5 space-y-2">
@@ -386,7 +392,11 @@ function buildBlogIndexHtml(gtmBlock: string, assetTags: string): string {
     .join('\n          ');
 
   const categorySectionsHtml = BLOG_CATEGORIES.map((category) => {
-    const items = postsArray.filter((p) => p.category === category && !pillarPaths.has(p.path));
+    const items = postsArray.filter((p) => {
+      if (p.category !== category || seenIndexPaths.has(p.path)) return false;
+      seenIndexPaths.add(p.path);
+      return true;
+    });
     if (items.length === 0) return '';
     const cardsHtml = items
       .map(
@@ -867,7 +877,7 @@ function buildBlogPostHtml(
                   <th>Region</th>
                   <th>Approximate distance from Kushalnagar</th>
                   <th>Suggested visit duration</th>
-                  <th>Entry fee (where confirmed)</th>
+                  <th>Entry fee (approx. — confirm locally)</th>
                 </tr>
               </thead>
               <tbody>

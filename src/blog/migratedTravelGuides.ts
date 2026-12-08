@@ -45,7 +45,7 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
     ],
     discoverPoints: [
       'The best places to visit in Coorg in 2 days grouped into Day 1 (Eastern Coorg) and Day 2 (Madikeri highlands) to avoid backtracking.',
-      'Approximate starting-point distances, drive times, visiting hours, and entry fees where confirmed for each stop.',
+      'Approximate starting-point distances, drive times, visiting hours, and approximate entry fees (confirm locally) for each stop.',
       'How to get around by self-drive car, local cab, or KSRTC bus—plus a downloadable 3-page PDF schedule.',
       'Practical adjustments for monsoon rain, summer afternoons, young children, and senior travellers.',
     ],
@@ -59,7 +59,7 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
         },
         {
           label: 'Day 2 · Madikeri Hills',
-          value: 'Mandalpatti 4x4 Jeep Safari, Abbey Falls, Kodava lunch, Madikeri Fort, Omkareshwara Temple & Raja’s Seat sunset.',
+          value: 'Mandalpatti 4x4 Jeep Safari, Abbey Falls, Kodava lunch & Madikeri Fort, Omkareshwara Temple (5:00 PM reopening) & Raja’s Seat sunset.',
         },
         {
           label: 'Recommended stay strategy',
@@ -76,7 +76,7 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
       ],
     },
     intro: [
-      'In 2 days in Coorg, you can comfortably visit eight to nine headline sights by splitting your trip by region: spend Day 1 in Eastern Coorg covering Dubare Elephant Camp, Namdroling Monastery (Golden Temple) and a Tibetan lunch in Bylakuppe, Cauvery Nisargadhama, and Harangi Dam or Chiklihole Reservoir; spend Day 2 in Madikeri covering Mandalpatti Peak, Abbey Falls, Madikeri Fort, Omkareshwara Temple, and sunset at Raja’s Seat.',
+      'In 2 days in Coorg, you can comfortably visit eight to nine headline sights by splitting your trip by region: spend Day 1 in Eastern Coorg covering Dubare Elephant Camp, Namdroling Monastery (Golden Temple) and a Tibetan lunch in Bylakuppe, Cauvery Nisargadhama, and Harangi Dam or Chiklihole Reservoir; spend Day 2 in Madikeri covering Mandalpatti Peak, Abbey Falls, Madikeri Fort, Omkareshwara Temple (at its 5:00 PM reopening), and sunset at Raja’s Seat.',
       'Most travellers arriving from Bengaluru or Mysuru lose half a day by driving straight into Madikeri’s afternoon town traffic and backtracking east the next morning. Starting in flat, accessible Kushalnagar on Day 1—where eastern stops sit 10 to 25 minutes apart—lets you keep one overnight base and head west into Madikeri fresh on Day 2.',
     ],
     sections: [
@@ -84,7 +84,7 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
         id: 'quick-2-day-overview',
         heading: '2-Day Coorg Itinerary Summary Table (Order, Drive Times & Timings)',
         paragraphs: [
-          'Use this quick table to scan the recommended Day 1 and Day 2 order, approximate travel distances and drive times from a Kushalnagar base, and visitor timings or entry fees where confirmed. Always confirm seasonal sessions, river crossings, and local jeep rates before setting out.',
+          'Use this quick table to scan the recommended Day 1 and Day 2 order, approximate travel distances and drive times from a Kushalnagar base, and approximate visitor timings or entry fees (confirm locally). Always check seasonal sessions, river crossings, temple hours, and local jeep rates before setting out.',
         ],
         table: {
           caption: 'Day 1 & Day 2 Places to Visit in Coorg: Order, Travel Times & Visitor Details',
@@ -99,7 +99,7 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
               'Day 1 · 8:30 AM – 11:00 AM',
               'Dubare Elephant Camp (optional morning session)',
               '~14 km from Kushalnagar (~20–25 mins)',
-              '9:00–11:00 AM (Evg 4:00–5:30 PM) · Approx. ₹170 wkday / ₹275 wkend (confirm locally) · ~2 hrs',
+              '9:00–11:00 AM (Evg 4:00–5:30 PM) · Approx. ₹170 wkday / ₹275 wkend (confirm locally) · ~1.5–2.5 hrs',
             ],
             [
               'Day 1 · 11:00 AM – 1:45 PM',
@@ -111,37 +111,49 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
               'Day 1 · 2:15 PM – 3:45 PM',
               'Cauvery Nisargadhama Bamboo Island',
               '~9 km from Bylakuppe / ~4 km from Kushalnagar (~8–10 mins)',
-              '9:00 AM – 5:00 PM · Approx. ₹60 wkday / ₹80 wkend (confirm locally) · ~1–1.5 hrs',
+              'Approx. 9:00 AM – 5:00 PM · Approx. ₹60 wkday / ₹80 wkend (confirm locally) · ~1–1.5 hrs',
             ],
             [
               'Day 1 · 4:00 PM – 5:00 PM OR 5:15 PM – 7:30 PM',
               'Chiklihole Dam (before 5:00 PM) OR Harangi Dam & Musical Fountain',
               '~14–16 km (Chiklihole, ~20–25 mins) or ~9 km (Harangi, ~15–20 mins)',
-              'Chiklihole: 9 AM–5 PM (Free) · Harangi: 9 AM–7:30 PM (Approx. ₹30 · Fountain 7–7:30 PM)',
+              'Chiklihole: Approx. 9 AM–5 PM (Free) · Harangi: Approx. 9 AM–7:30 PM (Approx. ₹30 · Fountain ~7–7:30 PM; confirm locally)',
             ],
             [
               'Day 2 · 6:30 AM – 10:30 AM',
               'Mandalpatti Peak (via licensed local 4x4 jeep)',
-              '~30 km to Madikeri (~45–55 mins) + ~18 km to checkpost',
-              'Daylight hours · Jeep fare + forest ticket on-site · ~3–3.5 hrs incl. climb',
+              '~30 km to Madikeri (~45–55 mins) + ~18–20 km to checkpost',
+              'Daylight hours · Jeep fare + forest ticket on-site · ~2.5–3.5 hrs incl. climb',
             ],
             [
               'Day 2 · 11:15 AM – 12:45 PM',
               'Abbey Falls',
               '~8 km from Madikeri town (~20 mins)',
-              'Approx. 9:00 AM – 5:00 PM · Confirm fee locally · ~1–1.5 hrs',
+              'Approx. 9:00 AM – 5:00 PM · Confirm fee locally · ~45–75 mins',
             ],
             [
-              'Day 2 · 1:00 PM – 4:15 PM',
-              'Kodava Lunch, Madikeri Fort & Omkareshwara Temple',
+              'Day 2 · 1:00 PM – 3:30 PM',
+              'Kodava Lunch & Madikeri Fort',
               'Central Madikeri (within ~2 km radius)',
-              'Fort museum closed Mon/holidays; Omkareshwara midday break ~12–5 PM · ~2.5–3 hrs',
+              'Fort museum closed Mon/holidays · ~2–2.5 hrs incl. lunch',
             ],
             [
-              'Day 2 · 4:45 PM – 6:00 PM (Return ~6:15 PM)',
+              'Day 2 · 3:30 PM – 4:50 PM',
+              'Coffee, Spice Shopping & Relaxed Town Break',
+              'Central Madikeri market & estate roasteries',
+              'Easy unhurried break during Omkareshwara Temple’s approx. 12:00 PM – 5:00 PM midday closure',
+            ],
+            [
+              'Day 2 · 5:00 PM – 5:30 PM',
+              'Omkareshwara Temple (Evening Opening)',
+              'Central Madikeri (~1 km from Fort)',
+              'Reopens ~5:00 PM (approx. 5:00–8:00 PM; confirm locally) · Free entry · Modest attire · ~30 mins',
+            ],
+            [
+              'Day 2 · 5:35 PM – 6:30 PM (Return ~6:30 PM)',
               'Raja’s Seat Sunset Garden & Return to Kushalnagar',
-              '~1 km from Fort; ~30 km (~45–55 mins) return along NH 275',
-              'Approx. 5:30 AM – 7:30 PM · Confirm entry fee locally · ~1 hr',
+              '~1 km from Omkareshwara; ~30 km (~45–55 mins) return along NH 275',
+              'Approx. 5:30 AM – 7:30 PM · Confirm entry fee locally · ~45–55 mins',
             ],
           ],
         },
@@ -232,21 +244,34 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
             ],
           },
           {
-            heading: '1:00 PM – 4:15 PM: Kodava Lunch, Madikeri Fort & Omkareshwara Temple',
+            heading: '1:00 PM – 3:30 PM: Kodava Lunch & Madikeri Fort',
             paragraphs: [
-              'Break in central Madikeri for traditional Kodava lunch staples—try akki otti (rice flatbread), kadambuttu (steamed rice dumplings), bamboo shoot curry (seasonal), or pandi curry alongside estate-roasted filter coffee. Afterward, visit the 17th-century Madikeri Fort complex (note that its inner chapel museum typically closes on Mondays/public holidays) and the serene 1820 Omkareshwara Temple with its central pond.',
+              'Break in central Madikeri for traditional Kodava lunch staples—try akki otti (rice flatbread), kadambuttu (steamed rice dumplings), bamboo shoot curry (seasonal), or pandi curry alongside estate-roasted filter coffee. Afterward, explore the 17th-century Madikeri Fort complex (note that its inner chapel museum typically closes on Mondays and public holidays, though the fort courtyard remains accessible).',
             ],
           },
           {
-            heading: '4:45 PM – 6:00 PM: Sunset Over the Western Valleys at Raja’s Seat (Return ~6:15 PM)',
+            heading: '3:30 PM – 4:50 PM: Coffee, Spice Shopping & Town Break (During Temple Midday Closure)',
             paragraphs: [
-              'Wrap up your Madikeri loop at Raja’s Seat (~1 km from Madikeri Fort; approx. 5:30 AM – 7:30 PM, confirm entry fee locally), a cliffside terraced garden overlooking rolling green slopes and cloud banks. Arrive by 4:45 PM before sunset crowds peak. Around 6:15 PM, drive ~30 km (~45–55 minutes) back east along NH 275 to Kushalnagar for dinner and rest—or continue eastbound if heading straight back to Mysuru or Bengaluru.',
+              'Because Omkareshwara Temple typically observes a midday break from roughly 12:00 PM to 5:00 PM (confirm locally), use the late-afternoon hour for an unhurried filter coffee, browsing Madikeri’s spice and roasted-coffee shops, or a short stop at Raja’s Tomb (Gaddige) ~1.5 km away rather than arriving at a closed temple gate. Families who skipped Mandalpatti in the morning can visit Omkareshwara Temple earlier before noon instead.',
+            ],
+          },
+          {
+            heading: '5:00 PM – 5:30 PM: Omkareshwara Temple (Evening Opening)',
+            paragraphs: [
+              'Step into the serene 1820 Omkareshwara Temple (~1 km from Madikeri Fort) right as it reopens for its evening session (approx. 5:00 PM – 8:00 PM; confirm locally; free entry). Pause beside the calm fish-filled Kalyani tank and Indo-Islamic dome courtyard—dress modestly covering shoulders and knees, and remove footwear at the entrance counter.',
+            ],
+          },
+          {
+            heading: '5:35 PM – 6:30 PM: Sunset Over the Western Valleys at Raja’s Seat (Return ~6:30 PM)',
+            paragraphs: [
+              'Head just ~1 km from Omkareshwara Temple to Raja’s Seat (approx. 5:30 AM – 7:30 PM; confirm entry fee locally), a cliffside terraced garden overlooking rolling green slopes and cloud banks, for golden hour and sunset. Around 6:30 PM, drive ~30 km (~45–55 minutes) back east along NH 275 to Kushalnagar (arriving ~7:15–7:30 PM) for dinner and rest—or continue eastbound if heading straight back toward Mysuru or Bengaluru.',
             ],
           },
         ],
         links: [
           { label: 'Mandalpatti Jeep & Timing Guide', to: '/blog/mandalpatti-guide' },
           { label: 'Abbey Falls Practical Guide', to: '/blog/abbey-falls-guide' },
+          { label: 'Omkareshwara Temple & Madikeri Fort Guide', to: '/blog/madikeri-fort-and-omkareshwara-temple-guide' },
           { label: 'Raja’s Seat Madikeri Guide', to: '/blog/rajas-seat-madikeri-guide' },
         ],
       },
@@ -259,8 +284,8 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
         ],
         bullets: [
           'Friday Evening: Leave Bengaluru or Mysuru early afternoon, arrive smoothly along NH 275 in Kushalnagar before late night without dark hill driving, check in once, and unwind by a campfire (weather permitting).',
-          'Saturday Morning–Evening (Day 1): Dubare Elephant Camp (reach by 8:30 AM for 9:00 AM – 11:00 AM session; approx. ₹170 weekdays, ₹275 weekends), Namdroling Monastery (11:00 AM; open 7:00 AM – 7:00 PM, Free) & Bylakuppe lunch, Cauvery Nisargadhama (2:15 PM – 3:45 PM; approx. ₹60/₹80), and either Chiklihole Dam (4:00 PM – 5:00 PM, Free) or Harangi Dam & musical fountain (5:15 PM – 7:30 PM; approx. ₹30; fountain 7:00 PM – 7:30 PM).',
-          'Sunday Morning–Afternoon (Day 2): Early 6:30 AM drive to Mandalpatti Peak (4x4 jeep), 11:15 AM Abbey Falls, Madikeri lunch with Fort & Omkareshwara Temple, 4:45 PM Raja’s Seat, then a ~45–55 minute eastbound return via NH 275 toward Kushalnagar, Mysuru, or Bengaluru.',
+          'Saturday Morning–Evening (Day 1): Dubare Elephant Camp (reach by 8:30 AM for 9:00 AM – 11:00 AM session; approx. ₹170 weekdays, ₹275 weekends—confirm locally), Namdroling Monastery (11:00 AM; open 7:00 AM – 7:00 PM, Free) & Bylakuppe lunch, Cauvery Nisargadhama (2:15 PM – 3:45 PM; approx. ₹60/₹80—confirm locally), and either Chiklihole Dam (4:00 PM – 5:00 PM, Free) or Harangi Dam & musical fountain (5:15 PM – 7:30 PM; approx. ₹30; fountain ~7:00 PM – 7:30 PM—confirm locally).',
+          'Sunday Morning–Evening (Day 2): Early 6:30 AM drive to Mandalpatti Peak (4x4 jeep), 11:15 AM Abbey Falls, 1:00 PM Kodava lunch & Madikeri Fort, coffee/spice break, 5:00 PM Omkareshwara Temple after its midday closure, 5:35 PM Raja’s Seat sunset, then a ~6:30 PM (~45–55 minute) eastbound return via NH 275 toward Kushalnagar, Mysuru, or Bengaluru.',
         ],
         links: [
           { label: '1-Day Coorg Itinerary', to: '/blog/1-day-coorg-itinerary' },
@@ -395,6 +420,10 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
         q: 'How far is Madikeri from Kushalnagar for Day 2 sightseeing?',
         a: 'Madikeri is approximately 30 km west of Kushalnagar along NH 275—typically a 45 to 55-minute scenic drive depending on traffic and weather.',
       },
+      {
+        q: 'What time should we visit Omkareshwara Temple on Day 2?',
+        a: 'Omkareshwara Temple typically closes during midday hours (approximately 12:00 PM to 5:00 PM; confirm locally). After lunch and Madikeri Fort, take a relaxed coffee or spice-shopping break, visit Omkareshwara Temple right at 5:00 PM (~30 minutes), and continue ~1 km to Raja’s Seat at 5:35 PM for sunset. If you skip Mandalpatti, you can visit Omkareshwara in the morning before noon instead.',
+      },
     ],
     structuredType: 'Article',
   },
@@ -484,8 +513,8 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
             ],
             [
               'Day 2 · Madikeri Highlands',
-              'Mandalpatti Peak (6:30–10:30 AM via 4x4 jeep), Abbey Falls (~9 AM–5 PM), Kodava lunch, Madikeri Fort & Omkareshwara Temple, Raja’s Seat sunset',
-              '~30 km to Madikeri (~45–55 mins) + ~18 km to Mandalpatti checkpost',
+              'Mandalpatti Peak (6:30–10:30 AM via 4x4 jeep), Abbey Falls (~9 AM–5 PM), Kodava lunch & Madikeri Fort, Omkareshwara Temple (5:00 PM reopening) & Raja’s Seat sunset (5:35–6:30 PM)',
+              '~30 km to Madikeri (~45–55 mins) + ~18–20 km to Mandalpatti checkpost',
               'Dedicated full mountain day while you are rested—no luggage in the car',
             ],
             [
@@ -496,7 +525,7 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
             ],
             [
               'Day 3B · Slow Culture, Reservoirs & Easy Exit',
-              'Bylakuppe Camp 1/4 craft markets & Sera Jey outer campus, coffee lanes, resort pool/games, Chiklihole Dam (till 5 PM · Free) OR Harangi Dam (till 7:30 PM · ₹30 · Fountain 7 PM)',
+              'Bylakuppe Camp 1/4 craft markets & Sera Jey outer campus, coffee lanes, resort pool/games, Chiklihole Dam (approx. till 5 PM · Free) OR Harangi Dam (approx. till 7:30 PM · Approx. ₹30 · Fountain ~7 PM)',
               '6–16 km around Kushalnagar (~10–25 mins)',
               'Best for families with toddlers/seniors or travellers departing east via NH 275',
             ],
@@ -515,7 +544,7 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
         paragraphs: [
           'Start Day 1 along Coorg’s gentle eastern plateau rather than driving straight up into Madikeri traffic. Reach Dubare Elephant Camp (~14 km / 20–25 mins from Kushalnagar) by 8:30 AM for the 9:00 AM – 11:00 AM morning session (approx. ₹170/person weekdays, ₹275/person weekends—confirm locally). If you are driving in from Bengaluru and arrive around 10:30 AM, skip the morning slot, visit Bylakuppe and Nisargadhama first, and attend Dubare’s 4:00 PM – 5:30 PM evening session instead.',
           'Between 11:00 AM and 1:45 PM, head to Namdroling Monastery (Golden Temple) in Bylakuppe (~18 km from Dubare / ~6 km from Kushalnagar; open 7:00 AM – 7:00 PM, free entry). Walk the gilded Padmasambhava Buddhist Vihara and Zangdok Palri Temple respectfully, then sit down at a local Bylakuppe kitchen for fresh steamed momos, thukpa, or hand-torn thenthuk.',
-          'From 2:15 PM to 3:45 PM, cross the hanging footbridge into Cauvery Nisargadhama (~4 km west of Kushalnagar; open 9:00 AM – 5:00 PM; approx. ₹60 weekdays / ₹80 weekends—confirm locally). Dense bamboo groves keep the level island walkways cool during early afternoon hours. Return to your stay before dusk to settle in properly ahead of Day 2’s early hill start.',
+          'From 2:15 PM to 3:45 PM, cross the hanging footbridge into Cauvery Nisargadhama (~4 km west of Kushalnagar; approx. 9:00 AM – 5:00 PM; approx. ₹60 weekdays / ₹80 weekends—confirm locally). Dense bamboo groves keep the level island walkways cool during early afternoon hours. Return to your stay before dusk to settle in properly ahead of Day 2’s early hill start.',
         ],
         links: [
           { label: 'Dubare Elephant Camp Timings & Visitor Guide', to: '/blog/dubare-elephant-camp-guide' },
@@ -529,9 +558,9 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
         regionLabel: 'Day 02 · Madikeri & Western Highlands',
         heading: 'Day 2: Mandalpatti Peak, Abbey Falls, Madikeri Heritage & Raja’s Seat',
         paragraphs: [
-          'Placing Madikeri on Day 2 instead of Day 3 makes a noticeable difference: you wake up already in Coorg, leave Kushalnagar at 6:30 AM along NH 275 (~30 km / 45–55 mins to Madikeri plus ~18 km north to the Mandalpatti checkpost), and board a licensed local 4x4 jeep during the clearer morning window (6:30 AM – 10:30 AM). Families with infants, expectant mothers, or seniors with back sensitivity should skip the bumpy 4x4 track and start Day 2 leisurely at 8:30 AM with Omkareshwara Temple and Madikeri Fort.',
-          'Descend past Abbey Falls Junction around 11:15 AM to visit Abbey Falls (~8 km from Madikeri town; approx. 9:00 AM – 5:00 PM; ~200 paved steps through coffee and cardamom slopes). Break for traditional Kodava lunch in Madikeri town—akki otti, kadambuttu, pandi curry, and local filter coffee—before visiting 17th-century Madikeri Fort (note Monday/holiday museum closures) and 1820 Omkareshwara Temple (typically closes midday roughly 12:00 PM – 5:00 PM, reopening for late afternoon darshan).',
-          'Wrap up at Raja’s Seat around 4:45 PM for valley views before taking the ~45–55 minute drive east back to Kushalnagar for dinner and rest.',
+          'Placing Madikeri on Day 2 instead of Day 3 makes a noticeable difference: you wake up already in Coorg, leave Kushalnagar at 6:30 AM along NH 275 (~30 km / 45–55 mins to Madikeri plus ~18–20 km north to the Mandalpatti checkpost), and board a licensed local 4x4 jeep during the clearer morning window (6:30 AM – 10:30 AM). Families with infants, expectant mothers, or seniors with back sensitivity should skip the bumpy 4x4 track and start Day 2 leisurely at 8:30 AM with Omkareshwara Temple (before its midday break) and Madikeri Fort.',
+          'Descend past Abbey Falls Junction around 11:15 AM to visit Abbey Falls (~8 km from Madikeri town; approx. 9:00 AM – 5:00 PM; ~150–200 paved steps through coffee and cardamom slopes). Break for traditional Kodava lunch in Madikeri town—akki otti, kadambuttu, pandi curry, and local filter coffee—and visit 17th-century Madikeri Fort (note Monday/holiday museum closures), followed by a relaxed coffee or spice-shopping break while 1820 Omkareshwara Temple observes its approx. 12:00 PM – 5:00 PM midday closure.',
+          'Visit Omkareshwara Temple right when it reopens at 5:00 PM (~30 minutes; free entry, modest attire), then walk or drive ~1 km to Raja’s Seat around 5:35 PM for valley sunset views before taking the ~6:30 PM (~45–55 minute) drive east back to Kushalnagar for dinner and rest.',
         ],
         image: {
           src: '/images/places/raja.jpeg',

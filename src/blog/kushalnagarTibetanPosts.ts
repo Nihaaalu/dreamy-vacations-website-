@@ -1174,20 +1174,20 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
       heading: 'Dubare Elephant Camp Timings & Entry Fee',
       subtitle: 'Session windows and riverside logistics for eastern Coorg’s elephant camp',
       items: [
-        { label: 'Morning Session', value: '9:00 AM – 11:00 AM (arrive by 8:30 AM for crossing)' },
-        { label: 'Evening Session', value: '4:00 PM – 5:30 PM (arrive by 3:30 PM)' },
-        { label: 'Entry Fee', value: '₹170/person (Weekdays) · ₹275/person (Weekends)' },
+        { label: 'Morning Session', value: 'Approx. 9:00 AM – 11:00 AM (arrive by 8:30 AM for crossing)' },
+        { label: 'Evening Session', value: 'Approx. 4:00 PM – 5:30 PM (arrive by 3:30 PM)' },
+        { label: 'Entry Fee', value: 'Approx. ₹170/person (Weekdays) · ₹275/person (Weekends) — confirm locally' },
         { label: 'Distance from Kushalnagar', value: 'Approx. 14 km (~20–25 mins drive)' },
         { label: 'Best Time to Visit', value: 'October – May (confirm river crossing in peak July–Aug monsoon)' }
       ],
-      note: 'Tickets are issued at the official riverbank counter on arrival. River crossing mode (boat vs shallow walk) and seasonal water activities depend on Cauvery water flow; verify locally on the day of visit.',
+      note: 'Tickets are issued at the official riverbank counter on arrival and tariffs can change seasonally—confirm locally on the day of visit. River crossing mode (boat vs shallow walk) and seasonal water activities depend on Cauvery water flow.',
       directions: {
         label: 'Get Directions to Dubare Elephant Camp',
         mapsQuery: 'Dubare Elephant Camp, Kushalnagar, Karnataka'
       }
     },
     intro: [
-      'Dubare Elephant Camp operates two fixed daily visitor sessions—Morning from 9:00 AM to 11:00 AM and Evening from 4:00 PM to 5:30 PM—with an entry fee of ₹170 per person on weekdays and ₹275 per person on weekends.',
+      'Dubare Elephant Camp operates two daily visitor sessions—Morning from approximately 9:00 AM to 11:00 AM and Evening from approximately 4:00 PM to 5:30 PM—with an approximate entry fee of ₹170 per person on weekdays and ₹275 per person on weekends (confirm current rates at the riverbank counter).',
       'Set along a tranquil bend of the River Cauvery amid deciduous forest roughly 14 km from Kushalnagar, Dubare is managed as a Karnataka Forest Department conservation and care camp. Arriving ahead of the session gate—and understanding how seasonal Cauvery river levels affect crossing—ensures you see camp routines calmly without missing the morning window.'
     ],
     sections: [
@@ -1202,12 +1202,12 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
           caption: 'Dubare Elephant Camp Quick Visitor Reference',
           headers: ['Detail', 'Visitor Information'],
           rows: [
-            ['Morning Session Timings', '9:00 AM – 11:00 AM'],
-            ['Evening Session Timings', '4:00 PM – 5:30 PM'],
-            ['Weekday Entry Fee', '₹170 per person'],
-            ['Weekend Entry Fee', '₹275 per person'],
+            ['Morning Session Timings', 'Approx. 9:00 AM – 11:00 AM (confirm locally)'],
+            ['Evening Session Timings', 'Approx. 4:00 PM – 5:30 PM (confirm locally)'],
+            ['Weekday Entry Fee', 'Approx. ₹170 per person (confirm at riverbank counter)'],
+            ['Weekend Entry Fee', 'Approx. ₹275 per person (confirm at riverbank counter)'],
             ['Distance from Kushalnagar / Madikeri', 'Approx. 14 km from Kushalnagar (~20–25 mins) · ~30 km from Madikeri'],
-            ['Recommended Visit Duration', '1.5 to 2 hours including river crossing']
+            ['Recommended Visit Duration', '1.5 to 2.5 hours including river crossing']
           ]
         }
       },
@@ -1266,9 +1266,9 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
       }
     ],
     highlights: [
-      { label: 'Morning Session', value: '9:00 AM – 11:00 AM (arrive ~8:30 AM)' },
-      { label: 'Evening Session', value: '4:00 PM – 5:30 PM (arrive ~3:30 PM)' },
-      { label: 'Entry Fee', value: '₹170/person (Weekdays) · ₹275/person (Weekends)' },
+      { label: 'Morning Session', value: 'Approx. 9:00 AM – 11:00 AM (arrive ~8:30 AM)' },
+      { label: 'Evening Session', value: 'Approx. 4:00 PM – 5:30 PM (arrive ~3:30 PM)' },
+      { label: 'Entry Fee', value: 'Approx. ₹170 wkdays · ₹275 wkends (confirm locally)' },
       { label: 'Distance from Kushalnagar', value: 'Approx. 14 km (~20–25 mins drive)' }
     ],
     relatedSlugs: [
@@ -1291,7 +1291,7 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
     faqs: [
       {
         q: 'What are Dubare Elephant Camp timings and entry fees?',
-        a: 'Dubare Elephant Camp operates a morning session from 9:00 AM – 11:00 AM and an evening session from 4:00 PM – 5:30 PM. Entry fee is ₹170 per person on weekdays and ₹275 per person on weekends.'
+        a: 'Dubare Elephant Camp operates a morning session from approx. 9:00 AM – 11:00 AM and an evening session from approx. 4:00 PM – 5:30 PM. Entry fee is approximately ₹170 per person on weekdays and ₹275 per person on weekends—confirm current rates locally at the riverbank counter.'
       },
       {
         q: 'Can you book Dubare Elephant Camp tickets online in advance?',
@@ -1344,20 +1344,20 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
       heading: 'Cauvery Nisargadhama Timings & Entry Fee',
       subtitle: 'Quick visitor facts for the 64-acre Cauvery river island near Kushalnagar',
       items: [
-        { label: 'Visiting Hours', value: '9:00 AM – 5:00 PM daily' },
-        { label: 'Entry Fee', value: '₹60/person (Weekdays) · ₹80/person (Weekends)' },
+        { label: 'Visiting Hours', value: 'Approx. 9:00 AM – 5:00 PM daily (confirm locally)' },
+        { label: 'Entry Fee', value: 'Approx. ₹60/person (Weekdays) · ₹80/person (Weekends) — confirm locally' },
         { label: 'Distance from Kushalnagar', value: 'Approx. 4 km (~8 mins drive along NH 275)' },
-        { label: 'Recommended Duration', value: '60 to 90 minutes' },
+        { label: 'Recommended Duration', value: '1 to 1.5 hours' },
         { label: 'Accessibility', value: 'Flat paved bamboo paths; family & senior friendly' }
       ],
-      note: 'Entry tickets are purchased at the main entrance gate before the pedestrian suspension bridge. River entry and swimming are strictly prohibited.',
+      note: 'Entry tickets are purchased at the main entrance gate before the pedestrian suspension bridge (confirm current rates locally). River entry and swimming are strictly prohibited.',
       directions: {
         label: 'Get Directions to Cauvery Nisargadhama',
         mapsQuery: 'Cauvery Nisargadhama, Kushalnagar, Karnataka'
       }
     },
     intro: [
-      'Cauvery Nisargadhama is open daily from 9:00 AM to 5:00 PM, with an entry fee of ₹60 per person on weekdays and ₹80 per person on weekends.',
+      'Cauvery Nisargadhama is open daily from approximately 9:00 AM to 5:00 PM, with an approximate entry fee of ₹60 per person on weekdays and ₹80 per person on weekends (confirm current rates at the gate).',
       'Barely 4 km from Kushalnagar town along NH 275 toward Madikeri, this 64-acre forested ecological island formed by splitting channels of the River Cauvery offers one of the flattest, coolest, and most family-friendly nature walks in Kodagu—accessible across a scenic pedestrian hanging bridge.'
     ],
     sections: [
@@ -1371,11 +1371,11 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
           caption: 'Cauvery Nisargadhama Quick Visitor Reference',
           headers: ['Detail', 'Visitor Information'],
           rows: [
-            ['Opening & Closing Hours', '9:00 AM – 5:00 PM daily'],
-            ['Weekday Entry Fee', '₹60 per person'],
-            ['Weekend Entry Fee', '₹80 per person'],
+            ['Opening & Closing Hours', 'Approx. 9:00 AM – 5:00 PM daily (confirm locally)'],
+            ['Weekday Entry Fee', 'Approx. ₹60 per person (confirm locally)'],
+            ['Weekend Entry Fee', 'Approx. ₹80 per person (confirm locally)'],
             ['Distance from Kushalnagar', 'Approx. 4 km (~8 mins drive)'],
-            ['Distance from Golden Temple / Madikeri', 'Approx. 10 km from Golden Temple · ~28 km from Madikeri'],
+            ['Distance from Golden Temple / Madikeri', 'Approx. 10 km from Golden Temple · ~27–28 km from Madikeri'],
             ['Best Visit Duration', '1 to 1.5 hours']
           ]
         }
@@ -1434,8 +1434,8 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
       }
     ],
     highlights: [
-      { label: 'Visiting Hours', value: '9:00 AM – 5:00 PM daily' },
-      { label: 'Entry Fee', value: '₹60/person (Weekdays) · ₹80/person (Weekends)' },
+      { label: 'Visiting Hours', value: 'Approx. 9:00 AM – 5:00 PM daily (confirm locally)' },
+      { label: 'Entry Fee', value: 'Approx. ₹60 wkdays · ₹80 wkends (confirm locally)' },
       { label: 'Distance from Kushalnagar', value: 'Approx. 4 km (~8 mins drive)' },
       { label: 'Accessibility', value: 'Flat paved paths; suitable for children & seniors' }
     ],
@@ -1459,7 +1459,7 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
     faqs: [
       {
         q: 'What are Cauvery Nisargadhama timings and ticket prices?',
-        a: 'Cauvery Nisargadhama is open daily from 9:00 AM to 5:00 PM. The entry fee is ₹60 per person on weekdays and ₹80 per person on weekends.'
+        a: 'Cauvery Nisargadhama is open daily from approximately 9:00 AM to 5:00 PM. The entry fee is approximately ₹60 per person on weekdays and ₹80 per person on weekends—confirm current rates locally at the entrance gate.'
       },
       {
         q: 'How much time is enough for Cauvery Nisargadhama?',
@@ -1512,20 +1512,20 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
       heading: 'Harangi Dam Timings, Fee & Musical Fountain',
       subtitle: 'Visitor schedule for Harangi Dam, Tree Park, and nearby Harangi Elephant Camp',
       items: [
-        { label: 'Harangi Dam Hours', value: '9:00 AM – 7:30 PM daily' },
-        { label: 'Entry Fee', value: '₹30 per person' },
-        { label: 'Musical Fountain', value: '7:00 PM – 7:30 PM' },
-        { label: 'Harangi Elephant Camp', value: '₹80/person · Morning from 9:00 AM (confirm end locally) · Evg 4:00–5:30 PM' },
+        { label: 'Harangi Dam Hours', value: 'Approx. 9:00 AM – 7:30 PM daily (confirm locally)' },
+        { label: 'Entry Fee', value: 'Approx. ₹30 per person (confirm locally)' },
+        { label: 'Musical Fountain', value: 'Approx. 7:00 PM – 7:30 PM (weather permitting; confirm locally)' },
+        { label: 'Harangi Elephant Camp', value: 'Approx. ₹80/person (confirm locally) · Morning from 9:00 AM (confirm end locally) · Evg 4:00–5:30 PM' },
         { label: 'Distance from Kushalnagar', value: 'Approx. 9 km (~15–20 mins drive via Hudgur)' }
       ],
-      note: 'Crest-gate spillway discharges occur seasonally based on monsoon inflow. Confirm Harangi Elephant Camp’s exact morning closing time (likely 11:00 AM) locally before driving out.',
+      note: 'Crest-gate spillway discharges occur seasonally based on monsoon inflow, and the evening musical fountain may pause in heavy rain. Confirm Harangi Elephant Camp’s exact morning closing time (likely 11:00 AM) and ticket rates locally before driving out.',
       directions: {
         label: 'Get Directions to Harangi Dam',
         mapsQuery: 'Harangi Dam, Hudgur, Kushalnagar, Karnataka'
       }
     },
     intro: [
-      'Harangi Dam is open daily from 9:00 AM to 7:30 PM with an entry fee of ₹30 per person, culminating in an evening musical fountain show from 7:00 PM to 7:30 PM.',
+      'Harangi Dam is open daily from approximately 9:00 AM to 7:30 PM with an approximate entry fee of ₹30 per person (confirm locally), culminating in an evening musical fountain show around 7:00 PM to 7:30 PM (weather permitting).',
       'Situated nine kilometres north of Kushalnagar near Hudgur village, Harangi spans a major Cauvery tributary with wide masonry embankments, landscaped lawns, and the shaded Harangi Tree Park—making it eastern Coorg’s easiest late-afternoon and sunset stop.'
     ],
     sections: [
@@ -1533,15 +1533,15 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
         id: 'harangi-timings-and-fees',
         heading: '1. Harangi Dam Timings, Entry Fee & Musical Fountain Schedule',
         paragraphs: [
-          'Because Harangi stays open until 7:30 PM—longer than Nisargadhama and Chiklihole (both closing at 5:00 PM)—it slots naturally as the final stop of an eastern Coorg sightseeing day. Arrive around 5:15 PM to walk the gardens and Tree Park in golden light before settling near the musical fountain at 7:00 PM.'
+          'Because Harangi stays open until approx. 7:30 PM—longer than Nisargadhama and Chiklihole (both closing around 5:00 PM)—it slots naturally as the final stop of an eastern Coorg sightseeing day. Arrive around 5:15 PM to walk the gardens and Tree Park in golden light before settling near the musical fountain at 7:00 PM.'
         ],
         table: {
           caption: 'Harangi Dam & Nearby Elephant Camp Quick Reference',
           headers: ['Site / Feature', 'Visiting Hours', 'Entry Fee', 'Notes'],
           rows: [
-            ['Harangi Dam & Gardens', '9:00 AM – 7:30 PM', '₹30/person', 'Wide embankment & landscaped lawns'],
-            ['Harangi Musical Fountain', '7:00 PM – 7:30 PM', 'Included inside dam premises', 'Best combined with 5:30 PM arrival'],
-            ['Harangi Elephant Camp', 'Morning from 9:00 AM (confirm end time locally—likely 11:00 AM) · Evg 4:00–5:30 PM', '₹80/person', 'Quieter alternative near Harangi backwaters']
+            ['Harangi Dam & Gardens', 'Approx. 9:00 AM – 7:30 PM (confirm locally)', 'Approx. ₹30/person (confirm locally)', 'Wide embankment & landscaped lawns'],
+            ['Harangi Musical Fountain', 'Approx. 7:00 PM – 7:30 PM (weather permitting)', 'Included inside dam premises (confirm locally)', 'Best combined with 5:30 PM arrival'],
+            ['Harangi Elephant Camp', 'Morning from 9:00 AM (confirm end time locally—likely 11:00 AM) · Evg 4:00–5:30 PM', 'Approx. ₹80/person (confirm locally)', 'Quieter alternative near Harangi backwaters']
           ]
         }
       },
@@ -1598,9 +1598,9 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
       }
     ],
     highlights: [
-      { label: 'Visiting Hours', value: '9:00 AM – 7:30 PM daily' },
-      { label: 'Entry Fee', value: '₹30 per person' },
-      { label: 'Musical Fountain', value: '7:00 PM – 7:30 PM' },
+      { label: 'Visiting Hours', value: 'Approx. 9:00 AM – 7:30 PM daily (confirm locally)' },
+      { label: 'Entry Fee', value: 'Approx. ₹30 per person (confirm locally)' },
+      { label: 'Musical Fountain', value: 'Approx. 7:00 PM – 7:30 PM (weather permitting)' },
       { label: 'Distance from Kushalnagar', value: 'Approx. 9 km (~15–20 mins drive)' }
     ],
     relatedSlugs: [
@@ -1619,15 +1619,15 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
         { label: 'Check Availability', to: '/booking' }
       ]
     },
-    conclusion: 'Whether you visit during monsoon spillway discharges, crisp winter afternoons, or for the 7:00 PM – 7:30 PM musical fountain, Harangi Dam closes any Kushalnagar sightseeing day on a relaxed note.',
+    conclusion: 'Whether you visit during monsoon spillway discharges, crisp winter afternoons, or for the evening musical fountain, Harangi Dam closes any Kushalnagar sightseeing day on a relaxed note.',
     faqs: [
       {
         q: 'What are Harangi Dam timings and entry fee?',
-        a: 'Harangi Dam is open daily from 9:00 AM to 7:30 PM, and the entry fee is ₹30 per person.'
+        a: 'Harangi Dam is open daily from approximately 9:00 AM to 7:30 PM, and the entry fee is approximately ₹30 per person—confirm current timings and fees locally.'
       },
       {
         q: 'What time is the Harangi Dam musical fountain show?',
-        a: 'The Harangi Dam musical fountain runs in the evening from 7:00 PM to 7:30 PM. Arriving around 5:30 PM lets you explore the embankment and Tree Park before the show begins.'
+        a: 'The Harangi Dam musical fountain typically runs in the evening from approximately 7:00 PM to 7:30 PM (weather permitting; confirm locally). Arriving around 5:30 PM lets you explore the embankment and Tree Park before the show begins.'
       },
       {
         q: 'When are Harangi Dam gates usually opened?',
@@ -1639,7 +1639,7 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
       },
       {
         q: 'What are the timings and fee for Harangi Elephant Camp?',
-        a: 'Nearby Harangi Elephant Camp charges ₹80 per person, with an evening session from 4:00 PM – 5:30 PM and a morning session starting at 9:00 AM (confirm the morning closing time locally—likely 11:00 AM—before visiting).'
+        a: 'Nearby Harangi Elephant Camp charges approximately ₹80 per person (confirm locally), with an evening session from 4:00 PM – 5:30 PM and a morning session starting at 9:00 AM (confirm the morning closing time locally—likely 11:00 AM—before visiting).'
       }
     ],
     sources: [
@@ -1675,40 +1675,40 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
       heading: 'Chiklihole Reservoir Timings & Entry Fee',
       subtitle: 'Quick visitor facts for eastern Coorg’s uncrowded semi-circular dam',
       items: [
-        { label: 'Visiting Hours', value: '9:00 AM – 5:00 PM daily' },
+        { label: 'Visiting Hours', value: 'Approx. 9:00 AM – 5:00 PM daily (confirm gate closing locally)' },
         { label: 'Entry Fee', value: 'Free entry' },
         { label: 'Distance from Kushalnagar', value: 'Approx. 14–16 km (~20–25 mins drive)' },
         { label: 'Best Time of Day', value: '3:00 PM – 4:45 PM (depart before 5:00 PM gate)' },
-        { label: 'Peak Spillway Flow', value: 'Late July through December' }
+        { label: 'Peak Spillway Flow', value: 'Late July through November/December (depending on monsoon rainfall)' }
       ],
-      note: 'Chiklihole has no shops, restaurants, or public restrooms on site. Carry water, keep embankments litter-free, and exit before the 5:00 PM closing hour.',
+      note: 'Chiklihole has no shops, restaurants, or public restrooms on site. Carry water, keep embankments litter-free, and exit before the approx. 5:00 PM closing hour.',
       directions: {
         label: 'Get Directions to Chiklihole Reservoir',
         mapsQuery: 'Chiklihole Reservoir, Kushalnagar, Karnataka'
       }
     },
     intro: [
-      'Chiklihole Reservoir (Chiklihole Dam) is open daily from 9:00 AM to 5:00 PM with free entry.',
-      'Tucked quietly off the Kushalnagar–Siddapur forest belt along the fringes of the Dubare reserve, Chiklihole feels worlds apart from souvenir-lined viewpoints. Celebrated for its unusual semi-circular spillway—which pours inward like a symmetrical stone amphitheatre from late monsoon through autumn—it makes an uncrowded 30-to-45-minute scenic pause.'
+      'Chiklihole Reservoir (Chiklihole Dam) is open daily from approximately 9:00 AM to 5:00 PM with free entry (confirm local forest gate closing times).',
+      'Tucked quietly off the Kushalnagar–Siddapur forest belt along the fringes of the Dubare reserve, Chiklihole feels worlds apart from souvenir-lined viewpoints. Celebrated for its unusual semi-circular spillway—which pours inward like a symmetrical stone amphitheatre from late monsoon through autumn—it makes an uncrowded 45-to-60-minute scenic pause.'
     ],
     sections: [
       {
         id: 'chiklihole-timings-fees',
         heading: '1. Chiklihole Dam Timings, Entry Fee & Best Season',
         paragraphs: [
-          'Entry to Chiklihole Reservoir is completely free, and visitors are welcomed between 9:00 AM and 5:00 PM. Aim to arrive between 3:00 PM and 4:15 PM for soft late-afternoon light across the water while leaving plenty of buffer before the 5:00 PM closing.',
-          'Water overflows cleanly across the semi-circular weir primarily from late July through December. During drier summer months (March–May), the spillway flow recedes, though the still forest-framed reservoir remains peaceful.'
+          'Entry to Chiklihole Reservoir is free, and visitors are typically welcomed between 9:00 AM and 5:00 PM (confirm gate hours locally). Aim to arrive between 3:00 PM and 4:15 PM for soft late-afternoon light across the water while leaving plenty of buffer before the 5:00 PM closing.',
+          'Water overflows cleanly across the semi-circular weir primarily from late July through November/December depending on monsoon rainfall. During drier summer months (March–May), the spillway flow recedes, though the still forest-framed reservoir remains peaceful.'
         ],
         table: {
           caption: 'Chiklihole Reservoir Quick Visitor Reference',
           headers: ['Detail', 'Visitor Information'],
           rows: [
-            ['Visiting Hours', '9:00 AM – 5:00 PM daily'],
+            ['Visiting Hours', 'Approx. 9:00 AM – 5:00 PM daily (confirm locally)'],
             ['Entry Fee', 'Free'],
             ['Distance from Kushalnagar', 'Approx. 14–16 km (~20–25 mins drive)'],
             ['Distance from Dubare / Golden Temple', 'Approx. 6–8 km from Dubare · ~20–22 km from Golden Temple'],
             ['Facilities on Site', 'None (no shops, stalls, or restrooms)'],
-            ['Recommended Visit Duration', '30 to 45 minutes']
+            ['Recommended Visit Duration', '45 to 60 minutes']
           ]
         }
       },
