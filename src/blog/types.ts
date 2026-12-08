@@ -63,6 +63,7 @@ export interface BlogAttraction {
     caption?: string;
   };
   details: {
+    region?: string;
     location: string;
     distance: string;
     distanceMadikeri?: string;
@@ -72,7 +73,11 @@ export interface BlogAttraction {
     sessions?: { label: string; time: string; note?: string }[];
     entryFee?: string;
     entryFees?: { label: string; value: string }[];
+    tableEntryFee?: string;
     specialAttraction?: { label: string; time: string };
+    parkingAccessibility?: string;
+    transportRequirements?: string;
+    seasonalRestrictions?: string;
     quickTimingFee?: string;
     mapsQuery?: string;
   };

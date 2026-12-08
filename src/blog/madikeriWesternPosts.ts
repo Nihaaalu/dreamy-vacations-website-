@@ -2,27 +2,27 @@ import { BlogPost } from './types';
 
 export const MADIKERI_WESTERN_POSTS: Record<string, BlogPost> = {
   'mandalpatti-guide': {
-    title: 'Mandalpatti Peak Coorg: 4x4 Jeep Safari, Timings, Distance & Safety Guide',
+    title: 'Mandalpatti Peak Coorg: Best Time (Morning vs Evening), 4x4 Jeep & Safety Guide',
     heroSubtitle:
-      'Complete practical guide to Mandalpatti Viewpoint north of Madikeri: why 4x4 jeeps are mandatory past the checkpost, best morning clarity hours, monsoon rules, and route from Kushalnagar.',
-    seoTitle: 'Mandalpatti Peak Coorg: 4x4 Jeep Safari, Timings & Guide',
+      'Morning vs evening at Mandalpatti Peak: compare typical visibility, mountain weather, mandatory 4x4 jeep logistics, checkpost timings, and safety rules without hype.',
+    seoTitle: 'Mandalpatti Peak Coorg: Morning vs Evening, 4x4 Jeep & Tips',
     metaDesc:
-      'Plan your Mandalpatti Peak visit in Coorg: mandatory 4x4 jeep logistics, best 6:30–10:30 AM mist window, distances from Madikeri & Kushalnagar & safety.',
-    primaryKeyword: 'Mandalpatti jeep safari guide',
+      'Best time to visit Mandalpatti Peak—morning or evening? Compare visibility, weather, mandatory 4x4 jeep logistics, checkpost timings, and safety precautions.',
+    primaryKeyword: 'best time to visit Mandalpatti Peak morning or evening',
     secondaryKeywords: [
       'Mandalpatti Peak Coorg',
+      'Mandalpatti jeep safari guide',
       'Mandalpatti viewpoint timings',
-      'Mugilupeth viewpoint',
       'Kushalnagar to Mandalpatti distance',
     ],
     category: 'Madikeri & Western Coorg',
     heroImg: '/images/places/md.jpeg',
     heroAlt: 'Sweeping clouds rolling across lush green mountain ridges at Mandalpatti Peak in Coorg',
     heroCaption:
-      'Early morning arrival at Mandalpatti reveals undulating Pushpagiri foothills emerging above thick valley cloud decks.',
+      'Morning visits to Mandalpatti often offer broader visibility across the Pushpagiri ridges, though mountain weather and mist shift quickly at ~1,600 metres.',
     publishedDate: '2026-07-15',
-    updatedDate: '2026-12-05',
-    lastVerifiedDate: '2026-12-05',
+    updatedDate: '2026-12-08',
+    lastVerifiedDate: '2026-12-08',
     readTime: '5 min read',
     sources: [
       { label: 'Karnataka Tourism — Kodagu', url: 'https://karnatakatourism.org/' },
@@ -38,38 +38,65 @@ export const MADIKERI_WESTERN_POSTS: Record<string, BlogPost> = {
     },
     visitorInfo: {
       heading: 'Mandalpatti Peak Quick Visitor Information',
-      subtitle: 'Access rules, best visibility window, and driving distances from Madikeri and Kushalnagar',
+      subtitle: 'Morning vs evening timing, mandatory 4x4 jeep access, and driving distances',
       items: [
-        { label: 'Visiting Window', value: 'Daylight hours (clearest views 6:30 AM – 10:30 AM)' },
+        { label: 'Recommended Window', value: 'Morning (6:30 AM – 10:30 AM) preferred over late afternoon' },
         { label: 'Access & Charges', value: 'Licensed local 4x4 jeep fare + forest checkpost ticket on-site' },
         { label: 'Distance from Madikeri', value: 'Approx. 18–20 km north to checkpost' },
         { label: 'Distance from Kushalnagar', value: 'Approx. 48–50 km (~80–90 mins + jeep ride)' },
         { label: 'Suggested Duration', value: '2.5 to 3 hours round-trip including 4x4 climb' },
-        { label: 'Best Months', value: 'October to March (often fogged or closed in heavy July–August rain)' },
+        { label: 'Best Months', value: 'October to March (heavy rain in June–August often restricts access)' },
       ],
-      note: 'Private cars, sedans, and standard SUVs stop at the lower base checkpost. Only licensed local 4x4 jeeps navigate the steep rocky final climb.',
+      note: 'Private cars, sedans, and standard SUVs stop at the lower base checkpost. Mountain fog and cloud cover are unpredictable and cannot be guaranteed on any given morning or evening.',
       directions: {
         label: 'Get Directions to Mandalpatti Checkpost',
         mapsQuery: 'Mandalpatti Viewpoint, Madikeri, Karnataka',
       },
     },
     intro: [
-      'Rising at roughly 1,600 metres on the edge of the Pushpagiri wildlife corridor north of Madikeri, Mandalpatti Peak—often called Mugilupeth or the "market of clouds"—rewards early risers with 360-degree views across emerald Western Ghats shola ridges.',
-      'Reaching Mandalpatti cleanly requires knowing two local realities before setting out: personal cars stop at the lower forest checkpost where licensed local 4x4 jeeps take over, and morning timing (6:30 AM – 10:30 AM) makes the difference between dramatic valley vistas and zero-visibility whiteout fog.',
+      'For most visitors, morning (reaching the checkpost between 6:30 AM and 8:30 AM, and finishing before 10:30 AM) is better than evening for visiting Mandalpatti Peak. Morning hours generally bring cooler air, shorter jeep queues, wider daylight safety margins on the rocky 4x4 track, and an easier onward route to Abbey Falls before lunch—whereas late afternoon often brings stronger wind, heavier cloud build-up, and strict return cutoffs before dusk.',
+      'Rising at roughly 1,600 metres on the edge of the Pushpagiri wildlife corridor north of Madikeri, Mandalpatti is subject to fast-moving Western Ghats weather: cloud banks or clear panoramas can never be guaranteed in either slot, and only licensed local 4x4 jeeps are permitted beyond the lower forest checkpost.',
     ],
     sections: [
       {
-        id: 'four-by-four-logistics',
-        heading: '1. How Mandatory 4x4 Jeep Hiring & Checkpoints Work',
+        id: 'morning-vs-evening-mandalpatti',
+        heading: '1. Best Time to Visit Mandalpatti Peak: Morning vs Evening Compared',
         paragraphs: [
-          'From Kushalnagar, drive ~30 km west along NH 275 to Madikeri and continue ~18–20 km north via Abbey Falls Junction and Makkandur road to the Mandalpatti forest checkpost (~48–50 km total). Beyond the checkpost, the final 4–5 km climbs steep rocky slabs and narrow unpaved ledges without crash barriers, so authorities permit only registered local four-wheel-drive jeeps.',
-          'Local jeep unions at Madikeri town stands and the Mandalpatti base checkpost operate standardized per-vehicle round-trip fares (typically seating up to six passengers), with the forest entry ticket paid separately at the checkpost. Confirm waiting duration at the summit before boarding and carry cash alongside UPI since network signal drops in the hills.',
+          'Choosing between a morning climb and a late-afternoon visit affects visibility odds, jeep return buffers, and how smoothly the rest of your Madikeri day flows. Keep in mind that high-altitude Western Ghats weather shifts minute by minute, so neither window guarantees clouds or completely clear skies.'
         ],
         table: {
-          caption: 'Mandalpatti Peak Planning Summary',
+          caption: 'Morning vs Evening Visit Comparison at Mandalpatti Viewpoint',
+          headers: ['Factor', 'Morning (6:30 AM – 10:30 AM)', 'Late Afternoon / Evening (3:30 PM – 5:30 PM)'],
+          rows: [
+            ['Typical Visibility & Light', 'Often clearer ridge lines early before midday heat lifts valley cloud; occasional morning mist', 'Softer late-day light when dry, but higher chance of afternoon haze or sudden fog'],
+            ['Jeep Queues & Checkpost Flow', 'Shorter queues before 8:00 AM on weekends and holidays', 'Busy post-lunch departures; drivers enforce strict descent cutoffs well before dark'],
+            ['Safety & Daylight Margin', 'Ample daylight for the bumpy rocky descent even if fog slows vehicles down', 'Tighter margin before sunset; descending unlit rocky ledges after dusk is unsafe and avoided'],
+            ['Weather & Wind Comfort', 'Cool and crisp; light jacket recommended', 'Noticeably windier and chillier on exposed slopes, especially October–February'],
+            ['Itinerary Pairing', 'Pairs cleanly with Abbey Falls (~11:15 AM), Madikeri lunch, Fort & Raja’s Seat sunset', 'Often forces you to choose between Mandalpatti and Raja’s Seat sunset']
+          ],
+        },
+        subsections: [
+          {
+            heading: 'When an Afternoon Visit Still Makes Sense',
+            paragraphs: [
+              'If you arrive in Madikeri around midday between October and March under clear dry skies, an early-afternoon climb (starting the checkpost ascent by 2:30 PM–3:15 PM so you descend comfortably before 5:30 PM) can still be enjoyable—just confirm with checkpost jeep drivers on arrival whether ridge visibility is open and avoid late-day ascents during monsoon months.'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'four-by-four-logistics',
+        heading: '2. Mandatory 4x4 Jeep Logistics, Checkpoints & Seasonal Closures',
+        paragraphs: [
+          'From Kushalnagar, drive ~30 km west along NH 275 to Madikeri and continue ~18–20 km north via Abbey Falls Junction and Makkandur road to the Mandalpatti forest checkpost (~48–50 km total). Beyond the checkpost, the final 4–5 km climbs steep rocky slabs and narrow unpaved ledges without crash barriers, so authorities permit only registered local four-wheel-drive jeeps.',
+          'Local jeep unions at Madikeri town stands and the Mandalpatti base checkpost operate per-vehicle round-trip fares (typically seating up to six passengers), with the forest entry ticket paid separately at the checkpost. Confirm waiting time at the summit before boarding and carry cash alongside UPI since mobile signal drops past Makkandur.',
+          'Between October and March, roads are generally dry and open. During heavy southwest monsoon weeks (late June through August), authorities periodically restrict jeep ascents when mud tracks or landslide risk make the climb unsafe—always check local Madikeri conditions before driving out.'
+        ],
+        table: {
+          caption: 'Mandalpatti Peak Practical Logistics Summary',
           headers: ['Detail', 'Practical Guidance'],
           rows: [
-            ['Best Arrival at Checkpost', '6:30 AM – 8:30 AM for crisp cloud-and-ridge clarity'],
+            ['Preferred Checkpost Arrival', '6:30 AM – 8:30 AM (complete summit visit before 10:30 AM)'],
             ['Vehicle Access', 'Park personal car at base checkpost; hire registered local 4x4 jeep'],
             ['Fees & Payment', 'Jeep fare + forest checkpost ticket collected on-site (confirm current rates locally)'],
             ['Total Time Needed', '2.5 – 3 hours round-trip from Madikeri'],
@@ -77,16 +104,8 @@ export const MADIKERI_WESTERN_POSTS: Record<string, BlogPost> = {
         },
       },
       {
-        id: 'timing-visibility-season',
-        heading: '2. Best Months, Morning Clarity & Monsoon Closures',
-        paragraphs: [
-          'October through March delivers the clearest blue-sky views above drifting valley mist. Arriving between 6:30 AM and 10:30 AM beats both dense midday cloud build-up and weekend jeep queues.',
-          'During heavy southwest monsoon weeks (late June through August), authorities periodically restrict jeep climbs when landslides or mud tracks turn unsafe—always check local Madikeri weather advisories during peak rain.',
-        ],
-      },
-      {
         id: 'safety-and-packing-mandalpatti',
-        heading: '3. Health Precautions & What to Carry',
+        heading: '3. Practical Safety Precautions & What to Carry',
         bullets: [
           'Rough Ride Advisory: The rocky 4x4 climb bounces firmly—pregnant travellers, infants, and seniors with spinal, neck, or severe knee discomfort should skip Mandalpatti and enjoy smooth paved views at Raja’s Seat instead.',
           'Pack a Windcheater: Summit winds stay surprisingly brisk even in March–May.',
@@ -134,16 +153,20 @@ export const MADIKERI_WESTERN_POSTS: Record<string, BlogPost> = {
       'Pair an early morning Mandalpatti 4x4 climb with afternoon Abbey Falls and sunset at Raja’s Seat before cruising gently back east to Kushalnagar.',
     faqs: [
       {
+        q: 'Is morning or evening better to visit Mandalpatti Peak?',
+        a: 'Morning (reaching the checkpost between 6:30 AM and 8:30 AM and finishing before 10:30 AM) is generally better than evening. It offers cooler air, shorter jeep waits, safer daylight margins for the rocky descent, and typically better visibility before afternoon clouds gather—though mountain mist and cloud cover are unpredictable and never guaranteed.',
+      },
+      {
         q: 'Can private SUVs like Innovas or Cretas drive all the way to Mandalpatti top?',
         a: 'No—only local authorized 4x4 jeeps are permitted beyond the lower forest checkpost due to steep rocky slabs and narrow passing space.',
       },
       {
-        q: 'What is the best time of day to visit Mandalpatti Viewpoint?',
-        a: 'Reach the checkpost between 6:30 AM and 8:30 AM (visiting before 10:30 AM) for the clearest mountain visibility before afternoon fog blankets the ridge.',
+        q: 'What is the last safe time to start an afternoon climb to Mandalpatti?',
+        a: 'Aim to start the 4x4 climb from the base checkpost no later than 3:00 PM–3:15 PM so you finish your summit stop and descend cleanly well before dusk; jeep drivers stop ascents early when fog or darkness approaches.',
       },
       {
         q: 'Is Mandalpatti open during monsoon?',
-        a: 'Heavy July–August rainfall frequently causes thick zero-visibility fog and temporary district safety closures on the 4x4 track. Confirm locally before driving up.',
+        a: 'Heavy June–August rainfall frequently causes dense fog and temporary district safety restrictions on the 4x4 track. Confirm locally before driving up.',
       },
       {
         q: 'How long does the Mandalpatti jeep safari take?',
@@ -175,7 +198,7 @@ export const MADIKERI_WESTERN_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-07-15',
     updatedDate: '2026-12-05',
     lastVerifiedDate: '2026-12-05',
-    readTime: '5 min read',
+    readTime: '4 min read',
     sources: [
       { label: 'Karnataka Tourism — Kodagu', url: 'https://karnatakatourism.org/' },
       { label: 'Kodagu District Official Portal', url: 'https://kodagu.nic.in/' },
@@ -318,7 +341,7 @@ export const MADIKERI_WESTERN_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-08-25',
     updatedDate: '2026-12-05',
     lastVerifiedDate: '2026-12-05',
-    readTime: '4 min read',
+    readTime: '3 min read',
     sources: [
       { label: 'Karnataka Tourism — Kodagu', url: 'https://karnatakatourism.org/' },
       { label: 'Kodagu District Official Portal', url: 'https://kodagu.nic.in/' },
@@ -454,7 +477,7 @@ export const MADIKERI_WESTERN_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-08-26',
     updatedDate: '2026-12-05',
     lastVerifiedDate: '2026-12-05',
-    readTime: '5 min read',
+    readTime: '4 min read',
     sources: [
       { label: 'Karnataka Tourism — Kodagu', url: 'https://karnatakatourism.org/' },
       { label: 'Kodagu District Official Portal', url: 'https://kodagu.nic.in/' },
@@ -593,7 +616,7 @@ export const MADIKERI_WESTERN_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-08-27',
     updatedDate: '2026-12-05',
     lastVerifiedDate: '2026-12-05',
-    readTime: '5 min read',
+    readTime: '4 min read',
     sources: [
       { label: 'Karnataka Tourism — Kodagu', url: 'https://karnatakatourism.org/' },
       { label: 'Kodagu District Official Portal', url: 'https://kodagu.nic.in/' },
@@ -731,7 +754,7 @@ export const MADIKERI_WESTERN_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-08-29',
     updatedDate: '2026-12-05',
     lastVerifiedDate: '2026-12-05',
-    readTime: '5 min read',
+    readTime: '3 min read',
     sources: [
       { label: 'Karnataka Tourism — Kodagu', url: 'https://karnatakatourism.org/' },
       { label: 'Kodagu District Official Portal', url: 'https://kodagu.nic.in/' },

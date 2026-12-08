@@ -12,6 +12,8 @@ function getCardImagePosition(src: string): string {
   if (src === '/images/places/gold.jpeg') return 'object-[50%_26%]';
   if (src === '/images/places/omkar.png') return 'object-[50%_24%]';
   if (src === '/images/places/tala.png') return 'object-[50%_32%]';
+  if (src === '/images/rooms/df1/df1.jpeg') return 'object-[50%_58%]';
+  if (src === '/images/gallery/unnamed%20(3).webp') return 'object-[50%_62%]';
   return 'object-center';
 }
 
@@ -153,7 +155,7 @@ export default function BlogList() {
               Home
             </Link>
             <span className="text-[#A8B9A6]" aria-hidden="true">/</span>
-            <span className="text-[#D2DFCF]">Travel Guides</span>
+            <span aria-current="page" className="text-[#D2DFCF]">Blog</span>
           </nav>
 
           <span className="text-xs text-[#D2DFCF] tabular-nums">
@@ -165,16 +167,16 @@ export default function BlogList() {
         <div className="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-8 pt-8 pb-9 sm:pt-12 sm:pb-14">
           <div className="max-w-3xl space-y-3 sm:space-y-4">
             <p className="text-[11px] sm:text-[13px] font-medium tracking-[0.05em] sm:tracking-[0.06em] text-[#D7E4D4]">
-              Dreamy Vacations · Kodagu &amp; Eastern Coorg Journal
+              Dreamy Vacations · Coorg Travel Resources Hub
             </p>
             <h1
               className="text-[28px] leading-[1.15] sm:text-5xl lg:text-[54px] font-display font-semibold text-[#FAF8F3] tracking-tight sm:leading-[1.08]"
               style={{ textWrap: 'balance' }}
             >
-              Coorg Travel Guides, Tibetan Heritage &amp; Itineraries
+              Coorg Travel Guides &amp; Trip Planning Resources
             </h1>
             <p className="text-[15px] leading-[1.6] sm:text-lg text-[#EDF2EB] max-w-2xl sm:leading-relaxed">
-              Explore Bylakuppe’s Tibetan monasteries, Kushalnagar river islands, and coffee country alongside practical Madikeri mountain guides and realistic day-by-day itineraries.
+              Browse our complete library organised by destination, itinerary, attractions, and accommodation—covering Eastern Coorg (Kushalnagar &amp; Bylakuppe), Madikeri, seasons, and practical route planning.
             </p>
 
             {/* Quick Anchor Strip to Planning Tools */}
@@ -197,6 +199,90 @@ export default function BlogList() {
           </div>
         </div>
       </header>
+
+      {/* Resource Directory Strip: Organised by Destination, Itinerary, Attractions & Accommodation */}
+      <section
+        aria-labelledby="resource-directory-heading"
+        className="max-w-6xl mx-auto px-4 sm:px-8 pt-7 sm:pt-10 pb-2"
+      >
+        <div className="sr-only">
+          <h2 id="resource-directory-heading">Browse Coorg Resources by Topic</h2>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <button
+            type="button"
+            onClick={() => {
+              setSearchTerm('');
+              setSelectedCategory('Complete Travel Guides');
+            }}
+            className="text-left rounded-xl border border-[#D3DDD0] bg-[#FCFBF7] hover:border-[#1A3C2B] p-4 transition-colors cursor-pointer space-y-1"
+          >
+            <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#2E4A36] block">
+              Destinations &amp; Overview
+            </span>
+            <span className="text-sm font-display font-semibold text-[#1D231F] block">
+              Regions, Seasons &amp; Transport
+            </span>
+            <span className="text-xs text-[#4A554E] leading-relaxed block">
+              Geography, best time to visit, road routes from Bengaluru &amp; Mysuru.
+            </span>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setSearchTerm('');
+              setSelectedCategory('Itineraries');
+            }}
+            className="text-left rounded-xl border border-[#D3DDD0] bg-[#FCFBF7] hover:border-[#1A3C2B] p-4 transition-colors cursor-pointer space-y-1"
+          >
+            <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#2E4A36] block">
+              Itineraries
+            </span>
+            <span className="text-sm font-display font-semibold text-[#1D231F] block">
+              1- to 4-Day Coorg Plans
+            </span>
+            <span className="text-xs text-[#4A554E] leading-relaxed block">
+              Day-by-day plans for weekends, families, kids, and couples.
+            </span>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setSearchTerm('');
+              setSelectedCategory('Kushalnagar & Tibetan Culture');
+            }}
+            className="text-left rounded-xl border border-[#D3DDD0] bg-[#FCFBF7] hover:border-[#1A3C2B] p-4 transition-colors cursor-pointer space-y-1"
+          >
+            <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#2E4A36] block">
+              Attractions
+            </span>
+            <span className="text-sm font-display font-semibold text-[#1D231F] block">
+              Kushalnagar, Bylakuppe &amp; Madikeri
+            </span>
+            <span className="text-xs text-[#4A554E] leading-relaxed block">
+              Golden Temple, Dubare, Nisargadhama, Harangi, Abbey Falls &amp; Mandalpatti.
+            </span>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setSearchTerm('');
+              setSelectedCategory('Where to Stay');
+            }}
+            className="text-left rounded-xl border border-[#D3DDD0] bg-[#FCFBF7] hover:border-[#1A3C2B] p-4 transition-colors cursor-pointer space-y-1"
+          >
+            <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#2E4A36] block">
+              Accommodation
+            </span>
+            <span className="text-sm font-display font-semibold text-[#1D231F] block">
+              Where to Stay &amp; Budgets
+            </span>
+            <span className="text-xs text-[#4A554E] leading-relaxed block">
+              Area comparisons, Kushalnagar vs Madikeri, and family stay planning.
+            </span>
+          </button>
+        </div>
+      </section>
 
       {/* Featured Pillar Strip when browsing All without search */}
       {selectedCategory === 'All' && !searchTerm.trim() && featuredPosts.length > 0 && (

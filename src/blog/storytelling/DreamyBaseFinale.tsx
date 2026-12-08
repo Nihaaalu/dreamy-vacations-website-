@@ -14,21 +14,21 @@ export interface FinaleGalleryPhoto {
 export const DREAMY_FINALE_PHOTOS: FinaleGalleryPhoto[] = [
   {
     src: '/images/rooms/df1/df1.jpeg',
-    alt: 'Spacious family accommodation room at Dreamy Vacations near Kushalnagar in Coorg',
+    alt: 'Guest room interior with dark wood bed, crisp white linens with burgundy runner, wooden wardrobe, vanity mirror, and recessed wood ceiling at Dreamy Vacations near Kushalnagar',
     caption: 'Spacious family accommodation at Dreamy Vacations in Chikkathur Village near Kushalnagar.',
     label: 'Dreamy Vacations · Family Room',
   },
   {
-    src: '/images/resort/dreamy-vacations-cottage-porch.webp',
-    alt: 'Dreamy Vacations resort property and swimming pool surroundings in Eastern Coorg',
-    caption: 'Peaceful village grounds and poolside space for families and groups in Eastern Coorg.',
-    label: 'Dreamy Vacations · Property & Pool',
+    src: '/images/Act/swim.jpeg',
+    alt: 'Illuminated outdoor swimming pool with cascading waterfall spout, patterned stone deck, tropical palms, and covered red-roofed pavilion at Dreamy Vacations in Kushalnagar',
+    caption: 'Filtered outdoor swimming pool with cascading water spout and illuminated deck in Eastern Coorg.',
+    label: 'Dreamy Vacations · Swimming Pool',
   },
   {
-    src: '/images/resort/dreamy-vacations-evening-dining.webp',
-    alt: 'Outdoor leisure courtyard and green setting at Dreamy Vacations near Kushalnagar',
-    caption: 'Relaxed open-air setting in Chikkathur Village, minutes from Kushalnagar’s major sights.',
-    label: 'Dreamy Vacations · Courtyard',
+    src: '/images/gallery/unnamed%20(1).webp',
+    alt: 'Blue cottage entrance veranda with two wooden chairs, round side table, and blooming pink bougainvillea at Dreamy Vacations near Kushalnagar',
+    caption: 'Private cottage veranda with wooden seating in quiet Chikkathur Village, minutes from Kushalnagar’s major sights.',
+    label: 'Dreamy Vacations · Cottage Porch',
   },
 ];
 
@@ -50,7 +50,7 @@ interface DreamyBaseFinaleProps {
 
 /**
  * Unified Dreamy Vacations accommodation & conversion card used across all blog articles.
- * - Uses genuine Dreamy Vacations resort photographs from /public/images/rooms and /public/images/resort.
+ * - Uses genuine Dreamy Vacations resort photographs from /public/images/rooms, /public/images/Act, and /public/images/gallery.
  * - Styled in Dreamy Vacations' signature black (#111111), warm beige (#e2d7c5), and brown (#6b5b4b) brand identity.
  */
 const DreamyBaseFinale = memo(function DreamyBaseFinale({

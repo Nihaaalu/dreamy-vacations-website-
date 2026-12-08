@@ -2,25 +2,25 @@ import { BlogPost } from './types';
 
 export const GUIDES_POSTS: Record<string, BlogPost> = {
   'complete-coorg-travel-guide': {
-    title: 'Complete Coorg Travel Guide: Culture, Geography, Attractions & Trip Planning',
-    seoTitle: 'Complete Coorg Travel Guide: Places, Seasons & Routes',
-    metaDesc: 'Plan your Coorg (Kodagu) trip with this complete guide to Kushalnagar, Bylakuppe Tibetan culture, Madikeri hills, weather, routes, food and stays.',
-    primaryKeyword: 'Coorg travel guide',
-    secondaryKeywords: ['Coorg trip plan', 'Kodagu travel guide', 'places to visit in Coorg', 'discover the other side of Coorg'],
+    title: 'Complete Coorg Travel Guide: Geography, Culture, Itinerary & Planning',
+    seoTitle: 'Complete Coorg Travel Guide: Culture, Regions & Planning',
+    metaDesc: 'Complete Coorg (Kodagu) travel guide with a practical cultural travel itinerary covering Kodava heritage, Bylakuppe monasteries, markets, etiquette & seasons.',
+    primaryKeyword: 'complete Coorg travel guide',
+    secondaryKeywords: ['plan a cultural travel itinerary for a trip to Kodagu', 'Kodagu cultural travel itinerary', 'Coorg travel guide', 'Coorg geography and regions'],
     category: 'Complete Travel Guides',
     heroImg: '/images/places/md.jpeg',
     heroAlt: 'Panoramic green ridges of Mandalpatti rising above morning valley mist in Coorg',
     heroCaption: 'Coorg blends misty hills around Madikeri with gentle river plateaus and Tibetan monasteries around Kushalnagar.',
     publishedDate: '2026-07-15',
-    updatedDate: '2026-12-05',
-    lastVerifiedDate: '2026-12-05',
-    readTime: '7 min read',
+    updatedDate: '2026-12-08',
+    lastVerifiedDate: '2026-12-08',
+    readTime: '8 min read',
     featuredRank: 5,
     discoverPoints: [
-      'How Eastern Coorg (Kushalnagar) and Western Coorg (Madikeri) differ in landscape and vibe.',
-      'What to experience in Kodava culture and Bylakuppe’s Tibetan monasteries.',
-      'Essential places grouped by route, local food to try, and when to visit.',
-      'Simple advice on getting to Coorg and choosing one comfortable base.',
+      'How Eastern Coorg (Kushalnagar) and Western Coorg (Madikeri) differ in elevation, roads, and travel pace.',
+      'A practical 2-to-3-day Kodagu cultural travel itinerary pairing Kodava heritage with Bylakuppe’s Tibetan settlements.',
+      'Local food, spice & craft markets, and respectful etiquette for monasteries, temples, and ancestral estate regions.',
+      'How to plan seasons, regional transport, and realistic trip lengths with links to specialist guides.',
     ],
     quickSummary: {
       heading: 'Planning Your Coorg Trip?',
@@ -74,9 +74,9 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
         id: 'tibetan-and-kodava-heritage',
         heading: 'Cultural Encounters: Kodava Traditions & Bylakuppe’s Tibetan Community',
         paragraphs: [
-          'Few destinations in South India pair two such rich, contrasting cultural identities within thirty minutes of driving. Across central and southern Kodagu, the indigenous Kodava community preserves centuries-old agricultural and martial traditions, ancestral estate homes (Ainmanes) shaded by silver oak and black pepper vines, and harvest and weapon-blessing festivals such as Kailpodh, Kaveri Sankramana (Tula Sankramana), and Puthari.',
-          'Kodava hospitality centers on robust local cooking: steamed rice dumplings (kadambuttu), flat rice-flour rotis (akki otti), slow-cooked pork curries (pandi curry) balanced with dark fermented kokum vinegar (kachampuli), wild bamboo shoot curries during monsoon weeks, and strong estate-grown filter coffee.',
-          'Meanwhile, just east of Kushalnagar in Bylakuppe, the Tibetan refugee settlements established starting with Lugsung Samdupling in 1961 and Dickyi Larsoe in 1969 support major monastic universities—Namdroling Monastery, Sera Jey, Sera Mey, and Tashi Lhunpo—alongside handicraft cooperatives and warm family Tibetan kitchens serving momos, thukpa, and butter tea. Travelers staying on Coorg’s eastern corridor get rare, unhurried access to both worlds.'
+          'Few destinations in South India pair two such rich, contrasting cultural identities within thirty minutes of driving. Across central and southern Kodagu, the indigenous Kodava community preserves centuries-old agricultural and martial traditions, ancestral estate homes (Ainmanes) shaded by silver oak and black pepper vines, and seasonal festivals such as Kailpodh (honouring traditional implements and harvest readiness), Kaveri Sankramana / Tula Sankramana (celebrating the River Cauvery), and Puthari (the autumn rice harvest festival).',
+          'Historic architectural landmarks in Madikeri—including the 17th-century Madikeri Fort complex and the 1820 Omkareshwara Temple (blending Kodava, Islamic dome, and Gothic-influenced motifs)—sit alongside the sacred Cauvery shrines at Bhagamandala and Talacauvery in western Kodagu.',
+          'Meanwhile, just east of Kushalnagar in Bylakuppe, the Tibetan refugee settlements established starting with Lugsung Samdupling in 1961 and Dickyi Larsoe in 1969 support major monastic universities—Namdroling Monastery (Golden Temple), Sera Jey, Sera Mey, and Tashi Lhunpo—alongside handicraft cooperatives and warm family Tibetan kitchens. Travellers staying on Coorg’s eastern corridor get rare, unhurried access to both worlds.'
         ],
         image: {
           src: '/images/places/gold.jpeg',
@@ -85,38 +85,82 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
         },
         links: [
           { label: 'Bylakuppe Tibetan Settlement Guide', to: '/blog/bylakuppe-tibetan-settlement-guide' },
-          { label: 'Namdroling Monastery (Golden Temple) Guide', to: '/blog/namdroling-monastery-golden-temple-guide' }
+          { label: 'Namdroling Monastery (Golden Temple) Guide', to: '/blog/namdroling-monastery-golden-temple-guide' },
+          { label: 'Omkareshwara Temple & Madikeri Fort Guide', to: '/blog/madikeri-fort-and-omkareshwara-temple-guide' },
+          { label: 'Talacauvery & Bhagamandala Cultural Guide', to: '/blog/talacauvery-and-bhagamandala-travel-guide' }
         ]
       },
       {
-        id: 'top-places-to-visit',
-        heading: 'Essential Places to Visit in Coorg (Grouped by Route)',
+        id: 'cultural-travel-itinerary-kodagu',
+        regionLabel: 'Cultural Route Plan',
+        heading: 'How to Plan a Cultural Travel Itinerary for a Trip to Kodagu (2–3 Days)',
         paragraphs: [
-          'Organizing sights by corridor keeps driving hours realistic and leaves space for slow coffee breaks, children’s pool afternoons, and quiet sunset viewing.'
+          'If your priority is heritage, living communities, architecture, and regional food rather than ticking off every viewpoint, structure a cultural Kodagu itinerary around three distinct pillars: Bylakuppe’s Tibetan monastic settlements, Madikeri’s Kodava heritage and spice markets, and (with a third day) the sacred Cauvery headwaters at Bhagamandala and Talacauvery.'
         ],
+        table: {
+          caption: 'Practical 2-to-3-Day Cultural Travel Itinerary for Kodagu (From One Kushalnagar Base)',
+          headers: ['Day & Cultural Theme', 'Recommended Route & Experiences', 'Food & Market Stops'],
+          rows: [
+            [
+              'Day 1 · Bylakuppe Tibetan Settlement & Monasteries',
+              'Morning visit to Namdroling Monastery (Golden Temple, 7:00 AM–7:00 PM, Free) and Zangdok Palri Temple; slow afternoon drive past Camp 1 & Camp 4 lanes and outer Sera Jey Monastery courtyards',
+              'Lunch at a Bylakuppe Tibetan family kitchen (steamed momos, hand-torn thenthuk, thukpa, tingmo & butter tea); browse local Tibetan handicraft arcades for prayer flags, singing bowls & woollens'
+            ],
+            [
+              'Day 2 · Madikeri Kodava Heritage & Coffee Country',
+              'Drive ~30 km west (~45–55 mins) via coffee-estate stretches to 17th-century Madikeri Fort (note Mon/holiday museum closure) and 1820 Omkareshwara Temple (midday break ~12:00–5:00 PM); sunset walk at Raja’s Seat',
+              'Traditional Kodava lunch in Madikeri (akki otti, kadambuttu, pandi curry or seasonal bamboo shoot curry & estate filter coffee); shop Madikeri/Kushalnagar markets for dark-roast coffee, black pepper, cardamom, forest honey & kachampuli'
+            ],
+            [
+              'Day 3 (Optional) · Sacred Cauvery Heritage & Estate Lanes',
+              'Early drive southwest (~66–74 km / ~2 hrs from Kushalnagar) to Bhagamandala Triveni Sangam & Sri Bhagandeshwara Temple, then climb 8 km to Talacauvery on Brahmagiri Hill; return via quiet Siddapur coffee lanes',
+              'Simple local South Indian breakfast near Bhagamandala and evening filter coffee along estate roads; confirm temple dress rules before entering'
+            ]
+          ]
+        },
         subsections: [
           {
-            heading: 'Kushalnagar & Bylakuppe Cluster (Flat Drives, 4–16 km Apart)',
+            heading: 'Respectful Visitor Etiquette Across Kodagu’s Cultural Sites',
+            paragraphs: [
+              'Both Tibetan monasteries in Bylakuppe and Hindu/Kodava shrines across Madikeri and Talacauvery are active places of worship and community life, not open-air theme parks:'
+            ],
             bullets: [
-              'Namdroling Monastery (Golden Temple) & Bylakuppe Tibetan Markets: Monumental 60-ft and 58-ft gilded statues, vibrant murals, Tibetan kitchens, and craft shops (6 km east of Kushalnagar; 7:00 AM – 7:00 PM; Free).',
-              'Cauvery Nisargadhama: Shaded 64-acre Cauvery river island reached across a swaying suspension bridge, with bamboo trails and deer enclosures (4 km from Kushalnagar; 9:00 AM – 5:00 PM; ₹60/person weekdays, ₹80/person weekends).',
-              'Dubare Elephant Camp: Conservation riverbank camp with morning (9:00 AM – 11:00 AM) and evening (4:00 PM – 5:30 PM) sessions (14 km from Kushalnagar; ₹170/person weekdays, ₹275/person weekends).',
-              'Harangi Dam, Harangi Elephant Camp & Chiklihole Dam: Harangi Dam (9 km; 9:00 AM – 7:30 PM; ₹30/person; musical fountain 7:00 PM – 7:30 PM), nearby Harangi Elephant Camp (₹80/person; Morning ~9:00 AM – 11:00 AM, confirm locally, & Evening 4:00 PM – 5:30 PM), and quiet Chiklihole Dam (16 km; 9:00 AM – 5:00 PM; Free).'
-            ]
-          },
-          {
-            heading: 'Madikeri & Western Cluster (Highland Day Trip, 30–75 km West)',
-            bullets: [
-              'Mandalpatti Peak: Early-morning 4x4 jeep climb into mist-swept Western Ghats grasslands above the Pushpagiri corridor.',
-              'Abbey Falls: Concrete stepped trail through private coffee and spice vines leading to a hanging footbridge opposite the 70-ft cascade.',
-              'Raja’s Seat, Madikeri Fort & Omkareshwara Temple: Sunset terrace gardens, 17th-century granite ramparts with heritage chapel museum, and 1820 Indo-Islamic/Kerala-roofed shrine.',
-              'Talacauvery & Bhagamandala: High Brahmagiri temple complex at the Cauvery’s traditional source paired with the Triveni Sangam valley confluence.'
+              'Dress Modestly: Cover shoulders and knees at Namdroling Monastery, Omkareshwara Temple, Sri Bhagandeshwara Temple, and Talacauvery; carry a light scarf or shawl.',
+              'Footwear & Silence: Remove shoes before entering prayer halls and temple sanctums, silence phones, and keep voices low during monastic chants.',
+              'Thoughtful Photography: Observe no-flash or no-photography notices inside shrines, and always ask permission before photographing monks, artisans, or local families.',
+              'Respect Private Estates & Ainmanes: Ancestral Kodava family homes (Ainmanes) and working coffee plantations are private property—enter only when invited or during an arranged guided estate walk.'
             ]
           }
         ],
         links: [
-          { label: 'Best Places to Visit in Coorg (Top 10 Guide)', to: '/blog/places-to-visit-in-coorg' },
-          { label: 'Things to Do in Kushalnagar', to: '/blog/things-to-do-in-kushalnagar' },
+          { label: 'Tibetan Food & Craft Markets in Bylakuppe', to: '/blog/tibetan-food-in-bylakuppe' },
+          { label: 'Coffee Estates & Scenic Drives in Coorg', to: '/blog/coffee-estates-and-scenic-drives-coorg' },
+          { label: '3-Day Coorg Itinerary', to: '/travel-guide/coorg-trip-plan-3-days' }
+        ]
+      },
+      {
+        id: 'top-places-to-visit',
+        heading: 'How Sightseeing Zones Fit Into a Coorg Trip Plan',
+        paragraphs: [
+          'Instead of treating Kodagu as a single checklist, plan around its two main sightseeing zones and use our dedicated attraction directory for exact timings, entry fees, and parking details.'
+        ],
+        subsections: [
+          {
+            heading: 'Eastern Zone: Kushalnagar & Bylakuppe (Flat Drives, 4–16 km)',
+            paragraphs: [
+              'Ideal for arrival day, families with children, and senior travellers. Within a compact eastern plateau loop sit Bylakuppe’s Tibetan monasteries and craft markets, Cauvery Nisargadhama bamboo island, Dubare Elephant Camp, Harangi Dam, and quiet Chiklihole Reservoir.'
+            ]
+          },
+          {
+            heading: 'Central & Western Zone: Madikeri & Brahmagiri (30–75 km West)',
+            paragraphs: [
+              'Best planned as a focused full-day hill drive from Kushalnagar (~30 km to Madikeri) covering Abbey Falls, Raja’s Seat, Omkareshwara Temple, and optional early-morning Mandalpatti 4x4 jeeps—while Talacauvery & Bhagamandala (~74 km from Kushalnagar) deserve a separate third day.'
+            ]
+          }
+        ],
+        links: [
+          { label: 'Browse the 10 Best Places to Visit in Coorg (With Comparison Table)', to: '/blog/places-to-visit-in-coorg' },
+          { label: 'Kushalnagar Tourist Places Directory', to: '/blog/kushalnagar-tourist-places' },
           { label: '2-Day Coorg Trip Plan (With PDF)', to: '/travel-guide/coorg-trip-plan-2-days' },
           { label: '3-Day Coorg Itinerary', to: '/travel-guide/coorg-trip-plan-3-days' }
         ]
@@ -192,6 +236,10 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
         a: 'No. For trips of 1 to 3 nights, changing hotels wastes valuable sightseeing hours on check-out and packing. Kushalnagar and Madikeri are only 30 km (about 45 minutes) apart, making single-base stays practical.'
       },
       {
+        q: 'How can I plan a cultural travel itinerary for a trip to Kodagu?',
+        a: 'Spend Day 1 in Bylakuppe exploring Namdroling Monastery (Golden Temple), Tibetan handicraft markets, and authentic Tibetan kitchens; spend Day 2 in Madikeri visiting 17th-century Madikeri Fort, 1820 Omkareshwara Temple, spice markets, and a traditional Kodava lunch; and add Day 3 for Bhagamandala Triveni Sangam, Talacauvery, and coffee-estate lanes.'
+      },
+      {
         q: 'Is Coorg safe and convenient for families with children or seniors?',
         a: 'Yes, especially when you minimize steep mountain loops by staying on gentler Kushalnagar terrain and pacing early starts for Madikeri viewpoints.'
       }
@@ -217,7 +265,7 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-08-05',
     updatedDate: '2026-12-05',
     lastVerifiedDate: '2026-12-05',
-    readTime: '8 min read',
+    readTime: '9 min read',
     featuredRank: 3,
     discoverPoints: [
       'A clear month-by-month Coorg weather, rainfall, and sightseeing chart.',
@@ -237,7 +285,7 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
       ],
     },
     intro: [
-      'Wondering when to visit Coorg? The honest answer depends on what you want out of your holiday. October through February brings crisp jacket weather, clear hill views, and dry roads—making it the easiest all-round window for families and first-time visitors.',
+      'Wondering when to visit Coorg? The practical answer depends on what you want out of your holiday. October through February brings crisp jacket weather, clear hill views, and dry roads—making it the easiest all-round window for families and first-time visitors.',
       'That said, spring fills the coffee estates with fragrant white blossoms, and the June–September monsoon turns every waterfall and hillside an unforgettable emerald green. Because Kushalnagar in the east sits lower and stays slightly drier than hilly Madikeri, choosing the right month helps you pack smart and plan the right mix of stops.',
     ],
     sections: [
@@ -418,7 +466,7 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-08-06',
     updatedDate: '2026-12-05',
     lastVerifiedDate: '2026-12-05',
-    readTime: '6 min read',
+    readTime: '4 min read',
     featuredRank: 6,
     intro: [
       'Because Kodagu sits nestled within the Western Ghats without a commercial airport or passenger railway line inside district borders, reaching Coorg always finishes by road. Knowing which airport or railhead lines up best with your arrival time—and why eastern Kushalnagar saves significant final-leg transit—makes arrival smooth and predictable.'
@@ -538,10 +586,10 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-08-12',
     updatedDate: '2026-12-05',
     lastVerifiedDate: '2026-12-05',
-    readTime: '5 min read',
+    readTime: '3 min read',
     intro: [
       'First-time trips to Coorg go far more smoothly when you prepare for its mix of forested trails, microclimate swings between Kushalnagar and Madikeri, rural network blind spots, and respected temple spaces.',
-      'Whether you are travelling with young children, parents, or friends, these practical field-tested habits help you avoid the common hiccups that slow down short weekend holidays.'
+      'Whether you are travelling with young children, parents, or friends, these practical local habits help you avoid the common hiccups that slow down short weekend holidays.'
     ],
     sections: [
       {
@@ -653,7 +701,7 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-07-15',
     updatedDate: '2026-12-05',
     lastVerifiedDate: '2026-12-05',
-    readTime: '5 min read',
+    readTime: '3 min read',
     intro: [
       'Few drives in southern India transition so cleanly from high-speed six-lane expressway to shaded banyan highways and spice-scented country lanes as a road trip into Coorg.',
       'With the Bengaluru–Mysuru Expressway trimming highway delays substantially, eastern Kushalnagar now sits roughly 4 to 4.5 hours from Bengaluru—turning what once required dawn departures into a comfortable half-day drive without steep mountain hairpins on arrival.'
@@ -762,13 +810,14 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
     primaryKeyword: 'Coorg trip from Bangalore',
     secondaryKeywords: ['Bangalore to Coorg distance', 'Bangalore to Kushalnagar weekend trip', 'Coorg weekend from Bangalore'],
     category: 'Complete Travel Guides',
-    heroImg: '/images/resort/dreamy-vacations-swimming-pool.webp',
-    heroAlt: 'Outdoor illuminated swimming pool and palm foliage at Dreamy Vacations resort in Kushalnagar',
+    heroImg: '/images/Act/swim.jpeg',
+    heroAlt:
+      'Illuminated outdoor swimming pool with cascading waterfall spout, patterned stone deck, and palm foliage at Dreamy Vacations in Kushalnagar',
     heroCaption: 'Reaching Kushalnagar directly from Bengaluru leaves time for a calm evening swim rather than late-night hill driving.',
     publishedDate: '2026-07-15',
     updatedDate: '2026-12-05',
     lastVerifiedDate: '2026-12-05',
-    readTime: '5 min read',
+    readTime: '3 min read',
     intro: [
       'For Bengaluru residents, Coorg sits right inside that sweet weekend radius where leaving Friday afternoon—or dawn Saturday—yields two full days among coffee country, Tibetan monasteries, and riverside forests.',
       'Yet poor departure timing easily adds two hours at city toll exits or puts tired drivers on unlit mountain roads near Madikeri after sunset. Planning around Kushalnagar as your gateway solves both problems.'
@@ -882,7 +931,7 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-07-15',
     updatedDate: '2026-12-05',
     lastVerifiedDate: '2026-12-05',
-    readTime: '5 min read',
+    readTime: '3 min read',
     intro: [
       'Mysuru is Kodagu’s closest urban neighbor, sitting barely 85 km from Kushalnagar along the well-paved Hunsur–Periyapatna highway (NH 275).',
       'Whether you live in Mysuru, arrive by train at Mysuru Junction, or are extending a Mysuru palace vacation by one or two nights, eastern Coorg sits close enough for a smooth 90-to-120-minute transfer.'
@@ -994,7 +1043,7 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-07-15',
     updatedDate: '2026-12-05',
     lastVerifiedDate: '2026-12-05',
-    readTime: '5 min read',
+    readTime: '3 min read',
     intro: [
       'A reliable Coorg trip plan isn’t built by cramming ten pins onto one map—it starts by respecting morning-only wildlife windows, elevation changes between Kushalnagar and Madikeri, and realistic rest periods.',
       'Follow this structured planning framework to pick the right trip length, anchor fixed timings, and export a printable schedule using our interactive Trip Planner tool.'
@@ -1004,7 +1053,7 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
         id: 'match-duration-to-zones',
         heading: '1. Match Your Trip Length to Coorg’s Regions',
         paragraphs: [
-          'Coorg’s attractions sit in distinct geographic clusters. Matching your days honestly to those clusters eliminates backtracking:'
+          'Coorg’s attractions sit in distinct geographic clusters. Matching your days realistically to those clusters eliminates backtracking:'
         ],
         table: {
           caption: 'Choosing Your Coorg Itinerary by Trip Duration',

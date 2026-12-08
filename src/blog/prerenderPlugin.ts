@@ -343,9 +343,9 @@ function renderHtmlDocument(opts: PageShellOptions): string {
 }
 
 function buildBlogIndexHtml(gtmBlock: string, assetTags: string): string {
-  const title = 'Coorg Travel Guides, Itineraries & Local Research | Dreamy Vacations';
+  const title = 'Coorg Travel Guides & Resources | Dreamy Vacations';
   const description =
-    'In-depth Coorg travel guides from Kushalnagar: best places to visit in Coorg, 2-day and 3-day trip plans, best time to visit by month, where to stay, and Bylakuppe Tibetan culture.';
+    'Browse Coorg travel guides by destination, itinerary, attractions, and accommodation—covering Kushalnagar, Bylakuppe, Madikeri, and practical trip planning.';
   const canonical = `${SITE_ORIGIN}/blog`;
   const ogImage = `${SITE_ORIGIN}/images/places/gold.jpeg`;
 
@@ -357,7 +357,7 @@ function buildBlogIndexHtml(gtmBlock: string, assetTags: string): string {
 
   const blogSchema = {
     '@type': 'Blog',
-    name: 'Dreamy Vacations Coorg & Kushalnagar Travel Publication',
+    name: 'Dreamy Vacations Coorg Travel Guides & Resources',
     url: canonical,
     description,
     publisher: { '@id': `${SITE_ORIGIN}/#organization` },
@@ -367,7 +367,7 @@ function buildBlogIndexHtml(gtmBlock: string, assetTags: string): string {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
-      { '@type': 'ListItem', position: 2, name: 'Blog & Travel Guides', item: canonical },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: canonical },
     ],
   };
 
@@ -411,9 +411,15 @@ function buildBlogIndexHtml(gtmBlock: string, assetTags: string): string {
     .join('\n      ');
 
   const bodyHtml = `<main class="max-w-5xl mx-auto px-6 py-16 space-y-12">
+        <nav aria-label="Breadcrumb">
+          <ol class="flex flex-wrap gap-2 text-xs text-white/60">
+            <li><a href="/">Home</a> /</li>
+            <li>Blog</li>
+          </ol>
+        </nav>
         <header class="space-y-4 text-center">
-          <h1 class="text-4xl font-display text-white">Coorg Travel Guides, Tibetan Heritage &amp; Itineraries</h1>
-          <p class="text-sm text-white/75 max-w-2xl mx-auto">Research-backed Coorg trip plans, the best places to visit in Coorg, month-by-month weather analysis, Bylakuppe Tibetan culture, and honest stay comparisons from Kushalnagar.</p>
+          <h1 class="text-4xl font-display text-white">Coorg Travel Guides &amp; Trip Planning Resources</h1>
+          <p class="text-sm text-white/75 max-w-2xl mx-auto">Browse our complete library organised by destination, itinerary, attractions, and accommodation—covering Eastern Coorg (Kushalnagar &amp; Bylakuppe), Madikeri, seasons, and practical route planning.</p>
         </header>
         <section class="space-y-4">
           <h2 class="text-2xl font-display text-[#e2d7c5] border-b border-white/10 pb-2">Essential Coorg Planning Guides</h2>
@@ -526,7 +532,7 @@ function buildBlogPostHtml(
       {
         '@type': 'ListItem',
         position: 2,
-        name: 'Blog & Travel Guides',
+        name: 'Blog',
         item: `${SITE_ORIGIN}/blog`,
       },
       { '@type': 'ListItem', position: 3, name: post.title, item: canonical },
@@ -598,7 +604,7 @@ function buildBlogPostHtml(
     }
   }
 
-  if (!isFlagshipPlacesGuide && post.faqs && post.faqs.length > 0) {
+  if (post.faqs && post.faqs.length > 0) {
     postSchemas.push({
       '@type': 'FAQPage',
       '@id': `${canonical}#faq`,
@@ -846,55 +852,68 @@ function buildBlogPostHtml(
     ? post.sections.flatMap((sec) => sec.attractions || [])
     : [];
 
+  const flagshipRouteSection = isFlagshipPlacesGuide
+    ? post.sections.find((sec) => sec.id === 'geographical-travel-planner') || null
+    : null;
+
   const flagshipComparisonTableHtml =
     isFlagshipPlacesGuide && flagshipAttractions.length > 0
-      ? `<section id="coorg-places-comparison" class="space-y-3">
-            <h2>Coorg Attractions Quick Comparison: Distance, Timings &amp; Visit Duration</h2>
+      ? `<section id="coorg-places-comparison-table" class="space-y-3">
+            <h2>10 Best Places in Coorg: Quick Comparison Table</h2>
             <table>
               <thead>
                 <tr>
-                  <th>Destination</th>
-                  <th>From Kushalnagar</th>
-                  <th>From Madikeri</th>
-                  <th>Suggested Visit</th>
-                  <th>Timings &amp; Entry Fee</th>
+                  <th>Attraction</th>
+                  <th>Region</th>
+                  <th>Approximate distance from Kushalnagar</th>
+                  <th>Suggested visit duration</th>
+                  <th>Entry fee (where confirmed)</th>
                 </tr>
               </thead>
               <tbody>
                 ${flagshipAttractions
-                  .map((a) => {
-                    const timingParts: string[] = [];
-                    if (a.details.visitingHours) timingParts.push(a.details.visitingHours);
-                    if (a.details.sessions?.length) {
-                      timingParts.push(a.details.sessions.map((s) => `${s.label}: ${s.time}`).join(' · '));
-                    }
-                    if (a.details.entryFee) timingParts.push(`Entry: ${a.details.entryFee}`);
-                    if (a.details.entryFees?.length) {
-                      timingParts.push(
-                        `Entry: ${a.details.entryFees.map((f) => `${f.label} ${f.value}`).join(' · ')}`
-                      );
-                    }
-                    const timingSummary =
-                      timingParts.join(' | ') || a.details.quickTimingFee || 'Check locally on arrival';
-                    const destCell = a.guideLink
-                      ? `<a href="${escapeHtml(a.guideLink.to)}">${escapeHtml(a.name)}</a>`
-                      : escapeHtml(a.name);
-                    return `<tr>
-                  <td>${destCell}</td>
+                  .map(
+                    (a) => `<tr>
+                  <td><a href="#${escapeHtml(a.id)}">${escapeHtml(a.name)}</a></td>
+                  <td>${escapeHtml(a.details.region || a.details.location)}</td>
                   <td>${escapeHtml(a.details.distance)}</td>
-                  <td>${escapeHtml(a.details.distanceMadikeri || '—')}</td>
                   <td>${escapeHtml(a.details.duration)}</td>
-                  <td>${escapeHtml(timingSummary)}</td>
-                </tr>`;
-                  })
+                  <td>${escapeHtml(a.details.tableEntryFee || a.details.entryFee || 'Confirm locally on-site')}</td>
+                </tr>`
+                  )
                   .join('\n                ')}
               </tbody>
             </table>
           </section>`
       : '';
 
+  const flagshipRouteHtml =
+    isFlagshipPlacesGuide && flagshipRouteSection && flagshipRouteSection.routePlanner
+      ? `<section id="${escapeHtml(flagshipRouteSection.id)}" class="space-y-4">
+            <h2>${escapeHtml(flagshipRouteSection.heading)}</h2>
+            ${(flagshipRouteSection.paragraphs || []).map((p) => `<p>${escapeHtml(p)}</p>`).join('\n            ')}
+            ${flagshipRouteSection.routePlanner.regions
+              .map(
+                (r) => `<div><h3>${escapeHtml(r.region)}: ${escapeHtml(r.title)}</h3><ul>${r.stops
+                  .map((s) => `<li>${escapeHtml(s)}</li>`)
+                  .join('')}</ul><p>${escapeHtml(r.note)}</p><p>${escapeHtml(r.distanceNote)}</p></div>`
+              )
+              .join('\n            ')}
+            <p><em>${escapeHtml(flagshipRouteSection.routePlanner.disclaimer)}</em></p>
+            ${
+              flagshipRouteSection.links?.length
+                ? `<ul>${flagshipRouteSection.links
+                    .map((l) => `<li><a href="${escapeHtml(l.to)}">${escapeHtml(l.label)}</a></li>`)
+                    .join('')}</ul>`
+                : ''
+            }
+          </section>`
+      : '';
+
   const flagshipDestinationsHtml = isFlagshipPlacesGuide
-    ? `<section aria-labelledby="coorg-visual-journey-heading" class="space-y-6">
+    ? `${post.intro.map((p) => `<p>${escapeHtml(p)}</p>`).join('\n          ')}
+          ${flagshipComparisonTableHtml}
+          <section aria-labelledby="coorg-visual-journey-heading" class="space-y-6">
             <h2 id="coorg-visual-journey-heading">Top 10 Places to Visit in Coorg</h2>
             ${flagshipAttractions
               .map((a) => {
@@ -912,7 +931,10 @@ function buildBlogPostHtml(
               <p>${escapeHtml(a.summary)}</p>
               <dl>
                 <dt>Location</dt><dd>${escapeHtml(a.details.location)}</dd>
-                <dt>Distance</dt><dd>${escapeHtml(a.details.distance)}</dd>
+                <dt>Distance from Kushalnagar</dt><dd>${escapeHtml(a.details.distance)}${
+                  a.details.distanceMadikeri ? ` (${escapeHtml(a.details.distanceMadikeri)})` : ''
+                }</dd>
+                <dt>Recommended Duration</dt><dd>${escapeHtml(a.details.duration)}</dd>
                 ${a.details.visitingHours ? `<dt>Opening Hours</dt><dd>${escapeHtml(a.details.visitingHours)}</dd>` : ''}
                 ${
                   a.details.sessions?.length
@@ -936,7 +958,23 @@ function buildBlogPostHtml(
                       )}</dd>`
                     : ''
                 }
+                ${
+                  a.details.parkingAccessibility
+                    ? `<dt>Parking &amp; Accessibility</dt><dd>${escapeHtml(a.details.parkingAccessibility)}</dd>`
+                    : ''
+                }
+                ${
+                  a.details.transportRequirements
+                    ? `<dt>Transport Requirements</dt><dd>${escapeHtml(a.details.transportRequirements)}</dd>`
+                    : ''
+                }
+                ${
+                  a.details.seasonalRestrictions
+                    ? `<dt>Seasonal Notes &amp; Restrictions</dt><dd>${escapeHtml(a.details.seasonalRestrictions)}</dd>`
+                    : ''
+                }
               </dl>
+              ${a.tip ? `<p><strong>Visitor tip:</strong> ${escapeHtml(a.tip)}</p>` : ''}
               ${
                 a.guideLink
                   ? `<p><a href="${escapeHtml(a.guideLink.to)}">${escapeHtml(a.guideLink.label)}</a></p>`
@@ -946,7 +984,7 @@ function buildBlogPostHtml(
               })
               .join('\n            ')}
           </section>
-          ${flagshipComparisonTableHtml}
+          ${flagshipRouteHtml}
           <section id="dreamy-vacations-accommodation" class="space-y-3">
             <h2>Where to Stay in Coorg? Discover Dreamy Vacations, Kushalnagar</h2>
             <p>Choosing one comfortable base makes a multi-day Coorg itinerary far smoother than changing hotels mid-trip. Located at Harangi Reservoir Road, Chikkathur Village, Kushalnagar, Karnataka 571232, India, Dreamy Vacations places families, couples, and travel groups minutes from Eastern Coorg&apos;s headline stops—Cauvery Nisargadhama (~4 km), Namdroling Monastery / Golden Temple (~6 km), Harangi Dam (~9 km), Dubare Elephant Camp (~14 km), and Chiklihole Reservoir (~15 km)—while keeping Madikeri an easy ~31 km day drive west along NH 275. Phone / WhatsApp: +91 99029 60484.</p>
@@ -989,7 +1027,7 @@ function buildBlogPostHtml(
             <dl>
               <dt>Published</dt><dd>${escapeHtml(post.publishedDate)}</dd>
               <dt>Last Updated</dt><dd>${escapeHtml(post.updatedDate)}</dd>
-              <dt>Visitor Info Verified</dt><dd>${escapeHtml(post.lastVerifiedDate || post.updatedDate)}</dd>
+              <dt>Last Verified</dt><dd>${escapeHtml(post.lastVerifiedDate || post.updatedDate)}</dd>
             </dl>
             ${
               post.sources?.length
@@ -1007,15 +1045,15 @@ function buildBlogPostHtml(
           </section>`;
 
   const heroImgAttrs = isFlagshipPlacesGuide
-    ? 'width="1440" height="960" fetchpriority="high"'
-    : 'width="1200" height="638"';
+    ? 'width="1440" height="960" fetchpriority="high" decoding="async"'
+    : 'width="1200" height="638" fetchpriority="high" decoding="async"';
 
   const bodyHtml = `<main class="max-w-4xl mx-auto px-6 py-14 space-y-8">
         <nav aria-label="Breadcrumb">
           <ol class="flex flex-wrap gap-2 text-xs text-white/60">
             <li><a href="/">Home</a> /</li>
-            <li><a href="/blog">Travel Guides</a> /</li>
-            <li>${escapeHtml(isFlagshipPlacesGuide ? post.title : post.category)}</li>
+            <li><a href="/blog">Blog</a> /</li>
+            <li>${escapeHtml(post.title)}</li>
           </ol>
         </nav>
         <article class="space-y-8">
@@ -1041,7 +1079,7 @@ function buildBlogPostHtml(
             <p>${escapeHtml(post.conclusion)}</p>
           </section>`
           }
-          ${isFlagshipPlacesGuide ? '' : faqsHtml}
+          ${faqsHtml}
           ${authorshipDisclosureHtml}
           <section class="space-y-2">
             <h2>Related Travel Guides</h2>

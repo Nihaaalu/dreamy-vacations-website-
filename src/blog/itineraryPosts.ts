@@ -5,7 +5,7 @@ export const ITINERARY_POSTS: Record<string, BlogPost> = {
     title: '1-Day Coorg Itinerary: Kushalnagar & Bylakuppe Day Plan Without Rushing',
     seoTitle: '1-Day Coorg Itinerary: Kushalnagar & Bylakuppe Day Plan',
     metaDesc:
-      'Only have 1 day in Coorg? Follow this realistic eastern Coorg route covering Dubare, Golden Temple, Nisargadhama & Harangi Dam with verified timings.',
+      'Only have 1 day in Coorg? Follow this realistic eastern Coorg route covering Dubare, Golden Temple, Nisargadhama & Harangi Dam with timings and fees.',
     primaryKeyword: '1 day Coorg itinerary',
     secondaryKeywords: [
       'one day Coorg trip plan',
@@ -29,7 +29,7 @@ export const ITINERARY_POSTS: Record<string, BlogPost> = {
     ],
     intro: [
       'When you only have one full day in Coorg—usually on a quick drive from Mysuru (~85 km) or as a transit stop on a Karnataka loop—the biggest mistake is trying to squeeze both Kushalnagar and Madikeri into eight hours. That turns a scenic break into an exhausting mountain-traffic sprint.',
-      'Focusing your 1-day Coorg itinerary strictly on a single zone solves the clock problem cleanly. Eastern Coorg around Kushalnagar and Bylakuppe puts five headline sights within 4 to 16 km of each other along level roads, with verified timings that link together smoothly from 8:30 AM to 7:30 PM.',
+      'Focusing your 1-day Coorg itinerary strictly on a single zone solves the clock problem cleanly. Eastern Coorg around Kushalnagar and Bylakuppe puts five headline sights within 4 to 16 km of each other along level roads, with timings that link together smoothly from 8:30 AM to 7:30 PM.',
     ],
     sections: [
       {
@@ -40,8 +40,8 @@ export const ITINERARY_POSTS: Record<string, BlogPost> = {
           'Pick Option B (Madikeri only: Abbey Falls, Madikeri Fort, Omkareshwara Temple, and Raja’s Seat) only if you are arriving from Mangaluru or Kannur on the western side and specifically want misty hill viewpoints over Bylakuppe and Dubare.',
         ],
         table: {
-          caption: '1-Day Eastern Coorg Schedule With Verified Timings & Entry Fees',
-          headers: ['Time Window', 'Stop', 'Verified Hours & Entry Fee', 'Distance from Kushalnagar'],
+          caption: '1-Day Eastern Coorg Schedule With Timings & Entry Fees',
+          headers: ['Time Window', 'Stop', 'Visiting Hours & Entry Fee', 'Distance from Kushalnagar'],
           rows: [
             ['8:30 AM – 11:00 AM', 'Dubare Elephant Camp', 'Morning 9:00–11:00 AM · ₹170 wkday / ₹275 wkend', '~14 km'],
             ['11:30 AM – 1:45 PM', 'Namdroling Monastery & Tibetan Lunch', '7:00 AM – 7:00 PM · Free entry', '~6 km'],
@@ -176,7 +176,7 @@ export const ITINERARY_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-08-22',
     updatedDate: '2026-12-05',
     lastVerifiedDate: '2026-12-05',
-    readTime: '6 min read',
+    readTime: '4 min read',
     sources: [
       { label: 'Karnataka Tourism — Kodagu', url: 'https://karnatakatourism.org/' },
       { label: 'Kodagu District Official Portal', url: 'https://kodagu.nic.in/' },
@@ -319,13 +319,14 @@ export const ITINERARY_POSTS: Record<string, BlogPost> = {
     ],
     category: 'Itineraries',
     heroImg: '/images/rooms/df1/df1.jpeg',
-    heroAlt: 'Spacious wooden-ceiling Deluxe Family Room at Dreamy Vacations in Kushalnagar',
+    heroAlt:
+      'Guest bedroom with dark wood bed, crisp white linens with burgundy runner, wooden wardrobe, vanity mirror, and recessed wood ceiling at Dreamy Vacations in Kushalnagar',
     heroCaption:
       'Spacious multi-bed rooms, level lawns, and short driving loops help kids, parents, and grandparents travel together comfortably.',
     publishedDate: '2026-07-15',
     updatedDate: '2026-12-05',
     lastVerifiedDate: '2026-12-05',
-    readTime: '5 min read',
+    readTime: '4 min read',
     sources: [
       { label: 'Namdroling Monastery Official Website', url: 'https://namdroling.net/' },
       { label: 'Karnataka Tourism — Kodagu', url: 'https://karnatakatourism.org/' },
@@ -343,7 +344,7 @@ export const ITINERARY_POSTS: Record<string, BlogPost> = {
         ],
         table: {
           caption: 'Walking Effort & Accessibility Across Top Coorg Family Stops',
-          headers: ['Attraction', 'Walking / Access Reality', 'Senior & Stroller Suitability', 'Verified Timings & Fee'],
+          headers: ['Attraction', 'Walking / Access Reality', 'Senior & Stroller Suitability', 'Timings & Entry Fee'],
           rows: [
             ['Namdroling Monastery (Golden Temple)', 'Wide level marble & paved courtyards', 'Excellent — minimal stairs', '7:00 AM – 7:00 PM · Free'],
             ['Cauvery Nisargadhama', 'Short swaying bridge + flat bamboo trails', 'Very Good — shaded & level inside', '9:00 AM – 5:00 PM · ₹60 / ₹80'],
@@ -450,14 +451,15 @@ export const ITINERARY_POSTS: Record<string, BlogPost> = {
       'family resorts with pool Kushalnagar',
     ],
     category: 'Itineraries',
-    heroImg: '/images/resort/dreamy-vacations-swimming-pool.webp',
-    heroAlt: 'Filtered outdoor swimming pool surrounded by greenery at Dreamy Vacations in Kushalnagar',
+    heroImg: '/images/Act/swim.jpeg',
+    heroAlt:
+      'Illuminated outdoor swimming pool with cascading waterfall spout, patterned stone deck, palms, and covered red-roofed pavilion at Dreamy Vacations in Kushalnagar',
     heroCaption:
       'Pairing short morning wildlife outings with afternoon swimming pool and indoor games time keeps children happy all holiday.',
     publishedDate: '2026-07-15',
     updatedDate: '2026-12-05',
     lastVerifiedDate: '2026-12-05',
-    readTime: '5 min read',
+    readTime: '4 min read',
     sources: [
       { label: 'Karnataka Forest Department', url: 'https://aranya.gov.in/' },
       { label: 'Karnataka Tourism — Kodagu', url: 'https://karnatakatourism.org/' },
@@ -573,14 +575,15 @@ export const ITINERARY_POSTS: Record<string, BlogPost> = {
       'Chiklihole sunset Coorg',
     ],
     category: 'Itineraries',
-    heroImg: '/images/resort/dreamy-vacations-garden-walkway.webp',
-    heroAlt: 'Shaded landscaped garden walkway lined with trees at Dreamy Vacations in Kushalnagar',
+    heroImg: '/images/gallery/unnamed.webp',
+    heroAlt:
+      'Illuminated curved garden walkway arches bordered by greenery and yellow bamboo fencing at night at Dreamy Vacations in Kushalnagar',
     heroCaption:
       'Quiet village walkways, uncrowded reservoirs, and early morning monastery stillness set the tone for a restful couples break.',
     publishedDate: '2026-07-15',
     updatedDate: '2026-12-05',
     lastVerifiedDate: '2026-12-05',
-    readTime: '5 min read',
+    readTime: '3 min read',
     sources: [
       { label: 'Karnataka Tourism — Kodagu', url: 'https://karnatakatourism.org/' },
       { label: 'Namdroling Monastery Official Website', url: 'https://namdroling.net/' },

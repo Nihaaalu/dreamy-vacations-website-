@@ -14,7 +14,7 @@ interface CoorgEditorialHeroProps {
 }
 
 function getPlacesWebpSrcSet(src: string): string | undefined {
-  const match = src.match(/^(\/images\/places\/[^.]+)\.jpeg$/);
+  const match = src.match(/^(\/images\/places\/[^.]+)\.(jpeg|png)$/i);
   return match ? `${match[1]}-480.webp 480w, ${match[1]}.webp 960w` : undefined;
 }
 
@@ -22,6 +22,8 @@ function getHeroObjectPosition(src: string): string {
   if (src === '/images/places/gold.jpeg') return 'object-[50%_28%]';
   if (src === '/images/places/omkar.png') return 'object-[50%_24%]';
   if (src === '/images/places/tala.png') return 'object-[50%_32%]';
+  if (src === '/images/rooms/df1/df1.jpeg') return 'object-[50%_58%]';
+  if (src === '/images/gallery/unnamed%20(3).webp') return 'object-[50%_62%]';
   return 'object-center';
 }
 
@@ -48,7 +50,7 @@ const CoorgEditorialHero = memo(function CoorgEditorialHero({
 
   return (
     <header
-      className="relative w-full sm:min-h-[68svh] sm:max-h-[760px] bg-[#162B20] overflow-hidden flex flex-col justify-between"
+      className="relative w-full sm:min-h-[50svh] sm:max-h-[540px] bg-[#162B20] overflow-hidden flex flex-col justify-between"
       aria-label="Article introduction"
     >
       {/* Genuine Coorg / Dreamy Vacations Photograph */}
@@ -107,8 +109,11 @@ const CoorgEditorialHero = memo(function CoorgEditorialHero({
             {parentCrumb.label}
           </Link>
           <span className="text-[#A8B9A6] shrink-0" aria-hidden="true">/</span>
-          <span className="text-[#D2DFCF] sm:text-[#C7D6C4] truncate max-w-[145px] sm:max-w-[260px]">
-            {post.category}
+          <span
+            aria-current="page"
+            className="text-[#D2DFCF] sm:text-[#C7D6C4] truncate max-w-[165px] sm:max-w-[320px]"
+          >
+            {post.title}
           </span>
         </nav>
 

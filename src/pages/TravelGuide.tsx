@@ -1084,7 +1084,7 @@ export default function TravelGuide() {
             Frequently Asked Questions
           </h3>
           <p className="text-xs text-white/50 font-light">
-            Read our verified answers to the most common queries regarding Coorg, Kushalnagar, and local itineraries.
+            Read our practical answers to the most common queries regarding Coorg, Kushalnagar, and local itineraries.
           </p>
         </div>
 

@@ -548,7 +548,7 @@ export default function RoomCategoryDetail({ category }: RoomCategoryDetailProps
                   <Users className="w-5 h-5 text-[#e2d7c5]" /> Choosing the Right Family Room in Coorg
                 </h2>
                 <p className="text-xs sm:text-sm text-white/65 font-light leading-relaxed">
-                  Match your family size to our verified room layouts in Chikkathur Village near Kushalnagar so everyone sleeps comfortably without cramped floor mattresses:
+                  Match your family size to our actual room layouts in Chikkathur Village near Kushalnagar so everyone sleeps comfortably without cramped floor mattresses:
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs sm:text-sm">
                   <div className="p-4 rounded-xl bg-white/[0.03] border border-white/10 space-y-1">

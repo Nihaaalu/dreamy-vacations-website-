@@ -44,6 +44,12 @@ const ACTIVITIES_LIST = [
     src: resolveActivityImage('indoorG.jpeg', '/images/Act/indoorG.jpeg'),
     objectPosition: 'object-[50%_55%]',
   },
+  {
+    id: 'swimming-pool',
+    name: 'Swimming Pool',
+    src: resolveActivityImage('swim.jpeg', '/images/Act/swim.jpeg'),
+    objectPosition: 'object-[50%_55%]',
+  },
 ] as const;
 
 interface GalleryProps {
@@ -295,7 +301,7 @@ export default function Gallery({}: GalleryProps) {
         <div
           ref={activitiesCarouselRef}
           onScroll={handleActivitiesScroll}
-          className="relative flex md:grid md:grid-cols-3 gap-4 md:gap-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-smooth touch-pan-x pb-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+          className="relative flex md:grid md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-smooth touch-pan-x pb-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
           id="gallery-activities-grid"
         >
           {ACTIVITIES_LIST.map((activity, idx) => (

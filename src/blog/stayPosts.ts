@@ -7,8 +7,8 @@ import { BlogPost } from './types';
  */
 export const STAY_POSTS: Record<string, BlogPost> = {
   'kushalnagar-vs-madikeri': {
-    title: 'Kushalnagar vs Madikeri: An Honest Side-by-Side Comparison',
-    seoTitle: 'Kushalnagar vs Madikeri: Honest Stay & Route Comparison',
+    title: 'Kushalnagar vs Madikeri: A Practical Side-by-Side Comparison',
+    seoTitle: 'Kushalnagar vs Madikeri: Practical Stay & Route Comparison',
     metaDesc:
       'Kushalnagar vs Madikeri compared fairly: elevation, weather, road gradients, attraction distances, parking, dining, and which Coorg base fits your trip.',
     primaryKeyword: 'Kushalnagar vs Madikeri',
@@ -24,34 +24,36 @@ export const STAY_POSTS: Record<string, BlogPost> = {
     heroCaption:
       'Kushalnagar offers gentler river plains in the east while Madikeri commands steeper ridge-top scenery ~30 km west.',
     publishedDate: '2026-07-15',
-    updatedDate: '2026-12-05',
-    lastVerifiedDate: '2026-12-05',
-    readTime: '5 min read',
+    updatedDate: '2026-12-08',
+    lastVerifiedDate: '2026-12-08',
+    readTime: '4 min read',
     featuredRank: 10,
     sources: [
       { label: 'Karnataka Tourism — Kodagu', url: 'https://karnatakatourism.org/' },
       { label: 'Kodagu District Official Portal', url: 'https://kodagu.nic.in/' },
     ],
     intro: [
-      'Nearly every first-time Kodagu itinerary pauses at the exact same crossroads: should you stay in Kushalnagar or continue climbing 30 km up to Madikeri? Because both towns sit roughly 45 to 55 minutes apart along National Highway 275 and serve genuinely different strengths, a fair, side-by-side comparison helps you choose confidently rather than guessing by town name alone.',
-      'Below is a practical breakdown of elevation, weather, road terrain, nearby attractions, parking, and dining so you can pick the town that fits your group and trip duration.',
+      'Nearly every first-time Kodagu itinerary pauses at the exact same crossroads: should you stay in Kushalnagar or continue climbing 30 km up to Madikeri? Because both towns sit roughly 45 to 55 minutes apart along National Highway 275 and serve genuinely different strengths, a balanced side-by-side comparison helps you choose confidently rather than guessing by town name alone.',
+      'Disclosure: Dreamy Vacations operates an accommodation property at Harangi Reservoir Road, Chikkathur Village, Kushalnagar, Karnataka 571232, India. Below is an objective breakdown of attractions, road terrain, travel times, family/couple/group suitability, parking, and itinerary lengths so you can pick whichever town truly fits your trip.',
     ],
     sections: [
       {
         id: 'comparison-at-a-glance',
         heading: 'Kushalnagar vs Madikeri at a Glance',
         paragraphs: [
-          'This summary table highlights the key everyday differences travellers notice immediately upon arriving from Bengaluru or Mysuru.',
+          'This summary table highlights the key everyday differences travellers notice immediately upon arriving from Bengaluru, Mysuru, or coastal Karnataka.',
         ],
         table: {
           caption: 'Side-by-Side Comparison: Kushalnagar vs Madikeri',
           headers: ['Factor', 'Kushalnagar (Eastern Coorg)', 'Madikeri (Central Highlands)'],
           rows: [
             ['Elevation', '~840 m (gentle river plateau)', '~1,150 m (hilltop ridge town)'],
-            ['Road Approach from Bengaluru / Mysuru', 'First Coorg town off NH 275; flat & wide roads', 'Additional ~30 km (45–55 mins) curving hill climb'],
+            ['Road Approach & Terrain', 'First Coorg town off NH 275 from Bengaluru/Mysuru; flat & wide plateau roads', 'Additional ~30 km (45–55 mins) curving hill climb; steeper town streets'],
             ['Weather & Monsoon', 'Pleasant sunny days, lighter rain, comfortable pool afternoons', 'Cooler evenings, frequent ridge fog, heavy June–August rain'],
-            ['Closest Signature Sights', 'Nisargadhama (4 km), Golden Temple (6 km), Harangi (9 km), Dubare (14 km), Chiklihole (16 km)', 'Raja’s Seat (1 km), Omkareshwara (1 km), Abbey Falls (8 km), Mandalpatti (18–20 km)'],
-            ['Parking & Group Access', 'Wide gated parking at village stays for SUVs & buses', 'Steeper town streets; tighter weekend centre parking'],
+            ['Closest Signature Sights', 'Nisargadhama (4 km), Golden Temple (6 km), Harangi (9 km), Dubare (14 km), Chiklihole (16 km)', 'Raja’s Seat (1 km), Omkareshwara (1 km), Abbey Falls (8 km), Mandalpatti (18–20 km), Talacauvery (44 km)'],
+            ['Family, Couple & Group Fit', 'Multi-generational families, toddlers, seniors, groups & corporate offsites', 'Couples & travellers prioritising cool hill mist, waterfalls & western drives'],
+            ['Parking & Accommodation', 'Wide gated parking at village resorts for SUVs, tempo travellers & buses', 'Hillside homestays & town hotels; tighter weekend centre parking'],
+            ['Best Itinerary Lengths', '1-day eastern trips, 2-day weekends & relaxed 3-day single-base stays', '2–3 day hill-focused stays or 3–4 day western Talacauvery itineraries'],
             ['Signature Dining', 'Authentic Bylakuppe Tibetan kitchens + local South Indian', 'Traditional Kodava restaurants, bakeries & town cafés'],
           ],
         },
@@ -146,10 +148,10 @@ export const STAY_POSTS: Record<string, BlogPost> = {
   },
 
   'coorg-budget-trip': {
-    title: 'Smart Budget Planning for Coorg: Transit, Verified Entry Fees & Saving Tips',
+    title: 'Smart Budget Planning for Coorg: Transit, Entry Fees & Saving Tips',
     seoTitle: 'Coorg Budget Trip Guide: Free Sights, Fees & Transit Tips',
     metaDesc:
-      'Plan an affordable Coorg trip without cutting comfort: verified entry fees, free Kushalnagar sights, KSRTC bus routes, multi-bed rooms & weekday savings.',
+      'Plan an affordable Coorg trip without cutting comfort: current entry fees, free Kushalnagar sights, KSRTC bus routes, multi-bed rooms & weekday savings.',
     primaryKeyword: 'Coorg budget trip planning',
     secondaryKeywords: [
       'affordable Coorg trip',
@@ -158,14 +160,15 @@ export const STAY_POSTS: Record<string, BlogPost> = {
       'KSRTC bus to Kushalnagar',
     ],
     category: 'Where to Stay',
-    heroImg: '/images/resort/dreamy-vacations-courtyard.webp',
-    heroAlt: 'Peaceful landscaped courtyard and cottage walkway at Dreamy Vacations in Kushalnagar',
+    heroImg: '/images/gallery/unnamed%20(3).webp',
+    heroAlt:
+      'Warmly illuminated glass-walled evening dining and indoor lounge pavilion beside courtyard trees at Dreamy Vacations in Kushalnagar',
     heroCaption:
       'Smart routing around Kushalnagar, free eastern landmarks, and shared multi-bed rooms keep a Coorg trip comfortable and economical.',
     publishedDate: '2026-07-15',
     updatedDate: '2026-12-05',
     lastVerifiedDate: '2026-12-05',
-    readTime: '5 min read',
+    readTime: '4 min read',
     sources: [
       { label: 'KSRTC Official Bus Portal', url: 'https://ksrtc.in/' },
       { label: 'Namdroling Monastery Official Website', url: 'https://namdroling.net/' },
@@ -173,18 +176,18 @@ export const STAY_POSTS: Record<string, BlogPost> = {
     ],
     intro: [
       'Experiencing Coorg comfortably does not require overpaying during holiday rushes or settling for cramped roadside lodges. Because transportation, weekend timing, room layout, and sightseeing order drive most travel spending, a few practical choices keep your overall budget remarkably sensible.',
-      'Below is a realistic breakdown of verified free and low-cost attractions, KSRTC transit savings, shared room strategies, and authentic local dining around Kushalnagar and Madikeri.',
+      'Below is a realistic breakdown of free and low-cost attractions (with current fees where confirmed), KSRTC transit savings, shared room strategies, and authentic local dining around Kushalnagar and Madikeri.',
     ],
     sections: [
       {
         id: 'verified-entry-fees-table',
-        heading: 'Verified Entry Fees & Free Attractions Around Kushalnagar & Coorg',
+        heading: 'Entry Fees & Free Attractions Around Kushalnagar & Coorg',
         paragraphs: [
-          'Many of Eastern Coorg’s finest cultural and natural landmarks are either completely free or carry modest public gate fees. Knowing exact weekday versus weekend charges helps families budget accurately in advance.',
+          'Many of Eastern Coorg’s finest cultural and natural landmarks are either completely free or carry modest public gate fees. Knowing typical weekday versus weekend charges helps families budget realistically in advance.',
         ],
         table: {
-          caption: 'Verified Entry Fees & Visiting Hours for Key Coorg Attractions',
-          headers: ['Attraction', 'Verified Timings', 'Verified Entry Fee', 'Budget Tip'],
+          caption: 'Entry Fees & Visiting Hours for Key Coorg Attractions',
+          headers: ['Attraction', 'Visiting Hours', 'Entry Fee', 'Budget Tip'],
           rows: [
             ['Namdroling Monastery (Golden Temple)', '7:00 AM – 7:00 PM', 'Free', 'Pair with Bylakuppe local Tibetan lunch'],
             ['Chiklihole Reservoir', '9:00 AM – 5:00 PM', 'Free', 'Bring your own drinking water; zero stalls'],
@@ -264,7 +267,7 @@ export const STAY_POSTS: Record<string, BlogPost> = {
       },
       {
         q: 'Are attraction entry fees cheaper on weekdays in Coorg?',
-        a: 'Yes—both Dubare Elephant Camp (₹170 weekdays vs ₹275 weekends) and Cauvery Nisargadhama (₹60 weekdays vs ₹80 weekends) have lower verified weekday entry fees.',
+        a: 'Yes—both Dubare Elephant Camp (₹170 weekdays vs ₹275 weekends) and Cauvery Nisargadhama (₹60 weekdays vs ₹80 weekends) charge lower weekday entry fees.',
       },
       {
         q: 'What is the cheapest way to reach Coorg from Bangalore or Mysore?',

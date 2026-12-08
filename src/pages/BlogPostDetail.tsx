@@ -72,6 +72,8 @@ function getPhotoFocalPosition(src: string): string {
   if (src === '/images/places/gold.jpeg') return 'object-[50%_26%]';
   if (src === '/images/places/omkar.png') return 'object-[50%_24%]';
   if (src === '/images/places/tala.png') return 'object-[50%_32%]';
+  if (src === '/images/rooms/df1/df1.jpeg') return 'object-[50%_58%]';
+  if (src === '/images/gallery/unnamed%20(3).webp') return 'object-[50%_62%]';
   return 'object-center';
 }
 
@@ -94,7 +96,7 @@ function ResponsivePlaceImage({
   sizes: string;
   className: string;
 }) {
-  const placesMatch = src.match(/^\/images\/places\/([^/.]+)\.jpeg$/i);
+  const placesMatch = src.match(/^\/images\/places\/([^/.]+)\.(jpeg|png)$/i);
   const focalPos = getPhotoFocalPosition(src);
   const imgEl = (
     <img
@@ -203,6 +205,11 @@ export default function BlogPostDetail({ travelGuideSlug }: BlogPostDetailProps 
       }
     });
     return list;
+  }, [isFlagshipPlacesGuide, post.sections]);
+
+  const flagshipRouteSection = useMemo(() => {
+    if (!isFlagshipPlacesGuide) return null;
+    return post.sections.find((sec) => sec.id === 'geographical-travel-planner') || null;
   }, [isFlagshipPlacesGuide, post.sections]);
 
   const sectionsToRender = useMemo(() => {
@@ -407,13 +414,102 @@ export default function BlogPostDetail({ travelGuideSlug }: BlogPostDetailProps 
       <div id="article-start" className="scroll-mt-20 w-full">
         {isFlagshipPlacesGuide ? (
           <>
-            {/* 2. Top 10 Places Section */}
+            {/* 2. Intro + Compact 5-Column Comparison Table + Top 10 Places */}
             <CoorgDestinationShowcase
+              intro={post.intro}
               destinations={flagshipDestinations}
               onOpenPhoto={openPhotoBySrc}
             />
 
-            {/* 3. Dreamy Vacations Recommendations */}
+            {/* 3. Geographical Route Planning & Realistic Day Clusters */}
+            {flagshipRouteSection && flagshipRouteSection.routePlanner && (
+              <section
+                id={flagshipRouteSection.id}
+                aria-labelledby="flagship-route-planner-heading"
+                className="scroll-mt-24 max-w-5xl mx-auto px-4 sm:px-8 pb-8 sm:pb-12 space-y-5 sm:space-y-6"
+              >
+                <div className={`space-y-1.5 border-b ${t.borderStrong} pb-4`}>
+                  {flagshipRouteSection.regionLabel && (
+                    <span className={`text-xs font-medium tracking-[0.06em] uppercase ${t.eyebrow} block`}>
+                      {flagshipRouteSection.regionLabel}
+                    </span>
+                  )}
+                  <h2
+                    id="flagship-route-planner-heading"
+                    className={`text-2xl sm:text-3xl font-display font-semibold ${t.heading} tracking-tight leading-snug`}
+                  >
+                    {flagshipRouteSection.heading}
+                  </h2>
+                </div>
+
+                {flagshipRouteSection.paragraphs && flagshipRouteSection.paragraphs.length > 0 && (
+                  <div className={`space-y-4 text-[15.5px] sm:text-[17px] ${t.body} leading-[1.78] max-w-[74ch]`}>
+                    {flagshipRouteSection.paragraphs.map((p, idx) => (
+                      <p key={idx}>{p}</p>
+                    ))}
+                  </div>
+                )}
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                  {flagshipRouteSection.routePlanner.regions.map((group, gIdx) => (
+                    <div
+                      key={gIdx}
+                      className={`${t.card} rounded-2xl p-4 sm:p-6 flex flex-col justify-between space-y-3.5`}
+                    >
+                      <div className="space-y-3">
+                        <span className={`text-xs font-medium ${t.eyebrow} flex items-center gap-1.5`}>
+                          <Route className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          <span>{group.region}</span>
+                        </span>
+                        <h3 className={`text-lg sm:text-xl font-display font-semibold ${t.heading} leading-snug`}>
+                          {group.title}
+                        </h3>
+
+                        <ul className={`space-y-1.5 text-sm ${t.heading} font-medium leading-relaxed ${t.softFill} rounded-xl p-3.5`}>
+                          {group.stops.map((stop, sIdx) => (
+                            <li key={sIdx} className="flex items-start gap-2">
+                              <span className={`${t.accent} font-mono text-xs mt-0.5 shrink-0`}>
+                                {String(sIdx + 1).padStart(2, '0')}.
+                              </span>
+                              <span>{stop}</span>
+                            </li>
+                          ))}
+                        </ul>
+
+                        <p className={`text-sm sm:text-[14.5px] ${t.body} leading-[1.72]`}>
+                          {group.note}
+                        </p>
+                      </div>
+
+                      <p className={`text-xs font-medium ${t.accent} border-t ${t.borderSoft} pt-3 tabular-nums`}>
+                        {group.distanceNote}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+
+                <p className={`text-xs sm:text-sm ${t.muted} italic leading-relaxed`}>
+                  {flagshipRouteSection.routePlanner.disclaimer}
+                </p>
+
+                {flagshipRouteSection.links && flagshipRouteSection.links.length > 0 && (
+                  <div className={`pt-3 border-t ${t.borderStrong} flex flex-wrap gap-x-6 gap-y-2`}>
+                    {flagshipRouteSection.links.map((lnk) => (
+                      <Link
+                        key={lnk.to}
+                        to={lnk.to}
+                        className={`inline-flex items-center gap-1.5 text-sm font-medium ${t.linkStyle} transition-colors py-1`}
+                      >
+                        <span>{lnk.label}</span>
+                        <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </section>
+            )}
+
+            {/* 4. Dreamy Vacations Accommodation Section */}
             <DreamyBaseFinale
               flagshipRecommendation
               stayRecommendation={post.stayRecommendation}
@@ -1075,8 +1171,8 @@ export default function BlogPostDetail({ travelGuideSlug }: BlogPostDetailProps 
             </section>
           )}
 
-          {/* Expandable Frequently Asked Questions (Non-Flagship Articles) */}
-          {!isFlagshipPlacesGuide && post.faqs && post.faqs.length > 0 && (
+          {/* Expandable Frequently Asked Questions */}
+          {post.faqs && post.faqs.length > 0 && (
             <section
               id="article-faqs"
               className={`scroll-mt-28 border-t ${t.borderStrong} pt-8 sm:pt-10 space-y-5`}
@@ -1126,7 +1222,7 @@ export default function BlogPostDetail({ travelGuideSlug }: BlogPostDetailProps 
               <div className="space-y-1.5 max-w-xl">
                 <span className="text-xs font-semibold tracking-[0.06em] uppercase text-[#6b5b4b] inline-flex items-center gap-1.5">
                   <ShieldCheck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>Editorial Accuracy &amp; Verification</span>
+                  <span>Editorial Information &amp; Verification</span>
                 </span>
                 <h2
                   id="editorial-trust-disclosure-heading"
@@ -1148,7 +1244,7 @@ export default function BlogPostDetail({ travelGuideSlug }: BlogPostDetailProps 
                   <dd className="text-[#111111]">{formatEditorialDate(post.updatedDate)}</dd>
                 </div>
                 <div>
-                  <dt className="font-semibold text-[#6b5b4b]">Visitor Info Verified</dt>
+                  <dt className="font-semibold text-[#6b5b4b]">Last Verified</dt>
                   <dd className="text-[#111111]">{formatEditorialDate(post.lastVerifiedDate || post.updatedDate)}</dd>
                 </div>
               </dl>
@@ -1180,7 +1276,7 @@ export default function BlogPostDetail({ travelGuideSlug }: BlogPostDetailProps 
             <p className="text-xs sm:text-[13px] text-[#3b332c] leading-relaxed bg-[#F7F5EE] border border-[#e2d7c5] rounded-xl px-3.5 py-2.5">
               <strong className="text-[#111111]">Accommodation &amp; Accuracy Disclosure:</strong>{' '}
               {post.isAccommodationGuide || canonicalSlug === 'kushalnagar-vs-madikeri'
-                ? 'Dreamy Vacations operates an accommodation property at Harangi Reservoir Road, Chikkathur Village, Kushalnagar, Karnataka 571232, India. Area comparisons on this page are written honestly to help travellers choose the base that best fits their itinerary, and approximate distances, timings, or seasonal fees should be confirmed locally before travelling.'
+                ? 'Dreamy Vacations operates an accommodation property at Harangi Reservoir Road, Chikkathur Village, Kushalnagar, Karnataka 571232, India. Area comparisons on this page are provided transparently to help travellers choose the base that best fits their itinerary, and approximate distances, timings, or seasonal fees should be confirmed locally before travelling.'
                 : 'Dreamy Vacations operates an accommodation property at Harangi Reservoir Road, Chikkathur Village, Kushalnagar, Karnataka 571232, India. Attraction timings, entry fees, and road distances are compiled from official references and local checks; unverified or seasonal details are marked approximate and should be confirmed locally before setting out.'}
             </p>
           </section>

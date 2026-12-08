@@ -362,7 +362,7 @@ export default function SEOManager() {
           '@type': 'BreadcrumbList',
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
-            { '@type': 'ListItem', position: 2, name: 'Blog & Travel Guides', item: `${origin}/blog` },
+            { '@type': 'ListItem', position: 2, name: 'Blog', item: `${origin}/blog` },
             { '@type': 'ListItem', position: 3, name: migratedPost.title, item: canonical },
           ],
         };
@@ -432,12 +432,12 @@ export default function SEOManager() {
             itemListElement: matchedGuide
               ? [
                   { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
-                  { '@type': 'ListItem', position: 2, name: 'Blog & Travel Guides', item: `${origin}/blog` },
+                  { '@type': 'ListItem', position: 2, name: 'Blog', item: `${origin}/blog` },
                   { '@type': 'ListItem', position: 3, name: matchedGuide.title, item: canonical },
                 ]
               : [
                   { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
-                  { '@type': 'ListItem', position: 2, name: 'Blog & Travel Guides', item: `${origin}/blog` },
+                  { '@type': 'ListItem', position: 2, name: 'Blog', item: `${origin}/blog` },
                 ],
           },
         ];
@@ -458,15 +458,15 @@ export default function SEOManager() {
       ];
     } else if (path === '/blog') {
       canonical = `${origin}/blog`;
-      title = 'Coorg Travel Guides, Itineraries & Local Research | Dreamy Vacations';
+      title = 'Coorg Travel Guides & Resources | Dreamy Vacations';
       description =
-        'In-depth Coorg travel guides from Kushalnagar: best places to visit in Coorg, 2-day and 3-day trip plans, best time to visit by month, where to stay, and Bylakuppe Tibetan culture.';
+        'Browse Coorg travel guides by destination, itinerary, attractions, and accommodation—covering Kushalnagar, Bylakuppe, Madikeri, and practical trip planning.';
       ogImage = `${origin}/images/places/gold.jpeg`;
       ogImageAlt = 'Namdroling Monastery Golden Temple in Bylakuppe near Kushalnagar, Coorg';
 
       const blogListSchema = {
         '@type': 'Blog',
-        name: 'Dreamy Vacations Coorg & Kushalnagar Travel Publication',
+        name: 'Dreamy Vacations Coorg Travel Guides & Resources',
         url: `${origin}/blog`,
         description,
         publisher: {
@@ -478,7 +478,7 @@ export default function SEOManager() {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
-          { '@type': 'ListItem', position: 2, name: 'Blog & Travel Guides', item: `${origin}/blog` },
+          { '@type': 'ListItem', position: 2, name: 'Blog', item: `${origin}/blog` },
         ],
       };
 
@@ -578,7 +578,7 @@ export default function SEOManager() {
           '@type': 'BreadcrumbList',
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
-            { '@type': 'ListItem', position: 2, name: 'Blog & Travel Guides', item: `${origin}/blog` },
+            { '@type': 'ListItem', position: 2, name: 'Blog', item: `${origin}/blog` },
             { '@type': 'ListItem', position: 3, name: post.title, item: canonical },
           ],
         };
@@ -649,8 +649,8 @@ export default function SEOManager() {
           }
         }
 
-        // Valid FAQPage schema strictly matching the visible FAQ section on non-flagship pages
-        if (!isFlagshipPlacesPage && post.faqs && post.faqs.length > 0) {
+        // Valid FAQPage schema strictly matching the visible FAQ section
+        if (post.faqs && post.faqs.length > 0) {
           postSchemas.push({
             '@type': 'FAQPage',
             '@id': `${canonical}#faq`,
