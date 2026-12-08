@@ -13,9 +13,9 @@ import type { BlogPost } from './types';
 export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
   'coorg-trip-plan-2-days': {
     title: 'Places to Visit in Coorg in 2 Days: Itinerary & Route',
-    seoTitle: 'Places to Visit in Coorg in 2 Days: Itinerary & Route',
+    seoTitle: 'Places to Visit in Coorg in 2 Days: Route, Timings & PDF',
     metaDesc:
-      'Cover Dubare, Golden Temple & Nisargadhama on Day 1 and Mandalpatti, Abbey Falls & Raja’s Seat on Day 2, with route order, timings, and a printable 3-page PDF.',
+      'See Dubare, Golden Temple & Nisargadhama on Day 1 and Mandalpatti, Abbey Falls, Omkareshwara & Raja’s Seat on Day 2—with timings, drive times & 3-page PDF.',
     primaryKeyword: 'places to visit in Coorg in 2 days',
     secondaryKeywords: [
       'places to visit in Coorg for 2 days',
@@ -76,8 +76,8 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
       ],
     },
     intro: [
-      'In 2 days in Coorg, you can comfortably visit eight to nine headline sights by splitting your trip by region: spend Day 1 in Eastern Coorg covering Dubare Elephant Camp, Namdroling Monastery (Golden Temple) and a Tibetan lunch in Bylakuppe, Cauvery Nisargadhama, and Harangi Dam or Chiklihole Reservoir; spend Day 2 in Madikeri covering Mandalpatti Peak, Abbey Falls, Madikeri Fort, Omkareshwara Temple (at its 5:00 PM reopening), and sunset at Raja’s Seat.',
-      'Most travellers arriving from Bengaluru or Mysuru lose half a day by driving straight into Madikeri’s afternoon town traffic and backtracking east the next morning. Starting in flat, accessible Kushalnagar on Day 1—where eastern stops sit 10 to 25 minutes apart—lets you keep one overnight base and head west into Madikeri fresh on Day 2.',
+      'In 2 days in Coorg, the best route splits sightseeing cleanly by region so you cover eight to nine top landmarks from our [Best Places to Visit in Coorg guide](/blog/places-to-visit-in-coorg) without backtracking: spend Day 1 in Eastern Coorg covering [Dubare Elephant Camp](/blog/dubare-elephant-camp-guide), [Namdroling Monastery (Golden Temple)](/blog/namdroling-monastery-golden-temple-guide) with a Tibetan lunch in Bylakuppe, [Cauvery Nisargadhama](/blog/nisargadhama-guide), and either [Harangi Dam](/blog/harangi-dam-guide) or [Chiklihole Reservoir](/blog/chiklihole-guide); spend Day 2 in Madikeri covering [Mandalpatti Peak](/blog/mandalpatti-guide), [Abbey Falls](/blog/abbey-falls-guide), [Madikeri Fort and Omkareshwara Temple](/blog/madikeri-fort-and-omkareshwara-temple-guide) (at its 5:00 PM evening reopening), and sunset at [Raja’s Seat](/blog/rajas-seat-madikeri-guide).',
+      'Most travellers arriving from Bengaluru or Mysuru lose half a day by driving straight into Madikeri’s afternoon town traffic and backtracking east the next morning. Starting in flat, accessible Kushalnagar on Day 1—where eastern stops sit 10 to 25 minutes apart—lets you keep one overnight base (see [where to stay in Coorg](/travel-guide/best-place-to-stay-in-coorg)) and head west into Madikeri fresh on Day 2.',
     ],
     sections: [
       {
@@ -99,13 +99,13 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
               'Day 1 · 8:30 AM – 11:00 AM',
               'Dubare Elephant Camp (optional morning session)',
               '~14 km from Kushalnagar (~20–25 mins)',
-              '9:00–11:00 AM (Evg 4:00–5:30 PM) · Approx. ₹170 wkday / ₹275 wkend (confirm locally) · ~1.5–2.5 hrs',
+              'Approx. 9:00–11:00 AM (Evg 4:00–5:30 PM) · Approx. ₹170 wkday / ₹275 wkend (confirm locally) · ~1.5–2.5 hrs',
             ],
             [
               'Day 1 · 11:00 AM – 1:45 PM',
               'Namdroling Monastery (Golden Temple) & Bylakuppe Tibetan Lunch',
               '~18 km from Dubare / ~6 km from Kushalnagar (~12–15 mins)',
-              '7:00 AM – 7:00 PM · Free entry · ~2.5 hrs incl. lunch',
+              'Approx. 7:00 AM – 7:00 PM · Free entry · ~2.5 hrs incl. lunch',
             ],
             [
               'Day 1 · 2:15 PM – 3:45 PM',
@@ -159,7 +159,7 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
         },
         links: [
           { label: 'Best Places to Visit in Coorg (Top 10 Guide)', to: '/blog/places-to-visit-in-coorg' },
-          { label: '3-Day Coorg Itinerary (With Talacauvery Option)', to: '/travel-guide/coorg-trip-plan-3-days' },
+          { label: '3-Day Coorg Itinerary (Timed Day-by-Day Plan)', to: '/travel-guide/coorg-trip-plan-3-days' },
           { label: 'Where to Stay in Coorg: Madikeri vs Kushalnagar', to: '/travel-guide/best-place-to-stay-in-coorg' },
         ],
       },
@@ -168,7 +168,7 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
         regionLabel: 'Day 01 · Eastern Coorg',
         heading: 'Day 1: Dubare, Bylakuppe Golden Temple, Nisargadhama & Reservoirs',
         paragraphs: [
-          'Driving in via Mysuru and Hunsur brings you straight into Bylakuppe and Kushalnagar on smooth, wide roads. Beginning your trip here lets you drop your bags, skip uphill traffic on arrival day, and explore four or five memorable spots within 10 to 25 minutes of each other.',
+          'Driving in via Mysuru and Hunsur brings you straight into Bylakuppe and Kushalnagar on smooth, wide roads. Beginning your trip around [Kushalnagar tourist places](/blog/kushalnagar-tourist-places) lets you drop your bags, skip uphill traffic on arrival day, and explore four or five memorable spots within 10 to 25 minutes of each other.',
         ],
         pullQuote: {
           text: 'Stick to one stay for a 2-day Coorg trip. Checking out and packing mid-weekend easily eats up three hours of prime sightseeing.',
@@ -184,27 +184,27 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
           {
             heading: '8:30 AM – 11:00 AM: Dubare Elephant Camp (Morning Session: 9:00 AM – 11:00 AM)',
             paragraphs: [
-              'If observing Asian elephants along the Cauvery riverbank is on your list, arrive at Dubare (~14 km / 20–25 mins from Kushalnagar) by 8:30 AM for the morning session (9:00 AM – 11:00 AM; approx. ₹170/person weekdays, ₹275/person weekends—confirm locally). Arriving early reduces ferry wait times when river flow requires boats; in drier months visitors cross via shallow walking paths.',
-              'If you are arriving from Bengaluru around 10:30 AM–11:30 AM on Day 1, visit Namdroling Monastery and Cauvery Nisargadhama first and catch Dubare’s evening session (4:00 PM – 5:30 PM) instead.',
+              'If observing Asian elephants along the Cauvery riverbank is on your list, arrive at [Dubare Elephant Camp](/blog/dubare-elephant-camp-guide) (~14 km / 20–25 mins from Kushalnagar) by 8:30 AM for the morning session (approx. 9:00 AM – 11:00 AM; approx. ₹170/person weekdays, ₹275/person weekends—confirm locally). Arriving early reduces ferry wait times when river flow requires boats; in drier months visitors cross via shallow walking paths.',
+              'If you are arriving from Bengaluru around 10:30 AM–11:30 AM on Day 1, visit Namdroling Monastery and Cauvery Nisargadhama first and catch Dubare’s approximate evening session (4:00 PM – 5:30 PM) instead.',
             ],
           },
           {
             heading: '11:00 AM – 1:45 PM: Namdroling Monastery (Golden Temple) & Bylakuppe Tibetan Lunch',
             paragraphs: [
-              'Drive along level countryside lanes into Bylakuppe, India’s second-largest Tibetan settlement (~18 km from Dubare / ~6 km from Kushalnagar). Namdroling Monastery is open 7:00 AM – 7:00 PM with free entry. Step respectfully inside the Padmasambhava Buddhist Vihara (Golden Temple) to view the towering 60-foot Buddha Shakyamuni and companion 58-foot Padmasambhava and Amitayus gilded statues, muraled walls, and Zangdok Palri Temple.',
-              'Around 12:45 PM, walk out to Camp 1 or the monastery approach lanes for authentic Tibetan lunch: freshly steamed vegetable or meat momos, comforting hand-torn thenthuk noodle soup, thukpa, and tingmo steamed bread at established local kitchens such as The Tibet Kitchen, Kongpo Kitchen, or Peace Restaurant.',
+              'Drive along level countryside lanes into the [Bylakuppe Tibetan Settlement](/blog/bylakuppe-tibetan-settlement-guide) (~18 km from Dubare / ~6 km from Kushalnagar). [Namdroling Monastery (Golden Temple)](/blog/namdroling-monastery-golden-temple-guide) is open approx. 7:00 AM – 7:00 PM with free entry. Step respectfully inside the Padmasambhava Buddhist Vihara to view the towering 60-foot Buddha Shakyamuni and companion 58-foot Padmasambhava and Amitayus gilded statues, muraled walls, and Zangdok Palri Temple.',
+              'Around 12:45 PM, walk out to Camp 1 or the monastery approach lanes for authentic [Tibetan food in Bylakuppe](/blog/tibetan-food-in-bylakuppe): freshly steamed vegetable or meat momos, comforting hand-torn thenthuk noodle soup, thukpa, and tingmo steamed bread at established local kitchens such as The Tibet Kitchen, Kongpo Kitchen, or Peace Restaurant.',
             ],
           },
           {
             heading: '2:15 PM – 3:45 PM: Shaded Stroll at Cauvery Nisargadhama',
             paragraphs: [
-              'Just ~4 km west of Kushalnagar town (~9 km from Bylakuppe) sits Cauvery Nisargadhama (open 9:00 AM – 5:00 PM; approx. ₹60/person weekdays, ₹80/person weekends—confirm locally), a 64-acre river island wrapped by tall bamboo groves. Visiting right after lunch works smartly because the dense bamboo canopy shades the footpaths naturally during warmer afternoon hours.',
+              'Just ~4 km west of Kushalnagar town (~9 km from Bylakuppe) sits [Cauvery Nisargadhama](/blog/nisargadhama-guide) (approx. 9:00 AM – 5:00 PM; approx. ₹60/person weekdays, ₹80/person weekends—confirm locally), a 64-acre river island wrapped by tall bamboo groves. Visiting right after lunch works smartly because the dense bamboo canopy shades the footpaths naturally during warmer afternoon hours.',
             ],
           },
           {
             heading: '4:00 PM – 5:00 PM (Chiklihole) OR 5:15 PM – 7:30 PM (Harangi Dam & Musical Fountain)',
             paragraphs: [
-              'Close Day 1 with one of two peaceful waterbodies depending on your timing: visit Chiklihole Dam (~14–16 km from Kushalnagar; open 9:00 AM – 5:00 PM, Free) directly after Nisargadhama so you leave cleanly before its 5:00 PM closing time—or relax first and head to Harangi Dam & Tree Park (~9 km from Kushalnagar; open 9:00 AM – 7:30 PM, approx. ₹30/person) from 5:15 PM to enjoy the 7:00 PM – 7:30 PM musical fountain.',
+              'Close Day 1 with one of two peaceful waterbodies depending on your timing: visit [Chiklihole Reservoir](/blog/chiklihole-guide) (~14–16 km from Kushalnagar; approx. 9:00 AM – 5:00 PM, free entry; no on-site shops) directly after Nisargadhama so you leave cleanly before its 5:00 PM closing time—or relax first and head to [Harangi Dam & Tree Park](/blog/harangi-dam-guide) (~9 km from Kushalnagar; approx. 9:00 AM – 7:30 PM, approx. ₹30/person—confirm locally) from 5:15 PM to enjoy the approx. 7:00 PM – 7:30 PM musical fountain.',
             ],
           },
         ],
@@ -233,38 +233,38 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
           {
             heading: '6:30 AM – 10:30 AM: Mandalpatti Peak 4x4 Jeep Drive',
             paragraphs: [
-              'Continue past Madikeri town roughly 18 km toward the Mandalpatti forest checkpost. Personal hatchbacks and sedans cannot safely negotiate the rocky final hillside track; park at the designated base point and hire a registered local 4x4 jeep for the scenic ascent into the Pushpagiri foothills.',
-              'Family & senior note: The 4x4 track is intentionally bumpy. Travelers with infants, expectant mothers, or elders with back discomfort should skip Mandalpatti and begin Day 2 at a relaxed 8:30 AM with Omkareshwara Temple and Madikeri Fort instead.',
+              'Continue past Madikeri town roughly 18–20 km toward the [Mandalpatti Peak](/blog/mandalpatti-guide) forest checkpost. Personal hatchbacks and sedans cannot safely negotiate the rocky final hillside track; park at the designated base point and hire a registered local 4x4 jeep for the scenic ascent into the Pushpagiri foothills.',
+              'Family & senior note: The 4x4 track is intentionally bumpy. Travellers with infants, expectant mothers, or elders with back discomfort should skip Mandalpatti and begin Day 2 at a relaxed 8:30 AM with Omkareshwara Temple (before its midday break) and Madikeri Fort instead.',
             ],
           },
           {
             heading: '11:15 AM – 12:45 PM: Abbey Falls Through Coffee & Spice Lanes',
             paragraphs: [
-              'Descend toward Abbey Falls (8 km from Madikeri town). From the parking area, follow the paved downward staircase (roughly 200 steps with handrails) lined with coffee bushes, cardamom, and black pepper vines to reach the viewing footbridge facing the 70-foot waterfall. Swimming is prohibited for safety; enjoy the cool spray from the bridge.',
+              'Descend toward [Abbey Falls](/blog/abbey-falls-guide) (~8 km from Madikeri town; approx. 9:00 AM – 5:00 PM; confirm entry fee locally). From the parking area, follow the paved downward staircase (roughly 150–200 steps with handrails) lined with coffee bushes, cardamom, and black pepper vines to reach the viewing footbridge facing the 70-foot waterfall. Swimming is prohibited for safety; enjoy the cool spray from the bridge.',
             ],
           },
           {
             heading: '1:00 PM – 3:30 PM: Kodava Lunch & Madikeri Fort',
             paragraphs: [
-              'Break in central Madikeri for traditional Kodava lunch staples—try akki otti (rice flatbread), kadambuttu (steamed rice dumplings), bamboo shoot curry (seasonal), or pandi curry alongside estate-roasted filter coffee. Afterward, explore the 17th-century Madikeri Fort complex (note that its inner chapel museum typically closes on Mondays and public holidays, though the fort courtyard remains accessible).',
+              'Break in central Madikeri for traditional Kodava lunch staples—try akki otti (rice flatbread), kadambuttu (steamed rice dumplings), bamboo shoot curry (seasonal), or pandi curry alongside estate-roasted filter coffee. Afterward, explore the 17th-century [Madikeri Fort](/blog/madikeri-fort-and-omkareshwara-temple-guide) complex (note that its inner chapel museum typically closes on Mondays and public holidays, though the fort courtyard remains accessible).',
             ],
           },
           {
             heading: '3:30 PM – 4:50 PM: Coffee, Spice Shopping & Town Break (During Temple Midday Closure)',
             paragraphs: [
-              'Because Omkareshwara Temple typically observes a midday break from roughly 12:00 PM to 5:00 PM (confirm locally), use the late-afternoon hour for an unhurried filter coffee, browsing Madikeri’s spice and roasted-coffee shops, or a short stop at Raja’s Tomb (Gaddige) ~1.5 km away rather than arriving at a closed temple gate. Families who skipped Mandalpatti in the morning can visit Omkareshwara Temple earlier before noon instead.',
+              'Because [Omkareshwara Temple](/blog/madikeri-fort-and-omkareshwara-temple-guide) typically observes a midday break from roughly 12:00 PM to 5:00 PM (confirm locally), use this late-afternoon window for an unhurried filter coffee, browsing Madikeri’s spice and roasted-coffee shops, or a short stop at Raja’s Tomb (Gaddige) ~1.5 km away rather than arriving at a closed temple gate. Families who skipped Mandalpatti in the morning can visit Omkareshwara Temple earlier before noon instead.',
             ],
           },
           {
             heading: '5:00 PM – 5:30 PM: Omkareshwara Temple (Evening Opening)',
             paragraphs: [
-              'Step into the serene 1820 Omkareshwara Temple (~1 km from Madikeri Fort) right as it reopens for its evening session (approx. 5:00 PM – 8:00 PM; confirm locally; free entry). Pause beside the calm fish-filled Kalyani tank and Indo-Islamic dome courtyard—dress modestly covering shoulders and knees, and remove footwear at the entrance counter.',
+              'Step into the serene 1820 [Omkareshwara Temple](/blog/madikeri-fort-and-omkareshwara-temple-guide) (~1 km from Madikeri Fort) right as it reopens for its evening session (approx. 5:00 PM – 8:00 PM; confirm locally; free entry). Pause beside the calm fish-filled Kalyani tank and Indo-Islamic dome courtyard—dress modestly covering shoulders and knees, and remove footwear at the entrance counter.',
             ],
           },
           {
             heading: '5:35 PM – 6:30 PM: Sunset Over the Western Valleys at Raja’s Seat (Return ~6:30 PM)',
             paragraphs: [
-              'Head just ~1 km from Omkareshwara Temple to Raja’s Seat (approx. 5:30 AM – 7:30 PM; confirm entry fee locally), a cliffside terraced garden overlooking rolling green slopes and cloud banks, for golden hour and sunset. Around 6:30 PM, drive ~30 km (~45–55 minutes) back east along NH 275 to Kushalnagar (arriving ~7:15–7:30 PM) for dinner and rest—or continue eastbound if heading straight back toward Mysuru or Bengaluru.',
+              'Head just ~1 km from Omkareshwara Temple to [Raja’s Seat](/blog/rajas-seat-madikeri-guide) (approx. 5:30 AM – 7:30 PM; confirm entry fee locally), a cliffside terraced garden overlooking rolling green slopes and cloud banks, for golden hour and sunset. Around 6:30 PM, drive ~30 km (~45–55 minutes) back east along NH 275 to Kushalnagar (arriving ~7:15–7:30 PM) for dinner and rest—or continue eastbound if heading straight back toward Mysuru or Bengaluru.',
             ],
           },
         ],
@@ -283,9 +283,9 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
           'A great 2-night weekend break leaves you refreshed on Monday rather than tired from fighting mountain hairpin traffic on Friday night. Anchoring Friday evening and Saturday inside flat, accessible Kushalnagar lets you settle in cleanly before rising early Sunday for your Madikeri loop.',
         ],
         bullets: [
-          'Friday Evening: Leave Bengaluru or Mysuru early afternoon, arrive smoothly along NH 275 in Kushalnagar before late night without dark hill driving, check in once, and unwind by a campfire (weather permitting).',
-          'Saturday Morning–Evening (Day 1): Dubare Elephant Camp (reach by 8:30 AM for 9:00 AM – 11:00 AM session; approx. ₹170 weekdays, ₹275 weekends—confirm locally), Namdroling Monastery (11:00 AM; open 7:00 AM – 7:00 PM, Free) & Bylakuppe lunch, Cauvery Nisargadhama (2:15 PM – 3:45 PM; approx. ₹60/₹80—confirm locally), and either Chiklihole Dam (4:00 PM – 5:00 PM, Free) or Harangi Dam & musical fountain (5:15 PM – 7:30 PM; approx. ₹30; fountain ~7:00 PM – 7:30 PM—confirm locally).',
-          'Sunday Morning–Evening (Day 2): Early 6:30 AM drive to Mandalpatti Peak (4x4 jeep), 11:15 AM Abbey Falls, 1:00 PM Kodava lunch & Madikeri Fort, coffee/spice break, 5:00 PM Omkareshwara Temple after its midday closure, 5:35 PM Raja’s Seat sunset, then a ~6:30 PM (~45–55 minute) eastbound return via NH 275 toward Kushalnagar, Mysuru, or Bengaluru.',
+          'Friday Evening: Leave Bengaluru (see [Coorg from Bangalore](/blog/coorg-from-bangalore)) or Mysuru early afternoon, arrive smoothly along NH 275 in Kushalnagar before late night without dark hill driving, check in once, and unwind by a campfire (weather permitting).',
+          'Saturday Morning–Evening (Day 1): [Dubare Elephant Camp](/blog/dubare-elephant-camp-guide) (reach by 8:30 AM for approx. 9:00 AM – 11:00 AM session; approx. ₹170 weekdays, ₹275 weekends—confirm locally), [Namdroling Monastery](/blog/namdroling-monastery-golden-temple-guide) (11:00 AM; approx. 7:00 AM – 7:00 PM, Free) & Bylakuppe lunch, [Cauvery Nisargadhama](/blog/nisargadhama-guide) (2:15 PM – 3:45 PM; approx. ₹60/₹80—confirm locally), and either [Chiklihole Dam](/blog/chiklihole-guide) (4:00 PM – 5:00 PM, Free) or [Harangi Dam](/blog/harangi-dam-guide) & musical fountain (5:15 PM – 7:30 PM; approx. ₹30; fountain ~7:00 PM – 7:30 PM—confirm locally).',
+          'Sunday Morning–Evening (Day 2): Early 6:30 AM drive to [Mandalpatti Peak](/blog/mandalpatti-guide) (4x4 jeep), 11:15 AM [Abbey Falls](/blog/abbey-falls-guide), 1:00 PM Kodava lunch & [Madikeri Fort](/blog/madikeri-fort-and-omkareshwara-temple-guide), coffee/spice break, 5:00 PM Omkareshwara Temple after its midday closure, 5:35 PM [Raja’s Seat](/blog/rajas-seat-madikeri-guide) sunset, then a ~6:30 PM (~45–55 minute) eastbound return via NH 275 toward Kushalnagar, Mysuru, or Bengaluru.',
         ],
         links: [
           { label: '1-Day Coorg Itinerary', to: '/blog/1-day-coorg-itinerary' },
@@ -300,7 +300,7 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
         bullets: [
           'Self-Drive Car (Most Flexible): Driving your own car from Bengaluru (~225 km to Kushalnagar via Bengaluru–Mysuru Expressway + NH 275) or Mysuru (~85 km to Kushalnagar) makes Day 1’s flat eastern roads effortless. On Day 2, simply park at the Mandalpatti base checkpost and switch to a local 4x4 jeep for the final climb.',
           'Private Local Cab / Outstation Taxi: Ideal if you prefer relaxing while a local driver handles Madikeri’s steeper inclines and narrow town parking. Ask your stay desk in advance to coordinate reliable local day cabs or Mandalpatti jeep contacts.',
-          'KSRTC Bus + Local Auto/Cab: Direct KSRTC Airavat, Rajahamsa, and express buses drop passengers right at Kushalnagar bus stand. From Kushalnagar, local autos easily cover Bylakuppe, Nisargadhama, and Harangi, while a booked half-day or full-day cab covers Dubare and the Day 2 Madikeri loop.',
+          'KSRTC Bus + Local Auto/Cab: Direct KSRTC Airavat, Rajahamsa, and express buses drop passengers right at Kushalnagar bus stand (see [how to reach Coorg](/blog/how-to-reach-coorg)). From Kushalnagar, local autos easily cover Bylakuppe, Nisargadhama, and Harangi, while a booked half-day or full-day cab covers Dubare and the Day 2 Madikeri loop.',
           'Carry Light Woolens & Grip Footwear: Even in warmer months, early mornings at Mandalpatti Peak and sunsets at Raja’s Seat can feel brisk and windy, while Abbey Falls steps require steady wet-grip soles.',
         ],
         links: [
@@ -315,7 +315,7 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
           {
             heading: 'Winter & Post-Monsoon (October – February)',
             paragraphs: [
-              'Ideal for following the full 2-day plan exactly as written. Morning fog hangs over Mandalpatti and Dubare, waterfalls still carry brisk water through November–December, and evening temperatures invite a light jacket.',
+              'Ideal for following the full 2-day plan exactly as written—see our [Best Time to Visit Coorg guide](/blog/best-time-to-visit-coorg) for month-by-month weather. Morning fog hangs over Mandalpatti and Dubare, waterfalls still carry brisk water through November–December, and evening temperatures invite a light jacket.',
             ],
           },
           {
@@ -331,9 +331,9 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
             ],
           },
           {
-            heading: 'Traveling with Toddlers or Senior Citizens',
+            heading: 'Travelling with Toddlers or Senior Citizens',
             paragraphs: [
-              'Limit each day to 3 primary stops rather than 5. Prioritize level, paved attractions—Namdroling Monastery, Cauvery Nisargadhama, Harangi Dam gardens, and Raja’s Seat—and skip Mandalpatti’s rough 4x4 track so everyone ends the weekend genuinely rested.',
+              'Limit each day to 3 primary stops rather than 5—see our [Coorg family trip guide](/blog/coorg-family-trip). Prioritize level, paved attractions—Namdroling Monastery, Cauvery Nisargadhama, Harangi Dam gardens, and Raja’s Seat—and skip Mandalpatti’s rough 4x4 track so everyone ends the weekend genuinely rested.',
             ],
           },
         ],
@@ -346,7 +346,7 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
         id: 'where-to-stay-2-days',
         heading: 'Where to Stay on a 2-Day Coorg Trip: Why One Base Beats Splitting Hotels',
         paragraphs: [
-          'On a short 2-day schedule, checking out on Day 2 morning to haul luggage up to a second hotel burns three hours of prime sightseeing daylight. Keeping a single base near Kushalnagar means smooth highway arrival on Day 1, 10–20 minute drives to all eastern attractions, luggage-free touring to Madikeri on Day 2, and a clean eastbound departure without steep hill bottlenecks.',
+          'On a short 2-day schedule, checking out on Day 2 morning to haul luggage up to a second hotel burns three hours of prime sightseeing daylight. Keeping a single base near Kushalnagar—compared in full in our [Where to Stay in Coorg guide](/travel-guide/best-place-to-stay-in-coorg) and [Kushalnagar vs Madikeri breakdown](/blog/kushalnagar-vs-madikeri)—means smooth highway arrival on Day 1, 10–20 minute drives to all eastern attractions, luggage-free touring to Madikeri on Day 2, and a clean eastbound departure without steep hill bottlenecks.',
           'If your priority is waking up directly in misty hillside air beside Mandalpatti or Talacauvery, basing near Madikeri outskirts works equally well—just reverse Day 1 and Day 2 so you visit Bylakuppe and Nisargadhama on your way in or out along NH 275.',
         ],
         links: [
@@ -365,7 +365,7 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
       },
       {
         label: 'Day 2 Cluster (West)',
-        value: 'Mandalpatti Peak (AM), Abbey Falls, Madikeri Heritage, Raja’s Seat (Sunset)',
+        value: 'Mandalpatti Peak (AM), Abbey Falls, Madikeri Heritage, Omkareshwara (5 PM) & Raja’s Seat',
       },
       {
         label: 'Recommended Base Strategy',
@@ -386,7 +386,7 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
     ],
     stayRecommendation: {
       heading: 'A Practical 2-Day Base at Dreamy Vacations, Kushalnagar',
-      text: 'Located in quiet Chikkathur Village near Kushalnagar (6 km from Namdroling Monastery and 30 km along NH 275 from Madikeri), Dreamy Vacations offers rooms for couples, multi-bed family rooms, and group stays alongside an outdoor swimming pool, rain dance area, indoor games, campfire (where available), Wi-Fi, and on-site parking.',
+      text: 'Located at Harangi Reservoir Road, Chikkathur Village, Kushalnagar (~6 km from Namdroling Monastery and ~30 km along NH 275 from Madikeri), Dreamy Vacations offers rooms for couples, multi-bed family rooms, and group stays alongside an outdoor swimming pool, rain dance area, indoor games, campfire (where available), Wi-Fi, and on-site parking.',
       links: [
         { label: 'View Family Rooms', to: '/rooms/families' },
         { label: 'Explore All Accommodation', to: '/rooms' },
@@ -394,19 +394,19 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
       ],
     },
     conclusion:
-      'Pair Day 1’s flat eastern Coorg highlights around Kushalnagar and Bylakuppe with Day 2’s early morning climb to Mandalpatti, Abbey Falls, and Raja’s Seat—and a 2-day Coorg trip plan feels remarkably rich without ever feeling rushed.',
+      'Pair Day 1’s flat eastern Coorg highlights around Kushalnagar and Bylakuppe with Day 2’s early morning climb to Mandalpatti, Abbey Falls, Omkareshwara Temple (at 5:00 PM), and Raja’s Seat—and a 2-day Coorg trip plan feels rich without ever feeling rushed. Have an extra day? See our [3-day Coorg itinerary](/travel-guide/coorg-trip-plan-3-days) for a slower day-by-day pace.',
     faqs: [
       {
         q: 'What are the best places to visit in Coorg in 2 days?',
-        a: 'On Day 1 around Kushalnagar and Bylakuppe, visit Dubare Elephant Camp, Namdroling Monastery (Golden Temple) with a Tibetan lunch, Cauvery Nisargadhama, and either Harangi Dam or Chiklihole Reservoir. On Day 2 in Madikeri, cover Mandalpatti Peak (via 4x4 jeep), Abbey Falls, Madikeri Fort, Omkareshwara Temple, and Raja’s Seat.',
+        a: 'On Day 1 around Kushalnagar and Bylakuppe, visit Dubare Elephant Camp, Namdroling Monastery (Golden Temple) with a Tibetan lunch, Cauvery Nisargadhama, and either Harangi Dam or Chiklihole Reservoir. On Day 2 in Madikeri, cover Mandalpatti Peak (via 4x4 jeep), Abbey Falls, Madikeri Fort, Omkareshwara Temple (5:00 PM reopening), and Raja’s Seat.',
       },
       {
         q: 'Is 2 days enough to see Coorg?',
-        a: 'Yes. Two well-structured days cover Eastern Coorg and central Madikeri comfortably when grouped by region. Add a 3rd or 4th day if you want Talacauvery and Bhagamandala, Iruppu Falls, or Nagarhole without rushing.',
+        a: 'Yes. Two well-structured days cover Eastern Coorg and central Madikeri comfortably when grouped by region. Add a 3rd day using our [3-day Coorg itinerary](/travel-guide/coorg-trip-plan-3-days) if you want dedicated time for Bylakuppe markets, both reservoirs, and relaxed downtime—or a 4th day for Talacauvery and South Coorg.',
       },
       {
         q: 'Can I include Talacauvery and Bhagamandala in a 2-day Coorg itinerary?',
-        a: 'Not comfortably alongside Dubare, Golden Temple, Mandalpatti, and Abbey Falls. Talacauvery sits ~44 km southwest of Madikeri (~74 km / ~2 hrs each way from Kushalnagar), so it fits much better as Day 3 in a 3-day Coorg trip plan.',
+        a: 'Not comfortably alongside Dubare, Golden Temple, Mandalpatti, and Abbey Falls. Talacauvery sits ~44 km southwest of Madikeri (~74 km / ~2 hrs each way from Kushalnagar), so it fits much better as a dedicated day in a 3-day or [4-day Coorg itinerary](/blog/4-day-coorg-itinerary).',
       },
       {
         q: 'Can I swap Day 1 and Day 2 in this 2-day Coorg itinerary?',
@@ -414,7 +414,7 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
       },
       {
         q: 'What time should I reach Dubare Elephant Camp for the morning session?',
-        a: 'Aim to reach the Dubare riverbank by 8:30 AM so you cross before ferry queues build for the 9:00 AM – 11:00 AM morning session (approx. ₹170/person weekdays; ₹275/person weekends—confirm locally). If arriving late morning, switch to the 4:00 PM – 5:30 PM evening session.',
+        a: 'Aim to reach the Dubare riverbank by 8:30 AM so you cross before ferry queues build for the approximate 9:00 AM – 11:00 AM morning session (approx. ₹170/person weekdays; ₹275/person weekends—confirm locally). If arriving late morning, switch to the approximate 4:00 PM – 5:30 PM evening session.',
       },
       {
         q: 'How far is Madikeri from Kushalnagar for Day 2 sightseeing?',
@@ -429,26 +429,26 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
   },
 
   'coorg-trip-plan-3-days': {
-    title: 'Places to Visit in Coorg in 3 Days: Itinerary & Route',
-    seoTitle: 'Places to Visit in Coorg in 3 Days: Itinerary & Route',
+    title: 'Places to Visit in Coorg in 3 Days: Timed Day-by-Day Itinerary',
+    seoTitle: 'Places to Visit in Coorg in 3 Days: Timed Day-by-Day Plan',
     metaDesc:
-      'Spend Day 1 in Eastern Coorg, Day 2 in Madikeri’s hills, and Day 3 either at Talacauvery and Bhagamandala or on a relaxed Bylakuppe and reservoir loop.',
+      'Follow a complete 3-day Coorg timetable: Day 1 Eastern Coorg rivers & reservoirs, Day 2 Bylakuppe culture, food & Harangi fountain, Day 3 Madikeri waterfalls & peaks.',
     primaryKeyword: 'places to visit in Coorg in 3 days',
     secondaryKeywords: [
       'what to do in Coorg for 3 days',
+      'three day Coorg itinerary',
       'places to visit in Coorg for 3 days',
       'how to plan 3 days trip to Coorg',
-      '3 day Coorg itinerary',
     ],
     category: 'Itineraries',
     heroImg: '/images/places/dubare.jpeg',
     heroAlt: 'Elephants gathered by the river edge at Dubare Elephant Camp in Kushalnagar',
     heroCaption:
-      'Three days in Coorg gives each region its own dedicated day—linking Eastern Coorg, Madikeri highlands, and either Talacauvery or a slow reservoir-and-culture finale.',
+      'Three days in Coorg lets you separate Eastern Coorg river sights, Bylakuppe culture and relaxed leisure, and Madikeri’s highlands into three balanced, timed days.',
     publishedDate: '2026-07-15',
     updatedDate: '2026-12-08',
     lastVerifiedDate: '2026-12-08',
-    readTime: '9 min read',
+    readTime: '11 min read',
     featuredRank: 8,
     canonicalSlug: 'coorg-trip-plan-3-days',
     canonicalPath: '/travel-guide/coorg-trip-plan-3-days',
@@ -459,190 +459,283 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
       { label: 'Karnataka Forest Department', url: 'https://aranya.gov.in/' },
     ],
     discoverPoints: [
-      'How a 3-day Coorg itinerary differs from a 2-day sprint—giving Day 3 a real purpose instead of repeating eastern stops.',
-      'Clean regional grouping: Day 1 in Eastern Coorg, Day 2 in Madikeri highlands, and two distinct Day 3 tracks (Talacauvery & Bhagamandala OR slow Bylakuppe, coffee drives & reservoirs).',
-      'Approximate road distances, realistic drive times, visiting hours, and entry fees where confirmed.',
-      'Direct links to every individual attraction guide plus practical single-base and Sunday-return planning tips.',
+      'How this 3-day Coorg itinerary differs from our 2-day sprint by giving Bylakuppe culture, local coffee/spice breaks, and both reservoirs their own dedicated day.',
+      'Complete timed timetables for Day 1 (Eastern Coorg route), Day 2 (Bylakuppe, local experiences & Harangi), and Day 3 (Madikeri highlands).',
+      'Approximate driving distances, estimated durations, attraction opening windows, and approximate fees (confirm locally) for every stop.',
+      'How to adjust Day 2 and Day 3 for Sunday eastbound returns or swap in a western Talacauvery & Bhagamandala drive.',
     ],
     quickSummary: {
       heading: 'How to Plan 3 Days in Coorg?',
-      subtitle: 'Three distinct days from one Kushalnagar base—zero hotel-hopping.',
+      subtitle: 'Three distinct, timed days from one single Kushalnagar base—zero hotel-hopping.',
       items: [
         {
-          label: 'Day 1 · Eastern Coorg Core',
-          value: 'Dubare Elephant Camp (AM), Namdroling Monastery & Tibetan lunch, Cauvery Nisargadhama bamboo island.',
+          label: 'Day 1 · Eastern Coorg River & Forest Route',
+          value: 'Dubare Elephant Camp (AM) → Kushalnagar lunch → Cauvery Nisargadhama → Chiklihole Reservoir (exit before ~5:00 PM).',
         },
         {
-          label: 'Day 2 · Madikeri Highlands',
-          value: 'Mandalpatti 4x4 jeep (AM), Abbey Falls, Kodava lunch, Madikeri Fort, Omkareshwara Temple & Raja’s Seat sunset.',
+          label: 'Day 2 · Bylakuppe, Local Experiences & Relaxed Pace',
+          value: 'Namdroling Monastery → Sera Jey outer lanes & Tibetan craft markets → Tibetan lunch → coffee/spice roasteries & pool rest → Harangi Dam & ~7:00 PM musical fountain.',
         },
         {
-          label: 'Day 3 · Option A (Western Origin)',
-          value: 'Bhagamandala Triveni Sangam & Talacauvery on Brahmagiri Hill (~74 km / ~2 hrs each way)—impossible to fit into 2 days.',
-        },
-        {
-          label: 'Day 3 · Option B (Slow East & Exit)',
-          value: 'Bylakuppe craft arcades, coffee-estate lanes, resort pool downtime, Chiklihole or Harangi Dam & easy NH 275 exit.',
+          label: 'Day 3 · Madikeri Highlands Route',
+          value: 'Mandalpatti 4x4 Jeep (AM) → Abbey Falls → Kodava lunch & Madikeri Fort → coffee break → Omkareshwara Temple (5:00 PM reopening) → Raja’s Seat sunset.',
         },
         {
           label: 'Key difference vs 2-day plan',
-          value: 'Unlocks sacred western Coorg (Talacauvery) OR genuine rest & reservoir exploration without cramming 6 stops into a single day.',
+          value: 'No squeezing Golden Temple, Dubare, and reservoirs into one rushed day—you experience both Chiklihole and Harangi plus real cultural & leisure time.',
+        },
+        {
+          label: 'Optional swap for Sunday exits or Talacauvery',
+          value: 'Put Madikeri on Day 2 if leaving early Day 3 afternoon; or swap Day 2 for Bhagamandala & Talacauvery (~74 km each way).',
         },
       ],
     },
     intro: [
-      'If you are deciding what to do in Coorg for 3 days, the best approach is not taking a 2-day itinerary and stretching it thin—it is giving every day a distinct geographical purpose. A 2-day trip can only skim Eastern Coorg and central Madikeri; a 3-day trip unlocks either the sacred western Brahmagiri route to Bhagamandala and Talacauvery, or a genuinely unhurried cultural, coffee-drive, and reservoir day around Bylakuppe and Harangi.',
-      'Using one single base in Kushalnagar keeps Day 1 drives between 10 and 25 minutes on flat plateau roads, places your full Madikeri highland loop on Day 2 (so you never hurry before a Sunday return), and leaves Day 3 open for whichever style of travel fits your group best.',
+      'With 3 days in Coorg, the best way to build your trip is to separate the region into three genuinely distinct days instead of stretching a [2-day Coorg itinerary](/travel-guide/coorg-trip-plan-2-days) thin. Spend Day 1 on the Eastern Coorg river-and-forest circuit ([Dubare Elephant Camp](/blog/dubare-elephant-camp-guide), [Cauvery Nisargadhama](/blog/nisargadhama-guide), and [Chiklihole Reservoir](/blog/chiklihole-guide)); spend Day 2 immersed in [Bylakuppe’s Tibetan settlement](/blog/bylakuppe-tibetan-settlement-guide), local coffee/spice stops, relaxed afternoon downtime, and [Harangi Dam](/blog/harangi-dam-guide) with its evening musical fountain; and dedicate Day 3 entirely to Madikeri’s highlands ([Mandalpatti Peak](/blog/mandalpatti-guide), [Abbey Falls](/blog/abbey-falls-guide), [Madikeri Fort and Omkareshwara Temple](/blog/madikeri-fort-and-omkareshwara-temple-guide), and [Raja’s Seat](/blog/rajas-seat-madikeri-guide)).',
+      'Keeping one overnight base near Kushalnagar (see our [Where to Stay in Coorg comparison](/travel-guide/best-place-to-stay-in-coorg)) keeps Day 1 and Day 2 drives between 10 and 25 minutes on flat plateau roads and lets you take Day 3’s ~30 km (~45–55 min) Madikeri excursion luggage-free. All visiting hours and entry fees below are approximate and should be confirmed locally.',
     ],
     sections: [
       {
-        id: '3-day-at-a-glance',
-        heading: '3-Day Coorg Itinerary at a Glance (Eastern Coorg, Madikeri & Day 3 Tracks)',
+        id: 'day-1-eastern-coorg-route',
+        regionLabel: 'Day 01 · Eastern Coorg Route',
+        heading: 'Day 1 Timetable: Dubare Elephant Camp, Cauvery Nisargadhama & Chiklihole Reservoir',
         paragraphs: [
-          'Compare all three days by region, approximate drive times from Kushalnagar, visiting hours, and entry fees where confirmed. Putting Madikeri on Day 2 rather than Day 3 ensures your final afternoon stays flexible if you are driving back toward Mysuru or Bengaluru.',
+          'Day 1 covers Eastern Coorg’s river and woodland sights along gentle plateau roads off NH 275—ideal on arrival from Mysuru or Bengaluru so you avoid uphill traffic while settling into your base. Every stop sits within 4 to 16 km of Kushalnagar (explore more local stops in our [Kushalnagar tourist places directory](/blog/kushalnagar-tourist-places)).',
         ],
         table: {
-          caption: '3-Day Coorg Route Plan: Regional Grouping, Travel Durations & Visitor Info',
-          headers: ['Day & Region', 'Places to Visit & Key Timings', 'Approx. Driving Scope', 'Why This Grouping Works'],
+          caption: 'Day 1 Timed Schedule: Eastern Coorg Route (Approx. Timings & Fees — Confirm Locally)',
+          headers: ['Time Window', 'Attraction / Activity', 'Approx. Distance & Drive', 'Opening Window, Approx. Fee & Notes'],
           rows: [
             [
-              'Day 1 · Eastern Coorg (Kushalnagar & Bylakuppe)',
-              'Dubare Elephant Camp (9:00–11:00 AM · ₹170/₹275), Namdroling Monastery (7 AM–7 PM · Free) & Tibetan lunch, Cauvery Nisargadhama (9 AM–5 PM · ₹60/₹80)',
-              '4–14 km local drives (~10–25 mins each)',
-              'Smooth arrival day on level plateau roads with zero hill fatigue',
+              '8:30 AM – 11:00 AM',
+              'Dubare Elephant Camp (morning riverbank session)',
+              '~14 km from Kushalnagar (~20–25 mins)',
+              'Approx. 9:00–11:00 AM (Evg 4:00–5:30 PM) · Approx. ₹170 wkday / ₹275 wkend · Allow ~2 hrs incl. crossing',
             ],
             [
-              'Day 2 · Madikeri Highlands',
-              'Mandalpatti Peak (6:30–10:30 AM via 4x4 jeep), Abbey Falls (~9 AM–5 PM), Kodava lunch & Madikeri Fort, Omkareshwara Temple (5:00 PM reopening) & Raja’s Seat sunset (5:35–6:30 PM)',
-              '~30 km to Madikeri (~45–55 mins) + ~18–20 km to Mandalpatti checkpost',
-              'Dedicated full mountain day while you are rested—no luggage in the car',
+              '11:30 AM – 1:15 PM',
+              'Check-in / Freshen Up & South Indian or Kodava Lunch in Kushalnagar',
+              '~14 km return (~20–25 mins)',
+              'Unpack once at your base and break during peak midday warmth',
             ],
             [
-              'Day 3A · Western Brahmagiri (Sacred Cauvery Origin)',
-              'Bhagamandala Triveni Sangam & Sri Bhagandeshwara Temple + Talacauvery (~6 AM–6:30 PM · Free entry), scenic coffee-estate return via Siddapur/Suntikoppa',
-              '~74 km from Kushalnagar (~2–2.25 hrs each way)',
-              'Reaches western Coorg landmarks that do not fit into a 2-day trip',
+              '1:45 PM – 3:20 PM',
+              'Cauvery Nisargadhama Bamboo Island',
+              '~4 km west of Kushalnagar (~8–10 mins)',
+              'Approx. 9:00 AM – 5:00 PM · Approx. ₹60 wkday / ₹80 wkend · Shaded level bamboo trails (~1.5 hrs)',
             ],
             [
-              'Day 3B · Slow Culture, Reservoirs & Easy Exit',
-              'Bylakuppe Camp 1/4 craft markets & Sera Jey outer campus, coffee lanes, resort pool/games, Chiklihole Dam (approx. till 5 PM · Free) OR Harangi Dam (approx. till 7:30 PM · Approx. ₹30 · Fountain ~7 PM)',
-              '6–16 km around Kushalnagar (~10–25 mins)',
-              'Best for families with toddlers/seniors or travellers departing east via NH 275',
+              '3:45 PM – 4:55 PM',
+              'Chiklihole Reservoir (quiet curved spillway viewpoint)',
+              '~12 km from Nisargadhama / ~14–16 km from Kushalnagar (~20–25 mins)',
+              'Approx. 9:00 AM – 5:00 PM · Free entry · Carry water (no shops or restrooms); exit before 5:00 PM',
+            ],
+            [
+              '5:30 PM Onward',
+              'Return to Kushalnagar Stay & Relaxed Evening',
+              '~14–16 km back (~20–25 mins)',
+              'Unwind at your stay with dinner or evening campfire (where available)',
             ],
           ],
         },
-        links: [
-          { label: 'Compare With Our 2-Day Coorg Itinerary (With PDF)', to: '/travel-guide/coorg-trip-plan-2-days' },
-          { label: 'Best Places to Visit in Coorg (Top 10 Directory)', to: '/blog/places-to-visit-in-coorg' },
-          { label: 'Where to Stay in Coorg: Madikeri vs Kushalnagar', to: '/travel-guide/best-place-to-stay-in-coorg' },
-        ],
-      },
-      {
-        id: 'day-1-river-and-culture',
-        regionLabel: 'Day 01 · Eastern Coorg',
-        heading: 'Day 1: Dubare Elephant Camp, Namdroling Monastery & Cauvery Nisargadhama',
-        paragraphs: [
-          'Start Day 1 along Coorg’s gentle eastern plateau rather than driving straight up into Madikeri traffic. Reach Dubare Elephant Camp (~14 km / 20–25 mins from Kushalnagar) by 8:30 AM for the 9:00 AM – 11:00 AM morning session (approx. ₹170/person weekdays, ₹275/person weekends—confirm locally). If you are driving in from Bengaluru and arrive around 10:30 AM, skip the morning slot, visit Bylakuppe and Nisargadhama first, and attend Dubare’s 4:00 PM – 5:30 PM evening session instead.',
-          'Between 11:00 AM and 1:45 PM, head to Namdroling Monastery (Golden Temple) in Bylakuppe (~18 km from Dubare / ~6 km from Kushalnagar; open 7:00 AM – 7:00 PM, free entry). Walk the gilded Padmasambhava Buddhist Vihara and Zangdok Palri Temple respectfully, then sit down at a local Bylakuppe kitchen for fresh steamed momos, thukpa, or hand-torn thenthuk.',
-          'From 2:15 PM to 3:45 PM, cross the hanging footbridge into Cauvery Nisargadhama (~4 km west of Kushalnagar; approx. 9:00 AM – 5:00 PM; approx. ₹60 weekdays / ₹80 weekends—confirm locally). Dense bamboo groves keep the level island walkways cool during early afternoon hours. Return to your stay before dusk to settle in properly ahead of Day 2’s early hill start.',
-        ],
-        links: [
-          { label: 'Dubare Elephant Camp Timings & Visitor Guide', to: '/blog/dubare-elephant-camp-guide' },
-          { label: 'Namdroling Monastery (Golden Temple) Guide', to: '/blog/namdroling-monastery-golden-temple-guide' },
-          { label: 'Tibetan Food in Bylakuppe Guide', to: '/blog/tibetan-food-in-bylakuppe' },
-          { label: 'Cauvery Nisargadhama Visitor Guide', to: '/blog/nisargadhama-guide' },
-        ],
-      },
-      {
-        id: 'day-2-madikeri-highlands',
-        regionLabel: 'Day 02 · Madikeri & Western Highlands',
-        heading: 'Day 2: Mandalpatti Peak, Abbey Falls, Madikeri Heritage & Raja’s Seat',
-        paragraphs: [
-          'Placing Madikeri on Day 2 instead of Day 3 makes a noticeable difference: you wake up already in Coorg, leave Kushalnagar at 6:30 AM along NH 275 (~30 km / 45–55 mins to Madikeri plus ~18–20 km north to the Mandalpatti checkpost), and board a licensed local 4x4 jeep during the clearer morning window (6:30 AM – 10:30 AM). Families with infants, expectant mothers, or seniors with back sensitivity should skip the bumpy 4x4 track and start Day 2 leisurely at 8:30 AM with Omkareshwara Temple (before its midday break) and Madikeri Fort.',
-          'Descend past Abbey Falls Junction around 11:15 AM to visit Abbey Falls (~8 km from Madikeri town; approx. 9:00 AM – 5:00 PM; ~150–200 paved steps through coffee and cardamom slopes). Break for traditional Kodava lunch in Madikeri town—akki otti, kadambuttu, pandi curry, and local filter coffee—and visit 17th-century Madikeri Fort (note Monday/holiday museum closures), followed by a relaxed coffee or spice-shopping break while 1820 Omkareshwara Temple observes its approx. 12:00 PM – 5:00 PM midday closure.',
-          'Visit Omkareshwara Temple right when it reopens at 5:00 PM (~30 minutes; free entry, modest attire), then walk or drive ~1 km to Raja’s Seat around 5:35 PM for valley sunset views before taking the ~6:30 PM (~45–55 minute) drive east back to Kushalnagar for dinner and rest.',
-        ],
-        image: {
-          src: '/images/places/raja.jpeg',
-          alt: 'Misty garden lawns and arched stone pavilion at Raja’s Seat in Madikeri',
-          caption: 'Placing Madikeri on Day 2 gives you a full, luggage-free mountain circuit and leaves Day 3 open for western shrines or unhurried eastern exploration.',
-        },
-        links: [
-          { label: 'Mandalpatti Peak Morning vs Evening & Jeep Guide', to: '/blog/mandalpatti-guide' },
-          { label: 'Abbey Falls Practical Guide', to: '/blog/abbey-falls-guide' },
-          { label: 'Omkareshwara Temple & Madikeri Fort Guide', to: '/blog/madikeri-fort-and-omkareshwara-temple-guide' },
-          { label: 'Raja’s Seat Madikeri Guide', to: '/blog/rajas-seat-madikeri-guide' },
-        ],
-      },
-      {
-        id: 'day-3-choose-your-track',
-        regionLabel: 'Day 03 · What Makes a 3-Day Trip Different',
-        heading: 'Day 3: Choose Track A (Talacauvery & Coffee Drives) or Track B (Bylakuppe & Reservoirs)',
-        paragraphs: [
-          'This third day is where a 3-day Coorg itinerary separates itself from a 2-day weekend sprint. Pick the track that matches your energy, travel companions, and departure time:',
-        ],
         subsections: [
           {
-            heading: 'Option A: Sacred Western Coorg — Bhagamandala, Talacauvery & Estate Drives',
+            heading: 'Arriving Late Morning From Bengaluru?',
             paragraphs: [
-              'Ideal for travellers staying a third night or departing late. Leave Kushalnagar around 7:30 AM and drive ~66 km via Madikeri to Bhagamandala (Triveni Sangam and Sri Bhagandeshwara Temple), then climb 8 km up Brahmagiri Hill to Talacauvery (~74 km / ~2–2.25 hrs each way; approx. 6:00 AM – 6:30 PM, free temple entry). Modest clothing covering shoulders and knees is required, and weather shifts quickly at the summit.',
-              'On the return leg toward Kushalnagar, take the quieter coffee-estate corridor through Siddapur or Suntikoppa, stopping at local spice shops for freshly roasted coffee powder, cardamom, and black pepper.',
-            ],
-          },
-          {
-            heading: 'Option B: Slow Eastern Coorg — Bylakuppe Markets, Reservoirs & Easy Highway Exit',
-            paragraphs: [
-              'Ideal for families with kids or seniors, and for anyone driving back to Bengaluru or Mysuru on Day 3 afternoon. Enjoy a relaxed breakfast and resort pool or indoor-games morning, then explore Bylakuppe’s quieter Camp 1 craft arcades and Sera Jey outer courtyard without rush.',
-              'Add Chiklihole Reservoir (~14–16 km from Kushalnagar; 9:00 AM – 5:00 PM, free; carry water as there are no stalls) for quiet spillway reflections before lunch, OR—if staying a third night—spend 5:15 PM – 7:30 PM at Harangi Dam & Tree Park (~9 km; ₹30/person) for the 7:00 PM – 7:30 PM musical fountain. Departing travellers hit NH 275 eastbound smoothly right from Kushalnagar without hill bottlenecks.',
+              'If highway traffic brings you into Kushalnagar around 10:30 AM – 11:30 AM, check in and have lunch first, visit [Cauvery Nisargadhama](/blog/nisargadhama-guide) around 1:30 PM – 3:00 PM, and attend the approximate 4:00 PM – 5:30 PM evening session at [Dubare Elephant Camp](/blog/dubare-elephant-camp-guide) instead (moving [Chiklihole Reservoir](/blog/chiklihole-guide) to Day 2 afternoon before Harangi if desired, or keeping Day 2 unhurried).',
             ],
           },
         ],
+        links: [
+          { label: 'Dubare Elephant Camp Timings & Guide', to: '/blog/dubare-elephant-camp-guide' },
+          { label: 'Cauvery Nisargadhama Visitor Guide', to: '/blog/nisargadhama-guide' },
+          { label: 'Chiklihole Reservoir Guide', to: '/blog/chiklihole-guide' },
+        ],
+      },
+      {
+        id: 'day-2-bylakuppe-local-and-relaxed',
+        regionLabel: 'Day 02 · Bylakuppe, Local Culture & Relaxed Activities',
+        heading: 'Day 2 Timetable: Bylakuppe Monasteries, Tibetan Food, Coffee Lanes & Harangi Fountain',
+        paragraphs: [
+          'This middle day is what makes a 3-day Coorg itinerary feel like a genuine holiday rather than a checklist sprint. Instead of hurrying past [Namdroling Monastery (Golden Temple)](/blog/namdroling-monastery-golden-temple-guide) in 45 minutes, you explore the wider [Bylakuppe Tibetan Settlement](/blog/bylakuppe-tibetan-settlement-guide), enjoy an unhurried Tibetan lunch, browse local coffee and spice roasteries, take a midday swim or rest break back at your stay, and end with [Harangi Dam’s](/blog/harangi-dam-guide) evening musical fountain.',
+        ],
+        table: {
+          caption: 'Day 2 Timed Schedule: Bylakuppe, Local Experiences & Harangi Dam (Approx. — Confirm Locally)',
+          headers: ['Time Window', 'Attraction / Experience', 'Approx. Distance & Drive', 'Opening Window, Approx. Fee & Notes'],
+          rows: [
+            [
+              '8:30 AM – 10:15 AM',
+              'Namdroling Monastery (Golden Temple & Zangdok Palri)',
+              '~6 km from Kushalnagar (~12–15 mins)',
+              'Approx. 7:00 AM – 7:00 PM · Free entry · Quiet morning prayer halls & murals (~1.5–1.75 hrs)',
+            ],
+            [
+              '10:30 AM – 12:15 PM',
+              'Bylakuppe Settlement Lanes, Sera Jey Outer Courtyard & Craft Cooperatives',
+              '~2–4 km local Bylakuppe roads (~5–10 mins)',
+              'Daylight hours · Free courtyard access (respect monastic classes) · Handwoven carpets, prayer flags & incense',
+            ],
+            [
+              '12:30 PM – 2:00 PM',
+              'Unhurried Tibetan Lunch in Bylakuppe',
+              'Camp 1 / Monastery approach road',
+              'Fresh steamed momos, hand-torn thenthuk, thukpa, tingmo & butter tea (~1.5 hrs)',
+            ],
+            [
+              '2:15 PM – 4:45 PM',
+              'Kushalnagar Coffee & Spice Roasteries + Midday Resort Downtime',
+              '~6 km back to Kushalnagar (~12–15 mins)',
+              'Pick up Arabica/Robusta coffee & cardamom, then enjoy outdoor pool, indoor games, or rest during warm hours',
+            ],
+            [
+              '5:15 PM – 7:30 PM',
+              'Harangi Dam, Tree Park & Evening Musical Fountain',
+              '~9 km northwest of Kushalnagar (~15–20 mins)',
+              'Approx. 9:00 AM – 7:30 PM · Approx. ₹30/person · Musical fountain approx. 7:00 PM – 7:30 PM (confirm locally)',
+            ],
+            [
+              '7:45 PM Onward',
+              'Return to Kushalnagar Stay & Early Rest',
+              '~9 km (~15–20 mins)',
+              'Early dinner ahead of Day 3’s 6:30 AM Madikeri hill departure',
+            ],
+          ],
+        },
         image: {
           src: '/images/Act/swim.jpeg',
           alt: 'Illuminated outdoor swimming pool with cascading waterfall spout, patterned stone deck, palms, and covered red-roofed pavilion at Dreamy Vacations in Kushalnagar',
           caption:
-            'Option B pairs Bylakuppe craft lanes and peaceful reservoirs with midday poolside downtime before an easy eastbound exit.',
+            'Building a relaxed afternoon pool and local-market break into Day 2 keeps families and seniors refreshed for Day 3 in Madikeri.',
         },
+        subsections: [
+          {
+            heading: 'What to Eat & Buy Locally on Day 2',
+            paragraphs: [
+              'Use our [Tibetan food in Bylakuppe guide](/blog/tibetan-food-in-bylakuppe) to choose between established local eateries like The Tibet Kitchen, Kongpo Kitchen, and Peace Restaurant. In the afternoon, explore [things to do in Kushalnagar](/blog/things-to-do-in-kushalnagar) and local coffee-estate retail counters for freshly ground Coorg filter coffee, black pepper, honey, and homemade chocolates without Madikeri’s weekend parking squeeze.',
+            ],
+          },
+        ],
         links: [
-          { label: 'Talacauvery & Bhagamandala Travel Guide', to: '/blog/talacauvery-and-bhagamandala-travel-guide' },
-          { label: 'Coffee Estates & Scenic Drives in Coorg', to: '/blog/coffee-estates-and-scenic-drives-coorg' },
+          { label: 'Namdroling Monastery (Golden Temple) Guide', to: '/blog/namdroling-monastery-golden-temple-guide' },
           { label: 'Bylakuppe Tibetan Settlement Guide', to: '/blog/bylakuppe-tibetan-settlement-guide' },
-          { label: 'Chiklihole Reservoir Guide', to: '/blog/chiklihole-guide' },
+          { label: 'Tibetan Food in Bylakuppe Guide', to: '/blog/tibetan-food-in-bylakuppe' },
           { label: 'Harangi Dam & Musical Fountain Guide', to: '/blog/harangi-dam-guide' },
+        ],
+      },
+      {
+        id: 'day-3-madikeri-highlands-route',
+        regionLabel: 'Day 03 · Madikeri Highlands Route',
+        heading: 'Day 3 Timetable: Mandalpatti Peak, Abbey Falls, Madikeri Heritage & Raja’s Seat',
+        paragraphs: [
+          'After two gentle days on the eastern plateau, dedicate Day 3 to Madikeri’s misty hills, waterfalls, heritage landmarks, and sunset viewpoints. Leaving Kushalnagar at 6:30 AM along NH 275 (~30 km / 45–55 mins to Madikeri) gets you onto the [Mandalpatti Peak](/blog/mandalpatti-guide) 4x4 track before late-morning cloud cover and weekend queues build.',
+        ],
+        table: {
+          caption: 'Day 3 Timed Schedule: Madikeri Route (Approx. Timings & Fees — Confirm Locally)',
+          headers: ['Time Window', 'Attraction / Activity', 'Approx. Distance & Drive', 'Opening Window, Approx. Fee & Notes'],
+          rows: [
+            [
+              '6:30 AM – 10:30 AM',
+              'Mandalpatti Peak (via licensed local 4x4 jeep)',
+              '~30 km to Madikeri (~45–55 mins) + ~18–20 km to checkpost',
+              'Daylight hours · Jeep fare + forest entry ticket paid on-site · ~2.5–3.5 hrs incl. ascent',
+            ],
+            [
+              '11:15 AM – 12:45 PM',
+              'Abbey Falls (coffee & spice estate walkway)',
+              '~8 km from Madikeri town (~20 mins)',
+              'Approx. 9:00 AM – 5:00 PM · Confirm entry fee locally · ~150–200 paved steps; no swimming',
+            ],
+            [
+              '1:00 PM – 3:30 PM',
+              'Kodava Lunch & 17th-Century Madikeri Fort',
+              'Central Madikeri (within ~2 km)',
+              'Try akki otti, kadambuttu & filter coffee · Fort chapel museum typically closed Mon/public holidays',
+            ],
+            [
+              '3:30 PM – 4:50 PM',
+              'Coffee, Spice Shopping or Raja’s Tomb (Gaddige)',
+              'Central Madikeri (~1.5 km)',
+              'Planned break during Omkareshwara Temple’s approx. 12:00 PM – 5:00 PM midday closure',
+            ],
+            [
+              '5:00 PM – 5:30 PM',
+              'Omkareshwara Temple (Evening Opening)',
+              '~1 km from Madikeri Fort',
+              'Reopens approx. 5:00 PM – 8:00 PM (confirm locally) · Free entry · Modest attire covering shoulders/knees',
+            ],
+            [
+              '5:35 PM – 6:30 PM',
+              'Raja’s Seat Sunset Garden',
+              '~1 km from Omkareshwara Temple',
+              'Approx. 5:30 AM – 7:30 PM · Confirm entry fee locally · Golden-hour valley views',
+            ],
+            [
+              '6:30 PM Onward',
+              'Return to Kushalnagar (or Eastbound Highway)',
+              '~30 km along NH 275 (~45–55 mins)',
+              'Arrive Kushalnagar ~7:15–7:30 PM for dinner and final rest',
+            ],
+          ],
+        },
+        image: {
+          src: '/images/places/raja.jpeg',
+          alt: 'Misty garden lawns and arched stone pavilion at Raja’s Seat in Madikeri',
+          caption: 'Scheduling Omkareshwara Temple at its 5:00 PM reopening pairs seamlessly with 5:35 PM sunset views at nearby Raja’s Seat.',
+        },
+        subsections: [
+          {
+            heading: 'Skipping Mandalpatti With Kids or Seniors?',
+            paragraphs: [
+              'The final 4x4 track to Mandalpatti is rocky and bumpy. Families with infants, expectant mothers, or senior citizens can leave Kushalnagar comfortably at 8:30 AM, visit [Omkareshwara Temple](/blog/madikeri-fort-and-omkareshwara-temple-guide) before its midday break, explore Madikeri Fort and [Abbey Falls](/blog/abbey-falls-guide) at a calm pace, and finish at [Raja’s Seat](/blog/rajas-seat-madikeri-guide) before dusk.',
+            ],
+          },
+          {
+            heading: 'Departing East on Day 3 Afternoon or Wanting Talacauvery?',
+            paragraphs: [
+              'Two easy swaps keep this 3-day plan flexible: (1) If you must start the drive back to Bengaluru (~225 km) by 2:30 PM on Sunday (Day 3), simply swap Day 2 and Day 3 so you tackle Madikeri on Saturday and keep relaxed Bylakuppe mornings on departure day. (2) If visiting sacred [Talacauvery and Bhagamandala](/blog/talacauvery-and-bhagamandala-travel-guide) (~74 km / ~2–2.25 hrs each way from Kushalnagar) is a top priority, swap Day 2 for the western Brahmagiri drive and return through [coffee estate scenic drives](/blog/coffee-estates-and-scenic-drives-coorg)—or add a fourth day with our [4-day Coorg itinerary](/blog/4-day-coorg-itinerary).',
+            ],
+          },
+        ],
+        links: [
+          { label: 'Mandalpatti Jeep & Timing Guide', to: '/blog/mandalpatti-guide' },
+          { label: 'Abbey Falls Practical Guide', to: '/blog/abbey-falls-guide' },
+          { label: 'Omkareshwara Temple & Madikeri Fort Guide', to: '/blog/madikeri-fort-and-omkareshwara-temple-guide' },
+          { label: 'Raja’s Seat Madikeri Guide', to: '/blog/rajas-seat-madikeri-guide' },
+          { label: 'Talacauvery & Bhagamandala Travel Guide', to: '/blog/talacauvery-and-bhagamandala-travel-guide' },
         ],
       },
       {
         id: 'single-base-and-practical-tips',
         heading: 'Practical 3-Day Planning Tips & Single-Base Strategy',
         paragraphs: [
-          'Even across three full days, keeping one base near Kushalnagar eliminates mid-trip packing, keeps Day 1 and Option B drives under 25 minutes, offers wide gated parking for SUVs and tempo travellers, and connects cleanly onto NH 275 for departure.',
+          'Across three full days, staying at one base near Kushalnagar eliminates mid-trip packing, keeps Day 1 and Day 2 drives between 10 and 25 minutes, offers level gated parking for SUVs and tempo travellers, and gives you a smooth NH 275 exit—browse all 10 major stops in our [Best Places to Visit in Coorg hub](/blog/places-to-visit-in-coorg) before finalising.',
         ],
         bullets: [
-          'Match Day 3 to your departure hour: Choose Option A (Talacauvery, ~4–4.5 hrs round-trip driving) only if you have a full day or third night; choose Option B if you need to start the highway drive to Bengaluru (~225 km) by 2:30 PM.',
-          'Check seasonal conditions before locking routes: During heavy June–August monsoon weeks, Mandalpatti 4x4 jeeps and Dubare ferries may close temporarily, whereas Abbey Falls, Harangi Dam, and Bhagamandala/Talacauvery are lush and dramatic.',
-          'Pack for two microclimates: Kushalnagar (~840 m) stays pleasant and warm midday, while Madikeri (~1,150 m), Mandalpatti (~1,600 m), and Talacauvery feel cooler and windier—carry a light jacket and wet-grip walking shoes.',
-          'Looking at a shorter or longer trip? Use our 1-day eastern loop, 2-day PDF itinerary, or 4-day east-to-west itinerary (which covers both Talacauvery and relaxed eastern reservoir time).',
+          'Check seasonal conditions before locking routes: During heavy June–August monsoon weeks (see [Best Time to Visit Coorg](/blog/best-time-to-visit-coorg)), Mandalpatti 4x4 jeeps and Dubare river ferries may pause temporarily, while Abbey Falls and Harangi Dam are at peak flow.',
+          'Pack for two microclimates: Kushalnagar (~840 m) stays pleasant and warm midday, while Madikeri (~1,150 m) and Mandalpatti (~1,600 m) feel cooler and windier—carry a light jacket and wet-grip walking shoes.',
+          'Confirm fees and hours locally: Forest department counters, temple timings, and musical fountain schedules can adjust on public holidays or during monsoon maintenance.',
+          'Compare trip lengths: Short on time? Check our [1-day Coorg itinerary](/blog/1-day-coorg-itinerary) or printable [2-day Coorg itinerary](/travel-guide/coorg-trip-plan-2-days). Staying longer? See our [4-day Coorg itinerary](/blog/4-day-coorg-itinerary).',
         ],
         links: [
           { label: '1-Day Coorg Itinerary (Eastern Loop)', to: '/blog/1-day-coorg-itinerary' },
           { label: '2-Day Coorg Trip Plan (With PDF)', to: '/travel-guide/coorg-trip-plan-2-days' },
           { label: '4-Day Coorg Itinerary (Full District)', to: '/blog/4-day-coorg-itinerary' },
-          { label: 'Best Time to Visit Coorg', to: '/blog/best-time-to-visit-coorg' },
+          { label: 'Where to Stay in Coorg: Madikeri vs Kushalnagar', to: '/travel-guide/best-place-to-stay-in-coorg' },
         ],
       },
     ],
     highlights: [
       {
-        label: 'Day 1 (Eastern Core)',
-        value: 'Dubare (9:00–11:00 AM), Golden Temple & Bylakuppe lunch, Nisargadhama (till 5:00 PM)',
+        label: 'Day 1 (Eastern Coorg)',
+        value: 'Dubare (AM), Cauvery Nisargadhama & Chiklihole Reservoir (exit before ~5:00 PM)',
       },
       {
-        label: 'Day 2 (Madikeri Hills)',
-        value: 'Mandalpatti 4x4 jeep, Abbey Falls, Madikeri Fort, Omkareshwara & Raja’s Seat',
+        label: 'Day 2 (Bylakuppe & Relaxed)',
+        value: 'Golden Temple, Sera Jey lanes, Tibetan lunch, coffee/pool rest & Harangi fountain (~7:00 PM)',
       },
       {
-        label: 'Day 3 (Two Distinct Tracks)',
-        value: 'Option A: Talacauvery & Bhagamandala (~74 km) OR Option B: Slow Bylakuppe, Chiklihole & Harangi',
+        label: 'Day 3 (Madikeri Route)',
+        value: 'Mandalpatti 4x4, Abbey Falls, Madikeri Fort, Omkareshwara (5:00 PM) & Raja’s Seat',
       },
       {
         label: 'Single-Base Advantage',
@@ -652,14 +745,14 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
     relatedSlugs: [
       'coorg-trip-plan-2-days',
       'places-to-visit-in-coorg',
+      'bylakuppe-tibetan-settlement-guide',
       'talacauvery-and-bhagamandala-travel-guide',
       '4-day-coorg-itinerary',
-      'bylakuppe-tibetan-settlement-guide',
       'best-place-to-stay-in-coorg',
     ],
     stayRecommendation: {
       heading: 'A Comfortable Single Base for 3-Day Trips in Kushalnagar',
-      text: 'At Dreamy Vacations (Harangi Reservoir Road, Chikkathur Village, Kushalnagar), multi-bed rooms like Superior Deluxe Double (4 adults) and Triple Room (6 adults) pair naturally with outdoor pool afternoons, indoor games, gated parking, and short eastern drives between your sightseeing days.',
+      text: 'At Dreamy Vacations (Harangi Reservoir Road, Chikkathur Village, Kushalnagar), multi-bed rooms like Superior Deluxe Double (4 adults) and Triple Room (6 adults) pair naturally with outdoor pool afternoons, indoor games, gated parking, and short 10–25 minute drives on Day 1 and Day 2.',
       links: [
         { label: 'Family Rooms in Coorg', to: '/rooms/families' },
         { label: 'Superior Deluxe Double', to: '/rooms/superior-deluxe-double' },
@@ -667,27 +760,27 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
       ],
     },
     conclusion:
-      'Giving Day 1 to Eastern Coorg, Day 2 to Madikeri’s highlands, and Day 3 either to sacred Talacauvery or unhurried Bylakuppe and reservoir time lets you experience Kodagu thoroughly without rushing or changing hotels.',
+      'Separating Eastern Coorg’s river stops (Day 1), Bylakuppe’s Tibetan culture, food, and Harangi Dam (Day 2), and Madikeri’s waterfalls and peaks (Day 3) gives you a genuinely relaxed, complete three-day Kodagu holiday without backtracking or changing hotels.',
     faqs: [
       {
-        q: 'How do I plan a 3-day trip to Coorg without backtracking?',
-        a: 'Group stops by region from one base: spend Day 1 in Eastern Coorg (Dubare, Namdroling Monastery, Cauvery Nisargadhama), Day 2 in central Madikeri (Mandalpatti, Abbey Falls, Madikeri Fort, Omkareshwara Temple, Raja’s Seat), and Day 3 either west to Bhagamandala and Talacauvery or locally at Bylakuppe markets, Chiklihole Dam, and Harangi Dam.',
+        q: 'What is the best 3-day Coorg itinerary without backtracking?',
+        a: 'Spend Day 1 on Eastern Coorg’s river and forest route (Dubare Elephant Camp, Cauvery Nisargadhama, Chiklihole Reservoir), Day 2 on Bylakuppe culture, local coffee/spice stops, resort downtime, and Harangi Dam with its evening musical fountain, and Day 3 on the Madikeri highlands route (Mandalpatti Peak, Abbey Falls, Madikeri Fort, Omkareshwara Temple at 5:00 PM, and Raja’s Seat).',
       },
       {
-        q: 'What is the main difference between a 2-day and 3-day Coorg itinerary?',
-        a: 'A 2-day plan moves briskly through Eastern Coorg and Madikeri and cannot comfortably fit western Brahmagiri sights. A 3-day itinerary adds either a dedicated excursion to Talacauvery and Bhagamandala (~74 km from Kushalnagar) or a genuinely unhurried cultural, coffee-drive, and reservoir day.',
-      },
-      {
-        q: 'Can we cover Talacauvery and Bhagamandala in 3 days?',
-        a: 'Yes. Dedicate Day 3 morning (leaving around 7:30 AM) to Bhagamandala Triveni Sangam and Talacauvery (~2–2.25 hours each way from Kushalnagar, or ~1.25 hours each way from Madikeri), returning through scenic coffee-estate roads by mid-afternoon.',
+        q: 'How is this 3-day Coorg itinerary different from a 2-day itinerary?',
+        a: 'A 2-day plan packs Dubare, Golden Temple, Nisargadhama, and one reservoir into a single brisk day. With 3 days, you experience both Chiklihole Reservoir and Harangi Dam’s musical fountain, explore Bylakuppe’s wider settlement, craft markets, and Tibetan kitchens without rushing, enjoy midday downtime, and still dedicate a full fresh day to Madikeri.',
       },
       {
         q: 'How should we arrange Day 2 and Day 3 if Sunday is our return drive to Bangalore?',
-        a: 'Keep Madikeri on Saturday (Day 2) so you do not tackle hill routes with packed bags on departure day, then use Sunday (Day 3) for Option B—Bylakuppe markets, Chiklihole Reservoir, or relaxed brunch around Kushalnagar—before joining NH 275 eastbound around 2:00–2:30 PM.',
+        a: 'Swap Day 2 and Day 3: do the Madikeri highlands route on Saturday (Day 2) so you are not driving winding hill roads with luggage on departure day, then keep relaxed Bylakuppe monasteries, Tibetan lunch, and coffee shopping on Sunday morning before joining NH 275 eastbound by early afternoon.',
+      },
+      {
+        q: 'Can we include Talacauvery and Bhagamandala in a 3-day Coorg trip?',
+        a: 'Yes—swap Day 2 (Bylakuppe & Harangi) for a dedicated western drive to Bhagamandala Triveni Sangam and Talacauvery (~74 km / ~2–2.25 hrs each way from Kushalnagar), and fold Golden Temple into Day 1 instead. Or extend to our [4-day Coorg itinerary](/blog/4-day-coorg-itinerary) to fit everything comfortably.',
       },
       {
         q: 'Is it better to stay in Kushalnagar or Madikeri for a 3-day Coorg trip?',
-        a: 'Both work well as a single base (~30 km apart). Choose Kushalnagar for flat highway arrival, short drives to Dubare, Bylakuppe, Nisargadhama, and Harangi, and easy group parking; choose Madikeri if you prefer cooler ridge evenings and shorter drives to Mandalpatti and Talacauvery.',
+        a: 'Both work well as a single base (~30 km apart along NH 275). Choose Kushalnagar for flat highway arrival, 10–25 minute drives on Days 1 and 2, and easy group parking; choose Madikeri if you prefer cooler ridge evenings and shorter drives to Mandalpatti and Talacauvery. Compare both in our [Where to Stay in Coorg guide](/travel-guide/best-place-to-stay-in-coorg).',
       },
     ],
     structuredType: 'Article',
@@ -695,9 +788,9 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
 
   'best-place-to-stay-in-coorg': {
     title: 'Where to Stay in Coorg: Madikeri vs Kushalnagar',
-    seoTitle: 'Where to Stay in Coorg: Madikeri vs Kushalnagar',
+    seoTitle: 'Where to Stay in Coorg: Madikeri vs Kushalnagar Guide',
     metaDesc:
-      'Compare Madikeri, Kushalnagar, coffee estates, and South Coorg by roads, attraction distances, parking, family suitability, and room options for 1 to 4 days.',
+      'Deciding where to stay in Coorg? Compare Madikeri, Kushalnagar, coffee estates & South Coorg by roads, attraction distances, parking, and family rooms.',
     primaryKeyword: 'where to stay in Coorg Madikeri or Kushalnagar',
     secondaryKeywords: [
       'best place to stay in Coorg',
@@ -729,7 +822,7 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
     discoverPoints: [
       'A direct Madikeri vs Kushalnagar comparison covering nearby attractions, roads, travel times, parking, and itinerary lengths.',
       'How to match Kushalnagar, Madikeri, coffee-estate lanes, or South Coorg to families, couples, friend groups, and corporate teams.',
-      'Room categories, capacities (2 to 6 adults per room), swimming pool, rain dance, indoor games, Wi-Fi, and parking at Dreamy Vacations.',
+      'Room categories, capacities (2 to 6 adults per room), outdoor swimming pool, rain dance, indoor games, Wi-Fi, and gated parking at Dreamy Vacations.',
       'Approximate driving distances from Kushalnagar to Namdroling Monastery, Cauvery Nisargadhama, Harangi Dam, Dubare, Chiklihole, and Madikeri.',
     ],
     quickSummary: {
@@ -738,7 +831,7 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
       items: [
         {
           label: 'Choose Kushalnagar if…',
-          value: 'You are arriving from Bengaluru/Mysuru for 1–3 days, travelling with seniors, kids, or a group, and want flat roads, gated parking, and 10–25 min access to Golden Temple & Dubare.',
+          value: 'You are arriving from Bengaluru/Mysuru for 1–3 days, travelling with seniors, kids, or a group, and want flat roads, gated parking, and approx. 10–25 min access to Golden Temple & Dubare.',
         },
         {
           label: 'Choose Madikeri if…',
@@ -750,7 +843,7 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
         },
         {
           label: 'Distance between towns',
-          value: 'Kushalnagar and Madikeri sit ~30 km (~45–55 mins) apart along NH 275—one single base works best for 1–3 day trips.',
+          value: 'Kushalnagar and Madikeri sit approx. 30 km (~45–55 mins) apart along NH 275—one single base works best for 1–3 day trips.',
         },
         {
           label: 'Transparency note',
@@ -759,15 +852,15 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
       ],
     },
     intro: [
-      'If you are deciding where to stay in Coorg—Madikeri or Kushalnagar—the right choice depends on your arrival route, travel companions, and itinerary length. Kushalnagar (~840 m) sits on gentler eastern plateau roads right off the Mysuru–Bengaluru highway (NH 275), placing Namdroling Monastery, Cauvery Nisargadhama, Dubare, and Harangi Dam 10 to 25 minutes away. Madikeri (~1,150 m) sits ~30 km (45–55 minutes) further west up curving hills, placing Abbey Falls, Raja’s Seat, Mandalpatti, and the Talacauvery route closest.',
-      'Transparency note: Dreamy Vacations operates a family, couple, and group accommodation property at Harangi Reservoir Road, Chikkathur Village, Kushalnagar, Karnataka 571232, India. Because there is no single "best area" for every traveller, this guide lays out a balanced comparison of Madikeri, Kushalnagar, coffee estates, and South Coorg—followed by practical room, parking, and distance details if Eastern Coorg matches your plan.',
+      'If you are deciding where to stay in Coorg—Madikeri or Kushalnagar—the right choice depends on your arrival route, travel companions, and itinerary length. Kushalnagar (~840 m) sits on gentler eastern plateau roads right off the Mysuru–Bengaluru highway (NH 275), placing [Namdroling Monastery (Golden Temple)](/blog/namdroling-monastery-golden-temple-guide), [Cauvery Nisargadhama](/blog/nisargadhama-guide), [Dubare Elephant Camp](/blog/dubare-elephant-camp-guide), and [Harangi Dam](/blog/harangi-dam-guide) roughly 10 to 25 minutes away. Madikeri (~1,150 m) sits ~30 km (45–55 minutes) further west up curving hills, placing Abbey Falls, Raja’s Seat, Mandalpatti, and the Talacauvery route closest.',
+      'Transparency note: Dreamy Vacations operates a family, couple, and group accommodation property at Harangi Reservoir Road, Chikkathur Village, Kushalnagar, Karnataka 571232, India. Because there is no single "best area" for every traveller, this guide begins with a balanced comparison of Madikeri, Kushalnagar, coffee estates, and South Coorg—followed by practical room categories, parking, and distance details if Eastern Coorg matches your plan.',
     ],
     sections: [
       {
         id: 'area-comparison-table',
-        heading: 'Madikeri vs Kushalnagar: Side-by-Side Comparison Near the Start',
+        heading: 'Madikeri vs Kushalnagar: Side-by-Side Comparison',
         paragraphs: [
-          'Compare Madikeri and Kushalnagar directly across the six factors that affect daily comfort most—nearby attractions, terrain, travel convenience, traveller fit, parking, and itinerary length—before looking at estate belts and South Coorg.',
+          'Compare Madikeri and Kushalnagar directly across the six factors that affect daily comfort most—nearby attractions, terrain, travel convenience, traveller fit, parking, and itinerary length—before looking at estate belts and South Coorg. For an even deeper town-by-town breakdown of weather and dining, see our [Kushalnagar vs Madikeri comparison](/blog/kushalnagar-vs-madikeri).',
         ],
         table: {
           caption: 'Madikeri vs Kushalnagar: Balanced Comparison for Choosing Where to Stay in Coorg',
@@ -809,7 +902,7 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
           {
             heading: 'What About Coffee Estates & South Coorg?',
             paragraphs: [
-              'Coffee-estate belts around Suntikoppa, Siddapur, and Pollibetta (900–1,050 m) suit couples and slow travellers who prefer quiet plantation verandas over daily sightseeing checklists. South Coorg (Virajpet, Gonikoppal, Kutta) fits 4+ day itineraries centred on Nagarhole Tiger Reserve safaris, Iruppu Falls, and southern forest trails.',
+              'Coffee-estate belts around Suntikoppa, Siddapur, and Pollibetta (900–1,050 m) suit couples and slow travellers who prefer quiet plantation verandas over daily sightseeing checklists—browse scenic routes in our [coffee estates and scenic drives guide](/blog/coffee-estates-and-scenic-drives-coorg). South Coorg (Virajpet, Gonikoppal, Kutta) fits [4-day Coorg itineraries](/blog/4-day-coorg-itinerary) centred on Nagarhole safaris, Iruppu Falls, and southern forest trails.',
             ],
           },
         ],
@@ -818,15 +911,15 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
         id: 'staying-in-kushalnagar',
         heading: '1. Staying in Kushalnagar & Quiet Surrounding Villages (Eastern Coorg)',
         paragraphs: [
-          'Sitting right where the Mysuru–Bengaluru highway (NH 275) enters Kodagu, Kushalnagar is the most accessible gateway into Coorg. Travelers arriving by car or KSRTC bus reach Kushalnagar on broad, gentle roads without tackling steep evening mountain climbs after a long drive.',
-          'Searching for accommodation in Kushalnagar reveals two distinct styles: multi-story commercial town hotels lining busy main-street markets, and spacious garden resorts tucked a few minutes away in quiet village clusters such as Chikkathur and Kudumangalore. Stepping slightly off the commercial bus-stand road rewards guests with birdsong instead of market horns, open walkways, reliable on-site parking, and calmer evenings while staying 10 to 25 minutes from Eastern Coorg’s top five landmarks.',
+          'Sitting right where the Mysuru–Bengaluru highway (NH 275) enters Kodagu, Kushalnagar is the most accessible gateway into Coorg. Travellers arriving by car or KSRTC bus reach Kushalnagar on broad, gentle roads without tackling steep evening mountain climbs after a long drive.',
+          'Searching for accommodation in Kushalnagar reveals two distinct styles: multi-storey commercial town hotels lining busy main-street markets, and quieter village properties tucked a few minutes away in places such as Chikkathur and Kudumangalore. Stepping off the commercial bus-stand road rewards guests with calmer evenings, open walkways, and easier on-site parking while keeping every stop in our [Kushalnagar tourist places directory](/blog/kushalnagar-tourist-places) within roughly 10 to 25 minutes.',
         ],
         bullets: [
           'Open Grounds vs Commercial Street Frontage: Children and seniors appreciate level, traffic-free paths rather than narrow highway blocks.',
           'Dedicated Gated Parking: Verify whether your SUV, tempo traveller, or tourist bus parks safely inside the compound instead of narrow roadside edges.',
           'Multi-Bed Family & Group Rooms: Properties with 2-double-bed and 3-double-bed rooms avoid squeezing extra floor mattresses awkwardly.',
-          'Afternoon Leisure Facilities: Because midday sun warms the eastern plateau, a clean outdoor swimming pool, shaded balcony, or indoor games room turns midday downtime into a highlight.',
-          'Direct Route Flexibility: You cover Bylakuppe, Nisargadhama, Dubare, Harangi, and Chiklihole on short local drives, and take one clean ~30 km (45–55 min) excursion west to Madikeri along NH 275.',
+          'Afternoon Leisure Facilities: Because midday sun warms the eastern plateau, an outdoor swimming pool, shaded balcony, or indoor games room turns midday downtime into a highlight.',
+          'Direct Route Flexibility: You cover [Bylakuppe](/blog/bylakuppe-tibetan-settlement-guide), Nisargadhama, Dubare, Harangi, and [Chiklihole Reservoir](/blog/chiklihole-guide) on short local drives, and take one clean ~30 km (45–55 min) excursion west to Madikeri along NH 275.',
         ],
         links: [
           { label: 'Kushalnagar Tourist Places Guide', to: '/blog/kushalnagar-tourist-places' },
@@ -841,14 +934,14 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
           {
             heading: 'Madikeri & Outskirts (Central Highlands)',
             paragraphs: [
-              'Madikeri is Kodagu’s historic district headquarters perched at roughly 1,150 meters. Staying in or on the green outskirts of Madikeri puts you immediately beside Raja’s Seat, Madikeri Fort, Omkareshwara Temple, Abbey Falls (8 km), Mandalpatti checkpost (~18–20 km), and the southwest road toward Bhagamandala (36 km) and Talacauvery (44 km).',
-              'Travelers who specifically love cool morning fog drifting across ridge viewpoints and early departures for western peaks naturally enjoy Madikeri’s elevated climate. The main practical trade-offs are narrow, hilly town streets during long-weekend rushes, heavier June–August rainfall, and a 30 km descent east whenever you visit Dubare or Bylakuppe.',
+              'Madikeri is Kodagu’s historic district headquarters perched at roughly 1,150 metres. Staying in or on the green outskirts of Madikeri puts you immediately beside Raja’s Seat, Madikeri Fort, Omkareshwara Temple, Abbey Falls (~8 km), Mandalpatti checkpost (~18–20 km), and the southwest road toward Bhagamandala (~36 km) and Talacauvery (~44 km).',
+              'Travellers who specifically love cool morning fog drifting across ridge viewpoints and early departures for western peaks naturally enjoy Madikeri’s elevated climate. The main practical trade-offs are narrow, hilly town streets during long-weekend rushes, heavier June–August rainfall, and a ~30 km descent east whenever you visit Dubare or Bylakuppe.',
             ],
           },
           {
             heading: 'Coffee Estate Belts & South Coorg',
             paragraphs: [
-              'Between Kushalnagar and Madikeri—around Suntikoppa, Siddapur, and Pollibetta—and further south around Virajpet and Kutta, rural plantations offer quiet bird-filled mornings surrounded by Arabica/Robusta coffee, silver oak, and pepper vines. Estate stays suit couples and slow travelers planning to spend half the day reading on a veranda rather than ticking off ten sights. Before booking an isolated rural lane, confirm approach-road surface (especially in monsoon), mobile signal strength, meal availability after dark, and driving time to your planned attractions.',
+              'Between Kushalnagar and Madikeri—around Suntikoppa, Siddapur, and Pollibetta—and further south around Virajpet and Kutta, rural plantations offer quiet bird-filled mornings surrounded by coffee, silver oak, and pepper vines. Estate stays suit couples and slow travellers planning to spend half the day reading on a veranda rather than ticking off ten sights. Before booking an isolated rural lane, confirm approach-road surface (especially in monsoon), mobile signal strength, meal availability after dark, and driving time to your planned stops in our [Best Places to Visit in Coorg guide](/blog/places-to-visit-in-coorg).',
             ],
           },
         ],
@@ -863,25 +956,25 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
           {
             heading: 'For Families with Children & Seniors',
             paragraphs: [
-              'Prioritize flat approach roads (to reduce curved-road motion sickness), multi-bed rooms so parents and kids stay together comfortably, 24/7 hot water, and on-site afternoon outlets such as a filtered outdoor swimming pool and indoor games. Quiet Kushalnagar village stays place Namdroling Monastery, Cauvery Nisargadhama, Harangi Dam, and Dubare within 10–25 minutes.',
+              'Prioritise flat approach roads (to reduce curved-road motion sickness), multi-bed [family rooms](/rooms/families) so parents and kids stay together comfortably, 24/7 hot water, and on-site afternoon outlets such as an outdoor swimming pool and indoor games. Quiet Kushalnagar village stays place Namdroling Monastery, Cauvery Nisargadhama, Harangi Dam, and Dubare within roughly 10–25 minutes.',
             ],
           },
           {
             heading: 'For Couples Seeking Quiet Comfort',
             paragraphs: [
-              'Look beyond brochure slogans to everyday details: calm village or greenery surroundings away from busy market streets, warm interior finishes with natural light, clean private balconies overlooking gardens or pool areas, and peaceful nearby drives such as Chiklihole Reservoir or Bylakuppe’s morning lanes.',
+              'Look beyond brochure slogans to everyday details: calm village or greenery surroundings away from busy market streets, natural light, private balconies overlooking gardens or pool areas (see our [couple rooms](/rooms/couples)), and peaceful nearby drives such as [Chiklihole Reservoir](/blog/chiklihole-guide) or Bylakuppe’s morning lanes.',
             ],
           },
           {
             heading: 'For Friend Groups, Reunions & Corporate Teams',
             paragraphs: [
-              'Coordinating 10 to 30 friends, extended cousins, or a corporate team requires very different logistics than a couples weekend. Tempo travellers and tourist buses struggle up narrow hilltop lanes, while scattered rooms across commercial hotel floors fracture the group. Eastern Coorg village resorts solve this cleanly with wide plateau highway access, ample gated coach parking, multi-bed group rooms (4-adult and 6-adult layouts), shared outdoor pool and musical rain dance sessions, indoor games, and evening campfires.',
+              'Coordinating 10 to 30 friends, extended cousins, or a corporate team requires very different logistics than a couples weekend. Tempo travellers and tourist buses struggle up narrow hilltop lanes, while scattered rooms across commercial hotel floors fracture the group. Eastern Coorg village stays solve this cleanly with wide plateau highway access, gated parking, multi-bed [group rooms](/rooms/group-booking) (4-adult and 6-adult layouts), shared outdoor pool and rain dance sessions, indoor games, and evening campfires (where available).',
             ],
           },
           {
             heading: 'Choosing a Base by Trip Length (1 to 4 Days)',
             paragraphs: [
-              'On a 1-day trip, focus strictly on Eastern Coorg around Kushalnagar. On 2- and 3-day trips, avoid hotel-hopping—checking out and repacking mid-holiday wastes 3 to 4 hours of daylight; one Kushalnagar base gives you gentle eastern drives plus a luggage-free Madikeri day excursion. On a 4+ day holiday, either add Talacauvery as a Day 4 western drive from one base or split two nights in South Coorg if visiting Nagarhole and Iruppu Falls.',
+              'On a [1-day Coorg itinerary](/blog/1-day-coorg-itinerary), focus strictly on Eastern Coorg around Kushalnagar. On a [2-day Coorg itinerary](/travel-guide/coorg-trip-plan-2-days) or [3-day Coorg itinerary](/travel-guide/coorg-trip-plan-3-days), avoid hotel-hopping—checking out and repacking mid-holiday wastes 3 to 4 hours of daylight; one Kushalnagar base gives you gentle eastern drives plus a luggage-free Madikeri day excursion. On a [4-day Coorg holiday](/blog/4-day-coorg-itinerary), either add Talacauvery as a Day 4 western drive from one base or split two nights in South Coorg if visiting Nagarhole and Iruppu Falls.',
             ],
           },
         ],
@@ -903,8 +996,8 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
         id: 'dreamy-vacations-rooms-and-facilities',
         heading: '4. Rooms, Capacities & On-Site Facilities at Dreamy Vacations, Kushalnagar',
         paragraphs: [
-          'If Eastern Coorg matches your travel plan, Dreamy Vacations is our family, couple, and group accommodation property at Harangi Reservoir Road, Chikkathur Village, Kushalnagar, Karnataka 571232, India. Check-in is 12:00 PM and check-out is 11:00 AM.',
-          'Rather than squeezing extra mattresses into cramped rooms, our four room categories are structured clearly for couples, small families, larger family units, and travel groups:',
+          'If Eastern Coorg matches your travel plan, Dreamy Vacations is our family, couple, and group accommodation property at Harangi Reservoir Road, Chikkathur Village, Kushalnagar, Karnataka 571232, India. Standard check-in is 12:00 PM and check-out is 11:00 AM.',
+          'Rather than squeezing extra mattresses into cramped rooms, our four [room categories](/rooms) are laid out clearly for couples, small families, larger family units, and travel groups. Because seasonal tariffs and date availability vary across weekends and holidays, confirm current rates and inclusions directly via our [booking enquiry page](/booking) or [contact desk](/contact):',
         ],
         table: {
           caption: 'Dreamy Vacations Room Categories, Sizes & Capacities (Kushalnagar)',
@@ -926,13 +1019,13 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
               'Superior Deluxe Double',
               '320 sq.ft.',
               '2 Double Beds',
-              'Up to 4 Adults · Wooden false ceiling, warm lighting & ideal layout for families of four',
+              'Up to 4 Adults · Wooden false ceiling, warm lighting & practical layout for families of four',
             ],
             [
               'Triple Room',
               '350 sq.ft.',
               '3 Double Beds',
-              'Up to 6 Adults · Purpose-built group & joint-family unit with full indoor comfort',
+              'Up to 6 Adults · Multi-bed group & joint-family unit with full indoor comfort',
             ],
           ],
         },
@@ -940,15 +1033,15 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
           src: '/images/rooms/df1/df1.jpeg',
           alt: 'Guest bedroom with dark wood bed, crisp white linens with burgundy runner, wooden wardrobe, vanity mirror, and recessed wood ceiling at Dreamy Vacations in Kushalnagar',
           caption:
-            'Interior of our Kushalnagar family accommodation designed for clean, restful nights after sightseeing.',
+            'Interior of our Kushalnagar family accommodation designed for comfortable nights after sightseeing.',
         },
         bullets: [
-          'Filtered Outdoor Swimming Pool: Clean, well-maintained pool suitable for both adults and kids—especially refreshing during warm Kushalnagar afternoons.',
-          'Rain Dance Area with Music: Dedicated group-friendly rain dance zone popular with family reunions, alumni trips, and corporate offsites.',
-          'Indoor Games: Carrom, chess, board games, and table tennis for relaxed midday breaks or rainy monsoon evenings.',
-          'Essential Comforts: Free high-speed Wi-Fi, 24/7 hot water (geyser) in all rooms, and evening campfire setups (where available).',
-          'Ample Gated On-Site Parking: Level, secure parking inside the property suitable for sedans, SUVs, tempo travellers, and tourist buses.',
-          'Local Coordination & Group Enquiries: Our front desk assists with direct availability for multi-room blocks, meal preferences, and local cab or Mandalpatti 4x4 jeep contacts.',
+          'Outdoor Swimming Pool: Suitable for both adults and children—a refreshing way to spend warm Kushalnagar afternoons.',
+          'Rain Dance Area with Music: Dedicated group-friendly rain dance zone suited to family reunions, alumni trips, and corporate offsites.',
+          'Indoor Games: Carrom, chess, board games, and table tennis for midday breaks or rainy monsoon evenings.',
+          'Everyday Room Essentials: Free Wi-Fi, 24/7 hot water (geyser) in all rooms, and evening campfire setups (subject to weather and availability).',
+          'Gated On-Site Parking: Level parking inside the property suitable for sedans, SUVs, tempo travellers, and tourist buses.',
+          'Direct Stay & Group Coordination: Use our [group booking page](/group-booking) or [direct booking form](/booking) to confirm multi-room availability, meal arrangements, and local cab or Mandalpatti 4x4 jeep contacts.',
         ],
         links: [
           { label: 'Inspect All Four Room Categories & Photos', to: '/rooms' },
@@ -960,17 +1053,17 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
         id: 'distances-from-kushalnagar-base',
         heading: '5. Distances from Dreamy Vacations (Kushalnagar) to Major Coorg Attractions',
         paragraphs: [
-          'Because Chikkathur Village sits just off the NH 275 eastern corridor, five of Coorg’s top ten sights lie within 10 to 25 minutes on gentle roads, while Madikeri’s waterfalls and ridge viewpoints sit straight west along one clean highway route.',
+          'Because Chikkathur Village sits just off the NH 275 eastern corridor, five of Coorg’s top ten sights lie within roughly 10 to 25 minutes on gentle roads, while Madikeri’s waterfalls and ridge viewpoints sit straight west along one clean highway route. Timings and entry fees below are approximate—confirm locally before visiting.',
         ],
         table: {
-          caption: 'Approximate Road Distances & Drive Times from Dreamy Vacations, Kushalnagar',
-          headers: ['Coorg Attraction / Hub', 'Approx. Distance', 'Typical Drive Time', 'Quick Visitor Note'],
+          caption: 'Approximate Road Distances, Drive Times & Visitor Notes from Dreamy Vacations, Kushalnagar',
+          headers: ['Coorg Attraction / Hub', 'Approx. Distance', 'Approx. Drive Time', 'Quick Visitor Note (Approx. · Confirm Locally)'],
           rows: [
-            ['Cauvery Nisargadhama', '~4 km', '8–10 mins', '9:00 AM – 5:00 PM · ₹60 wkdays / ₹80 wkends'],
-            ['Namdroling Monastery (Golden Temple)', '~6 km', '12–15 mins', '7:00 AM – 7:00 PM · Free entry'],
-            ['Harangi Dam & Tree Park', '~9 km', '15–20 mins', '9:00 AM – 7:30 PM · ₹30 · Fountain 7:00–7:30 PM'],
-            ['Dubare Elephant Camp', '~14 km', '20–25 mins', '9:00–11:00 AM & 4:00–5:30 PM · ₹170 / ₹275'],
-            ['Chiklihole Reservoir', '~14–16 km', '20–25 mins', '9:00 AM – 5:00 PM · Free entry'],
+            ['Cauvery Nisargadhama', '~4 km', '8–10 mins', 'Approx. 9:00 AM – 5:00 PM · ~₹60 wkdays / ₹80 wkends'],
+            ['Namdroling Monastery (Golden Temple)', '~6 km', '12–15 mins', 'Approx. 7:00 AM – 7:00 PM · Free entry'],
+            ['Harangi Dam & Tree Park', '~9 km', '15–20 mins', 'Approx. 9:00 AM – 7:30 PM · ~₹30 · Fountain ~7:00–7:30 PM'],
+            ['Dubare Elephant Camp', '~14 km', '20–25 mins', 'Approx. 9:00–11:00 AM & 4:00–5:30 PM · ~₹170 / ₹275'],
+            ['Chiklihole Reservoir', '~14–16 km', '20–25 mins', 'Approx. 9:00 AM – 5:00 PM · Free entry'],
             ['Madikeri Town (Fort, Omkareshwara, Raja’s Seat)', '~30 km', '45–55 mins', 'Direct west along NH 275'],
             ['Abbey Falls', '~37 km', '60–70 mins', '~8 km north of Madikeri town'],
             ['Mandalpatti Viewpoint Checkpost', '~48–50 km', '80–90 mins', 'Park at base & hire licensed 4x4 jeep'],
@@ -981,7 +1074,7 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
           src: '/images/Act/swim.jpeg',
           alt: 'Illuminated outdoor swimming pool with cascading water spout, patterned stone deck, and tropical palms at Dreamy Vacations in Kushalnagar',
           caption:
-            'Finish morning outings at Dubare or Golden Temple and return to a calm poolside afternoon within 15 to 25 minutes.',
+            'Finish morning outings at Dubare or Golden Temple and return to a calm poolside afternoon within roughly 15 to 25 minutes.',
         },
         links: [
           { label: 'Best Places to Visit in Coorg (Top 10 Guide)', to: '/blog/places-to-visit-in-coorg' },
@@ -997,11 +1090,11 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
       },
       {
         label: 'Dreamy Vacations Rooms',
-        value: '4 categories — 2-adult suites up to 4-adult & 6-adult multi-bed rooms',
+        value: '4 categories — 2-adult rooms up to 4-adult & 6-adult multi-bed units',
       },
       {
         label: 'On-Site Facilities',
-        value: 'Swimming pool, rain dance, indoor games, Wi-Fi, campfire & bus/SUV parking',
+        value: 'Outdoor swimming pool, rain dance, indoor games, Wi-Fi, campfire & gated parking',
       },
       {
         label: '2–3 Day Rule of Thumb',
@@ -1018,7 +1111,7 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
     ],
     stayRecommendation: {
       heading: 'Direct Stay & Group Enquiries at Dreamy Vacations, Kushalnagar',
-      text: 'Choose between couple suites, private-balcony Deluxe rooms, 2-double-bed family rooms, and 3-double-bed Triple Rooms in quiet Chikkathur Village—with pool, rain dance, indoor games, Wi-Fi, and gated parking.',
+      text: 'Choose between couple rooms, private-balcony Deluxe rooms, 2-double-bed family rooms, and 3-double-bed Triple Rooms at Harangi Reservoir Road, Chikkathur Village, Kushalnagar, Karnataka 571232, India—with outdoor swimming pool, rain dance, indoor games, Wi-Fi, and gated parking.',
       links: [
         { label: 'View All Rooms', to: '/rooms' },
         { label: 'Group & Corporate Bookings', to: '/group-booking' },
@@ -1026,31 +1119,31 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
       ],
     },
     conclusion:
-      'There is no single "best hotel area" for every traveler—choose a quiet Kushalnagar village resort when smooth highway arrival, Bylakuppe and Dubare proximity, multi-bed rooms, and poolside family or group comfort lead your plan, or choose Madikeri and South Coorg when ridge mist or deep plantation seclusion is your main priority.',
+      'There is no single "best hotel area" for every traveller—choose a quiet Kushalnagar village base when smooth highway arrival, Bylakuppe and Dubare proximity, multi-bed rooms, and poolside family or group comfort lead your plan, or choose Madikeri and South Coorg when ridge mist or deep plantation seclusion is your main priority. Ready to check dates for Kushalnagar? Explore our [rooms](/rooms) or send a [direct booking enquiry](/booking).',
     faqs: [
       {
         q: 'Which area in Coorg is best for families with kids and senior citizens?',
-        a: 'Kushalnagar and surrounding villages like Chikkathur are widely preferred by families because roads are flatter, highway arrival from Mysuru and Bengaluru is straightforward, and level attractions like Namdroling Monastery, Cauvery Nisargadhama, and Harangi Dam sit within 10–15 minutes.',
+        a: 'Kushalnagar and surrounding villages like Chikkathur are widely preferred by families because roads are flatter, highway arrival from Mysuru and Bengaluru is straightforward, and level attractions like [Namdroling Monastery](/blog/namdroling-monastery-golden-temple-guide), [Cauvery Nisargadhama](/blog/nisargadhama-guide), and [Harangi Dam](/blog/harangi-dam-guide) sit within roughly 10–15 minutes.',
       },
       {
         q: 'Should I stay in Kushalnagar or Madikeri on a 2-day Coorg trip?',
-        a: 'Staying in Kushalnagar lets you cover Bylakuppe, Dubare, and Nisargadhama on arrival day without mountain climbs and take a luggage-free day trip ~30 km west to Madikeri on Day 2. Choose Madikeri if your top priority is waking up directly in misty hill air near Raja’s Seat and Mandalpatti.',
+        a: 'Staying in Kushalnagar lets you cover Bylakuppe, Dubare, and Nisargadhama on arrival day without mountain climbs and take a luggage-free day trip ~30 km west to Madikeri on Day 2 (see our [2-day Coorg itinerary](/travel-guide/coorg-trip-plan-2-days)). Choose Madikeri if your top priority is waking up directly in misty hill air near Raja’s Seat and Mandalpatti.',
       },
       {
         q: 'What room types and capacities are available at Dreamy Vacations in Kushalnagar?',
-        a: 'Dreamy Vacations offers four categories: Standard Family Room (380 sq.ft., 1 double bed, up to 2 adults), Deluxe Family Room (420 sq.ft., 1 double bed with private pool/garden balcony, up to 2 adults), Superior Deluxe Double (320 sq.ft., 2 double beds, up to 4 adults), and Triple Room (350 sq.ft., 3 double beds, up to 6 adults).',
+        a: 'Dreamy Vacations offers four categories on our [rooms page](/rooms): Standard Family Room (380 sq.ft., 1 double bed, up to 2 adults), Deluxe Family Room (420 sq.ft., 1 double bed with private pool/garden balcony, up to 2 adults), Superior Deluxe Double (320 sq.ft., 2 double beds, up to 4 adults), and Triple Room (350 sq.ft., 3 double beds, up to 6 adults).',
       },
       {
         q: 'What facilities are included for families and groups at Dreamy Vacations?',
-        a: 'On-site facilities include a filtered outdoor swimming pool for adults and children, rain dance area with music, indoor games (carrom, chess, board games, table tennis), free high-speed Wi-Fi, 24/7 hot water, evening campfire setups (where available), and gated parking.',
+        a: 'On-site facilities include an outdoor swimming pool for adults and children, a rain dance area with music, indoor games (carrom, chess, board games, table tennis), free Wi-Fi, 24/7 hot water, evening campfire setups (subject to weather and availability), and gated parking.',
       },
       {
         q: 'Can Kushalnagar resorts accommodate tempo travellers, tourist buses, and corporate groups?',
-        a: 'Yes—Dreamy Vacations in Chikkathur Village sits on level approach lanes off NH 275 with ample gated on-site parking for multiple cars, tempo travellers, and tourist buses, alongside multi-bed rooms suited to reunions and corporate offsites.',
+        a: 'Yes—Dreamy Vacations at Harangi Reservoir Road, Chikkathur Village, Kushalnagar, Karnataka 571232, India sits on level approach lanes off NH 275 with gated on-site parking for cars, tempo travellers, and tourist buses, alongside multi-bed rooms suited to reunions and [group bookings](/group-booking).',
       },
       {
-        q: 'Which resort is closest to both the Golden Temple and Dubare Elephant Camp?',
-        a: 'Dreamy Vacations in Chikkathur Village near Kushalnagar sits roughly 6 km (~12–15 minutes) from Namdroling Monastery (Golden Temple) in Bylakuppe, ~4 km from Cauvery Nisargadhama, and ~14 km (~20–25 minutes) from Dubare Elephant Camp.',
+        q: 'Which stay is closest to both the Golden Temple and Dubare Elephant Camp?',
+        a: 'Dreamy Vacations in Chikkathur Village near Kushalnagar sits roughly 6 km (~12–15 minutes) from [Namdroling Monastery (Golden Temple)](/blog/namdroling-monastery-golden-temple-guide) in Bylakuppe, ~4 km from Cauvery Nisargadhama, and ~14 km (~20–25 minutes) from [Dubare Elephant Camp](/blog/dubare-elephant-camp-guide).',
       },
       {
         q: 'How far apart are Kushalnagar and Madikeri?',

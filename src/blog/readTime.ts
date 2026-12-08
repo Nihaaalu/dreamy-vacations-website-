@@ -1,11 +1,12 @@
 import { COORG_2_DAY_SUMMARY } from './coorg2DayItineraryPdf';
+import { stripInlineLinks } from './inlineLinksCore';
 import type { BlogPost } from './types';
 
 export const READING_WORDS_PER_MINUTE = 200;
 
 function countWords(text?: string): number {
   if (!text) return 0;
-  const cleaned = text.replace(/<[^>]+>/g, ' ').trim();
+  const cleaned = stripInlineLinks(text).replace(/<[^>]+>/g, ' ').trim();
   if (!cleaned) return 0;
   return cleaned.split(/\s+/).filter(Boolean).length;
 }

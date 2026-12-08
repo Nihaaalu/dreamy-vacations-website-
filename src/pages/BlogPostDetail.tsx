@@ -30,6 +30,7 @@ import DreamyBaseFinale, { DREAMY_FINALE_PHOTOS } from '../blog/storytelling/Dre
 import PhotoLightbox, { type LightboxImageItem } from '../blog/storytelling/PhotoLightbox';
 import Coorg2DaySummaryBlock from '../components/Coorg2DaySummaryBlock';
 import { getWhatsAppEnquiryUrl } from '../lib/whatsapp';
+import { renderInlineLinksReact } from '../blog/inlineLinks';
 
 function formatEditorialDate(isoDate: string): string {
   const parsed = new Date(`${isoDate}T00:00:00`);
@@ -610,7 +611,7 @@ export default function BlogPostDetail({ travelGuideSlug }: BlogPostDetailProps 
             <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-start">
               <div className={`lg:col-span-6 space-y-4 text-[15.5px] sm:text-[17px] ${t.body} leading-[1.78]`}>
                 {post.intro.map((para, idx) => (
-                  <p key={idx}>{para}</p>
+                  <p key={idx}>{renderInlineLinksReact(para)}</p>
                 ))}
               </div>
 
@@ -888,7 +889,7 @@ export default function BlogPostDetail({ travelGuideSlug }: BlogPostDetailProps 
                     {sec.paragraphs && sec.paragraphs.length > 0 && (
                       <div className={`space-y-4 text-[15.5px] sm:text-[17px] ${t.body} leading-[1.78] max-w-[72ch]`}>
                         {sec.paragraphs.map((p, idx) => (
-                          <p key={idx}>{p}</p>
+                          <p key={idx}>{renderInlineLinksReact(p)}</p>
                         ))}
                       </div>
                     )}
@@ -983,7 +984,7 @@ export default function BlogPostDetail({ travelGuideSlug }: BlogPostDetailProps 
                                     key={spIdx}
                                     className={`text-[15px] sm:text-base ${t.body} leading-[1.76]`}
                                   >
-                                    {sp}
+                                    {renderInlineLinksReact(sp)}
                                   </p>
                                 ))}
                               {sub.bullets && sub.bullets.length > 0 && (
@@ -996,7 +997,7 @@ export default function BlogPostDetail({ travelGuideSlug }: BlogPostDetailProps 
                                       >
                                         —
                                       </span>
-                                      <span>{b}</span>
+                                      <span>{renderInlineLinksReact(b)}</span>
                                     </li>
                                   ))}
                                 </ul>
@@ -1027,7 +1028,7 @@ export default function BlogPostDetail({ travelGuideSlug }: BlogPostDetailProps 
                               <span className={`${t.accent} font-mono text-xs font-semibold mt-1.5 shrink-0 tabular-nums`}>
                                 {String(bIdx + 1).padStart(2, '0')}
                               </span>
-                              <span>{bullet}</span>
+                              <span>{renderInlineLinksReact(bullet)}</span>
                             </li>
                           ))}
                         </ul>
@@ -1112,7 +1113,7 @@ export default function BlogPostDetail({ travelGuideSlug }: BlogPostDetailProps 
                             {sec.callout.title}
                           </span>
                           <p className={`text-[15px] sm:text-base ${t.body} leading-[1.75]`}>
-                            {sec.callout.text}
+                            {renderInlineLinksReact(sec.callout.text)}
                           </p>
                         </aside>
                       )}
@@ -1206,7 +1207,7 @@ export default function BlogPostDetail({ travelGuideSlug }: BlogPostDetailProps 
                 Before You Go
               </h2>
               <p className={`text-[15.5px] sm:text-[17px] ${t.body} leading-[1.8] max-w-[70ch]`}>
-                {post.conclusion}
+                {renderInlineLinksReact(post.conclusion)}
               </p>
             </section>
           )}
@@ -1243,7 +1244,7 @@ export default function BlogPostDetail({ travelGuideSlug }: BlogPostDetailProps 
                     </summary>
                     <div className={`px-4 sm:px-6 pb-4 sm:pb-5 pt-1 border-t ${t.borderSoft}`}>
                       <p className={`text-sm sm:text-base ${t.body} leading-[1.76] max-w-[70ch] pt-3`}>
-                        {f.a}
+                        {renderInlineLinksReact(f.a)}
                       </p>
                     </div>
                   </details>

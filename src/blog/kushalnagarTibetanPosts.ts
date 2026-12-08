@@ -4,8 +4,8 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
   'bylakuppe-tibetan-settlement-guide': {
     title: 'Bylakuppe Tibetan Settlement: History, Culture, Monasteries & Visitor Guide',
     heroSubtitle: 'Discover India’s oldest Tibetan settlement near Kushalnagar: the 1961 founding of Lugsung Samdupling, Dickyi Larsoe, Sera Jey and Namdroling monasteries, daily settlement life, etiquette, and directions.',
-    seoTitle: 'Bylakuppe Tibetan Settlement: History, Culture & Guide',
-    metaDesc: 'Explore Bylakuppe Tibetan Settlement near Kushalnagar: 1961 origins, Lugsung Samdupling, Dickyi Larsoe, monasteries, markets, etiquette & directions.',
+    seoTitle: 'Bylakuppe Tibetan Settlement: History, Monasteries & Culture',
+    metaDesc: 'Explore Bylakuppe Tibetan Settlement near Kushalnagar: 1961 Lugsung Samdupling & 1969 Dickyi Larsoe history, Sera Jey & Namdroling monasteries, food & etiquette.',
     primaryKeyword: 'Bylakuppe Tibetan Settlement',
     secondaryKeywords: [
       'Tibetan settlement in Coorg',
@@ -20,8 +20,8 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
     heroAlt: 'Gilded Tibetan roofs and courtyard architecture at Namdroling Monastery inside Bylakuppe Tibetan Settlement near Kushalnagar',
     heroCaption: 'Monastic landmarks and quiet settlement lanes in Bylakuppe, located roughly 6 km east of Kushalnagar across the Kodagu–Mysuru border.',
     publishedDate: '2026-07-15',
-    updatedDate: '2026-12-05',
-    lastVerifiedDate: '2026-12-05',
+    updatedDate: '2026-12-08',
+    lastVerifiedDate: '2026-12-08',
     readTime: '7 min read',
     featuredRank: 7,
     sources: [
@@ -35,20 +35,20 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
       items: [
         { label: 'Location', value: 'Periyapatna taluk, Mysuru district (~6 km east of Kushalnagar)' },
         { label: 'Settlement Access', value: 'Open residential camps & market roads by day (no permit for Indian citizens)' },
-        { label: 'Namdroling Monastery Hours', value: '7:00 AM – 7:00 PM daily · Free entry' },
+        { label: 'Namdroling Monastery Hours', value: 'Approx. 7:00 AM – 7:00 PM daily (confirm locally) · Free entry' },
         { label: 'Best Visiting Window', value: '8:30 AM – 11:30 AM or 3:30 PM – 6:00 PM' },
         { label: 'Distance from Dreamy Vacations', value: 'Approx. 6 km (about 12–15 minutes by road)' },
         { label: 'Foreign Nationals Note', value: 'Day visits to Namdroling welcome; overnight camp stays require PAP' }
       ],
-      note: 'Settlement access vs. monastery timings: Bylakuppe’s public roads and local markets operate throughout the day as a residential town, while Namdroling Monastery (Golden Temple) maintains specific visitor hours from 7:00 AM to 7:00 PM.',
+      note: 'Settlement access vs. monastery timings: Bylakuppe’s public roads and local markets operate throughout the day as a residential town, while Namdroling Monastery (Golden Temple) maintains specific visitor hours (approx. 7:00 AM to 7:00 PM; confirm locally).',
       directions: {
         label: 'Get Directions to Bylakuppe',
         mapsQuery: 'Bylakuppe Tibetan Settlement, Lugsung Samdupling, Karnataka'
       }
     },
     intro: [
-      'Roughly six kilometres east of Kushalnagar, across the Cauvery river bridge where Kodagu meets the Periyapatna taluk of Mysuru district, coffee estates and paddy fields give way to colourful prayer flags, brick-and-plaster monasteries, and orderly tree-lined camps. This is the Bylakuppe Tibetan Settlement—one of the oldest and largest Tibetan refugee settlements in India.',
-      'While most day-trippers know Bylakuppe only for a quick stop at the Golden Temple, the wider settlement is a living residential, agricultural, and educational town shaped by more than six decades of Tibetan resilience in Karnataka. Exploring its history, monasteries, schools, cooperatives, and everyday community rhythm turns a brief detour into a deeply rewarding cultural visit.'
+      'Roughly six kilometres east of Kushalnagar, across the Cauvery river bridge where Kodagu meets the Periyapatna taluk of Mysuru district, coffee estates and paddy fields give way to colourful prayer flags, brick-and-plaster monasteries, and orderly tree-lined camps. This is the Bylakuppe Tibetan Settlement—one of the oldest and largest Tibetan refugee settlements in India, and a highlight of our [Kushalnagar tourist places directory](/blog/kushalnagar-tourist-places).',
+      'While most day-trippers know Bylakuppe only for a quick stop at [Namdroling Monastery (Golden Temple)](/blog/namdroling-monastery-golden-temple-guide), the wider settlement is a living residential, agricultural, and educational town shaped by more than six decades of Tibetan resilience in Karnataka. Exploring its history, monasteries, schools, cooperatives, [local Tibetan kitchens](/blog/tibetan-food-in-bylakuppe), and everyday community rhythm turns a brief detour into a deeply rewarding cultural visit.'
     ],
     sections: [
       {
@@ -96,7 +96,7 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
           {
             heading: 'Namdroling Monastery (Nyingma Lineage)',
             paragraphs: [
-              'Founded in 1963 by His Holiness Kyabje Drubwang Padma Norbu Rinpoche (Penor Rinpoche), Namdroling grew into the largest Nyingma teaching centre in the world, complete with a monastic college (shedra), retreat centre, nunneries, and primary school. Its Padmasambhava Buddhist Vihara (1999)—known widely as the Golden Temple—and Zangdok Palri Temple (2004) are the settlement’s primary landmarks for visitors.'
+              'Founded in 1963 by His Holiness Kyabje Drubwang Padma Norbu Rinpoche (Penor Rinpoche), [Namdroling Monastery](/blog/namdroling-monastery-golden-temple-guide) grew into the largest Nyingma teaching centre in the world, complete with a monastic college (shedra), retreat centre, nunneries, and primary school. Its Padmasambhava Buddhist Vihara (1999)—known widely as the Golden Temple—and Zangdok Palri Temple (2004) are the settlement’s primary landmarks for visitors.'
             ]
           }
         ],
@@ -108,7 +108,7 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
         id: 'handicrafts-markets-etiquette',
         heading: 'Handicrafts, Settlement Markets & Respectful Visitor Etiquette',
         paragraphs: [
-          'Bylakuppe’s shopping arcades and cooperative storefronts near Namdroling and Camp 1 reflect community craftsmanship rather than generic highway souvenirs. Visitors can browse hand-knotted woollen carpets woven in settlement looms, cast bronze singing bowls, wooden prayer beads, Potala herbal incense, thangka prints, and warm woollen clothing, before stopping at local family kitchens for freshly made momos and thukpa.',
+          'Bylakuppe’s shopping arcades and cooperative storefronts near Namdroling and Camp 1 reflect community craftsmanship rather than generic highway souvenirs. Visitors can browse hand-knotted woollen carpets woven in settlement looms, cast bronze singing bowls, wooden prayer beads, Potala herbal incense, thangka prints, and warm woollen clothing, before stopping for [authentic Tibetan food in Bylakuppe](/blog/tibetan-food-in-bylakuppe) such as freshly made momos and thukpa.',
           'Because Bylakuppe is an active residential and monastic community, mindful conduct keeps visits welcoming for everyone:'
         ],
         bullets: [
@@ -126,8 +126,8 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
         id: 'location-and-directions',
         heading: 'Location, Permits & Directions to Bylakuppe',
         paragraphs: [
-          'Bylakuppe lies roughly 6 km east of Kushalnagar along level plateau roads off NH 275, taking approximately 12–15 minutes by car or local auto from Kushalnagar town and Dreamy Vacations in Chikkathur. Arriving between 8:30 AM and 11:00 AM gives softer morning light, relaxed parking, and uncrowded lanes before midday highway buses arrive from Mysuru and Bengaluru.',
-          'Indian citizens need no permit to visit Bylakuppe’s public roads, markets, or monasteries. Foreign nationals can visit Namdroling Monastery for the day without hassle, though staying overnight inside restricted Tibetan settlement camp boundaries requires a Protected Area Permit (PAP)—making nearby Kushalnagar the most convenient base for exploring Bylakuppe and surrounding attractions.'
+          'Bylakuppe lies roughly 6 km east of Kushalnagar along level plateau roads off NH 275, taking approximately 12–15 minutes by car or local auto from Kushalnagar town and Dreamy Vacations in Chikkathur. Arriving between 8:30 AM and 11:00 AM gives softer morning light, relaxed parking, and uncrowded lanes before midday highway buses arrive from Mysuru and Bengaluru. You can easily combine the settlement with [places near Golden Temple](/blog/places-near-golden-temple) or fold it into Day 2 of our [3-day Coorg itinerary](/travel-guide/coorg-trip-plan-3-days).',
+          'Indian citizens need no permit to visit Bylakuppe’s public roads, markets, or monasteries. Foreign nationals can visit Namdroling Monastery for the day without hassle, though staying overnight inside restricted Tibetan settlement camp boundaries requires a Protected Area Permit (PAP)—making nearby Kushalnagar (see [where to stay in Coorg](/travel-guide/best-place-to-stay-in-coorg)) the most convenient base for exploring Bylakuppe and surrounding attractions.'
         ],
         directions: {
           label: 'Open Bylakuppe Directions in Google Maps',
@@ -143,7 +143,7 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
     highlights: [
       { label: 'Settlement Origins', value: 'Lugsung Samdupling (1961) & Dickyi Larsoe (1969)' },
       { label: 'Distance from Kushalnagar', value: 'Approx. 6 km (about 12–15 mins drive)' },
-      { label: 'Namdroling Monastery Hours', value: '7:00 AM – 7:00 PM daily · Free entry' },
+      { label: 'Namdroling Monastery Hours', value: 'Approx. 7:00 AM – 7:00 PM daily · Free entry' },
       { label: 'Major Monasteries', value: 'Namdroling, Sera Jey, Sera Mey & Tashi Lhunpo' }
     ],
     relatedSlugs: [
@@ -154,14 +154,14 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
     ],
     stayRecommendation: {
       heading: 'Stay Approximately 12–15 Minutes from Bylakuppe',
-      text: 'Dreamy Vacations in Chikkathur Village near Kushalnagar sits roughly 6 km from Bylakuppe on level rural and highway roads, letting you explore settlement lanes and morning monasteries calmly without a long hill drive from Madikeri.',
+      text: 'Dreamy Vacations at Harangi Reservoir Road, Chikkathur Village near Kushalnagar sits roughly 6 km from Bylakuppe on level rural and highway roads, letting you explore settlement lanes and morning monasteries calmly without a long hill drive from Madikeri.',
       links: [
         { label: 'Where to Stay in Coorg & Kushalnagar', to: '/travel-guide/best-place-to-stay-in-coorg' },
         { label: 'Explore Rooms & Suites', to: '/rooms' },
         { label: 'Enquire for Dates', to: '/booking' }
       ]
     },
-    conclusion: 'Bylakuppe widens what a Coorg journey offers. Beyond hills and rivers stands a resilient six-decade story of Tibetan community, scholarship, and living heritage—best experienced slowly, respectfully, and with genuine curiosity.',
+    conclusion: 'Bylakuppe widens what a Coorg journey offers. Beyond hills and rivers stands a resilient six-decade story of Tibetan community, scholarship, and living heritage—pair it with our [Namdroling Monastery visitor guide](/blog/namdroling-monastery-golden-temple-guide) and [places near Golden Temple](/blog/places-near-golden-temple) for a well-paced day.',
     faqs: [
       {
         q: 'Is Bylakuppe in Coorg (Kodagu) or Mysuru district?',
@@ -173,7 +173,7 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
       },
       {
         q: 'What is the difference between Bylakuppe Tibetan Settlement and Namdroling Monastery?',
-        a: 'Bylakuppe is the wider Tibetan settlement established from 1961 onward, comprising residential camps (Lugsung Samdupling and Dickyi Larsoe), schools, agricultural cooperatives, markets, and multiple monasteries including Sera Jey, Sera Mey, Tashi Lhunpo, and Namdroling. Namdroling Monastery (Golden Temple) is the largest Nyingma campus inside Bylakuppe.'
+        a: 'Bylakuppe is the wider Tibetan settlement established from 1961 onward, comprising residential camps (Lugsung Samdupling and Dickyi Larsoe), schools, agricultural cooperatives, markets, and multiple monasteries including Sera Jey, Sera Mey, Tashi Lhunpo, and Namdroling. [Namdroling Monastery (Golden Temple)](/blog/namdroling-monastery-golden-temple-guide) is the largest Nyingma campus inside Bylakuppe.'
       },
       {
         q: 'How much time should you spend exploring Bylakuppe?',
@@ -185,9 +185,9 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
 
   'namdroling-monastery-golden-temple-guide': {
     title: 'Namdroling Monastery (Golden Temple), Bylakuppe: Timings, Entry Fee & Visitor Guide',
-    heroSubtitle: 'Complete visitor guide to Namdroling Monastery in Bylakuppe, Coorg: 7:00 AM–7:00 PM timings, free entry, dress code, three 60-ft golden Buddha statues, Zangdok Palri Temple, prayers, and directions.',
-    seoTitle: 'Namdroling Monastery (Golden Temple): Timings & Dress Code',
-    metaDesc: 'Visit Namdroling Monastery (Golden Temple) in Bylakuppe, Coorg: 7 AM–7 PM timings, free entry, dress code, 60-ft Buddha statues, prayers & Maps directions.',
+    heroSubtitle: 'Complete visitor guide to Namdroling Monastery in Bylakuppe, Coorg: approx. 7:00 AM–7:00 PM timings, free entry, dress code, photography rules, three 60-ft golden Buddha statues, Zangdok Palri Temple, prayers, and directions.',
+    seoTitle: 'Namdroling Monastery (Golden Temple): Timings, Rules & Guide',
+    metaDesc: 'Visit Namdroling Monastery (Golden Temple) in Bylakuppe, Coorg: 7 AM–7 PM hours, free entry, dress & photo rules, Padmasambhava Vihara & Zangdok Palri Temple.',
     primaryKeyword: 'Namdroling Monastery',
     secondaryKeywords: [
       'Golden Temple Coorg timings',
@@ -204,10 +204,10 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
     category: 'Kushalnagar & Tibetan Culture',
     heroImg: '/images/places/gold.jpeg',
     heroAlt: 'Namdroling Monastery Golden Temple (Padmasambhava Buddhist Vihara) multi-tiered gilded Tibetan roof in Bylakuppe, Coorg',
-    heroCaption: 'The Padmasambhava Buddhist Vihara at Namdroling Monastery in Bylakuppe—open daily from 7:00 AM to 7:00 PM with free entry.',
+    heroCaption: 'The Padmasambhava Buddhist Vihara at Namdroling Monastery in Bylakuppe—open daily (approx. 7:00 AM to 7:00 PM) with free entry.',
     publishedDate: '2026-07-15',
-    updatedDate: '2026-12-07',
-    lastVerifiedDate: '2026-12-07',
+    updatedDate: '2026-12-08',
+    lastVerifiedDate: '2026-12-08',
     readTime: '8 min read',
     featuredRank: 8,
     sources: [
@@ -224,38 +224,38 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
     },
     visitorInfo: {
       heading: 'Namdroling Monastery (Golden Temple) Visitor Information',
-      subtitle: 'Essential timings, entry fee, dress code, and directions for the Golden Temple in Bylakuppe',
+      subtitle: 'Essential timings, entry fee, dress code, photography rules, and directions for the Golden Temple in Bylakuppe',
       items: [
-        { label: 'Visiting Timings', value: '7:00 AM – 7:00 PM daily (open all days)' },
+        { label: 'Visiting Timings', value: 'Approx. 7:00 AM – 7:00 PM daily (confirm locally on festival days)' },
         { label: 'Entry Fee', value: 'Free entry (regulated outer parking outside gate)' },
         { label: 'Location', value: 'Bylakuppe, near Kushalnagar (approx. 6 km from Kushalnagar)' },
         { label: 'Dress Code & Footwear', value: 'Modest attire covering shoulders & knees; shoes off at manned racks' },
         { label: 'Photography Rules', value: 'No flash; obey sanctum signage & avoid photos during active prayers' },
         { label: 'Drive from Dreamy Vacations', value: 'Approx. 6 km (about 12 minutes along level roads)' }
       ],
-      note: 'Monastery hours vs. settlement access: Namdroling Monastery welcomes visitors from 7:00 AM to 7:00 PM daily (access inside the main prayer hall can briefly adjust during major monastic observances such as Losar), whereas the surrounding Bylakuppe settlement roads and markets remain open throughout daytime hours.',
+      note: 'Monastery hours vs. settlement access: Namdroling Monastery welcomes visitors from approx. 7:00 AM to 7:00 PM daily (access inside the main prayer hall can briefly adjust during major monastic observances such as Losar), whereas the surrounding Bylakuppe settlement roads and markets remain open throughout daytime hours.',
       directions: {
         label: 'Get Directions to Golden Temple',
         mapsQuery: 'Namdroling Monastery (Golden Temple), Bylakuppe, Karnataka'
       }
     },
     intro: [
-      'Namdroling Monastery—formally Thegchog Namdrol Shedrub Dargye Ling and popularly called the Golden Temple of Coorg—stands in Bylakuppe approximately 6 km from Kushalnagar. Open daily from 7:00 AM to 7:00 PM with free entry, it is the largest teaching centre of the Nyingma school of Tibetan Buddhism in the world and one of the most serene landmarks in southern India.',
-      'Whether you are checking Golden Temple Coorg timings before setting out, planning what to see inside Padmasambhava Buddhist Vihara and Zangdok Palri Temple, or confirming the Namdroling Monastery dress code and prayer etiquette, this practical guide covers the key visitor details for a calm, respectful visit.'
+      'Namdroling Monastery—formally Thegchog Namdrol Shedrub Dargye Ling and popularly called the Golden Temple of Coorg—stands inside the [Bylakuppe Tibetan Settlement](/blog/bylakuppe-tibetan-settlement-guide) approximately 6 km from Kushalnagar. Open daily from approx. 7:00 AM to 7:00 PM with free entry, it is the largest teaching centre of the Nyingma school of Tibetan Buddhism in the world and a centrepiece of our [Best Places to Visit in Coorg guide](/blog/places-to-visit-in-coorg).',
+      'Whether you are checking Golden Temple Coorg timings before setting out, planning what to see inside Padmasambhava Buddhist Vihara and Zangdok Palri Temple, or confirming the dress code, photography guidelines, and prayer-hall etiquette, this dedicated visitor guide covers everything needed for a calm, respectful visit.'
     ],
     sections: [
       {
         id: 'golden-temple-timings-entry-fee',
         heading: 'Golden Temple Coorg Timings, Entry Fee & Best Time to Visit',
         paragraphs: [
-          'Namdroling Monastery (Golden Temple) is open to visitors every day from 7:00 AM to 7:00 PM, including weekends and public holidays. Entry into the monastery campus, Padmasambhava Buddhist Vihara, and Zangdok Palri Temple is completely free; only regulated parking applies in the designated outer lot outside the entrance gateway.',
+          'Namdroling Monastery (Golden Temple) is open to visitors every day from approx. 7:00 AM to 7:00 PM, including weekends and public holidays (confirm locally on major festival dates). Entry into the monastery campus, Padmasambhava Buddhist Vihara, and Zangdok Palri Temple is completely free; only regulated parking applies in the designated outer lot outside the entrance gateway.',
           'For the quietest experience, plan to arrive between 8:00 AM and 10:30 AM before midday highway tour buses reach Bylakuppe from Mysuru and Bengaluru, or visit during softer late-afternoon light between 3:30 PM and 5:30 PM. During major Tibetan festivals such as Losar (Tibetan New Year), inner prayer hall access may pause briefly for monastic ceremonies while the outer courtyards remain open.'
         ],
         table: {
           caption: 'Quick Namdroling Monastery (Golden Temple) Visiting Summary',
           headers: ['Visitor Detail', 'Practical Information'],
           rows: [
-            ['Golden Temple Bylakuppe / Kushalnagar Timings', '7:00 AM – 7:00 PM (Daily)'],
+            ['Golden Temple Bylakuppe / Kushalnagar Timings', 'Approx. 7:00 AM – 7:00 PM (Daily; confirm locally on festivals)'],
             ['Golden Temple Entry Fee', 'Free (regulated outer parking outside entrance gate)'],
             ['Typical Prayer Assemblies', 'Morning recitations & afternoon sessions (often around 1:00 PM)'],
             ['Recommended Visit Duration', '75 to 90 minutes across both temple halls and gardens'],
@@ -296,7 +296,7 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
           'Turn the Courtyard Prayer Wheels Clockwise: Walk along the shaded gallery beside the courtyard turning the brass-embossed mani prayer wheels gently in a clockwise direction.',
           'Pause at the Tara Temple Wing & Stupa Gardens: Stroll through the manicured lawns dotted with white stone stupas and step quietly into the Tara shrine.',
           'Observe Butter Lamp Offerings: Visitors who wish to offer a lamp can do so calmly inside the designated butter-lamp shrine without crowding the main altar.',
-          'Browse Monastery Bookstalls & Step Out for Tibetan Lunch: Immediately outside the gate sit Dharma bookstalls, cooperative craft arcades, and Namling Café, with established Bylakuppe eateries a short walk away.'
+          'Browse Monastery Bookstalls & Step Out for Tibetan Lunch: Immediately outside the gate sit Dharma bookstalls, cooperative craft arcades, and Namling Café, with [established Tibetan kitchens in Bylakuppe](/blog/tibetan-food-in-bylakuppe) a short walk away.'
         ],
         links: [
           { label: 'Where to Eat After Your Visit: Tibetan Food in Bylakuppe', to: '/blog/tibetan-food-in-bylakuppe' }
@@ -320,8 +320,8 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
         id: 'founding-and-directions-namdroling',
         heading: 'Founding Legacy, Location & Directions to Namdroling Monastery',
         paragraphs: [
-          'Namdroling Monastery was founded on July 31, 1963, by His Holiness Kyabje Drubwang Padma Norbu Rinpoche (Penor Rinpoche), who began with a modest bamboo structure on newly cleared settlement land in Bylakuppe. Over six decades it developed into a comprehensive monastic centre encompassing a Buddhist college (shedra), retreat centre, nunneries, and primary school.',
-          'Located in Bylakuppe just off NH 275 near Kushalnagar, the monastery is approximately 6 km (about 12 minutes by car) from Kushalnagar town and Dreamy Vacations along level roads with no steep hill climbs. You can easily combine your temple visit with nearby Tibetan markets, Cauvery Nisargadhama, Harangi Dam, or Dubare Elephant Camp.'
+          'Namdroling Monastery was founded on July 31, 1963, by His Holiness Kyabje Drubwang Padma Norbu Rinpoche (Penor Rinpoche), who began with a modest bamboo structure on newly cleared settlement land in [Bylakuppe Tibetan Settlement](/blog/bylakuppe-tibetan-settlement-guide). Over six decades it developed into a comprehensive monastic centre encompassing a Buddhist college (shedra), retreat centre, nunneries, and primary school.',
+          'Located in Bylakuppe just off NH 275 near Kushalnagar, the monastery is approximately 6 km (about 12 minutes by car) from Kushalnagar town and Dreamy Vacations along level roads with no steep hill climbs. Pair your temple visit seamlessly using our [places near Golden Temple route guide](/blog/places-near-golden-temple), [Kushalnagar tourist places directory](/blog/kushalnagar-tourist-places), or [2-day Coorg itinerary](/travel-guide/coorg-trip-plan-2-days).'
         ],
         directions: {
           label: 'Get Directions to Namdroling Monastery on Google Maps',
@@ -336,7 +336,7 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
       }
     ],
     highlights: [
-      { label: 'Visiting Timings', value: '7:00 AM – 7:00 PM daily' },
+      { label: 'Visiting Timings', value: 'Approx. 7:00 AM – 7:00 PM daily' },
       { label: 'Entry Fee', value: 'Free (regulated outer parking)' },
       { label: 'Key Temples', value: 'Padmasambhava Buddhist Vihara (1999) & Zangdok Palri (2004)' },
       { label: 'Drive from Kushalnagar', value: 'Approx. 6 km (about 12 mins along level roads)' }
@@ -350,18 +350,18 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
     ],
     stayRecommendation: {
       heading: 'Stay Approximately 12 Minutes from Namdroling Monastery',
-      text: 'Dreamy Vacations in Chikkathur Village near Kushalnagar is roughly 6 km from the Golden Temple gates, making peaceful morning temple visits easy before midday tour buses arrive from Bengaluru or Mysuru.',
+      text: 'Dreamy Vacations at Harangi Reservoir Road, Chikkathur Village near Kushalnagar is roughly 6 km from the Golden Temple gates, making peaceful morning temple visits easy before midday tour buses arrive from Bengaluru or Mysuru.',
       links: [
         { label: 'Where to Stay Near Kushalnagar', to: '/travel-guide/best-place-to-stay-in-coorg' },
         { label: 'View Accommodation Options', to: '/rooms' },
         { label: 'Plan a Stay Enquiry', to: '/booking' }
       ]
     },
-    conclusion: 'Namdroling Monastery rewards an unhurried visit: arrive in the cool morning hours, dress modestly, walk both Padmasambhava Buddhist Vihara and Zangdok Palri Temple at an easy pace, and let the calm atmosphere of Bylakuppe set the tone for your Coorg trip.',
+    conclusion: 'Namdroling Monastery rewards an unhurried visit: arrive in the cool morning hours, dress modestly, walk both Padmasambhava Buddhist Vihara and Zangdok Palri Temple at an easy pace, and continue into the wider [Bylakuppe settlement](/blog/bylakuppe-tibetan-settlement-guide) or [places near Golden Temple](/blog/places-near-golden-temple) afterward.',
     faqs: [
       {
         q: 'What are the Golden Temple (Namdroling Monastery) timings in Coorg?',
-        a: 'Namdroling Monastery (Golden Temple) in Bylakuppe near Kushalnagar is open daily from 7:00 AM to 7:00 PM, including weekends. Morning hours between 8:00 AM and 10:30 AM are typically the calmest.'
+        a: 'Namdroling Monastery (Golden Temple) in Bylakuppe near Kushalnagar is open daily from approx. 7:00 AM to 7:00 PM, including weekends (confirm locally on major festival days). Morning hours between 8:00 AM and 10:30 AM are typically the calmest.'
       },
       {
         q: 'Is there any entry fee for Namdroling Monastery (Golden Temple)?',
@@ -381,7 +381,7 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
       },
       {
         q: 'How far is Namdroling Monastery from Kushalnagar and Madikeri?',
-        a: 'Namdroling Monastery is roughly 6 km (~12–15 minutes) from Kushalnagar on flat plateau roads and about 36 km (~55–65 minutes) east of Madikeri via NH 275.'
+        a: 'Namdroling Monastery is roughly 6 km (~12–15 minutes) from Kushalnagar on flat plateau roads and about 36 km (~55–65 minutes) east of Madikeri via NH 275. Compare bases in our [Where to Stay in Coorg guide](/travel-guide/best-place-to-stay-in-coorg).'
       }
     ],
     structuredType: 'Article'
@@ -558,14 +558,14 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
 
   'kushalnagar-tourist-places': {
     title: 'Kushalnagar Tourist Places: Top Sights, 1-Day Family Route, Timings & Distances',
-    seoTitle: 'Kushalnagar Tourist Places: 1-Day Family Route & Timings',
-    metaDesc: 'Explore Kushalnagar tourist places in one day with family: Golden Temple, Cauvery Nisargadhama, Dubare, Harangi Dam & Chiklihole with timings, walking & lunch.',
+    seoTitle: 'Kushalnagar Tourist Places: Sightseeing, Family Route & Hours',
+    metaDesc: 'Visit the best Kushalnagar tourist places in one day with family: Golden Temple, Nisargadhama, Dubare, Harangi Dam & Chiklihole—with distances, hours & fees.',
     primaryKeyword: 'Kushalnagar tourist places',
     secondaryKeywords: [
       'kushalnagar tourist places in one day with family',
       'places to visit in Kushalnagar',
-      'eastern Coorg attractions',
       'Kushalnagar sightseeing',
+      'eastern Coorg attractions',
       'Kushalnagar near Coorg'
     ],
     category: 'Kushalnagar & Tibetan Culture',
@@ -579,65 +579,65 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
     featuredRank: 5,
     visitorInfo: {
       heading: 'Kushalnagar Sightseeing Quick Summary',
-      subtitle: 'Key timings and fees for eastern Coorg’s major sights around Kushalnagar',
+      subtitle: 'Approximate timings, fees, and distances for eastern Coorg’s major sights (confirm locally)',
       items: [
-        { label: 'Namdroling Monastery (6 km)', value: '7:00 AM – 7:00 PM · Free entry' },
-        { label: 'Cauvery Nisargadhama (4 km)', value: '9:00 AM – 5:00 PM · ₹60 wkdays / ₹80 wkends' },
-        { label: 'Dubare Elephant Camp (14 km)', value: '9:00–11:00 AM & 4:00–5:30 PM · ₹170 / ₹275' },
-        { label: 'Harangi Dam & Tree Park (9 km)', value: '9:00 AM – 7:30 PM · ₹30 · Fountain 7:00–7:30 PM' },
-        { label: 'Chiklihole Reservoir (14–16 km)', value: '9:00 AM – 5:00 PM · Free entry' }
+        { label: 'Namdroling Monastery (~6 km)', value: 'Approx. 7:00 AM – 7:00 PM · Free entry' },
+        { label: 'Cauvery Nisargadhama (~4 km)', value: 'Approx. 9:00 AM – 5:00 PM · Approx. ₹60 wkdays / ₹80 wkends' },
+        { label: 'Dubare Elephant Camp (~14 km)', value: 'Approx. 9:00–11:00 AM & 4:00–5:30 PM · Approx. ₹170 / ₹275' },
+        { label: 'Harangi Dam & Tree Park (~9 km)', value: 'Approx. 9:00 AM – 7:30 PM · Approx. ₹30 · Fountain ~7:00–7:30 PM' },
+        { label: 'Chiklihole Reservoir (~14–16 km)', value: 'Approx. 9:00 AM – 5:00 PM · Free entry (no shops)' }
       ],
-      note: 'All distances are measured from Kushalnagar town along level plateau roads. Confirm current local gates and seasonal river conditions before setting out.',
+      note: 'All distances are approximate from Kushalnagar town along level plateau roads. Timings and local ticket counters can change seasonally—confirm locally before visiting.',
       directions: {
         label: 'Get Directions to Kushalnagar',
         mapsQuery: 'Kushalnagar, Kodagu, Karnataka'
       }
     },
     intro: [
-      'If you are planning to visit Kushalnagar tourist places in one day with family, eastern Coorg is the easiest sightseeing pocket in Kodagu: flat plateau roads, short 10-to-25-minute drives, shaded riverside walks, and zero steep ghat climbs.',
-      'Sitting at roughly 840 metres elevation along the upper Cauvery basin, Kushalnagar clusters Namdroling Monastery (Golden Temple) in Bylakuppe, Cauvery Nisargadhama’s 64-acre bamboo island, Dubare Elephant Camp, Harangi Dam & Tree Park, and Chiklihole Reservoir within a single compact loop. Below you will find an attraction directory, a realistic one-day family route with lunch and midday rest breaks, walking and accessibility notes for children and elders, and links to each detailed attraction guide.'
+      'The top Kushalnagar tourist places sit within 4 to 16 km of town along flat, easy plateau roads: [Namdroling Monastery (Golden Temple)](/blog/namdroling-monastery-golden-temple-guide) in Bylakuppe, [Cauvery Nisargadhama](/blog/nisargadhama-guide), [Dubare Elephant Camp](/blog/dubare-elephant-camp-guide), [Harangi Dam & Tree Park](/blog/harangi-dam-guide) (plus Harangi Elephant Camp), and [Chiklihole Reservoir](/blog/chiklihole-guide). That compact layout makes Kushalnagar the easiest sightseeing pocket in Kodagu to cover in one day with family—with zero steep ghat climbs.',
+      'This directory focuses strictly on Eastern Coorg around Kushalnagar (for Madikeri waterfalls and district-wide planning, see our [Best Places to Visit in Coorg guide](/blog/places-to-visit-in-coorg)). Below you will find an attraction comparison table, a realistic one-day family route with lunch and midday rest breaks, walking and accessibility notes for children and elders, and links to each dedicated attraction guide.'
     ],
     sections: [
       {
         id: 'kushalnagar-attractions-overview-table',
         heading: 'Kushalnagar Tourist Places at a Glance: Distances, Timings & Entry Fees',
         paragraphs: [
-          'Use this directory table to compare every major attraction around Kushalnagar by distance, opening window, and entry fee, then follow the one-day family schedule and individual attraction guides below.'
+          'Use this directory table to compare every major attraction around Kushalnagar by distance, approximate opening window, and approximate entry fee (confirm locally), then follow the one-day family schedule and dedicated guides below.'
         ],
         table: {
-          caption: 'Timings, Entry Fees & Approximate Distances from Kushalnagar Town',
-          headers: ['Attraction', 'Distance from Kushalnagar', 'Visiting Hours', 'Entry Fee'],
+          caption: 'Approximate Timings, Entry Fees & Distances from Kushalnagar Town (Confirm Locally)',
+          headers: ['Attraction', 'Approx. Distance from Kushalnagar', 'Approx. Visiting Hours', 'Approx. Entry Fee'],
           rows: [
-            ['Namdroling Monastery (Golden Temple)', 'Approx. 6 km (~12 mins)', '7:00 AM – 7:00 PM', 'Free'],
-            ['Cauvery Nisargadhama', 'Approx. 4 km (~8 mins)', '9:00 AM – 5:00 PM', '₹60 wkdays / ₹80 wkends'],
-            ['Dubare Elephant Camp', 'Approx. 14 km (~20–25 mins)', '9:00–11:00 AM & 4:00–5:30 PM', '₹170 wkdays / ₹275 wkends'],
-            ['Harangi Dam & Tree Park', 'Approx. 9 km (~15–20 mins)', '9:00 AM – 7:30 PM (Fountain 7:00 PM)', '₹30/person'],
-            ['Harangi Elephant Camp', 'Approx. 9 km (~15–20 mins)', 'Morning 9:00 AM (confirm end locally) · Evg 4:00–5:30 PM', '₹80/person'],
-            ['Chiklihole Reservoir', 'Approx. 14–16 km (~20–25 mins)', '9:00 AM – 5:00 PM', 'Free']
+            ['Namdroling Monastery (Golden Temple)', 'Approx. 6 km (~12 mins)', 'Approx. 7:00 AM – 7:00 PM', 'Free'],
+            ['Cauvery Nisargadhama', 'Approx. 4 km (~8 mins)', 'Approx. 9:00 AM – 5:00 PM', 'Approx. ₹60 wkdays / ₹80 wkends'],
+            ['Dubare Elephant Camp', 'Approx. 14 km (~20–25 mins)', 'Approx. 9:00–11:00 AM & 4:00–5:30 PM', 'Approx. ₹170 wkdays / ₹275 wkends'],
+            ['Harangi Dam & Tree Park', 'Approx. 9 km (~15–20 mins)', 'Approx. 9:00 AM – 7:30 PM (Fountain ~7:00 PM)', 'Approx. ₹30/person'],
+            ['Harangi Elephant Camp', 'Approx. 9 km (~15–20 mins)', 'Morning ~9:00 AM (confirm end locally) · Evg ~4:00–5:30 PM', 'Approx. ₹80/person'],
+            ['Chiklihole Reservoir', 'Approx. 14–16 km (~20–25 mins)', 'Approx. 9:00 AM – 5:00 PM', 'Free']
           ]
         },
         links: [
           { label: 'See All 10 Top Places to Visit in Coorg', to: '/blog/places-to-visit-in-coorg' },
-          { label: 'Best Places to Stay in Coorg & Kushalnagar', to: '/travel-guide/best-place-to-stay-in-coorg' }
+          { label: 'Where to Stay in Coorg: Madikeri vs Kushalnagar', to: '/travel-guide/best-place-to-stay-in-coorg' }
         ]
       },
       {
         id: 'one-day-kushalnagar-family-route',
         heading: 'Kushalnagar Tourist Places in One Day with Family: Suggested Order & Timing',
         paragraphs: [
-          'A comfortable one-day family itinerary around Kushalnagar works best when you select 3 to 4 stops rather than trying to cram all six into a single afternoon. Grouping stops around session gates, midday shade, and proper sit-down meals keeps children energised and prevents fatigue for senior travellers.',
-          'Start with Dubare only if your family is happy to leave by 8:30 AM and handle a riverbank crossing; otherwise, begin calmly at Namdroling Monastery around 9:30 AM for an unhurried, senior-friendly day.'
+          'A comfortable one-day family itinerary around Kushalnagar works best when you select 3 to 4 stops rather than trying to cram all six into a single afternoon. Grouping stops around session gates, midday shade, and proper sit-down meals keeps children energised and prevents fatigue for senior travellers (for return-drive timing back to Mysuru, see our [1-day Coorg itinerary](/blog/1-day-coorg-itinerary)).',
+          'Start with [Dubare Elephant Camp](/blog/dubare-elephant-camp-guide) only if your family is happy to leave by 8:30 AM and handle a riverbank crossing; otherwise, begin calmly at [Namdroling Monastery](/blog/namdroling-monastery-golden-temple-guide) around 9:30 AM for an unhurried, senior-friendly day.'
         ],
         table: {
           caption: 'Realistic 1-Day Kushalnagar Family Itinerary (Order, Drive Time & Walking Pace)',
           headers: ['Time Slot', 'Stop & Focus', 'Approx. Drive', 'Walking & Family Notes'],
           rows: [
-            ['8:30 AM – 10:45 AM (Optional)', 'Dubare Elephant Camp (9:00–11:00 AM session)', '~14 km (~20–25 mins) from town', 'River crossing (boat or shallow walk) & uneven sand/cobbles; skip for elders with mobility limits.'],
+            ['8:30 AM – 10:45 AM (Optional)', 'Dubare Elephant Camp (approx. 9:00–11:00 AM session)', '~14 km (~20–25 mins) from town', 'River crossing (boat or shallow walk) & uneven sand/cobbles; skip for elders with mobility limits.'],
             ['11:00 AM – 12:30 PM (or 9:30 AM calm start)', 'Namdroling Monastery (Golden Temple), Bylakuppe', '~6 km (~12 mins) from town', 'Flat paved courtyards & marble floors; cover shoulders/knees; easy for strollers outside prayer halls.'],
             ['12:45 PM – 2:00 PM', 'Family Lunch & Rest Break (Bylakuppe or Kushalnagar)', '2–10 mins from monastery', 'Sit-down Tibetan lunch (veg & non-veg momos/thukpa) or South Indian meals along Kushalnagar main road.'],
             ['2:15 PM – 3:45 PM', 'Cauvery Nisargadhama Bamboo Island', '~4 km (~8 mins) from town', 'Dense bamboo shade ideal for warm afternoon; short hanging bridge sways gently, followed by flat paved trails & deer park.'],
-            ['4:00 PM – 5:00 PM', 'Optional Resort Rest / Pool / Tea Break', '10–15 mins back to Chikkathur', 'Short breather for young kids or grandparents before the evening outing.'],
-            ['5:30 PM – 7:30 PM', 'Harangi Dam, Tree Park & Musical Fountain (7:00 PM)', '~9 km (~15–20 mins) from town', 'Paved garden embankment, kids play lawns & evening fountain; alternatively visit Chiklihole Reservoir before 5:00 PM.']
+            ['4:00 PM – 5:00 PM', 'Optional Resort Rest / Pool / Tea Break (OR Chiklihole Alternative)', '10–15 mins back to Chikkathur', 'Short breather before Harangi—OR skip Harangi and visit Chiklihole Reservoir before its ~5:00 PM closing.'],
+            ['5:30 PM – 7:30 PM', 'Harangi Dam, Tree Park & Musical Fountain (~7:00 PM)', '~9 km (~15–20 mins) from town', 'Paved garden embankment, kids play lawns & evening fountain (choose Harangi OR Chiklihole, not both in one day).']
           ]
         },
         subsections: [
@@ -645,15 +645,15 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
             heading: 'Accessibility, Walking & Multi-Generation Comfort',
             paragraphs: [
               'Most Kushalnagar stops are markedly gentler than hill viewpoints around Madikeri, though terrain still varies from site to site:',
-              'Namdroling Monastery and Harangi Dam & Tree Park have broad, level paved walkways suitable for young children and older parents. Cauvery Nisargadhama has flat shaded island paths once you cross the pedestrian hanging bridge (seniors who prefer steadiness should hold the handrails and cross at an unhurried pace).',
-              'Dubare Elephant Camp requires descending to the riverbank and crossing by motorboat or shallow river wade, so families with toddlers or elderly travellers with knee concerns often skip Dubare or opt for the gentler riverbank viewpoint at Harangi Elephant Camp. Chiklihole Reservoir has no shops or public restrooms on site, so plan washroom stops in Kushalnagar before turning onto the forest lane.'
+              '[Namdroling Monastery](/blog/namdroling-monastery-golden-temple-guide) and [Harangi Dam & Tree Park](/blog/harangi-dam-guide) have broad, level paved walkways suitable for young children and older parents. [Cauvery Nisargadhama](/blog/nisargadhama-guide) has flat shaded island paths once you cross the pedestrian hanging bridge (seniors who prefer steadiness should hold the handrails and cross at an unhurried pace).',
+              '[Dubare Elephant Camp](/blog/dubare-elephant-camp-guide) requires descending to the riverbank and crossing by motorboat or shallow river wade, so families with toddlers or elderly travellers with knee concerns often skip Dubare or opt for the gentler riverbank viewpoint at Harangi Elephant Camp. [Chiklihole Reservoir](/blog/chiklihole-guide) has no shops or public restrooms on site, so plan washroom stops in Kushalnagar before turning onto the forest lane.'
             ]
           },
           {
             heading: 'Lunch, Snacks & Midday Rest Planning',
             paragraphs: [
-              'Pair your Namdroling Monastery morning with a relaxed sit-down lunch in Bylakuppe (where family eateries serve both mild vegetarian dishes like veg momos, tingmo, and vegetable thukpa alongside meat options) or drive 12 minutes back to Kushalnagar town for familiar South Indian thalis, dosas, and clean restrooms.',
-              'If travelling with infants or older grandparents, take advantage of Kushalnagar’s short radii: return to your resort for a 60-to-90-minute afternoon rest between Cauvery Nisargadhama and Harangi Dam’s 7:00 PM musical fountain rather than pushing straight through midday heat.'
+              'Pair your Namdroling Monastery morning with a relaxed sit-down lunch using our [Tibetan food in Bylakuppe guide](/blog/tibetan-food-in-bylakuppe) (where family eateries serve both mild vegetarian dishes like veg momos, tingmo, and vegetable thukpa alongside meat options) or drive 12 minutes back to Kushalnagar town for familiar South Indian thalis, dosas, and clean restrooms.',
+              'If travelling with infants or older grandparents, take advantage of Kushalnagar’s short radii: return to your stay for a 60-to-90-minute afternoon rest between Cauvery Nisargadhama and Harangi Dam’s approx. 7:00 PM musical fountain rather than pushing straight through midday heat.'
             ]
           }
         ],
@@ -665,14 +665,14 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
       },
       {
         id: 'golden-temple-bylakuppe',
-        heading: '1. Namdroling Monastery (Golden Temple) & Bylakuppe (6 km East)',
+        heading: '1. Namdroling Monastery (Golden Temple) & Bylakuppe (~6 km East)',
         paragraphs: [
-          'Eastern Coorg’s signature cultural landmark lies 6 km east of Kushalnagar across the Cauvery bridge in Bylakuppe. Namdroling Monastery is open 7:00 AM – 7:00 PM daily with free entry and regulated outer parking, while the surrounding settlement lanes include Sera Jey Monastery, craft cooperatives, and Tibetan family eateries.'
+          'Eastern Coorg’s signature cultural landmark lies ~6 km east of Kushalnagar across the Cauvery bridge in the [Bylakuppe Tibetan Settlement](/blog/bylakuppe-tibetan-settlement-guide). [Namdroling Monastery](/blog/namdroling-monastery-golden-temple-guide) is open approx. 7:00 AM – 7:00 PM daily with free entry and regulated outer parking, while the surrounding settlement lanes include Sera Jey Monastery, craft cooperatives, and [Tibetan family eateries](/blog/tibetan-food-in-bylakuppe).'
         ],
         image: {
           src: '/images/places/gold.jpeg',
           alt: 'Golden Temple facade at Namdroling Monastery in Bylakuppe near Kushalnagar',
-          caption: 'Namdroling Monastery is a short 12-minute drive from Chikkathur and Kushalnagar.'
+          caption: 'Namdroling Monastery is a short ~12-minute drive from Chikkathur and Kushalnagar.'
         },
         links: [
           { label: 'Namdroling Monastery (Golden Temple) Visitor Guide', to: '/blog/namdroling-monastery-golden-temple-guide' },
@@ -682,14 +682,14 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
       },
       {
         id: 'dubare-elephant-camp',
-        heading: '2. Dubare Elephant Camp (14 km Southwest)',
+        heading: '2. Dubare Elephant Camp (~14 km Southwest)',
         paragraphs: [
-          'Located 14 km southwest of Kushalnagar off the Guddehosur–Nanjarayapatna road, Dubare operates fixed morning (9:00 AM – 11:00 AM) and evening (4:00 PM – 5:30 PM) conservation sessions (₹170 weekdays / ₹275 weekends). Plan your visit directly around those two windows and check river-crossing conditions in peak monsoon.'
+          'Located ~14 km southwest of Kushalnagar off the Guddehosur–Nanjarayapatna road, [Dubare Elephant Camp](/blog/dubare-elephant-camp-guide) operates fixed morning (approx. 9:00 AM – 11:00 AM) and evening (approx. 4:00 PM – 5:30 PM) conservation sessions (approx. ₹170 weekdays / ₹275 weekends—confirm locally). Plan your visit directly around those two windows and check river-crossing conditions in peak monsoon.'
         ],
         image: {
           src: '/images/places/dubare.jpeg',
           alt: 'Asian elephants and mahouts along the riverside compound at Dubare Elephant Camp',
-          caption: 'Morning (9:00 AM – 11:00 AM) and evening (4:00 PM – 5:30 PM) sessions at Dubare offer close educational context on elephant care.'
+          caption: 'Morning (approx. 9:00 AM – 11:00 AM) and evening (approx. 4:00 PM – 5:30 PM) sessions at Dubare offer close educational context on elephant care.'
         },
         links: [
           { label: 'Dubare Elephant Camp Timings, Fees & Visitor Guide', to: '/blog/dubare-elephant-camp-guide' }
@@ -697,9 +697,9 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
       },
       {
         id: 'kaveri-nisargadhama',
-        heading: '3. Cauvery Nisargadhama Forest Island (4 km West)',
+        heading: '3. Cauvery Nisargadhama Forest Island (~4 km West)',
         paragraphs: [
-          'Only 4 km west of Kushalnagar right along NH 275, Cauvery Nisargadhama is a shaded 64-acre Cauvery river island reached across a hanging footbridge (9:00 AM – 5:00 PM; ₹60 weekdays / ₹80 weekends). It is the easiest flat-walk nature stop for young children, seniors, and warm midday hours.'
+          'Only ~4 km west of Kushalnagar right along NH 275, [Cauvery Nisargadhama](/blog/nisargadhama-guide) is a shaded 64-acre Cauvery river island reached across a hanging footbridge (approx. 9:00 AM – 5:00 PM; approx. ₹60 weekdays / ₹80 weekends—confirm locally). It is the easiest flat-walk nature stop for young children, seniors, and warm midday hours.'
         ],
         links: [
           { label: 'Cauvery Nisargadhama Timings, Hanging Bridge & Guide', to: '/blog/nisargadhama-guide' }
@@ -707,15 +707,15 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
       },
       {
         id: 'harangi-and-chiklihole',
-        heading: '4. Harangi Dam, Harangi Elephant Camp & Chiklihole Reservoir (9–16 km)',
+        heading: '4. Harangi Dam, Harangi Elephant Camp & Chiklihole Reservoir (~9–16 km)',
         paragraphs: [
-          'Nine kilometres north via the Kudige–Hudgur road, Harangi Dam & Tree Park stays open 9:00 AM – 7:30 PM (₹30/person), featuring its musical fountain from 7:00 PM – 7:30 PM, alongside nearby Harangi Elephant Camp (₹80/person; confirm morning closing locally, evening 4:00 PM – 5:30 PM).',
-          'Southwest past Dubare (~14–16 km from town), Chiklihole Reservoir offers free entry from 9:00 AM – 5:00 PM with a curved masonry spillway and quiet forest views—no shops on-site, so bring drinking water.'
+          'Roughly 9 km north via the Kudige–Hudgur road, [Harangi Dam & Tree Park](/blog/harangi-dam-guide) stays open approx. 9:00 AM – 7:30 PM (approx. ₹30/person—confirm locally), featuring its musical fountain from approx. 7:00 PM – 7:30 PM, alongside nearby Harangi Elephant Camp (approx. ₹80/person; confirm morning closing locally, evening approx. 4:00 PM – 5:30 PM).',
+          'Southwest past Dubare (~14–16 km from town), [Chiklihole Reservoir](/blog/chiklihole-guide) offers free entry from approx. 9:00 AM – 5:00 PM with a curved masonry spillway and quiet forest views—no shops or restrooms on-site, so bring drinking water.'
         ],
         image: {
           src: '/images/places/harangi.jpeg',
           alt: 'Harangi Dam masonry spillway and landscaped garden lawns near Kushalnagar',
-          caption: 'Harangi Dam is open 9:00 AM – 7:30 PM (₹30/person), culminating in the 7:00 PM – 7:30 PM musical fountain.'
+          caption: 'Harangi Dam is open approx. 9:00 AM – 7:30 PM (approx. ₹30/person), culminating in the approx. 7:00 PM – 7:30 PM musical fountain.'
         },
         links: [
           { label: 'Harangi Dam Timings, Fountain & Tree Park Guide', to: '/blog/harangi-dam-guide' },
@@ -731,21 +731,22 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
         bullets: [
           'Auto-Rickshaws & Local Cabs: Auto-rickshaws from Kushalnagar Bus Stand cover Bylakuppe (~6 km), Cauvery Nisargadhama (~4 km), and Harangi Dam (~9 km) easily. For Dubare and Chiklihole, arrange a return fare or hire a half-day cab because return autos rarely wait at remote forest gates.',
           'Parking Reality: Namdroling Monastery, Cauvery Nisargadhama, Harangi Dam, and Dubare all have designated parking zones; Chiklihole relies on an informal roadside clearing.',
-          'Day-Trip Distance to Madikeri: Kushalnagar sits ~30 km east of Madikeri (~45–55 mins uphill on NH 275), making it easy to combine Eastern Coorg on Day 1 with Madikeri on Day 2 without changing stays.'
+          'Day-Trip Distance to Madikeri: Kushalnagar sits ~30 km east of Madikeri (~45–55 mins uphill on NH 275), making it easy to follow our [2-day Coorg itinerary](/travel-guide/coorg-trip-plan-2-days) or [3-day Coorg itinerary](/travel-guide/coorg-trip-plan-3-days) from one stay (compare areas in our [Where to Stay in Coorg guide](/travel-guide/best-place-to-stay-in-coorg)).'
         ],
         links: [
           { label: 'Things to Do in Kushalnagar (Experiences & Slow Travel)', to: '/blog/things-to-do-in-kushalnagar' },
           { label: 'Places Near Golden Temple Bylakuppe', to: '/blog/places-near-golden-temple' },
-          { label: '2-Day Coorg Trip Plan', to: '/travel-guide/coorg-trip-plan-2-days' }
+          { label: '2-Day Coorg Trip Plan (With PDF)', to: '/travel-guide/coorg-trip-plan-2-days' },
+          { label: '3-Day Coorg Itinerary (Timed Plan)', to: '/travel-guide/coorg-trip-plan-3-days' }
         ]
       }
     ],
     highlights: [
-      { label: 'Namdroling Golden Temple', value: '7:00 AM – 7:00 PM • Free (6 km)' },
-      { label: 'Cauvery Nisargadhama', value: '9:00 AM – 5:00 PM • ₹60 Wkday / ₹80 Wkend (4 km)' },
-      { label: 'Dubare Elephant Camp', value: '9:00–11:00 AM & 4:00–5:30 PM • ₹170 / ₹275 (14 km)' },
-      { label: 'Harangi Dam & Fountain', value: '9:00 AM – 7:30 PM • ₹30 • Fountain 7:00–7:30 PM (9 km)' },
-      { label: 'Chiklihole Reservoir', value: '9:00 AM – 5:00 PM • Free (14–16 km)' }
+      { label: 'Namdroling Golden Temple', value: 'Approx. 7:00 AM – 7:00 PM • Free (~6 km)' },
+      { label: 'Cauvery Nisargadhama', value: 'Approx. 9:00 AM – 5:00 PM • Approx. ₹60 / ₹80 (~4 km)' },
+      { label: 'Dubare Elephant Camp', value: 'Approx. 9–11 AM & 4–5:30 PM • Approx. ₹170 / ₹275 (~14 km)' },
+      { label: 'Harangi Dam & Fountain', value: 'Approx. 9:00 AM – 7:30 PM • Approx. ₹30 • Fountain ~7:00 PM (~9 km)' },
+      { label: 'Chiklihole Reservoir', value: 'Approx. 9:00 AM – 5:00 PM • Free (~14–16 km)' }
     ],
     relatedSlugs: [
       'namdroling-monastery-golden-temple-guide',
@@ -756,18 +757,18 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
     ],
     stayRecommendation: {
       heading: 'Use Kushalnagar as Your Single-Base Gateway',
-      text: 'Positioned in quiet Chikkathur Village just off Kushalnagar’s main routes, Dreamy Vacations puts every eastern Coorg highlight within a 10–25 minute drive while leaving Madikeri’s highlands open for a relaxed day excursion.',
+      text: 'Positioned at Harangi Reservoir Road, Chikkathur Village just off Kushalnagar’s main routes, Dreamy Vacations puts every eastern Coorg highlight within a 10–25 minute drive while leaving Madikeri’s highlands open for a relaxed day excursion.',
       links: [
         { label: 'Where to Stay in Coorg & Kushalnagar', to: '/travel-guide/best-place-to-stay-in-coorg' },
         { label: 'Browse Resort Rooms', to: '/rooms' },
         { label: 'Check Availability', to: '/booking' }
       ]
     },
-    conclusion: 'Treating Kushalnagar as a destination in its own right—rather than a fuel stop—gives travelers cleaner roads, richer cultural variety, and half the driving fatigue of a typical weekend trip.',
+    conclusion: 'Treating Kushalnagar as a destination in its own right—rather than a fuel stop—gives families cleaner roads, richer cultural variety, and half the driving fatigue of a typical weekend trip. Ready to add Madikeri’s waterfalls? Pair this loop with our [2-day Coorg itinerary](/travel-guide/coorg-trip-plan-2-days) or [3-day Coorg itinerary](/travel-guide/coorg-trip-plan-3-days).',
     faqs: [
       {
         q: 'What is the best order to cover Kushalnagar tourist places in one day with family?',
-        a: 'Start with Dubare Elephant Camp at 8:30 AM (only if everyone is comfortable with the river crossing) or begin calmly at Namdroling Monastery around 9:30 AM. Have lunch in Bylakuppe or Kushalnagar around 12:45 PM, walk shaded Cauvery Nisargadhama between 2:15 PM and 3:45 PM, take a short rest break if travelling with kids or elders, and finish at Harangi Dam & Tree Park for the 7:00 PM – 7:30 PM musical fountain.'
+        a: 'Start with Dubare Elephant Camp at 8:30 AM (only if everyone is comfortable with the river crossing) or begin calmly at Namdroling Monastery around 9:30 AM. Have lunch in Bylakuppe or Kushalnagar around 12:45 PM, walk shaded Cauvery Nisargadhama between 2:15 PM and 3:45 PM, take a short rest break if travelling with kids or elders, and finish at Harangi Dam & Tree Park for the approx. 7:00 PM – 7:30 PM musical fountain (or swap Harangi for Chiklihole Reservoir before ~5:00 PM for an earlier finish).'
       },
       {
         q: 'Which Kushalnagar attractions are easiest for seniors and young children?',
@@ -779,11 +780,11 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
       },
       {
         q: 'Which Kushalnagar attractions are free to enter?',
-        a: 'Both Namdroling Monastery (Golden Temple, open 7:00 AM – 7:00 PM) and Chiklihole Reservoir (open 9:00 AM – 5:00 PM) have free visitor entry.'
+        a: 'Both Namdroling Monastery (Golden Temple, open approx. 7:00 AM – 7:00 PM) and Chiklihole Reservoir (open approx. 9:00 AM – 5:00 PM) have free visitor entry (confirm locally).'
       },
       {
         q: 'How far is Kushalnagar from Madikeri?',
-        a: 'Kushalnagar is approximately 30 km east of Madikeri along NH 275—about a 45-to-55-minute drive—making it easy to stay in Kushalnagar and visit Madikeri on a dedicated day trip.'
+        a: 'Kushalnagar is approximately 30 km east of Madikeri along NH 275—about a 45-to-55-minute drive—making it easy to stay in Kushalnagar and visit Madikeri on a dedicated day trip. See our [Kushalnagar vs Madikeri guide](/blog/kushalnagar-vs-madikeri) to compare both bases.'
       }
     ],
     sources: [
@@ -915,9 +916,9 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
 
   'places-near-golden-temple': {
     title: 'Places Near Golden Temple, Bylakuppe: Distances & Day Plans',
-    heroSubtitle: 'Discover the best places near Namdroling Monastery (Golden Temple) in Bylakuppe: Tibetan markets, Sera Jey & nearby monasteries, Cauvery Nisargadhama, Harangi Dam, Dubare Elephant Camp, and Chiklihole Reservoir with timings and directions.',
-    seoTitle: 'Places Near Golden Temple, Bylakuppe: Sights & Day Plans',
-    metaDesc: 'Discover top places near Golden Temple in Bylakuppe: Tibetan markets, Nisargadhama, Harangi Dam, Dubare Elephant Camp & Chiklihole with routes & hours.',
+    heroSubtitle: 'Discover the best places near Namdroling Monastery (Golden Temple) in Bylakuppe: Tibetan markets, Sera Jey & nearby monasteries, Cauvery Nisargadhama, Harangi Dam, Dubare Elephant Camp, and Chiklihole Reservoir with distances and day routes.',
+    seoTitle: 'Places Near Golden Temple, Bylakuppe: Distances & Routes',
+    metaDesc: 'Explore top places near Golden Temple (Namdroling Monastery) in Bylakuppe: Nisargadhama (~10 km), Harangi Dam (~15 km), Dubare (~18 km) & half/full-day routes.',
     primaryKeyword: 'Places Near Golden Temple',
     secondaryKeywords: [
       'places to visit near Namdroling Monastery',
@@ -931,36 +932,36 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
     heroAlt: 'Gilded Tibetan roofs of Namdroling Monastery (Golden Temple) in Bylakuppe, starting point for eastern Coorg sightseeing',
     heroCaption: 'Namdroling Monastery in Bylakuppe connects effortlessly to nearby monasteries, Cauvery river islands, reservoirs, and Dubare along flat eastern Coorg roads.',
     publishedDate: '2026-07-15',
-    updatedDate: '2026-12-07',
-    lastVerifiedDate: '2026-12-07',
+    updatedDate: '2026-12-08',
+    lastVerifiedDate: '2026-12-08',
     readTime: '7 min read',
     visitorInfo: {
       heading: 'Golden Temple Nearby Sightseeing Quick Info',
-      subtitle: 'Distances, timings, and starting logistics for attractions near Namdroling Monastery',
+      subtitle: 'Approximate distances, timings, and starting logistics for attractions near Namdroling Monastery',
       items: [
         { label: 'Starting Point', value: 'Namdroling Monastery (Golden Temple), Bylakuppe' },
-        { label: 'Golden Temple Hours & Entry', value: '7:00 AM – 7:00 PM daily · Free entry' },
+        { label: 'Golden Temple Hours & Entry', value: 'Approx. 7:00 AM – 7:00 PM daily · Free entry' },
         { label: 'Nearby Attractions Radius', value: 'Walking distance to approx. 22 km (about 5–30 mins drive)' },
         { label: 'Road Terrain', value: 'Level plateau roads — no steep ghat hairpins' },
         { label: 'Base Stay Nearby', value: 'Dreamy Vacations, Chikkathur (~6 km / approx. 12 mins)' }
       ],
-      note: 'Travel times shown below are approximate estimates under normal daytime traffic. Namdroling Monastery opens at 7:00 AM, while surrounding parks and elephant camps operate on their own fixed morning and afternoon gates.',
+      note: 'Travel times, opening windows, and entry fees below are approximate estimates—confirm locally before visiting. Namdroling Monastery opens around 7:00 AM, while surrounding parks and elephant camps operate on fixed morning and afternoon gates.',
       directions: {
         label: 'Get Directions to Golden Temple',
         mapsQuery: 'Namdroling Monastery (Golden Temple), Bylakuppe, Karnataka'
       }
     },
     intro: [
-      'Many travellers drive straight to Namdroling Monastery, spend forty minutes admiring the gilded halls, and pull back onto the highway without realising how closely eastern Coorg’s top sights sit around Bylakuppe.',
-      'Within 5 to 30 minutes of the Golden Temple along level plateau roads—with no tiring mountain hairpins—you can walk through Tibetan craft arcades, glimpse quieter neighbouring monasteries, cross the suspension bridge at Cauvery Nisargadhama, visit Harangi Dam and Dubare Elephant Camp, or unwind beside Chiklihole Reservoir.'
+      'Many travellers drive straight to [Namdroling Monastery (Golden Temple)](/blog/namdroling-monastery-golden-temple-guide), spend forty minutes admiring the gilded halls, and pull back onto the highway without realising how closely Eastern Coorg’s top sights sit around Bylakuppe.',
+      'Within 5 to 30 minutes of the Golden Temple along level plateau roads—with no tiring mountain hairpins—you can browse Tibetan craft arcades and [Bylakuppe settlement monasteries](/blog/bylakuppe-tibetan-settlement-guide), cross the suspension bridge at [Cauvery Nisargadhama](/blog/nisargadhama-guide), visit [Harangi Dam](/blog/harangi-dam-guide) and [Dubare Elephant Camp](/blog/dubare-elephant-camp-guide), or unwind beside [Chiklihole Reservoir](/blog/chiklihole-guide).'
     ],
     sections: [
       {
         id: 'tibetan-markets-nearby-monasteries',
         heading: '1. Tibetan Markets, Cafés & Nearby Monasteries (Walking – 10 Mins)',
         paragraphs: [
-          'Right outside Namdroling’s entrance gateway sit Bylakuppe’s cooperative shopping arcades—selling hand-knotted woollen carpets, singing bowls, prayer flags, and incense—alongside established family kitchens including The Tibet Kitchen, Kongpo Kitchen Family Restaurant, Peace Restaurant, and Namling Café.',
-          'A short 5-to-10-minute drive deeper along Bylakuppe’s tree-lined settlement lanes brings you past the quieter Gelug monastic universities of Sera Jey and Sera Mey as well as Tashi Lhunpo Monastery. Remain respectful inside public courtyards, dress modestly, and avoid interrupting ongoing monastic classes or debates.'
+          'Right outside Namdroling’s entrance gateway sit Bylakuppe’s cooperative shopping arcades—selling hand-knotted woollen carpets, singing bowls, prayer flags, and incense—alongside established family kitchens featured in our [Tibetan food in Bylakuppe guide](/blog/tibetan-food-in-bylakuppe), including The Tibet Kitchen, Kongpo Kitchen Family Restaurant, Peace Restaurant, and Namling Café.',
+          'A short 5-to-10-minute drive deeper along the [Bylakuppe Tibetan Settlement](/blog/bylakuppe-tibetan-settlement-guide) lanes brings you past the quieter Gelug monastic universities of Sera Jey and Sera Mey as well as Tashi Lhunpo Monastery. Remain respectful inside public courtyards, dress modestly, and avoid interrupting ongoing monastic classes or debates.'
         ],
         directions: {
           label: 'Get Directions to Sera Jey Monastery',
@@ -976,8 +977,8 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
         id: 'cauvery-nisargadhama-near-golden-temple',
         heading: '2. Cauvery Nisargadhama (Approx. 10 km West · About 15 Mins from Gate)',
         paragraphs: [
-          'Heading west from Namdroling across Kushalnagar town brings you straight to Cauvery Nisargadhama along NH 275—making it the closest shaded nature stop immediately after a morning temple visit and Bylakuppe lunch.',
-          'Visitor Details: Open 9:00 AM – 5:00 PM daily; entry ₹60/person weekdays, ₹80/person weekends. Allow 60–90 minutes before continuing west or returning to your stay.'
+          'Heading west from Namdroling across Kushalnagar town brings you straight to [Cauvery Nisargadhama](/blog/nisargadhama-guide) along NH 275—making it the closest shaded nature stop immediately after a morning temple visit and Bylakuppe lunch.',
+          'Visitor Details (approx. — confirm locally): Open approx. 9:00 AM – 5:00 PM daily; approx. ₹60/person weekdays, ₹80/person weekends. Allow 60–90 minutes before continuing west or returning to your stay.'
         ],
         image: {
           src: '/images/places/nisa.jpeg',
@@ -996,8 +997,8 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
         id: 'harangi-dam-near-golden-temple',
         heading: '3. Harangi Dam & Tree Park (Approx. 15 km Northwest · About 20–25 Mins)',
         paragraphs: [
-          'From Bylakuppe, return to Kushalnagar and branch north onto the Kudige–Hudgur road for Harangi Dam. Because Harangi stays open until 7:30 PM—longer than every other nearby stop—it works best as the closing leg of a Golden Temple loop.',
-          'Visitor Details: Open 9:00 AM – 7:30 PM daily; entry ₹30/person; Musical Fountain runs 7:00 PM – 7:30 PM. Nearby Harangi Elephant Camp charges ₹80/person (confirm morning closing locally).'
+          'From Bylakuppe, return to Kushalnagar and branch north onto the Kudige–Hudgur road for [Harangi Dam & Tree Park](/blog/harangi-dam-guide). Because Harangi stays open until approx. 7:30 PM—longer than every other nearby stop—it works best as the closing leg of a Golden Temple loop.',
+          'Visitor Details (approx. — confirm locally): Open approx. 9:00 AM – 7:30 PM daily; entry approx. ₹30/person; Musical Fountain runs approx. 7:00 PM – 7:30 PM. Nearby Harangi Elephant Camp charges approx. ₹80/person (confirm morning closing locally).'
         ],
         image: {
           src: '/images/places/harangi.jpeg',
@@ -1016,8 +1017,8 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
         id: 'dubare-elephant-camp-near-golden-temple',
         heading: '4. Dubare Elephant Camp (Approx. 18–20 km Southwest · About 25–30 Mins)',
         paragraphs: [
-          'Connecting Dubare with the Golden Temple depends entirely on session timing: visit Dubare first (arrive by 8:30 AM for the 9:00–11:00 AM slot) and drive straight to Namdroling for late morning and Tibetan lunch, OR start at Namdroling at 8:30 AM and reach Dubare by 3:30 PM for the 4:00–5:30 PM session.',
-          'Visitor Details: Morning 9:00–11:00 AM & Evening 4:00–5:30 PM; ₹170/person weekdays, ₹275/person weekends. Factor in the Cauvery river crossing before the session gate.'
+          'Connecting [Dubare Elephant Camp](/blog/dubare-elephant-camp-guide) with the Golden Temple depends entirely on session timing: visit Dubare first (arrive by 8:30 AM for the approx. 9:00–11:00 AM slot) and drive straight to Namdroling for late morning and Tibetan lunch, OR start at Namdroling at 8:30 AM and reach Dubare by 3:30 PM for the approx. 4:00–5:30 PM session.',
+          'Visitor Details (approx. — confirm locally): Morning approx. 9:00–11:00 AM & Evening approx. 4:00–5:30 PM; approx. ₹170/person weekdays, ₹275/person weekends. Factor in the Cauvery river crossing before the session gate.'
         ],
         image: {
           src: '/images/places/dubare.jpeg',
@@ -1036,8 +1037,8 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
         id: 'chiklihole-reservoir-near-golden-temple',
         heading: '5. Chiklihole Reservoir (Approx. 20–22 km Southwest · About 25–30 Mins)',
         paragraphs: [
-          'Just 6–8 km beyond Dubare along the forested Siddapur road, Chiklihole pairs effortlessly with a Dubare + Golden Temple loop when you want a quiet, crowd-free stop before 5:00 PM. Pick up drinking water in Kushalnagar or Bylakuppe before turning onto the forest lane, as there are no stalls on-site.',
-          'Visitor Details: Open 9:00 AM – 5:00 PM daily; free entry. Plan 30–45 minutes in softer afternoon light.'
+          'Just ~6–8 km beyond Dubare along the forested Siddapur road, [Chiklihole Reservoir](/blog/chiklihole-guide) pairs naturally with a morning Dubare + Golden Temple loop—or works as an early-finish alternative to Harangi Dam—when you want a quiet, crowd-free stop before ~5:00 PM. Pick up drinking water and use restrooms in Kushalnagar or Bylakuppe before turning onto the forest lane, as there are no stalls on-site.',
+          'Visitor Details (approx. — confirm locally): Open approx. 9:00 AM – 5:00 PM daily; free entry. Plan 30–45 minutes in softer afternoon light.'
         ],
         image: {
           src: '/images/places/chick.jpeg',
@@ -1056,11 +1057,11 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
         id: 'half-day-full-day-plans',
         heading: 'Half-Day & Full-Day Sightseeing Plans Near Golden Temple',
         paragraphs: [
-          'Because all five stops sit within an easy eastern Coorg loop around Kushalnagar, you can combine them smoothly without backtracking across hill roads:'
+          'Because all five stops sit within an easy eastern Coorg loop around [Kushalnagar tourist places](/blog/kushalnagar-tourist-places), you can combine them smoothly without backtracking across hill roads. For complete Mysuru return-drive timings, also see our [1-day Coorg itinerary](/blog/1-day-coorg-itinerary):'
         ],
         routePlanner: {
           intro: 'Choose a relaxed half-day cultural loop or a balanced full-day eastern Coorg circuit starting near Namdroling Monastery.',
-          disclaimer: 'Driving durations are approximate estimates under standard daytime traffic; verify seasonal boat crossings at Dubare and fountain timings locally.',
+          disclaimer: 'Driving durations, opening hours, and entry fees are approximate estimates under standard daytime traffic; verify seasonal boat crossings at Dubare and fountain timings locally.',
           regions: [
             {
               region: 'Half-Day Loop',
@@ -1076,32 +1077,32 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
             },
             {
               region: 'Full-Day Circuit',
-              title: 'Dubare Morning, Bylakuppe Noon & Harangi / Chiklihole Afternoon (~8–9 Hours)',
+              title: 'Dubare Morning, Bylakuppe Noon & Harangi Evening (~9–10 Hours)',
               stops: [
-                '8:30 AM – 10:45 AM: Dubare Elephant Camp morning session (9:00 – 11:00 AM)',
-                '11:15 AM – 12:15 PM: Quiet stop at Chiklihole Reservoir or Cauvery Nisargadhama',
-                '12:45 PM – 1:45 PM: Tibetan lunch in Bylakuppe',
-                '2:00 PM – 3:30 PM: Namdroling Monastery (Golden Temple) & cooperative shops',
-                '4:30 PM – 7:30 PM: Harangi Dam, Tree Park & evening Musical Fountain (7:00 – 7:30 PM)'
+                '8:30 AM – 10:45 AM: Dubare Elephant Camp morning session (approx. 9:00 – 11:00 AM)',
+                '11:30 AM – 1:45 PM: Namdroling Monastery (Golden Temple) & Tibetan lunch in Bylakuppe',
+                '2:15 PM – 3:45 PM: Shaded walk at Cauvery Nisargadhama Bamboo Island',
+                '5:15 PM – 7:30 PM: Harangi Dam, Tree Park & Musical Fountain (~7:00 – 7:30 PM) — OR swap Harangi for Chiklihole Reservoir (4:00 – 4:55 PM) for an earlier return'
               ],
-              note: 'Reversing Dubare to the 4:00 PM – 5:30 PM evening slot works equally well if you prefer reaching Golden Temple at 8:30 AM.',
-              distanceNote: 'Total loop: approx. 55–65 km across flat plateau roads.'
+              note: 'Pick either Harangi Dam (open till ~7:30 PM) or Chiklihole Reservoir (closes ~5:00 PM) as your single final stop—not both in one afternoon.',
+              distanceNote: 'Total loop: approx. 50–60 km across flat plateau roads.'
             }
           ]
         },
         table: {
-          caption: 'Distances, Timings & Entry Fees from Golden Temple (Namdroling Monastery)',
-          headers: ['Attraction', 'Approx. Distance & Drive', 'Visiting Hours', 'Entry Fee'],
+          caption: 'Approximate Distances, Timings & Entry Fees from Golden Temple (Confirm Locally)',
+          headers: ['Attraction', 'Approx. Distance & Drive', 'Approx. Visiting Hours', 'Approx. Entry Fee'],
           rows: [
             ['Bylakuppe Markets & Sera Jey', 'Walking – 3 km (2–10 mins)', 'Daytime hours', 'Free'],
-            ['Cauvery Nisargadhama', 'Approx. 10 km (~15 mins)', '9:00 AM – 5:00 PM', '₹60 wkdays / ₹80 wkends'],
-            ['Harangi Dam & Tree Park', 'Approx. 15 km (~20–25 mins)', '9:00 AM – 7:30 PM (Fountain 7:00 PM)', '₹30/person'],
-            ['Dubare Elephant Camp', 'Approx. 18–20 km (~25–30 mins)', '9:00–11:00 AM & 4:00–5:30 PM', '₹170 wkdays / ₹275 wkends'],
-            ['Chiklihole Reservoir', 'Approx. 20–22 km (~25–30 mins)', '9:00 AM – 5:00 PM', 'Free']
+            ['Cauvery Nisargadhama', 'Approx. 10 km (~15 mins)', 'Approx. 9:00 AM – 5:00 PM', 'Approx. ₹60 wkdays / ₹80 wkends'],
+            ['Harangi Dam & Tree Park', 'Approx. 15 km (~20–25 mins)', 'Approx. 9:00 AM – 7:30 PM (Fountain ~7:00 PM)', 'Approx. ₹30/person'],
+            ['Dubare Elephant Camp', 'Approx. 18–20 km (~25–30 mins)', 'Approx. 9:00–11:00 AM & 4:00–5:30 PM', 'Approx. ₹170 wkdays / ₹275 wkends'],
+            ['Chiklihole Reservoir', 'Approx. 20–22 km (~25–30 mins)', 'Approx. 9:00 AM – 5:00 PM', 'Free']
           ]
         },
         links: [
           { label: 'All Kushalnagar Tourist Places', to: '/blog/kushalnagar-tourist-places' },
+          { label: '1-Day Coorg Itinerary (With Return Times)', to: '/blog/1-day-coorg-itinerary' },
           { label: '2-Day Coorg Trip Plan (With PDF)', to: '/travel-guide/coorg-trip-plan-2-days' },
           { label: 'Where to Stay Near Golden Temple & Kushalnagar', to: '/travel-guide/best-place-to-stay-in-coorg' }
         ]
@@ -1121,39 +1122,39 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
     ],
     stayRecommendation: {
       heading: 'Central Stay Approximately 12 Minutes from the Golden Temple',
-      text: 'Dreamy Vacations in Chikkathur sits roughly 6 km from Namdroling Monastery and right on the eastern Coorg hub connecting Nisargadhama, Harangi Dam, Dubare, and Chiklihole—giving families clean private rooms and quiet village evenings between outings.',
-        links: [
-          { label: 'Where to Stay Near Golden Temple & Kushalnagar', to: '/travel-guide/best-place-to-stay-in-coorg' },
-          { label: 'View Room Categories', to: '/rooms' },
-          { label: 'Enquire for Dates', to: '/booking' }
-        ]
-      },
-      conclusion: 'Grouping Namdroling Monastery with Tibetan markets, Cauvery Nisargadhama, Harangi Dam, Dubare Elephant Camp, and Chiklihole Reservoir turns a short temple visit into eastern Coorg’s easiest cultural-and-nature itinerary.',
-      faqs: [
-        {
-          q: 'Which place should I visit first: Golden Temple or Dubare Elephant Camp?',
-          a: 'If attending Dubare’s morning elephant session (9:00 AM – 11:00 AM) is your top priority, visit Dubare first around 8:30 AM and continue to Namdroling Monastery for a peaceful late-morning walk and Tibetan lunch. Alternatively, visit Golden Temple early at 8:30 AM and reach Dubare for its 4:00 PM – 5:30 PM evening session.'
-        },
-        {
-          q: 'Can you cover Golden Temple, Nisargadhama, and Harangi Dam in one day?',
-          a: 'Yes, very comfortably. All three lie within roughly 15 km of each other around Kushalnagar—start at Namdroling Monastery in the morning, enjoy Tibetan lunch in Bylakuppe, walk Cauvery Nisargadhama in the early afternoon, and finish at Harangi Dam before the 7:00 PM musical fountain.'
-        },
-        {
-          q: 'What is the closest attraction to Namdroling Monastery (Golden Temple)?',
-          a: 'Right outside the gate are Bylakuppe’s Tibetan handicraft arcades and family restaurants, with Sera Jey, Sera Mey, and Tashi Lhunpo monasteries a few minutes down the settlement roads. Among nature stops, Cauvery Nisargadhama is closest at roughly 10 km (about 15 minutes).'
-        },
-        {
-          q: 'Are there dedicated guides for each nearby attraction?',
-          a: 'Yes—explore our detailed timing and visitor guides for Cauvery Nisargadhama, Harangi Dam, Dubare Elephant Camp, Chiklihole Reservoir, and Kushalnagar Tourist Places linked across this article.'
-        }
-      ],
-      sources: [
-        { label: 'Namdroling Monastery Official Website', url: 'https://namdroling.net/' },
-        { label: 'Karnataka Tourism — Kodagu', url: 'https://karnatakatourism.org/' },
-        { label: 'Kodagu District Official Portal', url: 'https://kodagu.nic.in/' }
-      ],
-      structuredType: 'Article'
+      text: 'Dreamy Vacations at Harangi Reservoir Road, Chikkathur Village sits roughly 6 km from Namdroling Monastery and right on the eastern Coorg hub connecting Nisargadhama, Harangi Dam, Dubare, and Chiklihole—giving families clean private rooms and quiet village evenings between outings.',
+      links: [
+        { label: 'Where to Stay Near Golden Temple & Kushalnagar', to: '/travel-guide/best-place-to-stay-in-coorg' },
+        { label: 'View Room Categories', to: '/rooms' },
+        { label: 'Enquire for Dates', to: '/booking' }
+      ]
     },
+    conclusion: 'Grouping [Namdroling Monastery](/blog/namdroling-monastery-golden-temple-guide) with Tibetan markets, Cauvery Nisargadhama, Harangi Dam, Dubare Elephant Camp, and Chiklihole Reservoir turns a short temple visit into Eastern Coorg’s easiest cultural-and-nature itinerary—staying nearby in Kushalnagar (see [where to stay in Coorg](/travel-guide/best-place-to-stay-in-coorg)) keeps every stop 10 to 25 minutes away.',
+    faqs: [
+      {
+        q: 'Which place should I visit first: Golden Temple or Dubare Elephant Camp?',
+        a: 'If attending Dubare’s morning elephant session (approx. 9:00 AM – 11:00 AM) is your top priority, visit Dubare first around 8:30 AM and continue to Namdroling Monastery for a peaceful late-morning walk and Tibetan lunch. Alternatively, visit Golden Temple early at 8:30 AM and reach Dubare for its approx. 4:00 PM – 5:30 PM evening session.'
+      },
+      {
+        q: 'Can you cover Golden Temple, Nisargadhama, and Harangi Dam in one day?',
+        a: 'Yes, very comfortably. All three lie within roughly 15 km of each other around Kushalnagar—start at Namdroling Monastery in the morning, enjoy Tibetan lunch in Bylakuppe, walk Cauvery Nisargadhama in the early afternoon, and finish at Harangi Dam before the approx. 7:00 PM musical fountain.'
+      },
+      {
+        q: 'What is the closest attraction to Namdroling Monastery (Golden Temple)?',
+        a: 'Right outside the gate are Bylakuppe’s Tibetan handicraft arcades and family restaurants, with Sera Jey, Sera Mey, and Tashi Lhunpo monasteries a few minutes down the settlement roads. Among nature stops, Cauvery Nisargadhama is closest at roughly 10 km (about 15 minutes).'
+      },
+      {
+        q: 'Are there dedicated guides for each nearby attraction?',
+        a: 'Yes—explore our dedicated timing and visitor guides for [Cauvery Nisargadhama](/blog/nisargadhama-guide), [Harangi Dam](/blog/harangi-dam-guide), [Dubare Elephant Camp](/blog/dubare-elephant-camp-guide), [Chiklihole Reservoir](/blog/chiklihole-guide), and [Kushalnagar Tourist Places](/blog/kushalnagar-tourist-places).'
+      }
+    ],
+    sources: [
+      { label: 'Namdroling Monastery Official Website', url: 'https://namdroling.net/' },
+      { label: 'Karnataka Tourism — Kodagu', url: 'https://karnatakatourism.org/' },
+      { label: 'Kodagu District Official Portal', url: 'https://kodagu.nic.in/' }
+    ],
+    structuredType: 'Article'
+  },
 
   'dubare-elephant-camp-guide': {
     title: 'Dubare Elephant Camp Timings, Entry Fee & Visitor Guide (Coorg)',

@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight, MapPin, Phone, Maximize2, Image as ImageIcon, Compass, Globe } from 'lucide-react';
 import type { BlogPost } from '../types';
 import { getWhatsAppEnquiryUrl } from '../../lib/whatsapp';
+import { renderInlineLinksReact } from '../inlineLinks';
 
 export interface FinaleGalleryPhoto {
   src: string;
@@ -21,7 +22,7 @@ export const DREAMY_FINALE_PHOTOS: FinaleGalleryPhoto[] = [
   {
     src: '/images/Act/swim.jpeg',
     alt: 'Illuminated outdoor swimming pool with cascading waterfall spout, patterned stone deck, tropical palms, and covered red-roofed pavilion at Dreamy Vacations in Kushalnagar',
-    caption: 'Filtered outdoor swimming pool with cascading water spout and illuminated deck in Eastern Coorg.',
+    caption: 'Outdoor swimming pool with cascading water spout and illuminated deck in Eastern Coorg.',
     label: 'Dreamy Vacations · Swimming Pool',
   },
   {
@@ -94,7 +95,7 @@ const DreamyBaseFinale = memo(function DreamyBaseFinale({
 
           <div className="p-5 sm:p-8 lg:p-10 space-y-6 sm:space-y-7">
             <p className="text-[15.5px] sm:text-[17px] text-[#2B2622] leading-[1.78] max-w-[68ch]">
-              {description}
+              {renderInlineLinksReact(description)}
             </p>
 
             {/* Genuine Dreamy Vacations Resort Photographs */}

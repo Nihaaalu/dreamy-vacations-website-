@@ -80,8 +80,8 @@ export const STAY_POSTS: Record<string, BlogPost> = {
         id: 'attractions-parking-and-food',
         heading: 'Proximity to Attractions, Parking & Dining Variety',
         paragraphs: [
-          'Kushalnagar puts five major sights within 10 to 25 minutes: Cauvery Nisargadhama (~4 km), Namdroling Monastery / Golden Temple (~6 km), Harangi Dam (~9 km), Dubare Elephant Camp (~14 km), and Chiklihole Reservoir (~14–16 km). Outside town in quiet villages such as Chikkathur, resorts sit on level lanes with easy gated parking for cars, tempo travellers, and tourist buses.',
-          'Madikeri places Raja’s Seat, Madikeri Fort, Omkareshwara Temple, Abbey Falls (~8 km), Mandalpatti checkpost (~18–20 km), and the southwest road to Bhagamandala and Talacauvery closest. Dining also differs pleasantly: Madikeri is strong for traditional Kodava restaurants and bakeries, whereas Kushalnagar gives immediate access to Bylakuppe’s family-run Tibetan kitchens serving fresh momos, thukpa, and thenthuk.',
+          'Kushalnagar puts five major stops in our [Kushalnagar tourist places directory](/blog/kushalnagar-tourist-places) within roughly 10 to 25 minutes: [Cauvery Nisargadhama](/blog/nisargadhama-guide) (~4 km), [Namdroling Monastery / Golden Temple](/blog/namdroling-monastery-golden-temple-guide) (~6 km), [Harangi Dam](/blog/harangi-dam-guide) (~9 km), [Dubare Elephant Camp](/blog/dubare-elephant-camp-guide) (~14 km), and [Chiklihole Reservoir](/blog/chiklihole-guide) (~14–16 km). Outside town in quiet villages such as Chikkathur, properties sit on level lanes with easy gated parking for cars, tempo travellers, and tourist buses.',
+          'Madikeri places Raja’s Seat, Madikeri Fort, Omkareshwara Temple, Abbey Falls (~8 km), Mandalpatti checkpost (~18–20 km), and the southwest road to Bhagamandala and Talacauvery closest (see all 10 top landmarks in our [Best Places to Visit in Coorg guide](/blog/places-to-visit-in-coorg)). Dining also differs pleasantly: Madikeri is strong for traditional Kodava restaurants and bakeries, whereas Kushalnagar gives immediate access to [Bylakuppe’s Tibetan kitchens](/blog/tibetan-food-in-bylakuppe) serving fresh momos, thukpa, and thenthuk.',
         ],
         links: [
           { label: 'Kushalnagar Tourist Places Guide', to: '/blog/kushalnagar-tourist-places' },
@@ -93,8 +93,8 @@ export const STAY_POSTS: Record<string, BlogPost> = {
         id: 'when-each-makes-sense',
         heading: 'Which Base Makes More Sense for Your Trip?',
         paragraphs: [
-          'Choose Kushalnagar when arriving from Mysuru or Bengaluru for a 1-to-3-day family, couple, or group break—you check in immediately off the highway, explore Dubare, Nisargadhama, Harangi, and Bylakuppe within 10 to 25 minutes, enjoy calm village grounds and poolside afternoons, and take one clean early-morning day excursion up to Madikeri without changing hotels.',
-          'Choose Madikeri directly if waking up inside high-altitude ridge mist, walking to Raja’s Seat at sunrise, or spending multiple days exploring western routes toward Talacauvery, Bhagamandala, and Somwarpet sits at the very centre of your itinerary.',
+          'Choose Kushalnagar when arriving from Mysuru or Bengaluru for a [2-day Coorg itinerary](/travel-guide/coorg-trip-plan-2-days) or [3-day Coorg itinerary](/travel-guide/coorg-trip-plan-3-days) with family, a partner, or a group—you check in immediately off the highway, explore Dubare, Nisargadhama, Harangi, and Bylakuppe within roughly 10 to 25 minutes, enjoy calm village grounds and poolside afternoons, and take one clean early-morning day excursion up to Madikeri without changing hotels.',
+          'Choose Madikeri directly if waking up inside high-altitude ridge mist, walking to Raja’s Seat at sunrise, or spending multiple days exploring western routes toward Talacauvery, Bhagamandala, and Somwarpet sits at the very centre of your itinerary. For room layouts, capacities, and estate comparisons across all four Coorg belts, continue to our full [Where to Stay in Coorg guide](/travel-guide/best-place-to-stay-in-coorg).',
         ],
         links: [
           { label: 'Complete Where to Stay in Coorg & Kushalnagar Resort Guide', to: '/travel-guide/best-place-to-stay-in-coorg' },

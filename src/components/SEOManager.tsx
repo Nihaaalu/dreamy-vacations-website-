@@ -8,6 +8,7 @@ import {
 } from '../blogData';
 import { decodeTrip } from '../lib/tripHelper';
 import { ROOMS } from '../data';
+import { stripInlineLinks } from '../blog/inlineLinksCore';
 
 const PRIMARY_ORIGIN = 'https://www.dreamyvacations.in';
 const GOOGLE_MAPS_URL = 'https://maps.app.goo.gl/4BtwEt1ggcWm6x5v9';
@@ -409,7 +410,7 @@ export default function SEOManager() {
               name: faq.q,
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: faq.a,
+                text: stripInlineLinks(faq.a),
               },
             })),
           });
@@ -651,7 +652,7 @@ export default function SEOManager() {
               name: faq.q,
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: faq.a,
+                text: stripInlineLinks(faq.a),
               },
             })),
           });

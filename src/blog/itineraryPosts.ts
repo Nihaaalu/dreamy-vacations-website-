@@ -2,80 +2,186 @@ import { BlogPost } from './types';
 
 export const ITINERARY_POSTS: Record<string, BlogPost> = {
   '1-day-coorg-itinerary': {
-    title: '1-Day Coorg Itinerary: Kushalnagar & Bylakuppe Day Plan Without Rushing',
+    title: '1-Day Coorg Itinerary: Kushalnagar & Bylakuppe Route With Realistic Timings',
     seoTitle: '1-Day Coorg Itinerary: Kushalnagar & Bylakuppe Day Plan',
     metaDesc:
-      'Only have 1 day in Coorg? Follow this realistic eastern Coorg route covering Dubare, Golden Temple, Nisargadhama & Harangi Dam with timings and fees.',
+      'Have 1 day in Coorg? Follow our realistic Eastern Coorg route covering Dubare, Golden Temple, Nisargadhama & either Harangi Dam or Chiklihole—with return times.',
     primaryKeyword: '1 day Coorg itinerary',
     secondaryKeywords: [
       'one day Coorg trip plan',
       'Kushalnagar 1 day itinerary',
       'Coorg day trip from Mysore',
-      'is 1 day enough for Coorg',
+      'places to visit in Coorg in 1 day',
     ],
     category: 'Itineraries',
     heroImg: '/images/places/gold.jpeg',
     heroAlt: 'Namdroling Monastery Golden Temple rising under warm eastern Coorg skies',
     heroCaption:
-      'With only one day in Coorg, focusing strictly on Kushalnagar and Bylakuppe replaces mountain traffic with five close-knit stops.',
+      'With only one day in Coorg, focusing strictly on Kushalnagar and Bylakuppe replaces uphill traffic with four close-knit stops and a realistic return drive.',
     publishedDate: '2026-08-20',
-    updatedDate: '2026-12-05',
-    lastVerifiedDate: '2026-12-05',
-    readTime: '5 min read',
+    updatedDate: '2026-12-08',
+    lastVerifiedDate: '2026-12-08',
+    readTime: '6 min read',
     sources: [
       { label: 'Namdroling Monastery Official Website', url: 'https://namdroling.net/' },
       { label: 'Karnataka Tourism — Kodagu', url: 'https://karnatakatourism.org/' },
       { label: 'KSRTC Official Bus Portal', url: 'https://ksrtc.in/' },
     ],
+    quickSummary: {
+      heading: '1-Day Coorg Trip at a Glance',
+      subtitle: 'Pick one final reservoir stop—do not try to squeeze both into one afternoon.',
+      items: [
+        {
+          label: 'Core morning–afternoon loop',
+          value: 'Dubare Elephant Camp (AM) → Namdroling Monastery & Tibetan lunch → Cauvery Nisargadhama.',
+        },
+        {
+          label: 'Recommended finish (late return)',
+          value: 'Harangi Dam & Musical Fountain (5:15 PM – 7:30 PM) → reach Kushalnagar ~7:50 PM or Mysuru ~9:30 PM.',
+        },
+        {
+          label: 'Optional alternative (early return)',
+          value: 'Chiklihole Reservoir (4:00 PM – 5:00 PM, closes ~5:00 PM) → reach Kushalnagar ~5:30 PM or Mysuru ~7:00 PM.',
+        },
+        {
+          label: 'Best starting point',
+          value: 'Mysuru (~85 km / 1.5–2 hrs via NH 275) or an overnight Kushalnagar base.',
+        },
+      ],
+    },
     intro: [
-      'When you only have one full day in Coorg—usually on a quick drive from Mysuru (~85 km) or as a transit stop on a Karnataka loop—the biggest mistake is trying to squeeze both Kushalnagar and Madikeri into eight hours. That turns a scenic break into an exhausting mountain-traffic sprint.',
-      'Focusing your 1-day Coorg itinerary strictly on a single zone solves the clock problem cleanly. Eastern Coorg around Kushalnagar and Bylakuppe puts five headline sights within 4 to 16 km of each other along level roads, with timings that link together smoothly from 8:30 AM to 7:30 PM.',
+      'In 1 day in Coorg, the most practical plan is to focus strictly on Eastern Coorg around [Kushalnagar tourist places](/blog/kushalnagar-tourist-places) rather than trying to drive up to Madikeri and back. Starting early lets you visit [Dubare Elephant Camp](/blog/dubare-elephant-camp-guide), [Namdroling Monastery (Golden Temple)](/blog/namdroling-monastery-golden-temple-guide) with a Tibetan lunch in Bylakuppe, [Cauvery Nisargadhama](/blog/nisargadhama-guide), and one final reservoir stop—either Harangi Dam for the evening musical fountain or Chiklihole Reservoir for an earlier return.',
+      'Trying to combine both Kushalnagar and Madikeri in eight hours turns a scenic break into a mountain-traffic sprint. Keeping all stops within 4 to 16 km of Kushalnagar on level plateau roads keeps local driving under ~45–55 km and leaves realistic time for your return journey to Mysuru or your stay. All timings and entry fees below are approximate—confirm locally before visiting.',
     ],
     sections: [
       {
-        id: 'option-a-vs-option-b',
-        heading: '1. Choose One Zone Only: Eastern Coorg vs Madikeri Town',
+        id: 'recommended-1-day-route-harangi',
+        heading: '1. Recommended Route: Eastern Coorg With Harangi Dam & Musical Fountain',
         paragraphs: [
-          'Pick Option A (Kushalnagar & Bylakuppe) if you are driving in from Mysuru or Bengaluru—you reach eastern Coorg first with zero hill climb and cover wildlife, Tibetan heritage, bamboo river islands, and a reservoir in under 45 km of local driving.',
-          'Pick Option B (Madikeri only: Abbey Falls, Madikeri Fort, Omkareshwara Temple, and Raja’s Seat) only if you are arriving from Mangaluru or Kannur on the western side and specifically want misty hill viewpoints over Bylakuppe and Dubare.',
+          'Choose this recommended route if you are staying overnight in Kushalnagar or are comfortable reaching Mysuru around 9:30 PM. It pairs the morning elephant session, Bylakuppe’s monasteries and kitchens, and Nisargadhama’s shaded bamboo island with a relaxed late-afternoon break before [Harangi Dam & Tree Park](/blog/harangi-dam-guide) and its evening musical fountain.',
         ],
         table: {
-          caption: '1-Day Eastern Coorg Schedule With Timings & Entry Fees',
-          headers: ['Time Window', 'Stop', 'Visiting Hours & Entry Fee', 'Distance from Kushalnagar'],
+          caption: 'Recommended 1-Day Coorg Route (With Harangi Dam — Approx. Timings & Fees; Confirm Locally)',
+          headers: ['Time Window', 'Stop & Route Step', 'Approx. Hours & Fee (Confirm Locally)', 'Approx. Drive & Return Timing'],
           rows: [
-            ['8:30 AM – 11:00 AM', 'Dubare Elephant Camp', 'Morning 9:00–11:00 AM · ₹170 wkday / ₹275 wkend', '~14 km'],
-            ['11:30 AM – 1:45 PM', 'Namdroling Monastery & Tibetan Lunch', '7:00 AM – 7:00 PM · Free entry', '~6 km'],
-            ['2:15 PM – 3:45 PM', 'Cauvery Nisargadhama', '9:00 AM – 5:00 PM · ₹60 wkday / ₹80 wkend', '~4 km'],
-            ['4:00 PM – 5:00 PM (or 5:30–7:30 PM)', 'Chiklihole Dam OR Harangi Dam', 'Chiklihole till 5:00 PM (Free) · Harangi till 7:30 PM (₹30 · Fountain 7:00 PM)', '~14–16 km / ~9 km'],
+            [
+              '6:30 AM (from Mysuru)',
+              'Depart Mysuru along NH 275 toward Kushalnagar / Dubare',
+              'Highway transit',
+              '~85 km to Kushalnagar (~1.5–2 hrs)',
+            ],
+            [
+              '8:30 AM – 11:00 AM',
+              'Dubare Elephant Camp (morning riverbank session)',
+              'Approx. 9:00–11:00 AM · Approx. ₹170 wkday / ₹275 wkend',
+              '~14 km from Kushalnagar (~20–25 mins)',
+            ],
+            [
+              '11:30 AM – 1:45 PM',
+              'Namdroling Monastery (Golden Temple) & Bylakuppe Tibetan Lunch',
+              'Approx. 7:00 AM – 7:00 PM · Free entry',
+              '~18 km from Dubare (~30 mins); ~6 km from Kushalnagar',
+            ],
+            [
+              '2:15 PM – 3:45 PM',
+              'Cauvery Nisargadhama Bamboo Island',
+              'Approx. 9:00 AM – 5:00 PM · Approx. ₹60 wkday / ₹80 wkend',
+              '~9 km from Bylakuppe (~15 mins); ~4 km from Kushalnagar',
+            ],
+            [
+              '3:45 PM – 5:00 PM',
+              'Coffee / Rest Break in Kushalnagar Town',
+              'Local cafés & spice shops',
+              '~4 km from Nisargadhama (~8–10 mins)',
+            ],
+            [
+              '5:15 PM – 7:30 PM',
+              'Harangi Dam, Tree Park & Evening Musical Fountain',
+              'Approx. 9:00 AM – 7:30 PM · Approx. ₹30 · Fountain ~7:00–7:30 PM',
+              '~9 km northwest of Kushalnagar (~15–20 mins)',
+            ],
+            [
+              '7:35 PM Onward',
+              'Return Journey',
+              'Night highway driving past Hunsur',
+              'Reach Kushalnagar ~7:50 PM or Mysuru ~9:30 PM',
+            ],
           ],
         },
       },
       {
-        id: 'day-1-schedule',
-        heading: '2. Hour-by-Hour 1-Day Kushalnagar & Bylakuppe Route',
+        id: 'alternative-1-day-route-chiklihole',
+        heading: '2. Optional Alternative: Early-Return Route via Chiklihole Reservoir',
+        paragraphs: [
+          'Choose this optional alternative if you prefer quiet woodland views over evening crowds, or if you want to be back in Mysuru around 7:00 PM without late-evening highway driving. Because [Chiklihole Reservoir](/blog/chiklihole-guide) closes around 5:00 PM and sits on a forested lane southwest of Kushalnagar, you head there directly after Cauvery Nisargadhama and skip Harangi Dam.',
+        ],
+        table: {
+          caption: 'Optional Alternative 1-Day Route (With Chiklihole Reservoir — Early Return)',
+          headers: ['Time Window', 'Stop & Route Step', 'Approx. Hours & Fee (Confirm Locally)', 'Approx. Drive & Return Timing'],
+          rows: [
+            [
+              '8:30 AM – 11:00 AM',
+              'Dubare Elephant Camp (morning session)',
+              'Approx. 9:00–11:00 AM · Approx. ₹170 wkday / ₹275 wkend',
+              '~14 km from Kushalnagar (~20–25 mins)',
+            ],
+            [
+              '11:30 AM – 1:45 PM',
+              'Namdroling Monastery (Golden Temple) & Bylakuppe Lunch',
+              'Approx. 7:00 AM – 7:00 PM · Free entry',
+              '~18 km from Dubare (~30 mins)',
+            ],
+            [
+              '2:15 PM – 3:35 PM',
+              'Cauvery Nisargadhama Bamboo Island',
+              'Approx. 9:00 AM – 5:00 PM · Approx. ₹60 wkday / ₹80 wkend',
+              '~9 km from Bylakuppe (~15 mins)',
+            ],
+            [
+              '4:00 PM – 4:55 PM',
+              'Chiklihole Reservoir (quiet curved spillway viewpoint)',
+              'Approx. 9:00 AM – 5:00 PM · Free entry · No shops/restrooms',
+              '~12 km from Nisargadhama (~20–25 mins); exit by 5:00 PM',
+            ],
+            [
+              '5:00 PM Onward',
+              'Early Return Journey',
+              'Daylight exit back onto NH 275',
+              'Reach Kushalnagar ~5:30 PM or Mysuru ~7:00 PM',
+            ],
+          ],
+        },
+        callout: {
+          title: 'Why Chiklihole and Harangi Are Alternative Final Stops (Not Both in One Day)',
+          text: 'Chiklihole Reservoir sits ~14–16 km southwest of Kushalnagar along a narrow forest lane, closes at roughly 5:00 PM, and has no food stalls or public restrooms. Harangi Dam sits ~9 km northwest of Kushalnagar in the opposite direction, stays open until roughly 7:30 PM with landscaped gardens and basic stalls, and runs its musical fountain around 7:00 PM – 7:30 PM (confirm locally). Trying to visit both in one afternoon adds unnecessary cross-town backtracking and leaves you rushed at both gates.',
+        },
+      },
+      {
+        id: 'stop-by-stop-notes',
+        heading: '3. Practical Stop-by-Stop Notes for Your 1-Day Circuit',
         subsections: [
           {
-            heading: '8:30 AM – 11:00 AM: Dubare Elephant Camp (Morning Session)',
+            heading: '8:30 AM – 11:00 AM: Dubare Elephant Camp',
             paragraphs: [
-              'Arrive at the Dubare riverbank (~14 km from Kushalnagar) by 8:30 AM to cross comfortably for the 9:00 AM – 11:00 AM morning elephant session (₹170/person weekdays; ₹275/person weekends). If arriving from Mysuru around 10:30 AM, invert your day and attend Dubare’s 4:00 PM – 5:30 PM evening session instead.',
+              'Arrive at the [Dubare Elephant Camp](/blog/dubare-elephant-camp-guide) riverbank by 8:30 AM so you cross before ferry queues peak for the approximate 9:00 AM – 11:00 AM morning session (approx. ₹170/person weekdays; ₹275/person weekends—confirm locally). If you leave Mysuru later and reach Kushalnagar around 10:30 AM, invert the schedule: visit Bylakuppe and Nisargadhama first, attend Dubare’s approximate 4:00 PM – 5:30 PM evening session, and finish at Harangi Dam if staying locally.',
             ],
           },
           {
-            heading: '11:30 AM – 1:45 PM: Namdroling Monastery (Golden Temple) & Tibetan Lunch',
+            heading: '11:30 AM – 1:45 PM: Namdroling Monastery & Tibetan Lunch in Bylakuppe',
             paragraphs: [
-              'Drive along level plateau roads into Bylakuppe (~18 km from Dubare; ~6 km from Kushalnagar). Namdroling Monastery is open 7:00 AM – 7:00 PM with free entry. Walk both Padmasambhava Buddhist Vihara and Zangdok Palri Temple, then sit down for fresh steamed momos and thukpa at The Tibet Kitchen or Kongpo Kitchen.',
+              'Drive on level rural roads into the [Bylakuppe Tibetan Settlement](/blog/bylakuppe-tibetan-settlement-guide). [Namdroling Monastery (Golden Temple)](/blog/namdroling-monastery-golden-temple-guide) typically opens 7:00 AM – 7:00 PM with free entry. Walk quietly through Padmasambhava Buddhist Vihara and Zangdok Palri Temple, then pause for steamed momos, thukpa, or thenthuk using our [Tibetan food in Bylakuppe guide](/blog/tibetan-food-in-bylakuppe).',
             ],
           },
           {
-            heading: '2:15 PM – 3:45 PM: Shaded Walk at Cauvery Nisargadhama',
+            heading: '2:15 PM – 3:45 PM: Shaded Stroll at Cauvery Nisargadhama',
             paragraphs: [
-              'Cross the hanging bridge onto the 64-acre river island of Cauvery Nisargadhama (~4 km west of Kushalnagar; 9:00 AM – 5:00 PM; ₹60 weekdays / ₹80 weekends). Tall bamboo groves naturally cool this midday walk.',
+              'Cross the hanging footbridge onto [Cauvery Nisargadhama](/blog/nisargadhama-guide) (~4 km west of Kushalnagar; approx. 9:00 AM – 5:00 PM; approx. ₹60 weekdays / ₹80 weekends—confirm locally). The tall bamboo groves naturally shade this early-afternoon walk.',
             ],
           },
           {
-            heading: '4:00 PM Onward: Chiklihole Dam OR Harangi Dam Musical Fountain',
+            heading: 'Final Stop: Harangi Dam (Recommended) vs Chiklihole (Early Return)',
             paragraphs: [
-              'For quiet woodland reflections, head to Chiklihole Dam (~14–16 km; Free) and exit cleanly before its 5:00 PM closing. If you have evening time before departing, visit Harangi Dam (~9 km; ₹30/person; open until 7:30 PM) to watch the 7:00 PM – 7:30 PM musical fountain.',
+              'Choose [Harangi Dam](/blog/harangi-dam-guide) (~9 km; approx. 9:00 AM – 7:30 PM; approx. ₹30/person; musical fountain approx. 7:00 PM – 7:30 PM) for families, landscaped gardens, and an evening light-and-water finale. Choose [Chiklihole Reservoir](/blog/chiklihole-guide) (~14–16 km; approx. 9:00 AM – 5:00 PM; free entry) for quiet forest reflections and an early 5:00 PM departure—just carry drinking water and use restrooms in Kushalnagar beforehand.',
             ],
           },
         ],
@@ -83,39 +189,34 @@ export const ITINERARY_POSTS: Record<string, BlogPost> = {
           { label: 'Dubare Elephant Camp Timings & Guide', to: '/blog/dubare-elephant-camp-guide' },
           { label: 'Namdroling Monastery Golden Temple Guide', to: '/blog/namdroling-monastery-golden-temple-guide' },
           { label: 'Cauvery Nisargadhama Guide', to: '/blog/nisargadhama-guide' },
+          { label: 'Harangi Dam & Musical Fountain Guide', to: '/blog/harangi-dam-guide' },
+          { label: 'Chiklihole Reservoir Guide', to: '/blog/chiklihole-guide' },
         ],
       },
       {
         id: 'day-trip-transport-from-mysore',
-        heading: '3. Day-Trip Logistics from Mysuru or Bengaluru',
+        heading: '4. Day-Trip Logistics From Mysuru vs Bengaluru (And Madikeri Option)',
         paragraphs: [
-          'From Mysuru (~85 km, 1.5–2 hours along NH 275), leaving by 6:30 AM puts you straight at Dubare by 8:30 AM and lets you return comfortably by 8:30 PM. From Bengaluru (~225 km each way), a single-day round trip involves 8–9 hours of highway driving—converting it into at least a 1-night / 2-day stay in Kushalnagar is far safer and more enjoyable.',
+          'From Mysuru (~85 km, 1.5–2 hours along NH 275), leaving by 6:30 AM puts you at Dubare by 8:30 AM and makes either route realistic—see our [Coorg trip from Mysore guide](/blog/coorg-from-mysore) for highway fuel and breakfast stops. From Bengaluru (~225 km each way), a single-day round trip involves 8–9 hours on the road; turning it into a 1-night [2-day Coorg itinerary](/travel-guide/coorg-trip-plan-2-days) is far safer and more enjoyable.',
+          'Only swap this eastern loop for a Madikeri-only day (Abbey Falls, Madikeri Fort, Omkareshwara Temple, and Raja’s Seat) if you are arriving from Mangaluru or Kannur on the western side and want hill viewpoints over Bylakuppe and Dubare.',
+        ],
+        bullets: [
+          'Have 2 Days? Keep Eastern Coorg on Day 1 and add Madikeri’s waterfalls and peaks on Day 2 with our [2-day Coorg trip plan](/travel-guide/coorg-trip-plan-2-days).',
+          'Have 3 Days? Give Eastern Coorg, Bylakuppe + Harangi, and Madikeri their own dedicated days with our [3-day Coorg itinerary](/travel-guide/coorg-trip-plan-3-days).',
+          'Want the full district overview first? Browse all 10 top landmarks in our [Best Places to Visit in Coorg guide](/blog/places-to-visit-in-coorg).',
         ],
         links: [
           { label: 'Coorg Trip from Mysore Guide', to: '/blog/coorg-from-mysore' },
           { label: '2-Day Coorg Trip Plan (With PDF)', to: '/travel-guide/coorg-trip-plan-2-days' },
-        ],
-      },
-      {
-        id: 'extending-to-2-or-3-days',
-        heading: '4. When to Upgrade to a 2-Day, 3-Day, or 4-Day Plan',
-        bullets: [
-          'Have 2 Days? Add Day 2 in Madikeri (Mandalpatti Peak, Abbey Falls, Madikeri Fort, Omkareshwara Temple & Raja’s Seat).',
-          'Have 3 Days? Add a slow middle day in Kushalnagar with Bylakuppe cafés, resort pool downtime, and both reservoirs.',
-          'Have 4 Days? Extend west to Talacauvery and Bhagamandala or south toward Iruppu Falls and Nagarhole.',
-        ],
-        links: [
-          { label: '2-Day Coorg Trip Plan', to: '/travel-guide/coorg-trip-plan-2-days' },
           { label: '3-Day Coorg Itinerary', to: '/travel-guide/coorg-trip-plan-3-days' },
-          { label: '4-Day Coorg Itinerary', to: '/blog/4-day-coorg-itinerary' },
-          { label: 'Best Places to Visit in Coorg', to: '/blog/places-to-visit-in-coorg' },
+          { label: 'Where to Stay in Coorg: Madikeri vs Kushalnagar', to: '/travel-guide/best-place-to-stay-in-coorg' },
         ],
       },
     ],
     highlights: [
       { label: 'Focus Zone', value: 'Eastern Coorg (Kushalnagar & Bylakuppe)' },
-      { label: 'Total Local Driving', value: 'Under 45 km loop across all stops from Kushalnagar' },
-      { label: 'Must-Hit Morning Window', value: 'Dubare Elephant Camp (8:30 AM arrival)' },
+      { label: 'Recommended Finish', value: 'Harangi Dam (5:15–7:30 PM; return Mysuru ~9:30 PM)' },
+      { label: 'Early-Return Alternative', value: 'Chiklihole Reservoir (4:00–4:55 PM; return Mysuru ~7:00 PM)' },
       { label: 'Best Day-Trip Origin', value: 'Mysuru (~85 km / 1.5–2 hrs via NH 275)' },
     ],
     relatedSlugs: [
@@ -127,30 +228,30 @@ export const ITINERARY_POSTS: Record<string, BlogPost> = {
     ],
     stayRecommendation: {
       heading: 'Turning Your Day Trip Into an Overnight Stay?',
-      text: 'If you decide to stay one night in Kushalnagar so you can add Madikeri’s waterfalls fresh the next morning, Dreamy Vacations in Chikkathur sits minutes off NH 275 with clean family rooms and gated parking.',
+      text: 'If you decide to stay one night in Kushalnagar so you can add Madikeri’s waterfalls fresh the next morning, Dreamy Vacations at Harangi Reservoir Road, Chikkathur Village sits minutes off NH 275 with family rooms, couple rooms, and gated parking.',
       links: [
         { label: 'Where to Stay in Coorg & Kushalnagar', to: '/travel-guide/best-place-to-stay-in-coorg' },
         { label: 'View Room Categories', to: '/rooms' },
       ],
     },
     conclusion:
-      'If your calendar only stretches to one day, skip Madikeri’s hairpins altogether—Kushalnagar and Bylakuppe deliver riverside wildlife, Buddhist architecture, Tibetan cuisine, and serene dam views in one compact circuit.',
+      'When your calendar allows only one day in Coorg, skip Madikeri’s mountain hairpins—pair Dubare, Namdroling Monastery, and Cauvery Nisargadhama with either Harangi Dam for an evening finale or Chiklihole Reservoir for an early daylight return, or upgrade to our [2-day Coorg itinerary](/travel-guide/coorg-trip-plan-2-days) if you can stay one night.',
     faqs: [
       {
+        q: 'Should I visit Chiklihole Reservoir or Harangi Dam on a 1-day Coorg trip?',
+        a: 'Pick one based on your return time and travel style, not both. Choose Harangi Dam (~9 km northwest; open until approx. 7:30 PM; approx. ₹30 entry; musical fountain ~7:00 PM – 7:30 PM) if you are staying locally or do not mind returning to Mysuru around 9:30 PM. Choose Chiklihole Reservoir (~14–16 km southwest; free entry; closes approx. 5:00 PM; no shops or restrooms) if you want quiet woodland views and an early return to Mysuru around 7:00 PM.',
+      },
+      {
         q: 'Can I include Abbey Falls or Raja’s Seat in a 1-day Coorg itinerary?',
-        a: 'Only if you cut out Dubare and Bylakuppe; mixing both regions in one day leaves you rushing through traffic and missing morning wildlife and monastery windows.',
+        a: 'Only if you skip Dubare and Bylakuppe completely. Mixing Eastern Coorg and Madikeri in a single day creates hours of extra driving and makes it hard to catch morning elephant sessions or sunset viewpoints calmly.',
       },
       {
         q: 'Is a 1-day trip to Coorg from Bangalore realistic?',
-        a: 'Driving ~225 km each way (8–9 hours total on the road) leaves very little sightseeing time. A 1-day Coorg trip works best from Mysuru (~85 km), whereas Bengaluru travellers are far better off with a 2-day plan.',
+        a: 'Driving ~225 km each way (8–9 hours total on the road) leaves very little relaxed sightseeing time. A 1-day Coorg itinerary works best from Mysuru (~85 km), whereas Bengaluru travellers are far better off following our [2-day Coorg trip plan](/travel-guide/coorg-trip-plan-2-days).',
       },
       {
-        q: 'What is the best order for a 1-day Kushalnagar sightseeing route?',
-        a: 'Start at Dubare Elephant Camp (9:00–11:00 AM), visit Namdroling Monastery and have Tibetan lunch in Bylakuppe, stroll shaded Cauvery Nisargadhama in the early afternoon, and finish at Chiklihole (before 5:00 PM) or Harangi Dam (until 7:30 PM).',
-      },
-      {
-        q: 'What are the entry fees for this 1-day Kushalnagar loop?',
-        a: 'Namdroling Monastery and Chiklihole Dam are free; Harangi Dam is ₹30/person; Cauvery Nisargadhama is ₹60 weekdays / ₹80 weekends; and Dubare Elephant Camp is ₹170 weekdays / ₹275 weekends.',
+        q: 'What are the approximate entry fees for this 1-day Kushalnagar loop?',
+        a: 'Entry fees are approximate and should be confirmed locally: Namdroling Monastery and Chiklihole Reservoir are free; Harangi Dam is approx. ₹30/person; Cauvery Nisargadhama is approx. ₹60 weekdays / ₹80 weekends; and Dubare Elephant Camp is approx. ₹170 weekdays / ₹275 weekends.',
       },
     ],
     structuredType: 'Article',

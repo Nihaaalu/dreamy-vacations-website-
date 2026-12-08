@@ -12,6 +12,7 @@ import { GUIDES_DATA, type GuideData } from '../guidesData';
 import type { BlogPost } from './types';
 import { COORG_2_DAY_SUMMARY } from './coorg2DayItineraryPdf';
 import { getWhatsAppEnquiryUrl } from '../lib/whatsapp';
+import { renderInlineLinksHtml, stripInlineLinks } from './inlineLinksCore';
 
 const SITE_ORIGIN = 'https://www.dreamyvacations.in';
 const GOOGLE_MAPS_URL = 'https://maps.app.goo.gl/4BtwEt1ggcWm6x5v9';
@@ -623,7 +624,7 @@ function buildBlogPostHtml(
         name: faq.q,
         acceptedAnswer: {
           '@type': 'Answer',
-          text: faq.a,
+          text: stripInlineLinks(faq.a),
         },
       })),
     });
@@ -686,7 +687,7 @@ function buildBlogPostHtml(
 
   const sectionsHtml = post.sections
     .map((sec) => {
-      const paras = (sec.paragraphs || []).map((p) => `<p>${escapeHtml(p)}</p>`).join('\n          ');
+      const paras = (sec.paragraphs || []).map((p) => `<p>${renderInlineLinksHtml(p, escapeHtml)}</p>`).join('\n          ');
       const pullQuote = sec.pullQuote
         ? `<blockquote><p>${escapeHtml(sec.pullQuote.text)}</p>${
             sec.pullQuote.note ? `<small>${escapeHtml(sec.pullQuote.note)}</small>` : ''
@@ -758,9 +759,9 @@ function buildBlogPostHtml(
         : '';
       const subs = (sec.subsections || [])
         .map((sub) => {
-          const sp = (sub.paragraphs || []).map((p) => `<p>${escapeHtml(p)}</p>`).join('\n            ');
+          const sp = (sub.paragraphs || []).map((p) => `<p>${renderInlineLinksHtml(p, escapeHtml)}</p>`).join('\n            ');
           const sb = sub.bullets?.length
-            ? `<ul>${sub.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>`
+            ? `<ul>${sub.bullets.map((b) => `<li>${renderInlineLinksHtml(b, escapeHtml)}</li>`).join('')}</ul>`
             : '';
           const sd = sub.directions
             ? `<p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=${encodeURIComponent(
@@ -776,7 +777,7 @@ function buildBlogPostHtml(
         })
         .join('\n          ');
       const bullets = sec.bullets?.length
-        ? `<ul>${sec.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>`
+        ? `<ul>${sec.bullets.map((b) => `<li>${renderInlineLinksHtml(b, escapeHtml)}</li>`).join('')}</ul>`
         : '';
       const table = sec.table
         ? `<table>${sec.table.caption ? `<caption>${escapeHtml(sec.table.caption)}</caption>` : ''}<thead><tr>${sec.table.headers
@@ -794,7 +795,7 @@ function buildBlogPostHtml(
         ? `<ul>${sec.links.map((l) => `<li><a href="${escapeHtml(l.to)}">${escapeHtml(l.label)}</a></li>`).join('')}</ul>`
         : '';
       const callout = sec.callout
-        ? `<aside><strong>${escapeHtml(sec.callout.title)}:</strong> ${escapeHtml(sec.callout.text)}</aside>`
+        ? `<aside><strong>${escapeHtml(sec.callout.title)}:</strong> ${renderInlineLinksHtml(sec.callout.text, escapeHtml)}</aside>`
         : '';
       const image = sec.image
         ? `<figure><img src="${escapeHtml(sec.image.src)}" alt="${escapeHtml(sec.image.alt)}" width="960" height="540" loading="lazy" decoding="async" />${
@@ -831,7 +832,7 @@ function buildBlogPostHtml(
   const stayHtml = post.stayRecommendation
     ? `<section class="space-y-3">
           <h2>${escapeHtml(post.stayRecommendation.heading)}</h2>
-          <p>${escapeHtml(post.stayRecommendation.text)}</p>
+          <p>${renderInlineLinksHtml(post.stayRecommendation.text, escapeHtml)}</p>
           <ul>${post.stayRecommendation.links
             .map((l) => `<li><a href="${escapeHtml(l.to)}">${escapeHtml(l.label)}</a></li>`)
             .join('')}</ul>
@@ -842,7 +843,7 @@ function buildBlogPostHtml(
     ? `<section id="article-faqs" class="space-y-4">
           <h2>Frequently Asked Questions</h2>
           ${post.faqs
-            .map((f) => `<div><h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p></div>`)
+            .map((f) => `<div><h3>${escapeHtml(f.q)}</h3><p>${renderInlineLinksHtml(f.a, escapeHtml)}</p></div>`)
             .join('\n          ')}
         </section>`
     : '';
@@ -921,7 +922,7 @@ function buildBlogPostHtml(
       : '';
 
   const flagshipDestinationsHtml = isFlagshipPlacesGuide
-    ? `${post.intro.map((p) => `<p>${escapeHtml(p)}</p>`).join('\n          ')}
+    ? `${post.intro.map((p) => `<p>${renderInlineLinksHtml(p, escapeHtml)}</p>`).join('\n          ')}
           ${flagshipComparisonTableHtml}
           <section aria-labelledby="coorg-visual-journey-heading" class="space-y-6">
             <h2 id="coorg-visual-journey-heading">Top 10 Places to Visit in Coorg</h2>
@@ -1027,7 +1028,7 @@ function buildBlogPostHtml(
     : `${visitorInfoHtml}
           ${discoverHtml}
           ${quickSummaryHtml}
-          ${post.intro.map((p) => `<p>${escapeHtml(p)}</p>`).join('\n          ')}
+          ${post.intro.map((p) => `<p>${renderInlineLinksHtml(p, escapeHtml)}</p>`).join('\n          ')}
           ${coorg2DaySummaryHtml}
           ${tocHtml}`;
 
@@ -1086,7 +1087,7 @@ function buildBlogPostHtml(
               ? ''
               : `<section class="space-y-2">
             <h2>Before You Go</h2>
-            <p>${escapeHtml(post.conclusion)}</p>
+            <p>${renderInlineLinksHtml(post.conclusion, escapeHtml)}</p>
           </section>`
           }
           ${faqsHtml}
