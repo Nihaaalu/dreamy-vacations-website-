@@ -1,6 +1,6 @@
-import { BlogPost } from './types';
+import type { BlogPostInput } from './types';
 
-export const MADIKERI_WESTERN_POSTS: Record<string, BlogPost> = {
+export const MADIKERI_WESTERN_POSTS: Record<string, BlogPostInput> = {
   'mandalpatti-guide': {
     title: 'Mandalpatti Peak Coorg: Best Time (Morning vs Evening), 4x4 Jeep & Safety Guide',
     heroSubtitle:
@@ -23,7 +23,6 @@ export const MADIKERI_WESTERN_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-07-15',
     updatedDate: '2026-12-08',
     lastVerifiedDate: '2026-12-08',
-    readTime: '6 min read',
     sources: [
       { label: 'Karnataka Tourism — Kodagu', url: 'https://karnatakatourism.org/' },
       { label: 'Karnataka Forest Department', url: 'https://aranya.gov.in/' },
@@ -198,7 +197,6 @@ export const MADIKERI_WESTERN_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-07-15',
     updatedDate: '2026-12-05',
     lastVerifiedDate: '2026-12-05',
-    readTime: '4 min read',
     sources: [
       { label: 'Karnataka Tourism — Kodagu', url: 'https://karnatakatourism.org/' },
       { label: 'Kodagu District Official Portal', url: 'https://kodagu.nic.in/' },
@@ -341,7 +339,6 @@ export const MADIKERI_WESTERN_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-08-25',
     updatedDate: '2026-12-05',
     lastVerifiedDate: '2026-12-05',
-    readTime: '3 min read',
     sources: [
       { label: 'Karnataka Tourism — Kodagu', url: 'https://karnatakatourism.org/' },
       { label: 'Kodagu District Official Portal', url: 'https://kodagu.nic.in/' },
@@ -477,7 +474,6 @@ export const MADIKERI_WESTERN_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-08-26',
     updatedDate: '2026-12-05',
     lastVerifiedDate: '2026-12-05',
-    readTime: '4 min read',
     sources: [
       { label: 'Karnataka Tourism — Kodagu', url: 'https://karnatakatourism.org/' },
       { label: 'Kodagu District Official Portal', url: 'https://kodagu.nic.in/' },
@@ -616,7 +612,6 @@ export const MADIKERI_WESTERN_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-08-27',
     updatedDate: '2026-12-05',
     lastVerifiedDate: '2026-12-05',
-    readTime: '4 min read',
     sources: [
       { label: 'Karnataka Tourism — Kodagu', url: 'https://karnatakatourism.org/' },
       { label: 'Kodagu District Official Portal', url: 'https://kodagu.nic.in/' },
@@ -754,7 +749,6 @@ export const MADIKERI_WESTERN_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-08-29',
     updatedDate: '2026-12-05',
     lastVerifiedDate: '2026-12-05',
-    readTime: '3 min read',
     sources: [
       { label: 'Karnataka Tourism — Kodagu', url: 'https://karnatakatourism.org/' },
       { label: 'Kodagu District Official Portal', url: 'https://kodagu.nic.in/' },

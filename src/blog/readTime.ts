@@ -1,6 +1,6 @@
 import { COORG_2_DAY_SUMMARY } from './coorg2DayItineraryPdf';
 import { stripInlineLinks } from './inlineLinksCore';
-import type { BlogPost } from './types';
+import type { BlogPost, BlogPostInput } from './types';
 
 export const READING_WORDS_PER_MINUTE = 200;
 
@@ -22,7 +22,7 @@ function countWordList(list?: string[]): number {
  * Single shared word-count calculation based on the visible editorial content
  * rendered for an article (excluding navigation chrome and site boilerplate).
  */
-export function calculateArticleWordCount(post: BlogPost, slug?: string): number {
+export function calculateArticleWordCount(post: BlogPost | BlogPostInput, slug?: string): number {
   const effectiveSlug = slug || post.canonicalSlug || '';
   const isFlagshipPlacesGuide = effectiveSlug === 'places-to-visit-in-coorg';
 
@@ -173,12 +173,12 @@ export function calculateArticleWordCount(post: BlogPost, slug?: string): number
   return words;
 }
 
-export function calculateReadTimeMinutes(post: BlogPost, slug?: string): number {
+export function calculateReadTimeMinutes(post: BlogPost | BlogPostInput, slug?: string): number {
   const words = calculateArticleWordCount(post, slug);
   return Math.max(1, Math.round(words / READING_WORDS_PER_MINUTE));
 }
 
-export function getArticleReadTime(post: BlogPost, slug?: string): string {
+export function getArticleReadTime(post: BlogPost | BlogPostInput, slug?: string): string {
   return `${calculateReadTimeMinutes(post, slug)} min read`;
 }
 
@@ -187,7 +187,7 @@ export function getArticleReadTime(post: BlogPost, slug?: string): string {
  * shared word-count calculation (~200 wpm) rather than hardcoded per-post strings.
  */
 export function withCalculatedReadTime(
-  posts: Record<string, BlogPost>
+  posts: Record<string, BlogPostInput | BlogPost>
 ): Record<string, BlogPost> {
   const normalized: Record<string, BlogPost> = {};
   for (const [slug, post] of Object.entries(posts)) {

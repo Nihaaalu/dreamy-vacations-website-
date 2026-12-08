@@ -1,6 +1,6 @@
-import { BlogPost } from './types';
+import type { BlogPostInput } from './types';
 
-export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
+export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPostInput> = {
   'bylakuppe-tibetan-settlement-guide': {
     title: 'Bylakuppe Tibetan Settlement: History, Culture, Monasteries & Visitor Guide',
     heroSubtitle: 'Discover India’s oldest Tibetan settlement near Kushalnagar: the 1961 founding of Lugsung Samdupling, Dickyi Larsoe, Sera Jey and Namdroling monasteries, daily settlement life, etiquette, and directions.',
@@ -22,7 +22,6 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-07-15',
     updatedDate: '2026-12-08',
     lastVerifiedDate: '2026-12-08',
-    readTime: '7 min read',
     featuredRank: 7,
     sources: [
       { label: 'Namdroling Monastery Official Website', url: 'https://namdroling.net/' },
@@ -208,7 +207,6 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-07-15',
     updatedDate: '2026-12-08',
     lastVerifiedDate: '2026-12-08',
-    readTime: '8 min read',
     featuredRank: 8,
     sources: [
       { label: 'Namdroling Monastery Official Website', url: 'https://namdroling.net/' },
@@ -408,7 +406,6 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-08-02',
     updatedDate: '2026-12-05',
     lastVerifiedDate: '2026-12-05',
-    readTime: '5 min read',
     sources: [
       { label: 'Namdroling Monastery Official Website', url: 'https://namdroling.net/' },
       { label: 'Karnataka Tourism — Kodagu', url: 'https://karnatakatourism.org/' }
@@ -575,7 +572,6 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-07-15',
     updatedDate: '2026-12-08',
     lastVerifiedDate: '2026-12-08',
-    readTime: '8 min read',
     featuredRank: 5,
     visitorInfo: {
       heading: 'Kushalnagar Sightseeing Quick Summary',
@@ -808,7 +804,6 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-08-18',
     updatedDate: '2026-12-07',
     lastVerifiedDate: '2026-12-07',
-    readTime: '4 min read',
     intro: [
       'If you have two or three nights in eastern Coorg, the best experiences around Kushalnagar aren’t limited to ticking off four entrance gates. Because distances are short and the pace is slower than downtown Madikeri, Kushalnagar rewards small daily rituals: morning walks along village coffee lanes, unrushed Tibetan lunches, river-island picnics, and quiet evenings around a wood campfire.',
       'Here are the most worthwhile ways to spend your hours in and around Kushalnagar across mornings, warm afternoons, and cool evenings.'
@@ -934,7 +929,6 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-07-15',
     updatedDate: '2026-12-08',
     lastVerifiedDate: '2026-12-08',
-    readTime: '7 min read',
     visitorInfo: {
       heading: 'Golden Temple Nearby Sightseeing Quick Info',
       subtitle: 'Approximate distances, timings, and starting logistics for attractions near Namdroling Monastery',
@@ -1170,7 +1164,6 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-07-15',
     updatedDate: '2026-12-07',
     lastVerifiedDate: '2026-12-07',
-    readTime: '6 min read',
     visitorInfo: {
       heading: 'Dubare Elephant Camp Timings & Entry Fee',
       subtitle: 'Session windows and riverside logistics for eastern Coorg’s elephant camp',
@@ -1340,7 +1333,6 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-07-15',
     updatedDate: '2026-12-07',
     lastVerifiedDate: '2026-12-07',
-    readTime: '5 min read',
     visitorInfo: {
       heading: 'Cauvery Nisargadhama Timings & Entry Fee',
       subtitle: 'Quick visitor facts for the 64-acre Cauvery river island near Kushalnagar',
@@ -1508,7 +1500,6 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-07-15',
     updatedDate: '2026-12-07',
     lastVerifiedDate: '2026-12-07',
-    readTime: '5 min read',
     visitorInfo: {
       heading: 'Harangi Dam Timings, Fee & Musical Fountain',
       subtitle: 'Visitor schedule for Harangi Dam, Tree Park, and nearby Harangi Elephant Camp',
@@ -1671,7 +1662,6 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-07-15',
     updatedDate: '2026-12-07',
     lastVerifiedDate: '2026-12-07',
-    readTime: '4 min read',
     visitorInfo: {
       heading: 'Chiklihole Reservoir Timings & Entry Fee',
       subtitle: 'Quick visitor facts for eastern Coorg’s uncrowded semi-circular dam',

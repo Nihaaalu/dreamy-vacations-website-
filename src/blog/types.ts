@@ -190,3 +190,10 @@ export interface BlogPost {
   canonicalSlug?: string;
   canonicalPath?: string;
 }
+
+/**
+ * Authoring input type for blog articles. `readTime` is intentionally omitted so
+ * every article's reading time is calculated automatically (~200 wpm) from its
+ * actual editorial text via `withCalculatedReadTime`.
+ */
+export type BlogPostInput = Omit<BlogPost, 'readTime'>;

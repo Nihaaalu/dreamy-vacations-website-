@@ -1,11 +1,11 @@
-import { BlogPost } from './types';
+import type { BlogPostInput } from './types';
 
 /**
  * Distinct non-overlapping "Where to Stay" articles.
  * Note: best-hotels-in-kushalnagar, best-resorts-in-kushalnagar, and coorg-luxury-stay
  * have been consolidated into /travel-guide/best-place-to-stay-in-coorg with 301 redirects.
  */
-export const STAY_POSTS: Record<string, BlogPost> = {
+export const STAY_POSTS: Record<string, BlogPostInput> = {
   'kushalnagar-vs-madikeri': {
     title: 'Kushalnagar vs Madikeri: A Practical Side-by-Side Comparison',
     seoTitle: 'Kushalnagar vs Madikeri: Practical Stay & Route Comparison',
@@ -26,7 +26,6 @@ export const STAY_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-07-15',
     updatedDate: '2026-12-08',
     lastVerifiedDate: '2026-12-08',
-    readTime: '5 min read',
     featuredRank: 10,
     sources: [
       { label: 'Karnataka Tourism — Kodagu', url: 'https://karnatakatourism.org/' },
@@ -168,7 +167,6 @@ export const STAY_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-07-15',
     updatedDate: '2026-12-05',
     lastVerifiedDate: '2026-12-05',
-    readTime: '4 min read',
     sources: [
       { label: 'KSRTC Official Bus Portal', url: 'https://ksrtc.in/' },
       { label: 'Namdroling Monastery Official Website', url: 'https://namdroling.net/' },

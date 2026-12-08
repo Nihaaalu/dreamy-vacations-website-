@@ -1,6 +1,6 @@
-import { BlogPost } from './types';
+import type { BlogPostInput } from './types';
 
-export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
+export const PLACES_TO_VISIT_POST: Record<string, BlogPostInput> = {
   'places-to-visit-in-coorg': {
     title: 'Best Places to Visit in Coorg',
     heroSubtitle: 'A practical 10-attraction directory across Eastern Coorg (Kushalnagar) and Western Coorg (Madikeri) with distances, timings, entry fees, and realistic route clusters.',
@@ -35,7 +35,6 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPost> = {
     publishedDate: '2026-11-20',
     updatedDate: '2026-12-08',
     lastVerifiedDate: '2026-12-08',
-    readTime: '20 min read',
     featuredRank: 1,
     sources: [
       { label: 'Namdroling Monastery Official Website', url: 'https://namdroling.net/' },

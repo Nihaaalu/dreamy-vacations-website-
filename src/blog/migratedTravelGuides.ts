@@ -1,4 +1,4 @@
-import type { BlogPost } from './types';
+import type { BlogPostInput } from './types';
 
 /**
  * Consolidated, content-rich surviving Travel Guides hosted at their legacy
@@ -10,7 +10,7 @@ import type { BlogPost } from './types';
  * All timings, distances, entry fees, and property details strictly use verified
  * data from the consolidated Dreamy Vacations articles and genuine project photos.
  */
-export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
+export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPostInput> = {
   'coorg-trip-plan-2-days': {
     title: 'Places to Visit in Coorg in 2 Days: Itinerary & Route',
     seoTitle: 'Places to Visit in Coorg in 2 Days: Route, Timings & PDF',
@@ -33,7 +33,6 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
     publishedDate: '2026-07-15',
     updatedDate: '2026-12-08',
     lastVerifiedDate: '2026-12-08',
-    readTime: '14 min read',
     featuredRank: 2,
     canonicalSlug: 'coorg-trip-plan-2-days',
     canonicalPath: '/travel-guide/coorg-trip-plan-2-days',
@@ -59,7 +58,7 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
         },
         {
           label: 'Day 2 · Madikeri Hills',
-          value: 'Mandalpatti 4x4 Jeep Safari, Abbey Falls, Kodava lunch & Madikeri Fort, Omkareshwara Temple (5:00 PM reopening) & Raja’s Seat sunset.',
+          value: 'Mandalpatti 4x4 Jeep Safari, Abbey Falls, Kodava lunch & Madikeri Fort, coffee/spice break, Omkareshwara Temple (5:00 PM evening opening) & Raja’s Seat sunset.',
         },
         {
           label: 'Recommended stay strategy',
@@ -147,7 +146,7 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
               'Day 2 · 5:00 PM – 5:30 PM',
               'Omkareshwara Temple (Evening Opening)',
               'Central Madikeri (~1 km from Fort)',
-              'Reopens ~5:00 PM (approx. 5:00–8:00 PM; confirm locally) · Free entry · Modest attire · ~30 mins',
+              'Open approx. 6:30 AM – 12:00 PM & 5:00 PM – 8:00 PM (closed midday; confirm locally) · Free entry · Modest attire · ~30 mins',
             ],
             [
               'Day 2 · 5:35 PM – 6:30 PM (Return ~6:30 PM)',
@@ -244,21 +243,21 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
             ],
           },
           {
-            heading: '1:00 PM – 3:30 PM: Kodava Lunch & Madikeri Fort',
+            heading: '1:00 PM – 3:30 PM: Kodava Lunch (~1:00–2:15 PM) & Madikeri Fort (~2:15–3:30 PM)',
             paragraphs: [
-              'Break in central Madikeri for traditional Kodava lunch staples—try akki otti (rice flatbread), kadambuttu (steamed rice dumplings), bamboo shoot curry (seasonal), or pandi curry alongside estate-roasted filter coffee. Afterward, explore the 17th-century [Madikeri Fort](/blog/madikeri-fort-and-omkareshwara-temple-guide) complex (note that its inner chapel museum typically closes on Mondays and public holidays, though the fort courtyard remains accessible).',
+              'Break in central Madikeri around 1:00 PM – 2:15 PM for traditional Kodava lunch staples—try akki otti (rice flatbread), kadambuttu (steamed rice dumplings), bamboo shoot curry (seasonal), or pandi curry alongside estate-roasted filter coffee. From roughly 2:15 PM – 3:30 PM, explore the 17th-century [Madikeri Fort](/blog/madikeri-fort-and-omkareshwara-temple-guide) complex (note that its inner chapel museum typically closes on Mondays and public holidays, though the fort courtyard remains accessible).',
             ],
           },
           {
             heading: '3:30 PM – 4:50 PM: Coffee, Spice Shopping & Town Break (During Temple Midday Closure)',
             paragraphs: [
-              'Because [Omkareshwara Temple](/blog/madikeri-fort-and-omkareshwara-temple-guide) typically observes a midday break from roughly 12:00 PM to 5:00 PM (confirm locally), use this late-afternoon window for an unhurried filter coffee, browsing Madikeri’s spice and roasted-coffee shops, or a short stop at Raja’s Tomb (Gaddige) ~1.5 km away rather than arriving at a closed temple gate. Families who skipped Mandalpatti in the morning can visit Omkareshwara Temple earlier before noon instead.',
+              'Because [Omkareshwara Temple](/blog/madikeri-fort-and-omkareshwara-temple-guide) typically observes a midday break from roughly 12:00 PM to 5:00 PM (open approx. 6:30 AM – 12:00 PM & 5:00 PM – 8:00 PM; confirm locally), use this late-afternoon window for an unhurried filter coffee, browsing Madikeri’s spice and roasted-coffee shops, or a short stop at Raja’s Tomb (Gaddige) ~1.5 km away rather than arriving at a closed temple gate. Families who skipped Mandalpatti in the morning can visit Omkareshwara Temple earlier before noon instead.',
             ],
           },
           {
             heading: '5:00 PM – 5:30 PM: Omkareshwara Temple (Evening Opening)',
             paragraphs: [
-              'Step into the serene 1820 [Omkareshwara Temple](/blog/madikeri-fort-and-omkareshwara-temple-guide) (~1 km from Madikeri Fort) right as it reopens for its evening session (approx. 5:00 PM – 8:00 PM; confirm locally; free entry). Pause beside the calm fish-filled Kalyani tank and Indo-Islamic dome courtyard—dress modestly covering shoulders and knees, and remove footwear at the entrance counter.',
+              'Step into the serene 1820 [Omkareshwara Temple](/blog/madikeri-fort-and-omkareshwara-temple-guide) (~1 km from Madikeri Fort) right as it reopens for its evening session (open approx. 6:30 AM – 12:00 PM & 5:00 PM – 8:00 PM; confirm locally; free entry). Pause beside the calm fish-filled Kalyani tank and Indo-Islamic dome courtyard—dress modestly covering shoulders and knees, and remove footwear at the entrance counter.',
             ],
           },
           {
@@ -422,7 +421,7 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
       },
       {
         q: 'What time should we visit Omkareshwara Temple on Day 2?',
-        a: 'Omkareshwara Temple typically closes during midday hours (approximately 12:00 PM to 5:00 PM; confirm locally). After lunch and Madikeri Fort, take a relaxed coffee or spice-shopping break, visit Omkareshwara Temple right at 5:00 PM (~30 minutes), and continue ~1 km to Raja’s Seat at 5:35 PM for sunset. If you skip Mandalpatti, you can visit Omkareshwara in the morning before noon instead.',
+        a: 'Omkareshwara Temple is open approximately 6:30 AM – 12:00 PM and 5:00 PM – 8:00 PM, closing during midday hours from approx. 12:00 PM to 5:00 PM (confirm locally). After lunch (~1:00–2:15 PM), Madikeri Fort (~2:15–3:30 PM), and a relaxed coffee or spice-shopping break (~3:30–4:50 PM), visit Omkareshwara Temple right at 5:00 PM (~30 minutes) and continue ~1 km to Raja’s Seat at 5:35 PM for sunset. If you skip Mandalpatti, you can visit Omkareshwara in the morning before noon instead.',
       },
     ],
     structuredType: 'Article',
@@ -448,7 +447,6 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
     publishedDate: '2026-07-15',
     updatedDate: '2026-12-08',
     lastVerifiedDate: '2026-12-08',
-    readTime: '11 min read',
     featuredRank: 8,
     canonicalSlug: 'coorg-trip-plan-3-days',
     canonicalPath: '/travel-guide/coorg-trip-plan-3-days',
@@ -661,7 +659,7 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
               '5:00 PM – 5:30 PM',
               'Omkareshwara Temple (Evening Opening)',
               '~1 km from Madikeri Fort',
-              'Reopens approx. 5:00 PM – 8:00 PM (confirm locally) · Free entry · Modest attire covering shoulders/knees',
+              'Open approx. 6:30 AM – 12:00 PM & 5:00 PM – 8:00 PM (closed midday; confirm locally) · Free entry · Modest attire covering shoulders/knees',
             ],
             [
               '5:35 PM – 6:30 PM',
@@ -809,7 +807,6 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPost> = {
     publishedDate: '2026-07-15',
     updatedDate: '2026-12-08',
     lastVerifiedDate: '2026-12-08',
-    readTime: '11 min read',
     featuredRank: 4,
     canonicalSlug: 'best-place-to-stay-in-coorg',
     canonicalPath: '/travel-guide/best-place-to-stay-in-coorg',

@@ -1,6 +1,6 @@
-import { BlogPost } from './types';
+import type { BlogPostInput } from './types';
 
-export const ITINERARY_POSTS: Record<string, BlogPost> = {
+export const ITINERARY_POSTS: Record<string, BlogPostInput> = {
   '1-day-coorg-itinerary': {
     title: '1-Day Coorg Itinerary: Kushalnagar & Bylakuppe Route With Realistic Timings',
     seoTitle: '1-Day Coorg Itinerary: Kushalnagar & Bylakuppe Day Plan',
@@ -21,7 +21,6 @@ export const ITINERARY_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-08-20',
     updatedDate: '2026-12-08',
     lastVerifiedDate: '2026-12-08',
-    readTime: '6 min read',
     sources: [
       { label: 'Namdroling Monastery Official Website', url: 'https://namdroling.net/' },
       { label: 'Karnataka Tourism — Kodagu', url: 'https://karnatakatourism.org/' },
@@ -29,29 +28,33 @@ export const ITINERARY_POSTS: Record<string, BlogPost> = {
     ],
     quickSummary: {
       heading: '1-Day Coorg Trip at a Glance',
-      subtitle: 'Pick one final reservoir stop—do not try to squeeze both into one afternoon.',
+      subtitle: 'Keep local sightseeing to a ~45–55 km Kushalnagar loop and pick one final reservoir stop—not both.',
       items: [
         {
+          label: 'Local sightseeing loop',
+          value: 'Approx. 45–55 km total across Eastern Coorg around Kushalnagar (all stops sit within ~4–16 km of town).',
+        },
+        {
+          label: 'Approach journey (separate from loop)',
+          value: 'Mysuru → Kushalnagar: ~85 km (~1.5–2 hrs each way, realistic day trip). Bengaluru → Kushalnagar: ~225 km each way (~8–9 hrs total driving — better suited to a 2-day stay).',
+        },
+        {
           label: 'Core morning–afternoon loop',
-          value: 'Dubare Elephant Camp (AM) → Namdroling Monastery & Tibetan lunch → Cauvery Nisargadhama.',
+          value: 'Dubare Elephant Camp (8:30–11:00 AM) → Namdroling Monastery & Tibetan lunch (11:30 AM–1:45 PM) → Cauvery Nisargadhama (2:15–3:45 PM; wrap up ~3:35 PM for Chiklihole).',
         },
         {
           label: 'Recommended finish (late return)',
-          value: 'Harangi Dam & Musical Fountain (5:15 PM – 7:30 PM) → reach Kushalnagar ~7:50 PM or Mysuru ~9:30 PM.',
+          value: 'Harangi Dam & Musical Fountain (5:15–7:30 PM; fountain ~7:00–7:30 PM) → depart 7:35 PM → reach Kushalnagar ~7:50 PM or Mysuru ~9:30 PM.',
         },
         {
           label: 'Optional alternative (early return)',
-          value: 'Chiklihole Reservoir (4:00 PM – 5:00 PM, closes ~5:00 PM) → reach Kushalnagar ~5:30 PM or Mysuru ~7:00 PM.',
-        },
-        {
-          label: 'Best starting point',
-          value: 'Mysuru (~85 km / 1.5–2 hrs via NH 275) or an overnight Kushalnagar base.',
+          value: 'Chiklihole Reservoir (4:00–4:55 PM; closes ~5:00 PM) → depart 5:00 PM → reach Kushalnagar ~5:30 PM or Mysuru ~7:00 PM.',
         },
       ],
     },
     intro: [
-      'In 1 day in Coorg, the most practical plan is to focus strictly on Eastern Coorg around [Kushalnagar tourist places](/blog/kushalnagar-tourist-places) rather than trying to drive up to Madikeri and back. Starting early lets you visit [Dubare Elephant Camp](/blog/dubare-elephant-camp-guide), [Namdroling Monastery (Golden Temple)](/blog/namdroling-monastery-golden-temple-guide) with a Tibetan lunch in Bylakuppe, [Cauvery Nisargadhama](/blog/nisargadhama-guide), and one final reservoir stop—either Harangi Dam for the evening musical fountain or Chiklihole Reservoir for an earlier return.',
-      'Trying to combine both Kushalnagar and Madikeri in eight hours turns a scenic break into a mountain-traffic sprint. Keeping all stops within 4 to 16 km of Kushalnagar on level plateau roads keeps local driving under ~45–55 km and leaves realistic time for your return journey to Mysuru or your stay. All timings and entry fees below are approximate—confirm locally before visiting.',
+      'In 1 day in Coorg, the most practical plan is a compact ~45–55 km local sightseeing loop around [Kushalnagar tourist places](/blog/kushalnagar-tourist-places) in Eastern Coorg rather than driving up to Madikeri and back. Starting early lets you visit [Dubare Elephant Camp](/blog/dubare-elephant-camp-guide), [Namdroling Monastery (Golden Temple)](/blog/namdroling-monastery-golden-temple-guide) with a Tibetan lunch in Bylakuppe, [Cauvery Nisargadhama](/blog/nisargadhama-guide), and one final reservoir stop—either [Harangi Dam](/blog/harangi-dam-guide) for the evening musical fountain or [Chiklihole Reservoir](/blog/chiklihole-guide) for an earlier daylight return.',
+      'Be careful not to confuse this ~45–55 km local Eastern Coorg loop with the separate highway approach into Kodagu: Mysuru sits ~85 km (~1.5–2 hours each way) from Kushalnagar along NH 275, making a 1-day excursion realistic, whereas Bengaluru sits ~225 km (~8–9 hours round-trip highway driving) away and is far better planned as an overnight [2-day Coorg itinerary](/travel-guide/coorg-trip-plan-2-days). All timings and entry fees below are approximate—confirm locally before visiting.',
     ],
     sections: [
       {
@@ -120,6 +123,12 @@ export const ITINERARY_POSTS: Record<string, BlogPost> = {
           headers: ['Time Window', 'Stop & Route Step', 'Approx. Hours & Fee (Confirm Locally)', 'Approx. Drive & Return Timing'],
           rows: [
             [
+              '6:30 AM (from Mysuru)',
+              'Depart Mysuru along NH 275 toward Kushalnagar / Dubare',
+              'Highway transit (separate from ~45–55 km local loop)',
+              '~85 km to Kushalnagar (~1.5–2 hrs)',
+            ],
+            [
               '8:30 AM – 11:00 AM',
               'Dubare Elephant Camp (morning session)',
               'Approx. 9:00–11:00 AM · Approx. ₹170 wkday / ₹275 wkend',
@@ -173,9 +182,9 @@ export const ITINERARY_POSTS: Record<string, BlogPost> = {
             ],
           },
           {
-            heading: '2:15 PM – 3:45 PM: Shaded Stroll at Cauvery Nisargadhama',
+            heading: '2:15 PM – 3:45 PM (or 3:35 PM for Chiklihole): Shaded Stroll at Cauvery Nisargadhama',
             paragraphs: [
-              'Cross the hanging footbridge onto [Cauvery Nisargadhama](/blog/nisargadhama-guide) (~4 km west of Kushalnagar; approx. 9:00 AM – 5:00 PM; approx. ₹60 weekdays / ₹80 weekends—confirm locally). The tall bamboo groves naturally shade this early-afternoon walk.',
+              'Cross the hanging footbridge onto [Cauvery Nisargadhama](/blog/nisargadhama-guide) (~4 km west of Kushalnagar; approx. 9:00 AM – 5:00 PM; approx. ₹60 weekdays / ₹80 weekends—confirm locally). The tall bamboo groves naturally shade this early-afternoon walk. Wrap up by ~3:35 PM if you are driving directly to Chiklihole Reservoir before its ~5:00 PM closing, or stay until ~3:45 PM if pausing in Kushalnagar ahead of Harangi Dam.',
             ],
           },
           {
@@ -195,9 +204,10 @@ export const ITINERARY_POSTS: Record<string, BlogPost> = {
       },
       {
         id: 'day-trip-transport-from-mysore',
-        heading: '4. Day-Trip Logistics From Mysuru vs Bengaluru (And Madikeri Option)',
+        heading: '4. Local Sightseeing Loop (~45–55 km) vs Approach Drives From Mysuru & Bengaluru',
         paragraphs: [
-          'From Mysuru (~85 km, 1.5–2 hours along NH 275), leaving by 6:30 AM puts you at Dubare by 8:30 AM and makes either route realistic—see our [Coorg trip from Mysore guide](/blog/coorg-from-mysore) for highway fuel and breakfast stops. From Bengaluru (~225 km each way), a single-day round trip involves 8–9 hours on the road; turning it into a 1-night [2-day Coorg itinerary](/travel-guide/coorg-trip-plan-2-days) is far safer and more enjoyable.',
+          'Keep the ~45–55 km local sightseeing loop around Kushalnagar distinct from your highway journey into Coorg. From Mysuru (~85 km each way, ~1.5–2 hours along NH 275), leaving by 6:30 AM puts you at Dubare by 8:30 AM and makes either the Harangi Dam return (~9:30 PM back in Mysuru) or Chiklihole Reservoir return (~7:00 PM back in Mysuru) realistic—see our [Coorg trip from Mysore guide](/blog/coorg-from-mysore) for highway stops.',
+          'From Bengaluru, the separate Bengaluru-to-Kushalnagar highway journey is approximately 225 km each way (roughly 450 km round trip, or ~8–9 hours on the highway alone before adding the ~45–55 km local sightseeing loop). Rather than attempting that in one exhausting day, turning a Bengaluru departure into an overnight [2-day Coorg itinerary](/travel-guide/coorg-trip-plan-2-days) is far safer and more enjoyable.',
           'Only swap this eastern loop for a Madikeri-only day (Abbey Falls, Madikeri Fort, Omkareshwara Temple, and Raja’s Seat) if you are arriving from Mangaluru or Kannur on the western side and want hill viewpoints over Bylakuppe and Dubare.',
         ],
         bullets: [
@@ -214,10 +224,10 @@ export const ITINERARY_POSTS: Record<string, BlogPost> = {
       },
     ],
     highlights: [
-      { label: 'Focus Zone', value: 'Eastern Coorg (Kushalnagar & Bylakuppe)' },
-      { label: 'Recommended Finish', value: 'Harangi Dam (5:15–7:30 PM; return Mysuru ~9:30 PM)' },
-      { label: 'Early-Return Alternative', value: 'Chiklihole Reservoir (4:00–4:55 PM; return Mysuru ~7:00 PM)' },
-      { label: 'Best Day-Trip Origin', value: 'Mysuru (~85 km / 1.5–2 hrs via NH 275)' },
+      { label: 'Local Sightseeing Loop', value: 'Approx. 45–55 km across Eastern Coorg (Kushalnagar & Bylakuppe)' },
+      { label: 'Approach Distance (Separate)', value: 'Mysuru ~85 km each way (ideal) · Bengaluru ~225 km each way (better as 2 days)' },
+      { label: 'Recommended Finish', value: 'Harangi Dam (5:15–7:30 PM; return Kushalnagar ~7:50 PM / Mysuru ~9:30 PM)' },
+      { label: 'Early-Return Alternative', value: 'Chiklihole Reservoir (4:00–4:55 PM; return Kushalnagar ~5:30 PM / Mysuru ~7:00 PM)' },
     ],
     relatedSlugs: [
       'coorg-trip-plan-2-days',
@@ -247,7 +257,7 @@ export const ITINERARY_POSTS: Record<string, BlogPost> = {
       },
       {
         q: 'Is a 1-day trip to Coorg from Bangalore realistic?',
-        a: 'Driving ~225 km each way (8–9 hours total on the road) leaves very little relaxed sightseeing time. A 1-day Coorg itinerary works best from Mysuru (~85 km), whereas Bengaluru travellers are far better off following our [2-day Coorg trip plan](/travel-guide/coorg-trip-plan-2-days).',
+        a: 'The Bengaluru-to-Kushalnagar highway journey alone is ~225 km each way (~450 km / ~8–9 hours round trip), before adding the ~45–55 km local Eastern Coorg sightseeing loop. A 1-day Coorg itinerary works best from Mysuru (~85 km each way) or a Kushalnagar base, whereas Bengaluru travellers are far better off following our [2-day Coorg trip plan](/travel-guide/coorg-trip-plan-2-days).',
       },
       {
         q: 'What are the approximate entry fees for this 1-day Kushalnagar loop?',
@@ -277,7 +287,6 @@ export const ITINERARY_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-08-22',
     updatedDate: '2026-12-05',
     lastVerifiedDate: '2026-12-05',
-    readTime: '4 min read',
     sources: [
       { label: 'Karnataka Tourism — Kodagu', url: 'https://karnatakatourism.org/' },
       { label: 'Kodagu District Official Portal', url: 'https://kodagu.nic.in/' },
@@ -427,7 +436,6 @@ export const ITINERARY_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-07-15',
     updatedDate: '2026-12-05',
     lastVerifiedDate: '2026-12-05',
-    readTime: '4 min read',
     sources: [
       { label: 'Namdroling Monastery Official Website', url: 'https://namdroling.net/' },
       { label: 'Karnataka Tourism — Kodagu', url: 'https://karnatakatourism.org/' },
@@ -560,7 +568,6 @@ export const ITINERARY_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-07-15',
     updatedDate: '2026-12-05',
     lastVerifiedDate: '2026-12-05',
-    readTime: '4 min read',
     sources: [
       { label: 'Karnataka Forest Department', url: 'https://aranya.gov.in/' },
       { label: 'Karnataka Tourism — Kodagu', url: 'https://karnatakatourism.org/' },
@@ -684,7 +691,6 @@ export const ITINERARY_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-07-15',
     updatedDate: '2026-12-05',
     lastVerifiedDate: '2026-12-05',
-    readTime: '4 min read',
     sources: [
       { label: 'Karnataka Tourism — Kodagu', url: 'https://karnatakatourism.org/' },
       { label: 'Namdroling Monastery Official Website', url: 'https://namdroling.net/' },

@@ -1,6 +1,6 @@
-import { BlogPost } from './types';
+import type { BlogPostInput } from './types';
 
-export const GUIDES_POSTS: Record<string, BlogPost> = {
+export const GUIDES_POSTS: Record<string, BlogPostInput> = {
   'complete-coorg-travel-guide': {
     title: 'Complete Coorg Travel Guide: Geography, Culture, Itinerary & Planning',
     seoTitle: 'Complete Coorg Travel Guide: Culture, Regions & Planning',
@@ -14,7 +14,6 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-07-15',
     updatedDate: '2026-12-08',
     lastVerifiedDate: '2026-12-08',
-    readTime: '9 min read',
     featuredRank: 6,
     discoverPoints: [
       'How Eastern Coorg (Kushalnagar) and Western Coorg (Madikeri) differ in elevation, roads, and travel pace.',
@@ -265,7 +264,6 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-08-05',
     updatedDate: '2026-12-05',
     lastVerifiedDate: '2026-12-05',
-    readTime: '8 min read',
     featuredRank: 3,
     discoverPoints: [
       'A clear month-by-month Coorg weather, rainfall, and sightseeing chart.',
@@ -466,7 +464,6 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-08-06',
     updatedDate: '2026-12-05',
     lastVerifiedDate: '2026-12-05',
-    readTime: '4 min read',
     featuredRank: 6,
     intro: [
       'Because Kodagu sits nestled within the Western Ghats without a commercial airport or passenger railway line inside district borders, reaching Coorg always finishes by road. Knowing which airport or railhead lines up best with your arrival time—and why eastern Kushalnagar saves significant final-leg transit—makes arrival smooth and predictable.'
@@ -586,7 +583,6 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-08-12',
     updatedDate: '2026-12-05',
     lastVerifiedDate: '2026-12-05',
-    readTime: '3 min read',
     intro: [
       'First-time trips to Coorg go far more smoothly when you prepare for its mix of forested trails, microclimate swings between Kushalnagar and Madikeri, rural network blind spots, and respected temple spaces.',
       'Whether you are travelling with young children, parents, or friends, these practical local habits help you avoid the common hiccups that slow down short weekend holidays.'
@@ -701,7 +697,6 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-07-15',
     updatedDate: '2026-12-05',
     lastVerifiedDate: '2026-12-05',
-    readTime: '3 min read',
     intro: [
       'Few drives in southern India transition so cleanly from high-speed six-lane expressway to shaded banyan highways and spice-scented country lanes as a road trip into Coorg.',
       'With the Bengaluru–Mysuru Expressway trimming highway delays substantially, eastern Kushalnagar now sits roughly 4 to 4.5 hours from Bengaluru—turning what once required dawn departures into a comfortable half-day drive without steep mountain hairpins on arrival.'
@@ -817,7 +812,6 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-07-15',
     updatedDate: '2026-12-05',
     lastVerifiedDate: '2026-12-05',
-    readTime: '3 min read',
     intro: [
       'For Bengaluru residents, Coorg sits right inside that sweet weekend radius where leaving Friday afternoon—or dawn Saturday—yields two full days among coffee country, Tibetan monasteries, and riverside forests.',
       'Yet poor departure timing easily adds two hours at city toll exits or puts tired drivers on unlit mountain roads near Madikeri after sunset. Planning around Kushalnagar as your gateway solves both problems.'
@@ -931,7 +925,6 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-07-15',
     updatedDate: '2026-12-05',
     lastVerifiedDate: '2026-12-05',
-    readTime: '3 min read',
     intro: [
       'Mysuru is Kodagu’s closest urban neighbor, sitting barely 85 km from Kushalnagar along the well-paved Hunsur–Periyapatna highway (NH 275).',
       'Whether you live in Mysuru, arrive by train at Mysuru Junction, or are extending a Mysuru palace vacation by one or two nights, eastern Coorg sits close enough for a smooth 90-to-120-minute transfer.'
@@ -1043,7 +1036,6 @@ export const GUIDES_POSTS: Record<string, BlogPost> = {
     publishedDate: '2026-07-15',
     updatedDate: '2026-12-05',
     lastVerifiedDate: '2026-12-05',
-    readTime: '3 min read',
     intro: [
       'A reliable Coorg trip plan isn’t built by cramming ten pins onto one map—it starts by respecting morning-only wildlife windows, elevation changes between Kushalnagar and Madikeri, and realistic rest periods.',
       'Follow this structured planning framework to pick the right trip length, anchor fixed timings, and export a printable schedule using our interactive Trip Planner tool.'
