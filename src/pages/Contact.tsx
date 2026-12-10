@@ -3,16 +3,17 @@ import { Link, useLocation } from 'react-router-dom';
 import { Phone, MapPin, MessageSquare, Compass, Copy, Check, ExternalLink, Sparkles, ArrowRight } from 'lucide-react';
 import { useState } from 'react';
 import { getWhatsAppEnquiryUrl } from '../lib/whatsapp';
+import { CONTACT_PAGE_CONTENT, RESORT_CONTACT_INFO } from '../sitePagesContent';
 
-const GOOGLE_MAPS_URL = 'https://maps.app.goo.gl/4BtwEt1ggcWm6x5v9';
+const GOOGLE_MAPS_URL = RESORT_CONTACT_INFO.googleMapsUrl;
 
 export default function Contact() {
   const { pathname } = useLocation();
   const whatsappEnquireUrl = getWhatsAppEnquiryUrl(pathname);
   const [copied, setCopied] = useState(false);
 
-  const address = `Harangi Reservoir Road, Chikkathur Village, Kushalnagar, Karnataka 571232, India.`;
-  const coordinatesStr = `12.486260, 75.940539`;
+  const address = RESORT_CONTACT_INFO.address;
+  const coordinatesStr = RESORT_CONTACT_INFO.coordinates;
 
   const copyToClipboard = () => {
     navigator.clipboard.writeText(address);
@@ -27,19 +28,19 @@ export default function Contact() {
         {/* HEADER SECTION */}
         <div className="text-center space-y-4">
           <span className="text-xs font-sub font-semibold tracking-[0.18em] text-[#e2d7c5] uppercase flex items-center justify-center gap-1.5">
-            <Sparkles className="w-4 h-4 text-[#e2d7c5]" /> Find Us
+            <Sparkles className="w-4 h-4 text-[#e2d7c5]" /> {CONTACT_PAGE_CONTENT.eyebrow}
           </span>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-light text-white tracking-tight">
-            Contact &amp; Location
+            {CONTACT_PAGE_CONTENT.h1}
           </h1>
           <p className="text-sm md:text-base text-white/70 font-light max-w-xl mx-auto leading-relaxed">
-            Get in touch with Dreamy Vacations. Reach us over standard phone calls, secure WhatsApp chats, or locate us easily on your journey to Coorg.
+            {CONTACT_PAGE_CONTENT.intro}
           </p>
         </div>
 
         {/* PRIMARY CONTACT DETAILS GRID */}
         <section aria-labelledby="contact-channels-heading">
-          <h2 id="contact-channels-heading" className="sr-only">Contact Channels</h2>
+          <h2 id="contact-channels-heading" className="sr-only">{CONTACT_PAGE_CONTENT.channelsHeading}</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           
           {/* CARD 1: PHONE */}
@@ -54,16 +55,16 @@ export default function Contact() {
               <div className="w-10 h-10 rounded-xl bg-[#6b5b4b] text-[#e2d7c5] flex items-center justify-center shadow-sm">
                 <Phone className="w-5 h-5" />
               </div>
-              <h3 className="font-display font-light text-white text-xl">Call Support</h3>
-              <p className="text-xs text-white/60 font-light">For booking queries, reservations, or route guidance assistance.</p>
-              <p className="font-mono text-base font-semibold text-[#e2d7c5] pt-1">+91 99029 60484</p>
+              <h3 className="font-display font-light text-white text-xl">{CONTACT_PAGE_CONTENT.channels.phone.title}</h3>
+              <p className="text-xs text-white/60 font-light">{CONTACT_PAGE_CONTENT.channels.phone.description}</p>
+              <p className="font-mono text-base font-semibold text-[#e2d7c5] pt-1">{RESORT_CONTACT_INFO.phoneDisplay}</p>
             </div>
             <a 
-              href="tel:+919902960484"
+              href={RESORT_CONTACT_INFO.phoneHref}
               className="w-full py-3.5 px-8 bg-[#6b5b4b] hover:bg-[#85725f] text-white font-sub font-semibold text-[11px] tracking-[0.18em] uppercase rounded-full shadow-md transition-all duration-300 ease-out text-center block"
               id="link-call-phone"
             >
-              Call Directly
+              {CONTACT_PAGE_CONTENT.channels.phone.ctaLabel}
             </a>
           </motion.div>
 
@@ -79,9 +80,9 @@ export default function Contact() {
               <div className="w-10 h-10 rounded-xl bg-emerald-700 text-[#e2d7c5] flex items-center justify-center shadow-sm">
                 <MessageSquare className="w-5 h-5" />
               </div>
-              <h3 className="font-display font-light text-white text-xl">WhatsApp Chat</h3>
-              <p className="text-xs text-white/60 font-light">Message us on WhatsApp for rapid responses regarding room availability.</p>
-              <p className="font-mono text-base font-semibold text-emerald-400 pt-1">+91 99029 60484</p>
+              <h3 className="font-display font-light text-white text-xl">{CONTACT_PAGE_CONTENT.channels.whatsapp.title}</h3>
+              <p className="text-xs text-white/60 font-light">{CONTACT_PAGE_CONTENT.channels.whatsapp.description}</p>
+              <p className="font-mono text-base font-semibold text-emerald-400 pt-1">{RESORT_CONTACT_INFO.phoneDisplay}</p>
             </div>
             <a 
               href={whatsappEnquireUrl}
@@ -90,7 +91,7 @@ export default function Contact() {
               className="w-full py-3.5 px-8 bg-emerald-700 hover:bg-emerald-800 text-white font-sub font-semibold text-[11px] tracking-[0.18em] uppercase rounded-full shadow-md transition-all duration-300 ease-out text-center block"
               id="link-whatsapp-chat"
             >
-              Start WhatsApp
+              {CONTACT_PAGE_CONTENT.channels.whatsapp.ctaLabel}
             </a>
           </motion.div>
 
@@ -106,7 +107,7 @@ export default function Contact() {
               <div className="w-10 h-10 rounded-xl bg-[#6b5b4b] text-[#e2d7c5] flex items-center justify-center shadow-sm">
                 <MapPin className="w-5 h-5" />
               </div>
-              <h3 className="font-display font-light text-white text-xl">Resort Location</h3>
+              <h3 className="font-display font-light text-white text-xl">{CONTACT_PAGE_CONTENT.channels.location.title}</h3>
               <p className="text-xs text-white/60 leading-relaxed font-light line-clamp-3">
                 {address}
               </p>
@@ -122,7 +123,7 @@ export default function Contact() {
                 id="btn-copy-address"
               >
                 {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-                {copied ? 'Copied' : 'Copy'}
+                {copied ? 'Copied' : CONTACT_PAGE_CONTENT.channels.location.copyLabel}
               </button>
               <a
                 href={GOOGLE_MAPS_URL}
@@ -131,7 +132,7 @@ export default function Contact() {
                 className="flex-1 py-3.5 px-8 bg-white/5 hover:bg-white/10 border border-white/10 text-white font-sub font-semibold text-[11px] tracking-[0.1em] uppercase rounded-full shadow-md transition-all duration-300 ease-out flex items-center justify-center gap-1.5"
                 id="btn-maps-search"
               >
-                <ExternalLink className="w-3.5 h-3.5 text-[#e2d7c5]" /> Maps
+                <ExternalLink className="w-3.5 h-3.5 text-[#e2d7c5]" /> {CONTACT_PAGE_CONTENT.channels.location.mapsLabel}
               </a>
             </div>
           </motion.div>
@@ -148,8 +149,8 @@ export default function Contact() {
         >
           <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4 border-b border-white/5 pb-6">
             <div>
-              <h2 className="text-xl font-display font-light text-white">Interactive Location Map</h2>
-              <p className="text-xs text-white/50 font-light">Harangi Reservoir Road, Chikkathur Village, Kushalnagar, Karnataka 571232, India.</p>
+              <h2 className="text-xl font-display font-light text-white">{CONTACT_PAGE_CONTENT.mapSection.heading}</h2>
+              <p className="text-xs text-white/50 font-light">{address}</p>
             </div>
             <a
               href={GOOGLE_MAPS_URL}
@@ -158,7 +159,7 @@ export default function Contact() {
               className="px-6 py-2.5 bg-[#6b5b4b] hover:bg-[#85725f] text-white font-sub font-semibold text-[11px] tracking-[0.18em] uppercase rounded-full shadow-md transition-all duration-300 ease-out flex items-center gap-1.5 self-start"
               id="btn-open-gps"
             >
-              Navigate via GPS <ExternalLink className="w-3.5 h-3.5" />
+              {CONTACT_PAGE_CONTENT.mapSection.navigateLabel} <ExternalLink className="w-3.5 h-3.5" />
             </a>
           </div>
 
@@ -187,30 +188,15 @@ export default function Contact() {
 
         {/* HELPFUL PLANNING LINKS */}
         <div className="pt-4 flex flex-wrap items-center justify-center gap-3 text-xs">
-          <Link
-            to="/rooms"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-white/80 hover:text-[#e2d7c5] transition-colors"
-          >
-            Explore Accommodation <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
-          <Link
-            to="/rooms/families"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-white/80 hover:text-[#e2d7c5] transition-colors"
-          >
-            Family Rooms in Coorg <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
-          <Link
-            to="/travel-guide/coorg-trip-plan-2-days"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-white/80 hover:text-[#e2d7c5] transition-colors"
-          >
-            2-Day Coorg Trip Plan <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
-          <Link
-            to="/blog/places-to-visit-in-coorg"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-white/80 hover:text-[#e2d7c5] transition-colors"
-          >
-            Best Places to Visit in Coorg <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
+          {CONTACT_PAGE_CONTENT.planningLinks.map((link) => (
+            <Link
+              key={link.to}
+              to={link.to}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-white/80 hover:text-[#e2d7c5] transition-colors"
+            >
+              {link.label} <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          ))}
         </div>
 
       </div>

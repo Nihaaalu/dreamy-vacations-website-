@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { resolveGalleryPhoto, handleRoomImageError } from '../data';
+import { HOME_PAGE_CONTENT } from '../sitePagesContent';
 
 const FEATURE_GALLERY_IMAGE = resolveGalleryPhoto('WhatsApp Image 2026-11-24 at 10.13.05 PM.jpeg');
 
@@ -44,7 +45,7 @@ export default function GalleryPreviewSection() {
             >
               <img
                 src={FEATURE_GALLERY_IMAGE}
-                alt="Bougainvillea-framed veranda seating outside a cottage at Dreamy Vacations in Kushalnagar, Coorg"
+                alt={HOME_PAGE_CONTENT.galleryPreview.imageAlt}
                 width={1448}
                 height={1086}
                 loading="lazy"
@@ -69,7 +70,7 @@ export default function GalleryPreviewSection() {
               {/* Quiet desktop architectural location marker */}
               <div className="hidden lg:flex items-center gap-3 absolute bottom-6 left-7 right-20 text-[11px] font-sub tracking-[0.18em] uppercase text-[#e2d7c5]/90 pointer-events-none">
                 <span className="w-6 h-[1px] bg-[#d4b887]/80 shrink-0" aria-hidden="true" />
-                <span>Chikkathur Village · Kushalnagar</span>
+                <span>{HOME_PAGE_CONTENT.galleryPreview.locationMarker}</span>
               </div>
             </Link>
           </div>
@@ -78,7 +79,7 @@ export default function GalleryPreviewSection() {
           <div className="lg:col-span-5 min-w-0 relative z-20 lg:-ml-14 xl:-ml-16">
             <div className="bg-gradient-to-br from-[#191613] via-[#121212] to-[#0d0d0d] border border-[#e2d7c5]/18 border-t-0 lg:border-t rounded-b-2xl lg:rounded-[26px] p-5 sm:p-8 lg:p-10 xl:p-12 shadow-[0_22px_54px_rgba(0,0,0,0.46)]">
               <p className="text-[10.5px] sm:text-[11px] font-sub font-semibold tracking-[0.2em] sm:tracking-[0.22em] text-[#e2d7c5] uppercase">
-                A GLIMPSE OF DREAMY VACATIONS
+                {HOME_PAGE_CONTENT.galleryPreview.eyebrow}
               </p>
 
               <div
@@ -90,24 +91,24 @@ export default function GalleryPreviewSection() {
                 id="gallery-preview-heading"
                 className="text-[26px] sm:text-[34px] lg:text-[42px] xl:text-[46px] font-display font-light text-white tracking-tight leading-[1.14] lg:leading-[1.12] text-balance"
               >
-                Every Corner Has a Story.
+                {HOME_PAGE_CONTENT.galleryPreview.heading}
               </h2>
 
               <p className="mt-3 lg:mt-4 text-[13.5px] sm:text-[15px] text-[#e2d7c5]/82 font-sans font-light leading-[1.68] lg:leading-[1.75] max-w-[42ch]">
-                Explore the rooms, beautiful surroundings and little moments that make your stay in Coorg special.
+                {HOME_PAGE_CONTENT.galleryPreview.description}
               </p>
 
               <p className="mt-4 pt-4 lg:mt-5 lg:pt-5 border-t border-white/[0.08] text-[11.5px] sm:text-xs font-sub tracking-[0.12em] text-[#e2d7c5]/60">
-                Cottages · Courtyards · Poolside Views
+                {HOME_PAGE_CONTENT.galleryPreview.caption}
               </p>
 
               <div className="mt-5 lg:mt-7">
                 <Link
-                  to="/gallery"
+                  to={HOME_PAGE_CONTENT.galleryPreview.ctaTo}
                   id="btn-home-gallery-preview-explore"
                   className="group/cta w-full sm:w-auto min-h-[46px] sm:min-h-[48px] px-6 sm:px-7 py-3 sm:py-3.5 bg-[#e2d7c5] hover:bg-[#efe6d6] active:scale-[0.99] text-[#0d0d0d] border border-[#d4b887]/45 rounded-full text-[11px] font-sub font-semibold tracking-[0.16em] sm:tracking-[0.18em] uppercase shadow-[0_8px_24px_rgba(0,0,0,0.28)] transition-all duration-200 ease-out inline-flex items-center justify-center gap-2.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e2d7c5]"
                 >
-                  <span>EXPLORE OUR GALLERY</span>
+                  <span>{HOME_PAGE_CONTENT.galleryPreview.ctaLabel}</span>
                   <ArrowRight
                     className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover/cta:translate-x-1"
                     aria-hidden="true"

@@ -119,7 +119,7 @@
   </head>
   <body class="bg-[#0d0d0d] text-white">
     <div id="root">
-      <!-- Pre-rendered semantic markup for search engines and direct HTML crawlers -->
+      <!-- Pre-rendered semantic markup aligned with Home.tsx for search engines and direct HTML crawlers -->
       <header class="py-4 px-6 border-b border-white/10 flex justify-between items-center" role="banner">
         <a href="/" aria-label="Dreamy Vacations Homepage">
           <img src="/images/logo/logo.png" alt="Dreamy Vacations Logo" width="160" height="42" class="h-9 w-auto object-contain" />
@@ -138,152 +138,317 @@
       <main id="main-content">
         <section class="py-20 px-6 text-center max-w-4xl mx-auto" aria-labelledby="hero-title">
           <h1 id="hero-title" class="text-4xl md:text-5xl font-display font-medium text-white mb-4">
-            Dreamy Vacations: Family &amp; Group Resort in Kushalnagar, Coorg
+            <span class="block">Dreamy Vacations</span>
+            <span class="block text-lg md:text-xl font-normal text-[#e2d7c5] mt-2 tracking-wide uppercase">Family Resort in Kushalnagar, Coorg</span>
           </h1>
           <p class="text-xs uppercase tracking-[0.25em] text-[#e2d7c5] mb-6 font-semibold">WHERE DREAMS UNFOLD</p>
           <p class="text-base text-white/80 max-w-xl mx-auto leading-relaxed mb-8">
-            Stay at Dreamy Vacations in Chikkathur Village near Kushalnagar, Coorg—with rooms for couples, families, and groups, an outdoor swimming pool, rain dance area, and convenient access to Bylakuppe, Dubare, and Madikeri.
+            Comfortable family and group accommodation in Kushalnagar, Coorg.
           </p>
-          <div>
-            <a href="/rooms" class="inline-block px-8 py-3.5 bg-[#6b5b4b] text-white font-semibold rounded-full text-xs uppercase tracking-widest hover:bg-[#85725f] transition-colors">
-              Explore Rooms
+          <div class="flex flex-wrap justify-center gap-4">
+            <a href="https://wa.me/919902960484?text=Hello%20%F0%9F%91%8B%F0%9F%8F%BB%20Dreamy%20Vacations%2C%0A%0AI%20would%20like%20to%20enquire%20about%20room%20availability%20and%20booking." target="_blank" rel="noopener noreferrer" class="inline-block px-8 py-3.5 bg-[#6b5b4b] text-white font-semibold rounded-full text-xs uppercase tracking-widest hover:bg-[#85725f] transition-colors">
+              Book Now
             </a>
+            <a href="tel:+919902960484" class="inline-block px-8 py-3.5 bg-[#6b5b4b] text-white font-semibold rounded-full text-xs uppercase tracking-widest hover:bg-[#85725f] transition-colors">
+              Call Now
+            </a>
+          </div>
+        </section>
+
+        <section class="py-10 px-6 bg-[#e2d7c5] text-[#0d0d0d] text-center" aria-label="Guest trust highlight">
+          <p class="font-display font-medium text-xl max-w-3xl mx-auto">
+            &ldquo;Welcoming guests to Coorg with comfort and care.&rdquo;
+          </p>
+          <p class="text-xs uppercase tracking-[0.18em] text-[#6b5b4b] font-semibold mt-3">
+            Trusted by hundreds of families visiting Coorg
+          </p>
+        </section>
+
+        <section class="py-16 px-6 max-w-6xl mx-auto border-t border-white/5" aria-labelledby="gallery-preview-heading">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7">
+              <a href="/gallery" aria-label="Explore Dreamy Vacations photo gallery" class="block overflow-hidden rounded-2xl border border-white/10">
+                <img
+                  src="/images/resort/dreamy-vacations-cottage-porch.webp"
+                  alt="Bougainvillea-framed veranda seating outside a cottage at Dreamy Vacations in Kushalnagar, Coorg"
+                  width="1360"
+                  height="1020"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-auto object-cover"
+                />
+              </a>
+            </div>
+            <div class="lg:col-span-5 space-y-4">
+              <p class="text-xs uppercase tracking-[0.2em] text-[#e2d7c5] font-semibold">A GLIMPSE OF DREAMY VACATIONS</p>
+              <h2 id="gallery-preview-heading" class="text-3xl font-display text-white">Every Corner Has a Story.</h2>
+              <p class="text-sm text-white/75 leading-relaxed">
+                Explore the rooms, beautiful surroundings and little moments that make your stay in Coorg special.
+              </p>
+              <p class="text-xs text-[#e2d7c5]/70">Cottages &middot; Courtyards &middot; Poolside Views</p>
+              <a href="/gallery" class="inline-block px-6 py-3 bg-[#e2d7c5] text-[#0d0d0d] rounded-full text-xs uppercase tracking-widest font-semibold">
+                Explore Our Gallery
+              </a>
+            </div>
           </div>
         </section>
 
         <section class="py-16 px-6 max-w-5xl mx-auto border-t border-white/5" aria-labelledby="overview-heading">
           <h2 id="overview-heading" class="text-2xl md:text-3xl font-display text-white mb-6 text-center">
-            A Peaceful Family Stay Near Kushalnagar, Coorg
+            A Peaceful Family Resort in Kushalnagar, Coorg
           </h2>
           <div class="space-y-4 text-sm md:text-base text-white/75 leading-relaxed">
             <p>
-              Located in Chikkathur Village near Kushalnagar, Dreamy Vacations is a family and group accommodation property designed for calm, comfortable stays in eastern Coorg. Explore the cultural and natural side of eastern Coorg from Kushalnagar, then continue towards Madikeri's waterfalls, hills, and viewpoints without changing hotels mid-trip.
+              Dreamy Vacations is a peaceful resort located in Chikkathur Village near Kushalnagar, Coorg. Set amidst calm village surroundings away from high-density traffic bottlenecks, our property is tailored for families, couples, and traveling groups seeking clean, comfortable accommodation and warm local hospitality.
             </p>
             <p>
-              Whether you are planning a couple getaway, a multi-generational family holiday, or a group reunion, our property offers double and multi-bed rooms alongside an outdoor swimming pool, rain dance arena, indoor games, Wi-Fi, on-site parking, and evening campfires (where available).
+              Positioned at the eastern gateway to Coorg, our resort offers spacious rooms, an outdoor swimming pool with filtered water, an active musical rain dance arena, tabletop indoor games, and cozy evening campfire setups. With flat, easily navigable roadways from Bangalore and Mysore via the expressway, you can check in easily without the fatigue of steep mountain hairpin bends.
             </p>
           </div>
         </section>
 
         <section class="py-16 px-6 max-w-6xl mx-auto border-t border-white/5" aria-labelledby="accommodation-heading">
-          <h2 id="accommodation-heading" class="text-2xl md:text-3xl font-display text-white mb-10 text-center">
-            Our Accommodation Categories in Coorg
+          <h2 id="accommodation-heading" class="text-2xl md:text-3xl font-display text-white mb-4 text-center">
+            Our Accommodation
           </h2>
+          <p class="text-sm text-white/65 text-center max-w-2xl mx-auto mb-10">
+            Thoughtfully arranged cottages and multi-bed suites tailored for couples, families, and traveling groups in Kushalnagar.
+          </p>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <article class="bg-[#141414] border border-white/5 rounded-xl p-5">
-              <h3 class="font-display text-lg text-white mb-2">
-                <a href="/rooms/couples" class="hover:text-[#e2d7c5]">Rooms for Couples</a>
-              </h3>
-              <p class="text-xs text-white/60 mb-4 leading-relaxed">
-                Quiet private cottages for two guests with comfortable double bedding, attached ensuite bathrooms, and courtyard pool access.
-              </p>
-              <a href="/rooms/couples" class="text-xs text-[#e2d7c5] font-semibold hover:underline">Explore Rooms for Couples &rarr;</a>
+            <article class="bg-[#141414] border border-white/5 rounded-xl overflow-hidden">
+              <a href="/rooms/couples" aria-label="Explore Rooms for Couples" class="block">
+                <img
+                  src="/images/rooms/df1/df1.jpeg"
+                  alt="Double bedroom for couples with warm wooden ceiling and crisp linens at Dreamy Vacations Coorg"
+                  width="578"
+                  height="768"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-56 object-cover"
+                />
+              </a>
+              <div class="p-5">
+                <h3 class="font-display text-lg text-white mb-2">
+                  <a href="/rooms/couples" class="hover:text-[#e2d7c5]">Rooms for Couples</a>
+                </h3>
+                <p class="text-xs text-white/60 mb-4 leading-relaxed">
+                  Private cottages with king-size double bedding, warm wood finishes, and peaceful garden surroundings for two.
+                </p>
+                <a href="/rooms/couples" class="text-xs text-[#e2d7c5] font-semibold hover:underline">Explore &rarr;</a>
+              </div>
             </article>
 
-            <article class="bg-[#141414] border border-white/5 rounded-xl p-5">
-              <h3 class="font-display text-lg text-white mb-2">
-                <a href="/rooms/families" class="hover:text-[#e2d7c5]">Rooms for Families</a>
-              </h3>
-              <p class="text-xs text-white/60 mb-4 leading-relaxed">
-                Spacious single, twin, and triple-bed family rooms accommodating 2 to 6 adults with swimming pool, rain dance, and indoor games.
-              </p>
-              <a href="/rooms/families" class="text-xs text-[#e2d7c5] font-semibold hover:underline">Explore Family Rooms in Coorg &rarr;</a>
+            <article class="bg-[#141414] border border-white/5 rounded-xl overflow-hidden">
+              <a href="/rooms/families" aria-label="Explore Rooms for Families" class="block">
+                <img
+                  src="/images/family/f1.jpeg"
+                  alt="Ground-level family cottage row with veranda seating surrounded by tropical palms at Dreamy Vacations Coorg"
+                  width="1448"
+                  height="1086"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-56 object-cover"
+                />
+              </a>
+              <div class="p-5">
+                <h3 class="font-display text-lg text-white mb-2">
+                  <a href="/rooms/families" class="hover:text-[#e2d7c5]">Rooms for Families</a>
+                </h3>
+                <p class="text-xs text-white/60 mb-4 leading-relaxed">
+                  Spacious ground-level cottages with cozy interiors and easy access steps from our pool and play areas.
+                </p>
+                <a href="/rooms/families" class="text-xs text-[#e2d7c5] font-semibold hover:underline">Explore &rarr;</a>
+              </div>
             </article>
 
-            <article class="bg-[#141414] border border-white/5 rounded-xl p-5">
-              <h3 class="font-display text-lg text-white mb-2">
-                <a href="/rooms/group-booking" class="hover:text-[#e2d7c5]">Group Booking</a>
-              </h3>
-              <p class="text-xs text-white/60 mb-4 leading-relaxed">
-                Multi-bed units and adjoining cottages for friends, family reunions, and corporate teams with custom meals, campfire, and coach parking.
-              </p>
-              <a href="/rooms/group-booking" class="text-xs text-[#e2d7c5] font-semibold hover:underline">Explore Group Booking &rarr;</a>
+            <article class="bg-[#141414] border border-white/5 rounded-xl overflow-hidden">
+              <a href="/rooms/group-booking" aria-label="Explore Group Booking" class="block">
+                <img
+                  src="/images/resort/dreamy-vacations-courtyard.webp"
+                  alt="Aerial view of Dreamy Vacations cottages and open central courtyard for group stays in Kushalnagar, Coorg"
+                  width="765"
+                  height="1020"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-56 object-cover"
+                />
+              </a>
+              <div class="p-5">
+                <h3 class="font-display text-lg text-white mb-2">
+                  <a href="/rooms/group-booking" class="hover:text-[#e2d7c5]">Group Booking</a>
+                </h3>
+                <p class="text-xs text-white/60 mb-4 leading-relaxed">
+                  Adjoining cottages and multi-bed stays around our central courtyard with custom Coorg dining and campfires.
+                </p>
+                <a href="/rooms/group-booking" class="text-xs text-[#e2d7c5] font-semibold hover:underline">Explore &rarr;</a>
+              </div>
             </article>
           </div>
           <div class="text-center mt-8">
             <a href="/rooms" class="inline-block text-xs uppercase tracking-wider text-[#e2d7c5] font-semibold hover:text-white underline">
-              Browse All Accommodation Options &rarr;
+              View All Accommodation &rarr;
             </a>
           </div>
         </section>
 
         <section class="py-16 px-6 max-w-5xl mx-auto border-t border-white/5" aria-labelledby="amenities-heading">
           <h2 id="amenities-heading" class="text-2xl md:text-3xl font-display text-white mb-8 text-center">
-            On-Site Facilities
+            On-Site Resort Facilities
           </h2>
-          <div class="grid grid-cols-2 md:grid-cols-3 gap-6 text-center">
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             <div class="p-4 bg-[#141414] rounded-lg">
               <h3 class="font-semibold text-sm text-[#e2d7c5] mb-1">Swimming Pool</h3>
-              <p class="text-xs text-white/60">Clean outdoor freshwater pool for families and groups.</p>
+              <p class="text-xs text-white/60">A pristine outdoor sanctuary to refresh and unwind.</p>
             </div>
             <div class="p-4 bg-[#141414] rounded-lg">
               <h3 class="font-semibold text-sm text-[#e2d7c5] mb-1">Rain Dance</h3>
-              <p class="text-xs text-white/60">Overhead rain dance zone with music for group enjoyment.</p>
+              <p class="text-xs text-white/60">Immersive rhythmic mist system with private ambient sound.</p>
             </div>
             <div class="p-4 bg-[#141414] rounded-lg">
               <h3 class="font-semibold text-sm text-[#e2d7c5] mb-1">Indoor Games</h3>
-              <p class="text-xs text-white/60">Carrom, chess, and tabletop games for relaxed afternoons.</p>
+              <p class="text-xs text-white/60">Carrom, chess, and curated tabletop recreation for quiet afternoons.</p>
             </div>
             <div class="p-4 bg-[#141414] rounded-lg">
-              <h3 class="font-semibold text-sm text-[#e2d7c5] mb-1">Evening Campfire</h3>
-              <p class="text-xs text-white/60">Courtyard bonfire gatherings (subject to weather &amp; availability).</p>
+              <h3 class="font-semibold text-sm text-[#e2d7c5] mb-1">Family Friendly</h3>
+              <p class="text-xs text-white/60">Sober, private, and exceptionally safe grounds for child-friendly leisure.</p>
             </div>
             <div class="p-4 bg-[#141414] rounded-lg">
-              <h3 class="font-semibold text-sm text-[#e2d7c5] mb-1">High-Speed Wi-Fi</h3>
-              <p class="text-xs text-white/60">Complimentary wireless connectivity across rooms and common areas.</p>
+              <h3 class="font-semibold text-sm text-[#e2d7c5] mb-1">Premium Bedding</h3>
+              <p class="text-xs text-white/60">Spacious accommodations outfitted with exceptionally cozy, high-quality mattresses.</p>
             </div>
             <div class="p-4 bg-[#141414] rounded-lg">
-              <h3 class="font-semibold text-sm text-[#e2d7c5] mb-1">Secure On-Site Parking</h3>
-              <p class="text-xs text-white/60">Ample gated parking for cars, SUVs, tempo travellers, and buses.</p>
+              <h3 class="font-semibold text-sm text-[#e2d7c5] mb-1">Secure Parking</h3>
+              <p class="text-xs text-white/60">Spacious on-site private space for vehicles and travel buses.</p>
+            </div>
+            <div class="p-4 bg-[#141414] rounded-lg">
+              <h3 class="font-semibold text-sm text-[#e2d7c5] mb-1">Outdoor Seating</h3>
+              <p class="text-xs text-white/60">Symmetric landscape sitting zones flanked by luxury native greenery.</p>
+            </div>
+            <div class="p-4 bg-[#141414] rounded-lg">
+              <h3 class="font-semibold text-sm text-[#e2d7c5] mb-1">Free WiFi</h3>
+              <p class="text-xs text-white/60">High-speed fiber connectivity running seamlessly across all rooms.</p>
             </div>
           </div>
         </section>
 
-        <section class="py-16 px-6 max-w-5xl mx-auto border-t border-white/5" aria-labelledby="sightseeing-heading">
+        <section class="py-16 px-6 max-w-6xl mx-auto border-t border-white/5" aria-labelledby="gallery-heading">
+          <h2 id="gallery-heading" class="text-2xl md:text-3xl font-display text-white mb-8 text-center">
+            Resort Gallery
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <img
+              src="/images/resort/dreamy-vacations-swimming-pool.webp"
+              alt="Outdoor freshwater swimming pool surrounded by tropical greenery at Dreamy Vacations in Kushalnagar, Coorg"
+              width="765"
+              height="1020"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-72 object-cover rounded-xl"
+            />
+            <img
+              src="/images/resort/dreamy-vacations-garden-walkway.webp"
+              alt="Landscaped garden walkway and cottages at Dreamy Vacations resort in Chikkathur Village, Coorg"
+              width="765"
+              height="1020"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-72 object-cover rounded-xl"
+            />
+            <img
+              src="/images/resort/dreamy-vacations-evening-dining.webp"
+              alt="Evening courtyard and dining space at Dreamy Vacations family resort in Kushalnagar, Coorg"
+              width="765"
+              height="1020"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-72 object-cover rounded-xl"
+            />
+          </div>
+          <div class="text-center mt-8">
+            <a href="/gallery" class="inline-block text-xs uppercase tracking-wider text-[#e2d7c5] font-semibold hover:text-white underline">
+              View Full Gallery &rarr;
+            </a>
+          </div>
+        </section>
+
+        <section class="py-16 px-6 max-w-6xl mx-auto border-t border-white/5" aria-labelledby="sightseeing-heading">
           <h2 id="sightseeing-heading" class="text-2xl md:text-3xl font-display text-white mb-6 text-center">
-            Places to Visit Near Kushalnagar &amp; Coorg Travel Guides
+            Places to Visit Near Kushalnagar &amp; Coorg Sightseeing
           </h2>
           <p class="text-sm text-white/70 max-w-3xl mx-auto text-center mb-8 leading-relaxed">
-            Dreamy Vacations is situated minutes away from eastern Coorg's cultural and river landmarks and 30 km east of Madikeri's hills and waterfalls.
+            Basing yourself in Kushalnagar allows you to experience Coorg&apos;s most celebrated cultural, wildlife, and natural attractions without unnecessary backtracking. Plan an optimized 2-day or 3-day Coorg travel itinerary with renowned sights located just minutes away.
           </p>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-white/70">
-            <div class="bg-[#141414] p-4 rounded-lg">
-              <strong class="text-[#e2d7c5] block text-sm mb-1"><a href="/blog/namdroling-monastery-golden-temple-guide" class="hover:underline">Namdroling Monastery (Golden Temple)</a></strong>
-              ~6 km away (12 mins drive). Home to 60-foot and 58-foot gilded Buddha statues and Tibetan murals in Bylakuppe.
-            </div>
-            <div class="bg-[#141414] p-4 rounded-lg">
-              <strong class="text-[#e2d7c5] block text-sm mb-1"><a href="/blog/nisargadhama-guide" class="hover:underline">Kaveri Nisargadhama Forest Island</a></strong>
-              ~4 km away (8 mins drive). Cross the bamboo hanging bridge and walk shaded deer-park trails by the Cauvery River.
-            </div>
-            <div class="bg-[#141414] p-4 rounded-lg">
-              <strong class="text-[#e2d7c5] block text-sm mb-1"><a href="/blog/dubare-elephant-camp-guide" class="hover:underline">Dubare Elephant Camp</a></strong>
-              ~14 km away (20 mins drive). Morning elephant bathing sessions and seasonal still-water rafting on the Cauvery.
-            </div>
-            <div class="bg-[#141414] p-4 rounded-lg">
-              <strong class="text-[#e2d7c5] block text-sm mb-1"><a href="/blog/harangi-dam-guide" class="hover:underline">Harangi Dam &amp; Reservoir</a></strong>
-              ~9 km away (15 mins drive). Scenic masonry dam, landscaped garden lawns, and quiet forested waterways.
-            </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs text-white/70">
+            <article class="bg-[#141414] p-4 rounded-lg space-y-2">
+              <p class="text-[10px] font-mono text-[#e2d7c5] uppercase">12 MINS DRIVE (6 KM)</p>
+              <h3 class="text-[#e2d7c5] font-display text-base"><a href="/blog/namdroling-monastery-golden-temple-guide" class="hover:underline">Namdroling Golden Temple</a></h3>
+              <p>South India&apos;s iconic Tibetan settlement in Bylakuppe with 60-foot and 58-foot gilded Buddha statues, tranquil prayer halls, and traditional Tibetan handicraft markets.</p>
+            </article>
+            <article class="bg-[#141414] p-4 rounded-lg space-y-2">
+              <p class="text-[10px] font-mono text-[#e2d7c5] uppercase">8 MINS DRIVE (4 KM)</p>
+              <h3 class="text-[#e2d7c5] font-display text-base"><a href="/blog/nisargadhama-guide" class="hover:underline">Kaveri Nisargadhama</a></h3>
+              <p>A 64-acre lush island formed by the River Cauvery, featuring a picturesque suspension bridge, bamboo groves, rabbit burrow park, and deer sanctuary.</p>
+            </article>
+            <article class="bg-[#141414] p-4 rounded-lg space-y-2">
+              <p class="text-[10px] font-mono text-[#e2d7c5] uppercase">20 MINS DRIVE (14 KM)</p>
+              <h3 class="text-[#e2d7c5] font-display text-base"><a href="/blog/dubare-elephant-camp-guide" class="hover:underline">Dubare Elephant Camp</a></h3>
+              <p>Historic riverside camp on the banks of the Cauvery where travelers can observe elephant morning bathing rituals, feeding, and calm river rafting.</p>
+            </article>
+            <article class="bg-[#141414] p-4 rounded-lg space-y-2">
+              <p class="text-[10px] font-mono text-[#e2d7c5] uppercase">15 MINS DRIVE (9 KM)</p>
+              <h3 class="text-[#e2d7c5] font-display text-base"><a href="/blog/harangi-dam-guide" class="hover:underline">Harangi Dam &amp; Reservoir</a></h3>
+              <p>An impressive masonry reservoir surrounded by dense forest foliage, featuring a quiet tree park with landscaped walking trails and calm waterways.</p>
+            </article>
           </div>
           <div class="flex flex-wrap justify-center gap-4 mt-8 text-xs font-semibold text-[#e2d7c5]">
-            <a href="/blog" class="hover:text-white underline">All Coorg Travel Guides &rarr;</a>
             <a href="/blog/places-to-visit-in-coorg" class="hover:text-white underline">Best Places to Visit in Coorg &rarr;</a>
             <a href="/travel-guide/coorg-trip-plan-2-days" class="hover:text-white underline">2-Day Coorg Trip Plan &rarr;</a>
+            <a href="/trip-planner" class="hover:text-white underline">Custom Trip Planner &rarr;</a>
             <a href="/blog/best-time-to-visit-coorg" class="hover:text-white underline">Best Time to Visit Coorg &rarr;</a>
             <a href="/travel-guide/best-place-to-stay-in-coorg" class="hover:text-white underline">Where to Stay in Coorg &rarr;</a>
-            <a href="/blog/bylakuppe-tibetan-settlement-guide" class="hover:text-white underline">Bylakuppe &amp; Golden Temple &rarr;</a>
-            <a href="/blog/kushalnagar-tourist-places" class="hover:text-white underline">Kushalnagar Attractions &rarr;</a>
+            <a href="/blog/bylakuppe-tibetan-settlement-guide" class="hover:text-white underline">Bylakuppe &amp; Golden Temple Guide &rarr;</a>
+            <a href="/blog" class="hover:text-white underline">All Coorg Guides &rarr;</a>
+          </div>
+        </section>
+
+        <section class="py-16 px-6 max-w-6xl mx-auto border-t border-white/5" aria-labelledby="reviews-heading">
+          <h2 id="reviews-heading" class="text-2xl md:text-3xl font-display text-white mb-8 text-center">
+            What Guests Say
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <article class="bg-[#141414] p-6 rounded-xl border border-white/5 space-y-4">
+              <p class="text-sm text-white/85 italic leading-relaxed">&ldquo;Very comfortable stay with family. The suites are exceptionally clean, spacious, and the surrounding Coorg atmosphere is wonderfully peaceful.&rdquo;</p>
+              <div>
+                <h3 class="text-sm font-semibold text-white">Suresh Kumar</h3>
+                <p class="text-xs text-white/50">Verified Guest Stay &bull; Bangalore</p>
+              </div>
+            </article>
+            <article class="bg-[#141414] p-6 rounded-xl border border-white/5 space-y-4">
+              <p class="text-sm text-white/85 italic leading-relaxed">&ldquo;Excellent rooms and a pristine swimming pool. The children thoroughly loved the play areas. A trustworthy retreat for family reunions!&rdquo;</p>
+              <div>
+                <h3 class="text-sm font-semibold text-white">Priyanka Patel</h3>
+                <p class="text-xs text-white/50">Verified Guest Stay &bull; Mumbai</p>
+              </div>
+            </article>
+            <article class="bg-[#141414] p-6 rounded-xl border border-white/5 space-y-4">
+              <p class="text-sm text-white/85 italic leading-relaxed">&ldquo;Peaceful atmosphere and friendly staff. It feels like an exclusive luxury property while remaining deeply comfortable and authentic.&rdquo;</p>
+              <div>
+                <h3 class="text-sm font-semibold text-white">Rohan D&apos;Souza</h3>
+                <p class="text-xs text-white/50">Verified Guest Stay &bull; Mangalore</p>
+              </div>
+            </article>
           </div>
         </section>
 
         <section class="py-16 px-6 max-w-4xl mx-auto border-t border-white/5 text-center" aria-labelledby="contact-heading">
           <h2 id="contact-heading" class="text-2xl md:text-3xl font-display text-white mb-6">
-            Location &amp; Contact
+            Find Us
           </h2>
           <address class="not-italic text-sm text-white/70 space-y-2 mb-6">
-            <p><strong>Address:</strong> Harangi Reservoir Road, Chikkathur Village, Kushalnagar, Karnataka 571232, India.</p>
+            <p><strong>Dreamy Vacations:</strong> Harangi Reservoir Road, Chikkathur Village, Kushalnagar, Karnataka 571232, India.</p>
+            <p><strong>Check-in:</strong> 12:00 PM &middot; <strong>Check-out:</strong> 11:00 AM</p>
             <p><strong>Phone:</strong> <a href="tel:+919902960484" class="text-[#e2d7c5] hover:underline">+91 99029 60484</a></p>
-            <p><strong>WhatsApp:</strong> <a href="https://wa.me/919902960484?text=Hello%20%F0%9F%91%8B%F0%9F%8F%BB%20Dreamy%20Vacations%2C%0A%0AI%20would%20like%20to%20enquire%20about%20room%20availability%20and%20booking." target="_blank" rel="noopener noreferrer" class="text-[#e2d7c5] hover:underline">+91 99029 60484</a></p>
-            <p><strong>Directions:</strong> <a href="https://maps.app.goo.gl/4BtwEt1ggcWm6x5v9" target="_blank" rel="noopener noreferrer" class="text-[#e2d7c5] hover:underline">Open Dreamy Vacations on Google Maps</a></p>
+            <p><strong>Directions:</strong> <a href="https://maps.app.goo.gl/4BtwEt1ggcWm6x5v9" target="_blank" rel="noopener noreferrer" class="text-[#e2d7c5] hover:underline">Get Directions on Google Maps</a></p>
           </address>
           <a href="/contact" class="inline-block px-6 py-2.5 bg-[#141414] border border-white/10 text-xs uppercase tracking-wider text-white rounded-lg hover:border-[#e2d7c5]">
             View Driving Directions &amp; Contact Details

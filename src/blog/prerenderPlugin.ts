@@ -13,9 +13,17 @@ import type { BlogPost } from './types';
 import { COORG_2_DAY_SUMMARY } from './coorg2DayItineraryPdf';
 import { getWhatsAppEnquiryUrl } from '../lib/whatsapp';
 import { renderInlineLinksHtml, stripInlineLinks } from './inlineLinksCore';
+import {
+  ABOUT_PAGE_CONTENT,
+  ACCOMMODATION_CATEGORY_ITEMS,
+  CONTACT_PAGE_CONTENT,
+  HOME_PAGE_CONTENT,
+  RESORT_CONTACT_INFO,
+  ROOMS_PAGE_CONTENT,
+} from '../sitePagesContent';
 
 const SITE_ORIGIN = 'https://www.dreamyvacations.in';
-const GOOGLE_MAPS_URL = 'https://maps.app.goo.gl/4BtwEt1ggcWm6x5v9';
+const GOOGLE_MAPS_URL = RESORT_CONTACT_INFO.googleMapsUrl;
 const WHATSAPP_URL = getWhatsAppEnquiryUrl('/');
 const REDIRECTED_TRAVEL_GUIDE_SLUGS = new Set(['resorts-near-kushalnagar']);
 
@@ -70,6 +78,42 @@ const PLACE_IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> 
   '/images/places/tala.png': { width: 1448, height: 1086 },
   '/images/places/omkar.png': { width: 1086, height: 1448 },
 };
+
+const KNOWN_PUBLIC_IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> = {
+  ...PLACE_IMAGE_DIMENSIONS,
+  '/images/Act/swim.jpeg': { width: 1536, height: 1024 },
+  '/images/rooms/df1/df1.jpeg': { width: 578, height: 768 },
+  '/images/couple%20Rooms/C1.jpg': { width: 578, height: 768 },
+  '/images/family/f1.jpeg': { width: 1448, height: 1086 },
+  '/images/gallery/unnamed.webp': { width: 765, height: 1020 },
+  '/images/gallery/unnamed%20(1).webp': { width: 1360, height: 1020 },
+  '/images/gallery/unnamed%20(2).webp': { width: 765, height: 1020 },
+  '/images/gallery/unnamed%20(3).webp': { width: 765, height: 1020 },
+  '/images/resort/dreamy-vacations-cottage-porch.webp': { width: 1360, height: 1020 },
+  '/images/resort/dreamy-vacations-courtyard.webp': { width: 765, height: 1020 },
+  '/images/resort/dreamy-vacations-swimming-pool.webp': { width: 765, height: 1020 },
+  '/images/resort/dreamy-vacations-garden-walkway.webp': { width: 765, height: 1020 },
+  '/images/resort/dreamy-vacations-evening-dining.webp': { width: 765, height: 1020 },
+};
+
+const ROOM_IMAGE_EXTENSIONS = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif']);
+
+function resolveFirstPublicFolderImage(
+  folderName: string,
+  fallback: { src: string; width: number; height: number }
+): { src: string; width: number; height: number } {
+  const dirPath = path.resolve(process.cwd(), 'public', 'images', folderName);
+  if (!fs.existsSync(dirPath)) return fallback;
+  const files = fs
+    .readdirSync(dirPath, { withFileTypes: true })
+    .filter((entry) => entry.isFile() && ROOM_IMAGE_EXTENSIONS.has(path.extname(entry.name).toLowerCase()))
+    .map((entry) => entry.name)
+    .sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
+  if (files.length === 0) return fallback;
+  const src = `/images/${encodeURIComponent(folderName)}/${encodeURIComponent(files[0])}`;
+  const dims = KNOWN_PUBLIC_IMAGE_DIMENSIONS[src] || { width: fallback.width, height: fallback.height };
+  return { src, width: dims.width, height: dims.height };
+}
 
 const LODGING_SCHEMA = {
   '@type': 'LodgingBusiness',
@@ -343,6 +387,198 @@ function renderHtmlDocument(opts: PageShellOptions): string {
 </html>`;
 }
 
+function buildHomepageRootHtml(): string {
+  const accommodationCardsHtml = ACCOMMODATION_CATEGORY_ITEMS.map(
+    (category) => `<article class="bg-[#141414] border border-white/5 rounded-xl overflow-hidden">
+              <a href="${escapeHtml(category.route)}" aria-label="Explore ${escapeHtml(category.title)}" class="block">
+                <img
+                  src="${escapeHtml(category.staticCoverImage)}"
+                  alt="${escapeHtml(category.coverAlt)}"
+                  width="${category.staticCoverWidth}"
+                  height="${category.staticCoverHeight}"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-56 object-cover"
+                />
+              </a>
+              <div class="p-5">
+                <h3 class="font-display text-lg text-white mb-2">
+                  <a href="${escapeHtml(category.route)}" class="hover:text-[#e2d7c5]">${escapeHtml(category.title)}</a>
+                </h3>
+                <p class="text-xs text-white/60 mb-4 leading-relaxed">${escapeHtml(category.homeDescription)}</p>
+                <a href="${escapeHtml(category.route)}" class="text-xs text-[#e2d7c5] font-semibold hover:underline">Explore &rarr;</a>
+              </div>
+            </article>`
+  ).join('\n            ');
+
+  const facilitiesHtml = HOME_PAGE_CONTENT.facilities.items
+    .map(
+      (fac) => `<div class="p-4 bg-[#141414] rounded-lg">
+              <h3 class="font-semibold text-sm text-[#e2d7c5] mb-1">${escapeHtml(fac.name)}</h3>
+              <p class="text-xs text-white/60">${escapeHtml(fac.desc)}</p>
+            </div>`
+    )
+    .join('\n            ');
+
+  const galleryHtml = HOME_PAGE_CONTENT.gallery.staticPreviewImages
+    .map(
+      (img) => `<img
+              src="${escapeHtml(img.src)}"
+              alt="${escapeHtml(img.alt)}"
+              width="${img.width}"
+              height="${img.height}"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-72 object-cover rounded-xl"
+            />`
+    )
+    .join('\n            ');
+
+  const attractionCardsHtml = HOME_PAGE_CONTENT.attractions.cards
+    .map(
+      (card) => `<article class="bg-[#141414] p-4 rounded-lg space-y-2">
+              <p class="text-[10px] font-mono text-[#e2d7c5] uppercase">${escapeHtml(card.driveLabel)}</p>
+              <h3 class="text-[#e2d7c5] font-display text-base"><a href="${escapeHtml(card.to)}" class="hover:underline">${escapeHtml(card.title)}</a></h3>
+              <p>${escapeHtml(card.description)}</p>
+            </article>`
+    )
+    .join('\n            ');
+
+  const attractionLinksHtml = [
+    ...HOME_PAGE_CONTENT.attractions.primaryLinks,
+    ...HOME_PAGE_CONTENT.attractions.secondaryLinks,
+  ]
+    .map(
+      (link) => `<a href="${escapeHtml(link.to)}" class="hover:text-white underline">${escapeHtml(link.label)} &rarr;</a>`
+    )
+    .join('\n            ');
+
+  const reviewsHtml = HOME_PAGE_CONTENT.reviews.items
+    .map(
+      (rev) => `<article class="bg-[#141414] p-6 rounded-xl border border-white/5 space-y-4">
+              <p class="text-sm text-white/85 italic leading-relaxed">&ldquo;${escapeHtml(rev.text)}&rdquo;</p>
+              <div>
+                <h3 class="text-sm font-semibold text-white">${escapeHtml(rev.name)}</h3>
+                <p class="text-xs text-white/50">Verified Guest Stay &bull; ${escapeHtml(rev.location)}</p>
+              </div>
+            </article>`
+    )
+    .join('\n            ');
+
+  return `<div id="root">
+      ${renderSiteHeader()}
+      <main id="main-content">
+        <section class="py-20 px-6 text-center max-w-4xl mx-auto" aria-labelledby="hero-title">
+          <h1 id="hero-title" class="text-4xl md:text-5xl font-display font-medium text-white mb-4">
+            <span class="block">${escapeHtml(HOME_PAGE_CONTENT.hero.titleLine1)}</span>
+            <span class="block text-lg md:text-xl font-normal text-[#e2d7c5] mt-2 tracking-wide uppercase">${escapeHtml(HOME_PAGE_CONTENT.hero.titleLine2)}</span>
+          </h1>
+          <p class="text-xs uppercase tracking-[0.25em] text-[#e2d7c5] mb-6 font-semibold">${escapeHtml(HOME_PAGE_CONTENT.hero.tagline)}</p>
+          <p class="text-base text-white/80 max-w-xl mx-auto leading-relaxed mb-8">${escapeHtml(HOME_PAGE_CONTENT.hero.description)}</p>
+          <div class="flex flex-wrap justify-center gap-4">
+            <a href="${WHATSAPP_URL}" target="_blank" rel="noopener noreferrer" class="inline-block px-8 py-3.5 bg-[#6b5b4b] text-white font-semibold rounded-full text-xs uppercase tracking-widest hover:bg-[#85725f] transition-colors">Book Now</a>
+            <a href="${RESORT_CONTACT_INFO.phoneHref}" class="inline-block px-8 py-3.5 bg-[#6b5b4b] text-white font-semibold rounded-full text-xs uppercase tracking-widest hover:bg-[#85725f] transition-colors">Call Now</a>
+          </div>
+        </section>
+
+        <section class="py-10 px-6 bg-[#e2d7c5] text-[#0d0d0d] text-center" aria-label="Guest trust highlight">
+          <p class="font-display font-medium text-xl max-w-3xl mx-auto">${escapeHtml(HOME_PAGE_CONTENT.trustBar.quote)}</p>
+          <p class="text-xs uppercase tracking-[0.18em] text-[#6b5b4b] font-semibold mt-3">${escapeHtml(HOME_PAGE_CONTENT.trustBar.caption)}</p>
+        </section>
+
+        <section class="py-16 px-6 max-w-6xl mx-auto border-t border-white/5" aria-labelledby="gallery-preview-heading">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7">
+              <a href="${escapeHtml(HOME_PAGE_CONTENT.galleryPreview.ctaTo)}" aria-label="Explore Dreamy Vacations photo gallery" class="block overflow-hidden rounded-2xl border border-white/10">
+                <img
+                  src="${escapeHtml(HOME_PAGE_CONTENT.galleryPreview.staticImage)}"
+                  alt="${escapeHtml(HOME_PAGE_CONTENT.galleryPreview.imageAlt)}"
+                  width="${HOME_PAGE_CONTENT.galleryPreview.staticWidth}"
+                  height="${HOME_PAGE_CONTENT.galleryPreview.staticHeight}"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-auto object-cover"
+                />
+              </a>
+            </div>
+            <div class="lg:col-span-5 space-y-4">
+              <p class="text-xs uppercase tracking-[0.2em] text-[#e2d7c5] font-semibold">${escapeHtml(HOME_PAGE_CONTENT.galleryPreview.eyebrow)}</p>
+              <h2 id="gallery-preview-heading" class="text-3xl font-display text-white">${escapeHtml(HOME_PAGE_CONTENT.galleryPreview.heading)}</h2>
+              <p class="text-sm text-white/75 leading-relaxed">${escapeHtml(HOME_PAGE_CONTENT.galleryPreview.description)}</p>
+              <p class="text-xs text-[#e2d7c5]/70">${escapeHtml(HOME_PAGE_CONTENT.galleryPreview.caption)}</p>
+              <a href="${escapeHtml(HOME_PAGE_CONTENT.galleryPreview.ctaTo)}" class="inline-block px-6 py-3 bg-[#e2d7c5] text-[#0d0d0d] rounded-full text-xs uppercase tracking-widest font-semibold">${escapeHtml(HOME_PAGE_CONTENT.galleryPreview.ctaLabel)}</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="py-16 px-6 max-w-5xl mx-auto border-t border-white/5" aria-labelledby="overview-heading">
+          <h2 id="overview-heading" class="text-2xl md:text-3xl font-display text-white mb-6 text-center">${escapeHtml(HOME_PAGE_CONTENT.editorialIntro.heading)}</h2>
+          <div class="space-y-4 text-sm md:text-base text-white/75 leading-relaxed">
+            ${HOME_PAGE_CONTENT.editorialIntro.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('\n            ')}
+          </div>
+        </section>
+
+        <section class="py-16 px-6 max-w-6xl mx-auto border-t border-white/5" aria-labelledby="accommodation-heading">
+          <h2 id="accommodation-heading" class="text-2xl md:text-3xl font-display text-white mb-4 text-center">${escapeHtml(HOME_PAGE_CONTENT.accommodation.heading)}</h2>
+          <p class="text-sm text-white/65 text-center max-w-2xl mx-auto mb-10">${escapeHtml(HOME_PAGE_CONTENT.accommodation.description)}</p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            ${accommodationCardsHtml}
+          </div>
+          <div class="text-center mt-8">
+            <a href="${escapeHtml(HOME_PAGE_CONTENT.accommodation.viewAllTo)}" class="inline-block text-xs uppercase tracking-wider text-[#e2d7c5] font-semibold hover:text-white underline">${escapeHtml(HOME_PAGE_CONTENT.accommodation.viewAllLabel)} &rarr;</a>
+          </div>
+        </section>
+
+        <section class="py-16 px-6 max-w-5xl mx-auto border-t border-white/5" aria-labelledby="amenities-heading">
+          <h2 id="amenities-heading" class="text-2xl md:text-3xl font-display text-white mb-8 text-center">${escapeHtml(HOME_PAGE_CONTENT.facilities.heading)}</h2>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+            ${facilitiesHtml}
+          </div>
+        </section>
+
+        <section class="py-16 px-6 max-w-6xl mx-auto border-t border-white/5" aria-labelledby="gallery-heading">
+          <h2 id="gallery-heading" class="text-2xl md:text-3xl font-display text-white mb-8 text-center">${escapeHtml(HOME_PAGE_CONTENT.gallery.heading)}</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            ${galleryHtml}
+          </div>
+          <div class="text-center mt-8">
+            <a href="${escapeHtml(HOME_PAGE_CONTENT.gallery.ctaTo)}" class="inline-block text-xs uppercase tracking-wider text-[#e2d7c5] font-semibold hover:text-white underline">${escapeHtml(HOME_PAGE_CONTENT.gallery.ctaLabel)} &rarr;</a>
+          </div>
+        </section>
+
+        <section class="py-16 px-6 max-w-6xl mx-auto border-t border-white/5" aria-labelledby="sightseeing-heading">
+          <h2 id="sightseeing-heading" class="text-2xl md:text-3xl font-display text-white mb-6 text-center">${escapeHtml(HOME_PAGE_CONTENT.attractions.heading)}</h2>
+          <p class="text-sm text-white/70 max-w-3xl mx-auto text-center mb-8 leading-relaxed">${escapeHtml(HOME_PAGE_CONTENT.attractions.description)}</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs text-white/70">
+            ${attractionCardsHtml}
+          </div>
+          <div class="flex flex-wrap justify-center gap-4 mt-8 text-xs font-semibold text-[#e2d7c5]">
+            ${attractionLinksHtml}
+          </div>
+        </section>
+
+        <section class="py-16 px-6 max-w-6xl mx-auto border-t border-white/5" aria-labelledby="reviews-heading">
+          <h2 id="reviews-heading" class="text-2xl md:text-3xl font-display text-white mb-8 text-center">${escapeHtml(HOME_PAGE_CONTENT.reviews.heading)}</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            ${reviewsHtml}
+          </div>
+        </section>
+
+        <section class="py-16 px-6 max-w-4xl mx-auto border-t border-white/5 text-center" aria-labelledby="contact-heading">
+          <h2 id="contact-heading" class="text-2xl md:text-3xl font-display text-white mb-6">${escapeHtml(HOME_PAGE_CONTENT.location.heading)}</h2>
+          <address class="not-italic text-sm text-white/70 space-y-2 mb-6">
+            <p><strong>${escapeHtml(RESORT_CONTACT_INFO.propertyName)}:</strong> ${escapeHtml(RESORT_CONTACT_INFO.address)}</p>
+            <p><strong>Check-in:</strong> ${escapeHtml(RESORT_CONTACT_INFO.checkIn)} &middot; <strong>Check-out:</strong> ${escapeHtml(RESORT_CONTACT_INFO.checkOut)}</p>
+            <p><strong>Phone:</strong> <a href="${RESORT_CONTACT_INFO.phoneHref}" class="text-[#e2d7c5] hover:underline">${escapeHtml(RESORT_CONTACT_INFO.phoneDisplay)}</a></p>
+            <p><strong>Directions:</strong> <a href="${GOOGLE_MAPS_URL}" target="_blank" rel="noopener noreferrer" class="text-[#e2d7c5] hover:underline">Get Directions on Google Maps</a></p>
+          </address>
+          <a href="/contact" class="inline-block px-6 py-2.5 bg-[#141414] border border-white/10 text-xs uppercase tracking-wider text-white rounded-lg hover:border-[#e2d7c5]">View Driving Directions &amp; Contact Details</a>
+        </section>
+      </main>
+      ${renderSiteFooter()}
+    </div>`;
+}
+
 function buildBlogIndexHtml(gtmBlock: string, assetTags: string): string {
   const title = 'Coorg Travel Guides & Resources | Dreamy Vacations';
   const description =
@@ -372,6 +608,23 @@ function buildBlogIndexHtml(gtmBlock: string, assetTags: string): string {
     ],
   };
 
+  const renderBlogCard = (p: (typeof postsArray)[number], eager: boolean): string => {
+    const dims = KNOWN_PUBLIC_IMAGE_DIMENSIONS[p.heroImg] || { width: 480, height: 300 };
+    const altText = p.heroAlt || p.title;
+    return `<article class="bg-[#121212] border border-white/10 rounded-xl overflow-hidden flex flex-col">
+              <a href="${escapeHtml(p.path)}" class="block overflow-hidden">
+                <img src="${escapeHtml(p.heroImg)}" alt="${escapeHtml(altText)}" width="${dims.width}" height="${dims.height}" loading="${eager ? 'eager' : 'lazy'}" decoding="async" class="w-full h-48 object-cover" />
+              </a>
+              <div class="p-5 space-y-2">
+                <span class="text-[10px] font-mono text-[#e2d7c5]">${escapeHtml(p.category)} • ${escapeHtml(p.readTime)}</span>
+                <h3 class="text-lg font-display text-white">
+                  <a href="${escapeHtml(p.path)}" class="hover:text-[#e2d7c5]">${escapeHtml(p.title)}</a>
+                </h3>
+                <p class="text-xs text-white/65 leading-relaxed">${escapeHtml(p.metaDesc)}</p>
+              </div>
+            </article>`;
+  };
+
   const seenIndexPaths = new Set<string>();
   const pillarPosts = postsArray
     .filter((p) => {
@@ -380,17 +633,7 @@ function buildBlogIndexHtml(gtmBlock: string, assetTags: string): string {
       return true;
     })
     .slice(0, 4);
-  const pillarHtml = pillarPosts
-    .map(
-      (p) => `<article class="bg-[#121212] border border-white/10 rounded-xl p-5 space-y-2">
-              <span class="text-[10px] font-mono text-[#e2d7c5]">${escapeHtml(p.category)} • ${escapeHtml(p.readTime)}</span>
-              <h3 class="text-lg font-display text-white">
-                <a href="${escapeHtml(p.path)}" class="hover:text-[#e2d7c5]">${escapeHtml(p.title)}</a>
-              </h3>
-              <p class="text-xs text-white/65 leading-relaxed">${escapeHtml(p.metaDesc)}</p>
-            </article>`
-    )
-    .join('\n          ');
+  const pillarHtml = pillarPosts.map((p) => renderBlogCard(p, true)).join('\n          ');
 
   const toCategoryAnchorId = (category: string) =>
     `cat-${category.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
@@ -405,17 +648,7 @@ function buildBlogIndexHtml(gtmBlock: string, assetTags: string): string {
     if (items.length === 0) return '';
     const sectionId = toCategoryAnchorId(category);
     renderedCategories.push({ category, id: sectionId, count: items.length });
-    const cardsHtml = items
-      .map(
-        (p) => `<article class="bg-[#121212] border border-white/10 rounded-xl p-5 space-y-2">
-              <span class="text-[10px] font-mono text-[#e2d7c5]">${escapeHtml(p.category)} • ${escapeHtml(p.readTime)}</span>
-              <h3 class="text-lg font-display text-white">
-                <a href="${escapeHtml(p.path)}" class="hover:text-[#e2d7c5]">${escapeHtml(p.title)}</a>
-              </h3>
-              <p class="text-xs text-white/65 leading-relaxed">${escapeHtml(p.metaDesc)}</p>
-            </article>`
-      )
-      .join('\n          ');
+    const cardsHtml = items.map((p) => renderBlogCard(p, false)).join('\n          ');
 
     return `<section id="${escapeHtml(sectionId)}" class="space-y-4">
         <h2 class="text-2xl font-display text-[#e2d7c5] border-b border-white/10 pb-2">${escapeHtml(category)}</h2>
@@ -444,6 +677,7 @@ function buildBlogIndexHtml(gtmBlock: string, assetTags: string): string {
           </ol>
         </nav>
         <header class="space-y-4 text-center">
+          <img src="/images/places/md.jpeg" alt="Misty green mountain ridges and forests of Coorg in the Western Ghats" width="1440" height="960" loading="eager" decoding="async" class="w-full max-h-80 object-cover rounded-2xl" />
           <h1 class="text-4xl font-display text-white">Coorg Travel Guides &amp; Trip Planning Resources</h1>
           <p class="text-sm text-white/75 max-w-2xl mx-auto">Browse our complete library organised by destination, itinerary, attractions, and accommodation—covering Eastern Coorg (Kushalnagar &amp; Bylakuppe), Madikeri, seasons, and practical route planning.</p>
         </header>
@@ -1166,6 +1400,22 @@ function buildRoomsHubHtml(gtmBlock: string, assetTags: string): string {
   const canonical = `${SITE_ORIGIN}/rooms`;
   const ogImage = `${SITE_ORIGIN}/images/rooms/df1/df1.jpeg`;
 
+  const coupleThumb = resolveFirstPublicFolderImage('couple Rooms', {
+    src: '/images/couple%20Rooms/C1.jpg',
+    width: 578,
+    height: 768,
+  });
+  const familyThumb = resolveFirstPublicFolderImage('family', {
+    src: '/images/family/f1.jpeg',
+    width: 1448,
+    height: 1086,
+  });
+  const categoryThumbs: Record<'couples' | 'families' | 'group-booking', { src: string; width: number; height: number }> = {
+    couples: coupleThumb,
+    families: familyThumb,
+    'group-booking': familyThumb,
+  };
+
   const breadcrumbSchema = {
     '@type': 'BreadcrumbList',
     itemListElement: [
@@ -1174,52 +1424,69 @@ function buildRoomsHubHtml(gtmBlock: string, assetTags: string): string {
     ],
   };
 
+  const categoryCardsHtml = ACCOMMODATION_CATEGORY_ITEMS.map((card, idx) => {
+    const thumb = categoryThumbs[card.id];
+    return `<article class="bg-[#121212] border border-white/10 rounded-xl overflow-hidden flex flex-col">
+            <a href="${escapeHtml(card.route)}" aria-label="Explore ${escapeHtml(card.title)}" class="block">
+              <img src="${escapeHtml(thumb.src)}" alt="${escapeHtml(card.coverAlt)}" width="${thumb.width}" height="${thumb.height}" loading="${idx === 0 ? 'eager' : 'lazy'}" decoding="async" class="w-full h-56 object-cover" />
+            </a>
+            <div class="p-6 space-y-3">
+              <h2 class="text-xl font-display text-white"><a href="${escapeHtml(card.route)}">${escapeHtml(card.title)}</a></h2>
+              <p class="text-sm text-white/70">${escapeHtml(card.roomsPageIntro)}</p>
+              <a href="${escapeHtml(card.route)}" class="text-[#e2d7c5] text-xs uppercase tracking-wider">Explore Rooms &rarr;</a>
+            </div>
+          </article>`;
+  }).join('\n          ');
+
+  const roomsWhatsappUrl = getWhatsAppEnquiryUrl('/rooms');
+
   const bodyHtml = `<main class="max-w-5xl mx-auto px-6 py-16 space-y-12">
         <header class="space-y-3 text-center">
-          <h1 class="text-4xl font-display text-white">Coorg Resort &amp; Accommodation Near Kushalnagar</h1>
-          <p class="text-white/75 max-w-2xl mx-auto">Choose from private rooms for couples, multi-bed family rooms, and adjoining cottages for groups at Dreamy Vacations in Chikkathur Village near Kushalnagar, Coorg.</p>
+          <p class="text-xs uppercase tracking-[0.2em] text-[#e2d7c5]">${escapeHtml(ROOMS_PAGE_CONTENT.eyebrow)}</p>
+          <h1 class="text-4xl font-display text-white">${escapeHtml(ROOMS_PAGE_CONTENT.h1)}</h1>
+          <p class="text-white/75 max-w-2xl mx-auto">${escapeHtml(ROOMS_PAGE_CONTENT.intro)}</p>
         </header>
         <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <article class="bg-[#121212] border border-white/10 rounded-xl p-6 space-y-3">
-            <h2 class="text-xl font-display text-white"><a href="/rooms/couples">Rooms for Couples</a></h2>
-            <p class="text-sm text-white/70">Private cottages with king-size double bedding, warm wood finishes, and serene garden surroundings tailored for two.</p>
-            <a href="/rooms/couples" class="text-[#e2d7c5] text-xs uppercase tracking-wider">Explore Rooms &rarr;</a>
-          </article>
-          <article class="bg-[#121212] border border-white/10 rounded-xl p-6 space-y-3">
-            <h2 class="text-xl font-display text-white"><a href="/rooms/families">Rooms for Families</a></h2>
-            <p class="text-sm text-white/70">Spacious ground-level cottages and multi-bed family layouts steps away from our outdoor swimming pool and indoor games area.</p>
-            <a href="/rooms/families" class="text-[#e2d7c5] text-xs uppercase tracking-wider">Explore Rooms &rarr;</a>
-          </article>
-          <article class="bg-[#121212] border border-white/10 rounded-xl p-6 space-y-3">
-            <h2 class="text-xl font-display text-white"><a href="/rooms/group-booking">Group Booking</a></h2>
-            <p class="text-sm text-white/70">Adjoining cottages and multi-bed units arranged around our private courtyard with custom Coorg dining, campfire, and coach parking.</p>
-            <a href="/rooms/group-booking" class="text-[#e2d7c5] text-xs uppercase tracking-wider">Explore Rooms &rarr;</a>
-          </article>
+          ${categoryCardsHtml}
+        </section>
+        <section class="space-y-5" aria-labelledby="why-kushalnagar-heading">
+          <h2 id="why-kushalnagar-heading" class="text-2xl font-display text-[#e2d7c5]">${escapeHtml(ROOMS_PAGE_CONTENT.whyKushalnagar.heading)}</h2>
+          ${ROOMS_PAGE_CONTENT.whyKushalnagar.paragraphs
+            .map((p) => `<p class="text-sm text-white/75 leading-relaxed">${escapeHtml(p)}</p>`)
+            .join('\n          ')}
+          <div class="space-y-3">
+            <h3 class="text-base font-semibold text-[#e2d7c5]">${escapeHtml(ROOMS_PAGE_CONTENT.whyKushalnagar.facilitiesHeading)}</h3>
+            <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-white/75">
+              ${ROOMS_PAGE_CONTENT.whyKushalnagar.verifiedFacilities
+                .map((item) => `<li>${escapeHtml(item)}</li>`)
+                .join('\n              ')}
+            </ul>
+          </div>
+          <p class="text-sm text-white/75">
+            <a href="${roomsWhatsappUrl}" target="_blank" rel="noopener noreferrer" class="underline text-[#e2d7c5]">Enquire on WhatsApp (${escapeHtml(RESORT_CONTACT_INFO.phoneDisplay)})</a>
+            |
+            <a href="${GOOGLE_MAPS_URL}" target="_blank" rel="noopener noreferrer" class="underline text-[#e2d7c5]">Google Maps Directions</a>
+          </p>
         </section>
         <section class="space-y-4">
-          <h2 class="text-2xl font-display text-[#e2d7c5]">Verified On-Site Facilities</h2>
-          <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-white/75">
-            <li>Outdoor Swimming Pool suitable for adults and children</li>
-            <li>Rain Dance area with music for families and travel groups</li>
-            <li>Indoor Games including carrom, chess, board games, and table tennis</li>
-            <li>Evening Campfire area (subject to weather and availability)</li>
-            <li>Complimentary Wi-Fi across rooms and common courtyard zones</li>
-            <li>Free on-site parking for private cars, tempo travellers, and tourist buses</li>
+          <h3 class="text-xl font-display text-white">${escapeHtml(ROOMS_PAGE_CONTENT.landmarks.heading)}</h3>
+          <ul class="space-y-2 text-sm text-white/75">
+            ${ROOMS_PAGE_CONTENT.landmarks.distances
+              .map((row) => `<li><strong>${escapeHtml(row.place)}:</strong> ${escapeHtml(row.distance)}</li>`)
+              .join('\n            ')}
           </ul>
-        </section>
-        <section class="space-y-4">
-          <h2 class="text-2xl font-display text-[#e2d7c5]">Why Choose a Stay Near Kushalnagar, Coorg?</h2>
-          <p class="text-sm text-white/75 leading-relaxed">Dreamy Vacations sits in Chikkathur Village near Kushalnagar in eastern Coorg, giving highway travellers from Bangalore and Mysore gentle plateau access without uphill hairpin driving on arrival day. Guests reach Kaveri Nisargadhama (~4 km), Namdroling Monastery / Golden Temple in Bylakuppe (~6 km), Harangi Dam (~9 km), Dubare Elephant Camp (~14 km), and Chiklihole Reservoir (~15 km) within short drives, while Madikeri attractions such as Abbey Falls and Raja's Seat remain comfortable 45-to-55-minute day trips west.</p>
-          <p class="text-sm text-white/75">Address: Harangi Reservoir Road, Chikkathur Village, Kushalnagar, Karnataka 571232, India. <a href="${GOOGLE_MAPS_URL}" class="underline text-[#e2d7c5]">Open in Google Maps</a> or <a href="${WHATSAPP_URL}" class="underline text-[#e2d7c5]">Enquire via WhatsApp (+91 99029 60484)</a>.</p>
         </section>
         <section class="space-y-3">
-          <h2 class="text-2xl font-display text-[#e2d7c5]">Plan Your Coorg Stay &amp; Sightseeing</h2>
+          <h3 class="text-base font-semibold text-[#e2d7c5]">${escapeHtml(ROOMS_PAGE_CONTENT.planning.heading)}</h3>
           <ul class="space-y-2 text-sm">
-            <li><a href="/travel-guide/best-place-to-stay-in-coorg" class="text-[#e2d7c5] underline">Where to Stay in Coorg: Best Areas for Families, Couples &amp; Groups</a></li>
-            <li><a href="/travel-guide/coorg-trip-plan-2-days" class="text-[#e2d7c5] underline">Coorg Trip Plan for 2 Days: Complete Itinerary &amp; Travel Guide</a></li>
-            <li><a href="/blog/places-to-visit-in-coorg" class="text-[#e2d7c5] underline">Best Places to Visit in Coorg: 10 Attractions &amp; Travel Guide</a></li>
-            <li><a href="/blog/best-time-to-visit-coorg" class="text-[#e2d7c5] underline">Best Time to Visit Coorg: Weather, Seasons &amp; Month-by-Month Guide</a></li>
+            ${ROOMS_PAGE_CONTENT.planning.guides
+              .map((guide) => `<li><a href="${escapeHtml(guide.to)}" class="text-[#e2d7c5] underline">${escapeHtml(guide.label)}</a></li>`)
+              .join('\n            ')}
           </ul>
+        </section>
+        <section class="space-y-2">
+          <h3 class="text-base font-display text-white">${escapeHtml(ROOMS_PAGE_CONTENT.advisory.heading)}</h3>
+          <p class="text-sm text-white/70 leading-relaxed">${escapeHtml(ROOMS_PAGE_CONTENT.advisory.text)}</p>
         </section>
       </main>`;
 
@@ -1514,16 +1781,57 @@ function buildStaticMarketingPages(gtmBlock: string, assetTags: string): Array<{
       description:
         'Learn about Dreamy Vacations in Chikkathur Village near Kushalnagar, Coorg—our family-friendly accommodation, on-site facilities, and location near Bylakuppe and Madikeri.',
       ogImage: `${SITE_ORIGIN}/images/resort/dreamy-vacations-cottage-porch.webp`,
-      h1: 'About Dreamy Vacations in Kushalnagar, Coorg',
+      h1: ABOUT_PAGE_CONTENT.h1,
       breadcrumbName: 'About',
       schemas: [ORGANIZATION_SCHEMA, LODGING_SCHEMA],
-      sectionsHtml: `<p class="text-white/75 leading-relaxed">Dreamy Vacations is a quiet family and group accommodation property located in Chikkathur Village near Kushalnagar, Coorg, Karnataka. Designed around ground-level cottages, multi-bed family rooms, an outdoor swimming pool, rain dance area, indoor games, and open courtyard space, our property gives travellers a calm eastern-Coorg base close to Bylakuppe, Kaveri Nisargadhama, Harangi Dam, and Dubare Elephant Camp, with smooth day-trip access to Madikeri.</p>
-        <ul class="space-y-2 text-sm">
-          <li><a href="/rooms" class="text-[#e2d7c5] underline">Explore Our Accommodation Categories</a></li>
-          <li><a href="/rooms/families" class="text-[#e2d7c5] underline">Family Rooms in Coorg</a></li>
-          <li><a href="/blog/places-to-visit-in-coorg" class="text-[#e2d7c5] underline">Best Places to Visit in Coorg</a></li>
-          <li><a href="/travel-guide/coorg-trip-plan-2-days" class="text-[#e2d7c5] underline">Coorg Trip Plan for 2 Days</a></li>
-        </ul>`,
+      sectionsHtml: `<p class="text-white/75 leading-relaxed">${escapeHtml(ABOUT_PAGE_CONTENT.intro)}</p>
+        <section class="space-y-4">
+          <h2 class="text-2xl font-display text-[#e2d7c5]">${escapeHtml(ABOUT_PAGE_CONTENT.story.heading)}</h2>
+          ${ABOUT_PAGE_CONTENT.story.paragraphs
+            .map((p) => `<p class="text-sm text-white/75 leading-relaxed">${escapeHtml(p)}</p>`)
+            .join('\n          ')}
+        </section>
+        <section class="space-y-4">
+          <h2 class="text-2xl font-display text-[#e2d7c5]">${escapeHtml(ABOUT_PAGE_CONTENT.nearbyAttractions.headingFull)}</h2>
+          <p class="text-sm text-white/75 leading-relaxed">${escapeHtml(ABOUT_PAGE_CONTENT.nearbyAttractions.intro)}</p>
+          <p class="text-xs uppercase tracking-wider text-[#e2d7c5]">${escapeHtml(ABOUT_PAGE_CONTENT.nearbyAttractions.hubTitle)} — ${escapeHtml(ABOUT_PAGE_CONTENT.nearbyAttractions.hubSubtitle)}</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            ${ABOUT_PAGE_CONTENT.nearbyAttractions.routes
+              .map(
+                (route) => `<article class="bg-[#121212] border border-white/10 rounded-xl p-6 space-y-3">
+              <p class="text-xs uppercase tracking-wider text-[#e2d7c5]">${escapeHtml(route.duration)}</p>
+              <h3 class="text-xl font-display text-white">${escapeHtml(route.name)}</h3>
+              <p class="text-sm text-white/70 leading-relaxed">${escapeHtml(route.description)}</p>
+              <ul class="space-y-1 text-sm text-white/80">
+                ${route.includes.map((stop) => `<li>${escapeHtml(stop)}</li>`).join('\n                ')}
+              </ul>
+              ${route.plan ? `<p class="text-xs text-white/70"><strong>${escapeHtml(route.plan.label)}:</strong> ${escapeHtml(route.plan.value)}</p>` : ''}
+              ${route.extension ? `<p class="text-xs text-white/70"><strong>Optional Extension:</strong> ${escapeHtml(route.extension)}</p>` : ''}
+            </article>`
+              )
+              .join('\n            ')}
+          </div>
+        </section>
+        <section class="space-y-4">
+          <h2 class="text-2xl font-display text-[#e2d7c5]">${escapeHtml(ABOUT_PAGE_CONTENT.whyChooseUs.heading)}</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            ${ABOUT_PAGE_CONTENT.whyChooseUs.items
+              .map(
+                (item) => `<div class="space-y-1">
+              <h3 class="text-base font-semibold text-[#e2d7c5]">${escapeHtml(item.title)}</h3>
+              <p class="text-sm text-white/70 leading-relaxed">${escapeHtml(item.desc)}</p>
+            </div>`
+              )
+              .join('\n            ')}
+          </div>
+        </section>
+        <nav aria-label="Explore Dreamy Vacations" class="pt-4">
+          <ul class="flex flex-wrap gap-4 text-sm">
+            ${ABOUT_PAGE_CONTENT.explorationLinks
+              .map((link) => `<li><a href="${escapeHtml(link.to)}" class="text-[#e2d7c5] underline">${escapeHtml(link.label)}</a></li>`)
+              .join('\n            ')}
+          </ul>
+        </nav>`,
     },
     {
       route: 'contact',
@@ -1531,12 +1839,46 @@ function buildStaticMarketingPages(gtmBlock: string, assetTags: string): Array<{
       description:
         'Contact Dreamy Vacations at Harangi Reservoir Road, Chikkathur Village, Kushalnagar, Karnataka 571232, India. Phone and WhatsApp (+91 99029 60484), GPS coordinates, and location details.',
       ogImage: `${SITE_ORIGIN}/images/logo/logo.png`,
-      h1: 'Contact Dreamy Vacations & Driving Directions',
+      h1: CONTACT_PAGE_CONTENT.h1,
       breadcrumbName: 'Contact',
       schemas: [LODGING_SCHEMA],
-      sectionsHtml: `<p class="text-white/75">Address: Harangi Reservoir Road, Chikkathur Village, Kushalnagar, Karnataka 571232, India.</p>
-        <p class="text-white/75">GPS Coordinates: 12.486260, 75.940539 | Phone &amp; WhatsApp: <a href="tel:+919902960484" class="text-[#e2d7c5] underline">+91 99029 60484</a></p>
-        <p class="text-sm"><a href="${GOOGLE_MAPS_URL}" class="text-[#e2d7c5] underline">Open Dreamy Vacations on Google Maps</a> | <a href="${WHATSAPP_URL}" class="text-[#e2d7c5] underline">Message on WhatsApp</a></p>`,
+      sectionsHtml: `<p class="text-white/75 leading-relaxed">${escapeHtml(CONTACT_PAGE_CONTENT.intro)}</p>
+        <section class="space-y-4" aria-labelledby="contact-channels-heading">
+          <h2 id="contact-channels-heading" class="text-2xl font-display text-[#e2d7c5]">${escapeHtml(CONTACT_PAGE_CONTENT.channelsHeading)}</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <article class="bg-[#121212] border border-white/10 rounded-xl p-6 space-y-3">
+              <h3 class="text-xl font-display text-white">${escapeHtml(CONTACT_PAGE_CONTENT.channels.phone.title)}</h3>
+              <p class="text-sm text-white/70">${escapeHtml(CONTACT_PAGE_CONTENT.channels.phone.description)}</p>
+              <p class="font-mono text-sm text-[#e2d7c5]">${escapeHtml(RESORT_CONTACT_INFO.phoneDisplay)}</p>
+              <p><a href="${RESORT_CONTACT_INFO.phoneHref}" class="text-[#e2d7c5] underline">${escapeHtml(CONTACT_PAGE_CONTENT.channels.phone.ctaLabel)}</a></p>
+            </article>
+            <article class="bg-[#121212] border border-white/10 rounded-xl p-6 space-y-3">
+              <h3 class="text-xl font-display text-white">${escapeHtml(CONTACT_PAGE_CONTENT.channels.whatsapp.title)}</h3>
+              <p class="text-sm text-white/70">${escapeHtml(CONTACT_PAGE_CONTENT.channels.whatsapp.description)}</p>
+              <p class="font-mono text-sm text-emerald-400">${escapeHtml(RESORT_CONTACT_INFO.phoneDisplay)}</p>
+              <p><a href="${getWhatsAppEnquiryUrl('/contact')}" target="_blank" rel="noopener noreferrer" class="text-[#e2d7c5] underline">${escapeHtml(CONTACT_PAGE_CONTENT.channels.whatsapp.ctaLabel)}</a></p>
+            </article>
+            <article class="bg-[#121212] border border-white/10 rounded-xl p-6 space-y-3">
+              <h3 class="text-xl font-display text-white">${escapeHtml(CONTACT_PAGE_CONTENT.channels.location.title)}</h3>
+              <address class="not-italic text-sm text-white/70 leading-relaxed">${escapeHtml(RESORT_CONTACT_INFO.address)}</address>
+              <p class="font-mono text-xs text-[#e2d7c5]">Coordinates: ${escapeHtml(RESORT_CONTACT_INFO.coordinates)}</p>
+              <p><a href="${GOOGLE_MAPS_URL}" target="_blank" rel="noopener noreferrer" class="text-[#e2d7c5] underline">Open in Google Maps</a></p>
+            </article>
+          </div>
+        </section>
+        <section class="space-y-3" aria-labelledby="interactive-location-map-heading">
+          <h2 id="interactive-location-map-heading" class="text-2xl font-display text-[#e2d7c5]">${escapeHtml(CONTACT_PAGE_CONTENT.mapSection.heading)}</h2>
+          <p class="text-sm text-white/75">${escapeHtml(RESORT_CONTACT_INFO.address)}</p>
+          <p class="text-sm text-white/70 leading-relaxed">${escapeHtml(CONTACT_PAGE_CONTENT.mapSection.staticDescription)}</p>
+          <p class="text-sm"><a href="${GOOGLE_MAPS_URL}" target="_blank" rel="noopener noreferrer" class="text-[#e2d7c5] underline">${escapeHtml(CONTACT_PAGE_CONTENT.mapSection.navigateLabel)}</a></p>
+        </section>
+        <nav aria-label="Helpful planning links" class="pt-4">
+          <ul class="flex flex-wrap gap-4 text-sm">
+            ${CONTACT_PAGE_CONTENT.planningLinks
+              .map((link) => `<li><a href="${escapeHtml(link.to)}" class="text-[#e2d7c5] underline">${escapeHtml(link.label)}</a></li>`)
+              .join('\n            ')}
+          </ul>
+        </nav>`,
     },
     {
       route: 'gallery',
@@ -1660,6 +2002,15 @@ export function prerenderBlogPlugin(): Plugin {
 
       const distHtml = fs.readFileSync(distIndexPath, 'utf-8');
       const { gtmBlock, assetTags } = extractHeadParts(distHtml);
+
+      // 0. Sync Homepage initial HTML inside dist/index.html from shared HOME_PAGE_CONTENT
+      const syncedHomepageHtml = distHtml.replace(
+        /<div id="root">[\s\S]*?<\/div>\s*(?=<script\b|<\/body>)/i,
+        `${buildHomepageRootHtml()}\n    `
+      );
+      if (syncedHomepageHtml !== distHtml) {
+        fs.writeFileSync(distIndexPath, syncedHomepageHtml, 'utf-8');
+      }
 
       // 1. Blog index & active canonical blog posts only (redirected /blog/* URLs are intentionally omitted)
       writeRouteHtml(distDir, 'blog', buildBlogIndexHtml(gtmBlock, assetTags));

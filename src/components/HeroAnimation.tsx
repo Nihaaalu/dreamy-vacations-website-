@@ -2,6 +2,7 @@ import { motion } from 'motion/react';
 import { Phone } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 import { getWhatsAppEnquiryUrl } from '../lib/whatsapp';
+import { HOME_PAGE_CONTENT, RESORT_CONTACT_INFO } from '../sitePagesContent';
 
 function WhatsAppIcon({ className = 'w-4 h-4' }: { className?: string }) {
   return (
@@ -87,7 +88,7 @@ export default function HeroAnimation({}: HeroAnimationProps) {
           className="text-[10px] tracking-[6px] font-sub font-semibold text-white uppercase opacity-90 select-none"
           id="hero-mini-wordmark"
         >
-          DREAMY VACATIONS
+          {HOME_PAGE_CONTENT.hero.miniWordmark}
         </motion.div>
       </div>
 
@@ -107,9 +108,9 @@ export default function HeroAnimation({}: HeroAnimationProps) {
           style={{ textShadow: '0 4px 20px rgba(0,0,0,0.35)' }}
           id="hero-title"
         >
-          <span className="block">Dreamy Vacations</span>
+          <span className="block">{HOME_PAGE_CONTENT.hero.titleLine1}</span>
           <span className="block text-sm sm:text-lg md:text-xl font-sub font-normal text-[#e2d7c5] mt-2 tracking-wide uppercase">
-            Family Resort in Kushalnagar, Coorg
+            {HOME_PAGE_CONTENT.hero.titleLine2}
           </span>
         </motion.h1>
 
@@ -126,7 +127,7 @@ export default function HeroAnimation({}: HeroAnimationProps) {
           style={{ letterSpacing: '0.25em', opacity: 0.75, marginTop: '12px', marginBottom: '32px' }}
           id="hero-tagline"
         >
-          WHERE DREAMS UNFOLD
+          {HOME_PAGE_CONTENT.hero.tagline}
         </motion.span>
 
         {/* DESCRIPTION (Fades in at 1.2s) */}
@@ -142,7 +143,7 @@ export default function HeroAnimation({}: HeroAnimationProps) {
           style={{ marginTop: '12px' }}
           id="hero-description"
         >
-          Comfortable family and group accommodation in Kushalnagar, Coorg.
+          {HOME_PAGE_CONTENT.hero.description}
         </motion.p>
 
         {/* HERO BOOKING BUTTONS (Fade in at 1.4s) */}
@@ -170,8 +171,8 @@ export default function HeroAnimation({}: HeroAnimationProps) {
           </a>
 
           <a
-            href="tel:+919902960484"
-            aria-label="Call Dreamy Vacations at +91 99029 60484"
+            href={RESORT_CONTACT_INFO.phoneHref}
+            aria-label={`Call Dreamy Vacations at ${RESORT_CONTACT_INFO.phoneDisplay}`}
             className="w-full sm:w-auto min-w-[184px] h-[46px] px-7 bg-[#6b5b4b] hover:bg-[#85725f] text-white border border-[#e2d7c5]/20 font-sub font-semibold rounded-full text-[11px] tracking-[0.18em] uppercase transition-all duration-300 ease-out shadow-md flex items-center justify-center gap-2.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e2d7c5]"
             id="hero-call-now-btn"
           >

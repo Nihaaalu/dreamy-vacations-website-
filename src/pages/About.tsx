@@ -2,76 +2,37 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { MapPin, Coffee, Trees, Waves, Users, Gamepad2, Compass, Car, ArrowRight } from 'lucide-react';
+import {
+  ABOUT_PAGE_CONTENT,
+  type AboutRouteIconKey,
+  type AboutValueIconKey,
+} from '../sitePagesContent';
 
-const routes = [
-  {
-    id: 1,
-    name: "Kushalnagar Explorer",
-    duration: "Full-Day Scenic Route",
-    description: "Discover the highlights surrounding Dreamy Vacations on a thoughtfully planned full-day journey, combining cultural landmarks, wildlife experiences, scenic reservoirs, and nature retreats—all within a comfortable driving route.",
-    includes: [
-      "Harangi Dam",
-      "Namdroling Monastery (Golden Temple)",
-      "Kaveri Nisargadhama",
-      "Dubare Elephant Camp",
-      "Chiklihole Reservoir"
-    ],
-    plan: {
-      label: "Ideal Plan",
-      value: "Begin after breakfast and comfortably return by evening."
-    },
-    icon: Compass
-  },
-  {
-    id: 2,
-    name: "Madikeri Scenic Drive",
-    duration: "Approx. Full-Day Tour",
-    description: "Journey through Coorg's beautiful highlands and mist-covered lookouts, taking you from stunning waterfalls to panoramic mountaintops.",
-    includes: [
-      "Raja's Seat",
-      "Abbey Falls",
-      "Mandalpatti Peak"
-    ],
-    extension: "Continue onward to Bhagamandala and Talacauvery if you wish to experience Coorg's scenic highlands and spiritual landmarks during the same journey.",
-    icon: Car
-  }
-];
+const ROUTE_ICONS: Record<AboutRouteIconKey, typeof Compass> = {
+  compass: Compass,
+  car: Car,
+};
 
+const VALUE_ICONS: Record<AboutValueIconKey, typeof Coffee> = {
+  coffee: Coffee,
+  trees: Trees,
+  waves: Waves,
+  mapPin: MapPin,
+  users: Users,
+  gamepad: Gamepad2,
+};
+
+const routes = ABOUT_PAGE_CONTENT.nearbyAttractions.routes.map((route) => ({
+  ...route,
+  icon: ROUTE_ICONS[route.iconKey],
+}));
 
 export default function About() {
   const [hoveredRoute, setHoveredRoute] = useState<number | null>(null);
-  const chooseUsItems = [
-    {
-      icon: Coffee,
-      title: 'Freshly Prepared Cuisine',
-      desc: 'Enjoy freshly prepared vegetarian and non-vegetarian meals made with quality ingredients, thoughtfully served to provide a comfortable dining experience for every guest.'
-    },
-    {
-      icon: Trees,
-      title: 'Peaceful Environment',
-      desc: 'Nestled in a serene village setting in Kushalnagar, away from high-density commercial noise.'
-    },
-    {
-      icon: Waves,
-      title: 'Swimming Pool',
-      desc: 'An expansive outdoor swimming pool and active rain dance setup for safe family recreation.'
-    },
-    {
-      icon: MapPin,
-      title: 'Prime Location',
-      desc: 'Convenient travel proximity to the Golden Temple, Kaveri Nisargadhama, and Dubare Elephant Camp.'
-    },
-    {
-      icon: Users,
-      title: 'Family Friendly',
-      desc: 'A safe, peaceful resort environment thoughtfully designed for multi-generational comfort.'
-    },
-    {
-      icon: Gamepad2,
-      title: 'Indoor Activities',
-      desc: 'Spacious common areas and recreational options to keep everyone entertained during leisure hours.'
-    }
-  ];
+  const chooseUsItems = ABOUT_PAGE_CONTENT.whyChooseUs.items.map((item) => ({
+    ...item,
+    icon: VALUE_ICONS[item.iconKey],
+  }));
 
   return (
     <div className="w-full bg-[#0d0d0d] text-white font-sans min-h-screen" id="about-page-container">
@@ -96,19 +57,19 @@ export default function About() {
               fontWeight: 600
             }}
           >
-            OUR STORY
+            {ABOUT_PAGE_CONTENT.eyebrow}
           </span>
           <h1 
             className="text-3xl sm:text-4xl md:text-5xl font-display font-light text-white tracking-tight"
             style={{ lineHeight: '1.1' }}
           >
-            Where Comfort Meets Hospitality
+            {ABOUT_PAGE_CONTENT.h1}
           </h1>
           <p 
             className="text-sm md:text-base text-white/70 font-light max-w-2xl mx-auto" 
             style={{ lineHeight: '1.8' }}
           >
-            Nestled in Kushalnagar, Dreamy Vacations offers thoughtfully designed accommodations, family experiences, and memorable stays in Coorg.
+            {ABOUT_PAGE_CONTENT.intro}
           </p>
         </div>
       </header>
@@ -134,53 +95,32 @@ export default function About() {
                 fontWeight: 600
               }}
             >
-              ABOUT DREAMY VACATIONS
+              {ABOUT_PAGE_CONTENT.story.eyebrow}
             </span>
             <h2 
               className="text-2xl sm:text-3xl font-display font-light text-white tracking-tight"
               style={{ lineHeight: '1.1' }}
             >
-              Our Heritage & Philosophy
+              {ABOUT_PAGE_CONTENT.story.heading}
             </h2>
           </div>
 
           {/* Editorial Paragraphs (Max 2-3 sentences per paragraph, left aligned, max-width 650px) */}
           <div className="space-y-6">
-            <p 
-              className="text-sm md:text-base text-white/70 font-light"
-              style={{
-                textAlign: 'left',
-                maxWidth: '650px',
-                margin: '0 auto 24px auto',
-                lineHeight: '1.8'
-              }}
-            >
-              Dreamy Vacations is located in Kushalnagar, Coorg, Karnataka. We provide comfortable accommodation options for families, groups, and travelers looking for a convenient stay experience with essential amenities and recreational facilities.
-            </p>
-
-            <p 
-              className="text-sm md:text-base text-white/70 font-light"
-              style={{
-                textAlign: 'left',
-                maxWidth: '650px',
-                margin: '0 auto 24px auto',
-                lineHeight: '1.8'
-              }}
-            >
-              Located at Harangi Reservoir Road, Chikkathur Village, Kushalnagar, Karnataka 571232, India, our property is structured specifically to accommodate those seeking a peaceful rest away from high-density commercial hubs. We offer a perfect balance of tranquility and accessibility, remaining within close driving distance of Coorg's most popular travel sights.
-            </p>
-
-            <p 
-              className="text-sm md:text-base text-white/70 font-light"
-              style={{
-                textAlign: 'left',
-                maxWidth: '650px',
-                margin: '0 auto 24px auto',
-                lineHeight: '1.8'
-              }}
-            >
-              Our facilities are thoughtfully designed for families, couples, and groups, featuring an expansive outdoor swimming pool, rain dance area, spacious family accommodations, and comfortable recreational spaces. We are committed to maintaining high standards of cleanliness, attentive service, and a peaceful atmosphere to ensure a relaxing and memorable stay.
-            </p>
+            {ABOUT_PAGE_CONTENT.story.paragraphs.map((paragraph, pIdx) => (
+              <p
+                key={pIdx}
+                className="text-sm md:text-base text-white/70 font-light"
+                style={{
+                  textAlign: 'left',
+                  maxWidth: '650px',
+                  margin: '0 auto 24px auto',
+                  lineHeight: '1.8'
+                }}
+              >
+                {paragraph}
+              </p>
+            ))}
           </div>
 
         </div>
@@ -202,16 +142,16 @@ export default function About() {
             <span 
               className="uppercase font-sub block mb-3 text-[11px] text-[#e2d7c5] tracking-[0.25em] font-light opacity-80"
             >
-              EXPLORE THE SURROUNDINGS
+              {ABOUT_PAGE_CONTENT.nearbyAttractions.eyebrow}
             </span>
             <h2 
               className="text-3xl sm:text-4xl md:text-5xl font-display font-light text-white tracking-tight mb-4 leading-tight"
             >
-              Perfectly Positioned<br />
-              <span className="text-[#e2d7c5]">Near Coorg's Best Attractions</span>
+              {ABOUT_PAGE_CONTENT.nearbyAttractions.headingLine1}<br />
+              <span className="text-[#e2d7c5]">{ABOUT_PAGE_CONTENT.nearbyAttractions.headingLine2}</span>
             </h2>
             <p className="text-sm md:text-base text-white/50 font-light leading-relaxed">
-              Stay in a peaceful location while remaining within easy driving distance of Coorg's most celebrated destinations.
+              {ABOUT_PAGE_CONTENT.nearbyAttractions.intro}
             </p>
           </div>
 
@@ -225,8 +165,8 @@ export default function About() {
                 <MapPin className="w-6 h-6 stroke-[1.75]" />
               </div>
             </div>
-            <h3 className="mt-4 text-base font-display font-medium text-white tracking-wide">Dreamy Vacations</h3>
-            <span className="text-[10px] uppercase font-sub tracking-[0.2em] text-[#8a7460] mt-1 font-semibold">Our Resort (Kushalnagar)</span>
+            <h3 className="mt-4 text-base font-display font-medium text-white tracking-wide">{ABOUT_PAGE_CONTENT.nearbyAttractions.hubTitle}</h3>
+            <span className="text-[10px] uppercase font-sub tracking-[0.2em] text-[#8a7460] mt-1 font-semibold">{ABOUT_PAGE_CONTENT.nearbyAttractions.hubSubtitle}</span>
           </div>
 
           {/* Desktop Curated Routes Grid Container */}
@@ -514,13 +454,13 @@ export default function About() {
                 fontWeight: 600
               }}
             >
-              OUR VALUES
+              {ABOUT_PAGE_CONTENT.whyChooseUs.eyebrow}
             </span>
             <h2 
               className="text-2xl sm:text-3xl font-display font-light text-white tracking-tight"
               style={{ lineHeight: '1.1' }}
             >
-              Why Choose Us
+              {ABOUT_PAGE_CONTENT.whyChooseUs.heading}
             </h2>
           </div>
 
@@ -552,36 +492,25 @@ export default function About() {
           </div>
           {/* Subtle Crawlable Exploration Strip */}
           <div className="mt-14 pt-8 border-t border-white/5 flex flex-wrap items-center justify-center gap-3 text-xs">
-            <Link
-              to="/rooms"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#6b5b4b] hover:bg-[#85725f] text-white font-sub uppercase tracking-[0.14em] text-[11px] transition-colors"
-            >
-              Explore Rooms <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-            <Link
-              to="/rooms/families"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-white/10 hover:border-[#e2d7c5]/40 text-white/80 hover:text-[#e2d7c5] transition-colors"
-            >
-              Family Rooms in Coorg
-            </Link>
-            <Link
-              to="/blog/places-to-visit-in-coorg"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-white/10 hover:border-[#e2d7c5]/40 text-white/80 hover:text-[#e2d7c5] transition-colors"
-            >
-              Best Places to Visit in Coorg
-            </Link>
-            <Link
-              to="/travel-guide/coorg-trip-plan-2-days"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-white/10 hover:border-[#e2d7c5]/40 text-white/80 hover:text-[#e2d7c5] transition-colors"
-            >
-              2-Day Coorg Trip Plan
-            </Link>
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-white/10 hover:border-[#e2d7c5]/40 text-white/80 hover:text-[#e2d7c5] transition-colors"
-            >
-              Directions &amp; Contact
-            </Link>
+            {ABOUT_PAGE_CONTENT.explorationLinks.map((link, idx) =>
+              idx === 0 ? (
+                <Link
+                  key={link.to}
+                  to={link.to}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#6b5b4b] hover:bg-[#85725f] text-white font-sub uppercase tracking-[0.14em] text-[11px] transition-colors"
+                >
+                  {link.label} <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              ) : (
+                <Link
+                  key={link.to}
+                  to={link.to}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-white/10 hover:border-[#e2d7c5]/40 text-white/80 hover:text-[#e2d7c5] transition-colors"
+                >
+                  {link.label}
+                </Link>
+              )
+            )}
           </div>
         </div>
       </section>

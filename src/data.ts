@@ -1,5 +1,6 @@
 import type { SyntheticEvent } from 'react';
 import { RoomType, Facility, GalleryItem } from './types';
+import { ACCOMMODATION_CATEGORY_ITEMS } from './sitePagesContent';
 
 // Scan all room images and gallery images dynamically from verified project folders
 const globRoomImages = (import.meta as any).glob(
@@ -60,44 +61,23 @@ export interface RoomCategoryCardData {
   route: string;
 }
 
-export const ACCOMMODATION_CATEGORIES: RoomCategoryCardData[] = [
-  {
-    id: 'couples',
-    title: 'Rooms for Couples',
-    homeDescription:
-      'Private cottages with king-size double bedding, warm wood finishes, and peaceful garden surroundings for two.',
-    roomsPageIntro:
-      'Private cottages with king-size double bedding, warm wood finishes, and serene garden surroundings tailored for two.',
-    coverImage: resolveRoomPhoto('df1.jpeg'),
-    coverAlt:
-      'Double bedroom for couples with warm wooden ceiling and crisp linens at Dreamy Vacations Coorg',
-    route: '/rooms/couples',
-  },
-  {
-    id: 'families',
-    title: 'Rooms for Families',
-    homeDescription:
-      'Spacious ground-level cottages with cozy interiors and easy access steps from our pool and play areas.',
-    roomsPageIntro:
-      'Spacious ground-level cottages with comfortable sleeping layouts steps away from our pool and play areas.',
-    coverImage: resolveGalleryPhoto('WhatsApp Image 2026-07-14 at 9.44.27 AM (3).jpeg'),
-    coverAlt:
-      'Ground-level family cottage row with veranda seating surrounded by tropical palms at Dreamy Vacations Coorg',
-    route: '/rooms/families',
-  },
-  {
-    id: 'group-booking',
-    title: 'Group Booking',
-    homeDescription:
-      'Adjoining cottages and multi-bed stays around our central courtyard with custom Coorg dining and campfires.',
-    roomsPageIntro:
-      'Adjoining cottages and multi-bed units arranged around our private courtyard with custom Coorg dining and evening campfires.',
-    coverImage: resolveRoomPhoto('WhatsApp Image 2026-07-14 at 12.07.32 PM (4).jpeg'),
-    coverAlt:
-      'Aerial view of Dreamy Vacations cottages and open central courtyard for group stays in Kushalnagar, Coorg',
-    route: '/rooms/group-booking',
-  },
-];
+const CATEGORY_RESOLVED_COVERS: Record<'couples' | 'families' | 'group-booking', string> = {
+  couples: resolveRoomPhoto('df1.jpeg'),
+  families: resolveGalleryPhoto('WhatsApp Image 2026-07-14 at 9.44.27 AM (3).jpeg'),
+  'group-booking': resolveRoomPhoto('WhatsApp Image 2026-07-14 at 12.07.32 PM (4).jpeg'),
+};
+
+export const ACCOMMODATION_CATEGORIES: RoomCategoryCardData[] = ACCOMMODATION_CATEGORY_ITEMS.map(
+  (item) => ({
+    id: item.id,
+    title: item.title,
+    homeDescription: item.homeDescription,
+    roomsPageIntro: item.roomsPageIntro,
+    coverImage: CATEGORY_RESOLVED_COVERS[item.id],
+    coverAlt: item.coverAlt,
+    route: item.route,
+  })
+);
 
 export function getRoomImages(folderName: string, coverFilename: string): string[] {
   const possibleFolders = [folderName];

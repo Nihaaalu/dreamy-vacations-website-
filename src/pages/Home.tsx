@@ -13,6 +13,22 @@ import {
   ACCOMMODATION_CATEGORIES,
   handleRoomImageError,
 } from '../data';
+import {
+  HOME_PAGE_CONTENT,
+  RESORT_CONTACT_INFO,
+  type HomeFacilityIconKey,
+} from '../sitePagesContent';
+
+const HOME_FACILITY_ICONS: Record<HomeFacilityIconKey, typeof Waves> = {
+  waves: Waves,
+  sparkles: Sparkles,
+  gamepad: Gamepad2,
+  heart: Heart,
+  bed: Bed,
+  car: Car,
+  home: HomeIcon,
+  wifi: Wifi,
+};
 
 interface HomeProps {
   onOpenBooking?: (roomName: string) => void;
@@ -25,34 +41,12 @@ export default function Home({}: HomeProps) {
 
   const galleryImages = GALLERY_ITEMS;
 
-  const facilities = [
-    { icon: Waves, name: 'Swimming Pool', desc: 'A pristine outdoor sanctuary to refresh and unwind.' },
-    { icon: Sparkles, name: 'Rain Dance', desc: 'Immersive rhythmic mist system with private ambient sound.' },
-    { icon: Gamepad2, name: 'Indoor Games', desc: 'Carrom, chess, and curated tabletop recreation for quiet afternoons.' },
-    { icon: Heart, name: 'Family Friendly', desc: 'Sober, private, and exceptionally safe grounds for child-friendly leisure.' },
-    { icon: Bed, name: 'Premium Bedding', desc: 'Spacious accommodations outfitted with exceptionally cozy, high-quality mattresses.' },
-    { icon: Car, name: 'Secure Parking', desc: 'Spacious on-site private space for vehicles and travel buses.' },
-    { icon: HomeIcon, name: 'Outdoor Seating', desc: 'Symmetric landscape sitting zones flanked by luxury native greenery.' },
-    { icon: Wifi, name: 'Free WiFi', desc: 'High-speed fiber connectivity running seamlessly across all rooms.' }
-  ];
+  const facilities = HOME_PAGE_CONTENT.facilities.items.map((item) => ({
+    ...item,
+    icon: HOME_FACILITY_ICONS[item.iconKey],
+  }));
 
-  const reviews = [
-    {
-      name: "Suresh Kumar",
-      location: "Bangalore",
-      text: "Very comfortable stay with family. The suites are exceptionally clean, spacious, and the surrounding Coorg atmosphere is wonderfully peaceful."
-    },
-    {
-      name: "Priyanka Patel",
-      location: "Mumbai",
-      text: "Excellent rooms and a pristine swimming pool. The children thoroughly loved the play areas. A trustworthy retreat for family reunions!"
-    },
-    {
-      name: "Rohan D'Souza",
-      location: "Mangalore",
-      text: "Peaceful atmosphere and friendly staff. It feels like an exclusive luxury property while remaining deeply comfortable and authentic."
-    }
-  ];
+  const reviews = HOME_PAGE_CONTENT.reviews.items;
 
   const accommodationCategories = ACCOMMODATION_CATEGORIES;
 
@@ -80,10 +74,10 @@ export default function Home({}: HomeProps) {
         id="home-trust-bar"
       >
         <p className="font-display font-medium text-lg sm:text-xl md:text-2xl tracking-tight leading-relaxed max-w-3xl text-[#111111]">
-          "Welcoming guests to Coorg with comfort and care."
+          {HOME_PAGE_CONTENT.trustBar.quote}
         </p>
         <span className="text-[11px] font-sub font-semibold tracking-[0.18em] text-[#6b5b4b]/80 uppercase block mt-4">
-          Trusted by hundreds of families visiting Coorg
+          {HOME_PAGE_CONTENT.trustBar.caption}
         </span>
       </section>
 
@@ -94,18 +88,15 @@ export default function Home({}: HomeProps) {
       <section className="py-16 md:py-20 px-6 sm:px-12 lg:px-20 bg-[#0d0d0d] border-b border-white/5" id="home-intro-editorial">
         <div className="max-w-4xl mx-auto text-center space-y-6">
           <span className="text-[10px] font-sub font-semibold tracking-[0.25em] text-[#e2d7c5] uppercase block opacity-80">
-            A TRANQUIL RETREAT IN KODAGU
+            {HOME_PAGE_CONTENT.editorialIntro.eyebrow}
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-light text-white tracking-tight leading-tight">
-            A Peaceful Family Resort in Kushalnagar, Coorg
+            {HOME_PAGE_CONTENT.editorialIntro.heading}
           </h2>
           <div className="space-y-4 text-sm sm:text-base text-white/70 font-light leading-relaxed max-w-3xl mx-auto text-left sm:text-center">
-            <p>
-              Dreamy Vacations is a peaceful resort located in Chikkathur Village near Kushalnagar, Coorg. Set amidst calm village surroundings away from high-density traffic bottlenecks, our property is tailored for families, couples, and traveling groups seeking clean, comfortable accommodation and warm local hospitality.
-            </p>
-            <p>
-              Positioned at the eastern gateway to Coorg, our resort offers spacious rooms, an outdoor swimming pool with filtered water, an active musical rain dance arena, tabletop indoor games, and cozy evening campfire setups. With flat, easily navigable roadways from Bangalore and Mysore via the expressway, you can check in easily without the fatigue of steep mountain hairpin bends.
-            </p>
+            {HOME_PAGE_CONTENT.editorialIntro.paragraphs.map((paragraph, idx) => (
+              <p key={idx}>{paragraph}</p>
+            ))}
           </div>
         </div>
       </section>
@@ -117,14 +108,14 @@ export default function Home({}: HomeProps) {
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
             <div className="space-y-4">
               <span className="text-[10px] font-sub font-semibold tracking-[0.3em] text-[#e2d7c5] uppercase block opacity-70">
-                LUXURY ACCOMMODATION
+                {HOME_PAGE_CONTENT.accommodation.eyebrow}
               </span>
               <h2 className="text-[32px] sm:text-[46px] font-display font-medium text-white tracking-tight leading-tight">
-                Our Accommodation
+                {HOME_PAGE_CONTENT.accommodation.heading}
               </h2>
             </div>
             <p className="mt-4 md:mt-0 text-xs sm:text-sm text-white/60 font-light max-w-md leading-relaxed">
-              Thoughtfully arranged cottages and multi-bed suites tailored for couples, families, and traveling groups in Kushalnagar.
+              {HOME_PAGE_CONTENT.accommodation.description}
             </p>
           </div>
 
@@ -206,10 +197,10 @@ export default function Home({}: HomeProps) {
           
           <div className="text-center max-w-2xl mx-auto mb-20 space-y-4">
             <span className="text-[10px] font-sub font-semibold tracking-[0.18em] text-[#e2d7c5] uppercase block opacity-70">
-              EDITORIAL CURATION
+              {HOME_PAGE_CONTENT.facilities.eyebrow}
             </span>
             <h2 className="text-[32px] sm:text-[42px] font-display font-light text-white tracking-tight">
-              On-Site Resort Facilities
+              {HOME_PAGE_CONTENT.facilities.heading}
             </h2>
           </div>
 
@@ -249,10 +240,10 @@ export default function Home({}: HomeProps) {
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-7 md:mb-16">
             <div className="flex flex-col">
               <span className="text-[10px] font-sub font-light tracking-[0.25em] text-[#e2d7c5]/70 uppercase block mb-3 md:mb-4">
-                FINE ARCHITECTURE
+                {HOME_PAGE_CONTENT.gallery.eyebrow}
               </span>
               <h2 className="text-[32px] sm:text-[46px] font-display font-medium text-white tracking-tight leading-tight">
-                Resort Gallery
+                {HOME_PAGE_CONTENT.gallery.heading}
               </h2>
             </div>
           </div>
@@ -272,7 +263,7 @@ export default function Home({}: HomeProps) {
                 <div className="w-full h-full overflow-hidden">
                   <img
                     src={img.src}
-                    alt={`Resort view ${index + 1}`}
+                    alt={HOME_PAGE_CONTENT.gallery.previewAlts[index] || `Dreamy Vacations resort photo ${index + 1} in Kushalnagar, Coorg`}
                     width={400}
                     height={300}
                     loading="lazy"
@@ -312,116 +303,65 @@ export default function Home({}: HomeProps) {
           
           <div className="text-center max-w-3xl mx-auto space-y-4">
             <span className="text-[10px] font-sub font-semibold tracking-[0.25em] text-[#e2d7c5] uppercase block opacity-80">
-              CENTRAL GATEWAY LOCATION
+              {HOME_PAGE_CONTENT.attractions.eyebrow}
             </span>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-light text-white tracking-tight leading-tight">
-              Places to Visit Near Kushalnagar &amp; Coorg Sightseeing
+              {HOME_PAGE_CONTENT.attractions.heading}
             </h2>
             <p className="text-sm md:text-base text-white/70 font-light leading-relaxed">
-              Basing yourself in Kushalnagar allows you to experience Coorg's most celebrated cultural, wildlife, and natural attractions without unnecessary backtracking. Plan an optimized 2-day or 3-day Coorg travel itinerary with renowned sights located just minutes away.
+              {HOME_PAGE_CONTENT.attractions.description}
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <Link
-              to="/blog/namdroling-monastery-golden-temple-guide"
-              className="group bg-[#121212] hover:border-[#e2d7c5]/30 p-6 rounded-2xl border border-white/5 space-y-3 transition-colors flex flex-col justify-between"
-            >
-              <div className="space-y-3">
-                <span className="text-[10px] font-mono text-[#e2d7c5] uppercase tracking-wider block">12 MINS DRIVE (6 KM)</span>
-                <h3 className="text-lg font-display font-light text-white group-hover:text-[#e2d7c5] transition-colors">Namdroling Golden Temple</h3>
-                <p className="text-xs text-white/60 font-light leading-relaxed">
-                  South India's iconic Tibetan settlement in Bylakuppe with 60-foot and 58-foot gilded Buddha statues, tranquil prayer halls, and traditional Tibetan handicraft markets.
-                </p>
-              </div>
-              <span className="text-[11px] text-[#e2d7c5] inline-flex items-center gap-1 pt-1">
-                Timings &amp; Visitor Guide <ArrowRight className="w-3 h-3" />
-              </span>
-            </Link>
-
-            <Link
-              to="/blog/nisargadhama-guide"
-              className="group bg-[#121212] hover:border-[#e2d7c5]/30 p-6 rounded-2xl border border-white/5 space-y-3 transition-colors flex flex-col justify-between"
-            >
-              <div className="space-y-3">
-                <span className="text-[10px] font-mono text-[#e2d7c5] uppercase tracking-wider block">8 MINS DRIVE (4 KM)</span>
-                <h3 className="text-lg font-display font-light text-white group-hover:text-[#e2d7c5] transition-colors">Kaveri Nisargadhama</h3>
-                <p className="text-xs text-white/60 font-light leading-relaxed">
-                  A 64-acre lush island formed by the River Cauvery, featuring a picturesque suspension bridge, bamboo groves, rabbit burrow park, and deer sanctuary.
-                </p>
-              </div>
-              <span className="text-[11px] text-[#e2d7c5] inline-flex items-center gap-1 pt-1">
-                Timings &amp; Visitor Guide <ArrowRight className="w-3 h-3" />
-              </span>
-            </Link>
-
-            <Link
-              to="/blog/dubare-elephant-camp-guide"
-              className="group bg-[#121212] hover:border-[#e2d7c5]/30 p-6 rounded-2xl border border-white/5 space-y-3 transition-colors flex flex-col justify-between"
-            >
-              <div className="space-y-3">
-                <span className="text-[10px] font-mono text-[#e2d7c5] uppercase tracking-wider block">20 MINS DRIVE (14 KM)</span>
-                <h3 className="text-lg font-display font-light text-white group-hover:text-[#e2d7c5] transition-colors">Dubare Elephant Camp</h3>
-                <p className="text-xs text-white/60 font-light leading-relaxed">
-                  Historic riverside camp on the banks of the Cauvery where travelers can observe elephant morning bathing rituals, feeding, and calm river rafting.
-                </p>
-              </div>
-              <span className="text-[11px] text-[#e2d7c5] inline-flex items-center gap-1 pt-1">
-                Timings &amp; Visitor Guide <ArrowRight className="w-3 h-3" />
-              </span>
-            </Link>
-
-            <Link
-              to="/blog/harangi-dam-guide"
-              className="group bg-[#121212] hover:border-[#e2d7c5]/30 p-6 rounded-2xl border border-white/5 space-y-3 transition-colors flex flex-col justify-between"
-            >
-              <div className="space-y-3">
-                <span className="text-[10px] font-mono text-[#e2d7c5] uppercase tracking-wider block">15 MINS DRIVE (9 KM)</span>
-                <h3 className="text-lg font-display font-light text-white group-hover:text-[#e2d7c5] transition-colors">Harangi Dam &amp; Reservoir</h3>
-                <p className="text-xs text-white/60 font-light leading-relaxed">
-                  An impressive masonry reservoir surrounded by dense forest foliage, featuring a quiet tree park with landscaped walking trails and calm waterways.
-                </p>
-              </div>
-              <span className="text-[11px] text-[#e2d7c5] inline-flex items-center gap-1 pt-1">
-                Timings &amp; Visitor Guide <ArrowRight className="w-3 h-3" />
-              </span>
-            </Link>
+            {HOME_PAGE_CONTENT.attractions.cards.map((card) => (
+              <Link
+                key={card.to}
+                to={card.to}
+                className="group bg-[#121212] hover:border-[#e2d7c5]/30 p-6 rounded-2xl border border-white/5 space-y-3 transition-colors flex flex-col justify-between"
+              >
+                <div className="space-y-3">
+                  <span className="text-[10px] font-mono text-[#e2d7c5] uppercase tracking-wider block">
+                    {card.driveLabel}
+                  </span>
+                  <h3 className="text-lg font-display font-light text-white group-hover:text-[#e2d7c5] transition-colors">
+                    {card.title}
+                  </h3>
+                  <p className="text-xs text-white/60 font-light leading-relaxed">
+                    {card.description}
+                  </p>
+                </div>
+                <span className="text-[11px] text-[#e2d7c5] inline-flex items-center gap-1 pt-1">
+                  Timings &amp; Visitor Guide <ArrowRight className="w-3 h-3" />
+                </span>
+              </Link>
+            ))}
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
-            <Link
-              to="/blog/places-to-visit-in-coorg"
-              className="px-8 py-3.5 bg-[#6b5b4b] hover:bg-[#85725f] text-white text-[11px] font-sub font-semibold tracking-[0.18em] uppercase rounded-full shadow-md transition-all duration-300 ease-out flex items-center gap-2 cursor-pointer"
-            >
-              Best Places to Visit in Coorg <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-            <Link
-              to="/travel-guide/coorg-trip-plan-2-days"
-              className="px-8 py-3.5 border border-[#e2d7c5]/30 hover:border-[#e2d7c5] text-[#e2d7c5] hover:bg-[#e2d7c5]/5 text-[11px] font-sub font-semibold tracking-[0.18em] uppercase rounded-full shadow-sm transition-all duration-300 ease-out flex items-center gap-2 cursor-pointer"
-            >
-              2-Day Coorg Trip Plan <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-            <Link
-              to="/trip-planner"
-              className="px-8 py-3.5 border border-white/15 hover:border-[#e2d7c5] text-white/85 hover:text-[#e2d7c5] text-[11px] font-sub font-semibold tracking-[0.18em] uppercase rounded-full shadow-sm transition-all duration-300 ease-out flex items-center gap-2 cursor-pointer"
-            >
-              Custom Trip Planner <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
+            {HOME_PAGE_CONTENT.attractions.primaryLinks.map((link, idx) => (
+              <Link
+                key={link.to}
+                to={link.to}
+                className={
+                  idx === 0
+                    ? 'px-8 py-3.5 bg-[#6b5b4b] hover:bg-[#85725f] text-white text-[11px] font-sub font-semibold tracking-[0.18em] uppercase rounded-full shadow-md transition-all duration-300 ease-out flex items-center gap-2 cursor-pointer'
+                    : idx === 1
+                      ? 'px-8 py-3.5 border border-[#e2d7c5]/30 hover:border-[#e2d7c5] text-[#e2d7c5] hover:bg-[#e2d7c5]/5 text-[11px] font-sub font-semibold tracking-[0.18em] uppercase rounded-full shadow-sm transition-all duration-300 ease-out flex items-center gap-2 cursor-pointer'
+                      : 'px-8 py-3.5 border border-white/15 hover:border-[#e2d7c5] text-white/85 hover:text-[#e2d7c5] text-[11px] font-sub font-semibold tracking-[0.18em] uppercase rounded-full shadow-sm transition-all duration-300 ease-out flex items-center gap-2 cursor-pointer'
+                }
+              >
+                {link.label} <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            ))}
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 pt-2 text-xs text-white/55">
-            <Link to="/blog/best-time-to-visit-coorg" className="hover:text-[#e2d7c5] transition-colors">
-              Best Time to Visit Coorg &rarr;
-            </Link>
-            <Link to="/travel-guide/best-place-to-stay-in-coorg" className="hover:text-[#e2d7c5] transition-colors">
-              Where to Stay in Coorg &rarr;
-            </Link>
-            <Link to="/blog/bylakuppe-tibetan-settlement-guide" className="hover:text-[#e2d7c5] transition-colors">
-              Bylakuppe &amp; Golden Temple Guide &rarr;
-            </Link>
-            <Link to="/blog" className="hover:text-[#e2d7c5] transition-colors">
-              All Coorg Guides &rarr;
-            </Link>
+            {HOME_PAGE_CONTENT.attractions.secondaryLinks.map((link) => (
+              <Link key={link.to} to={link.to} className="hover:text-[#e2d7c5] transition-colors">
+                {link.label} &rarr;
+              </Link>
+            ))}
           </div>
 
         </div>
@@ -434,10 +374,10 @@ export default function Home({}: HomeProps) {
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-16">
             <div className="space-y-4">
               <span className="text-[10px] font-sub font-semibold tracking-[0.3em] text-[#e2d7c5] uppercase block opacity-70">
-                GUEST VOICES
+                {HOME_PAGE_CONTENT.reviews.eyebrow}
               </span>
               <h2 className="text-[32px] sm:text-[46px] font-display font-medium text-white tracking-tight leading-tight">
-                What Guests Say
+                {HOME_PAGE_CONTENT.reviews.heading}
               </h2>
             </div>
 
@@ -510,10 +450,10 @@ export default function Home({}: HomeProps) {
           
           <div className="text-center max-w-2xl mx-auto mb-20 space-y-4">
             <span className="text-[10px] font-sub font-semibold tracking-[0.18em] text-[#e2d7c5] uppercase block opacity-70">
-              KUSHALNAGAR, COORG
+              {HOME_PAGE_CONTENT.location.eyebrow}
             </span>
             <h2 className="text-[32px] sm:text-[42px] font-display font-light text-white tracking-tight">
-              Find Us
+              {HOME_PAGE_CONTENT.location.heading}
             </h2>
           </div>
 
@@ -525,15 +465,15 @@ export default function Home({}: HomeProps) {
               <div className="space-y-8">
                 <div>
                   <h3 className="text-2xl font-display font-light text-white mb-3">
-                    Dreamy Vacations
+                    {RESORT_CONTACT_INFO.propertyName}
                   </h3>
                   <div className="flex items-start gap-3 text-sm text-white/80 font-sans font-light leading-relaxed">
                     <MapPin className="w-5 h-5 text-[#e2d7c5] flex-shrink-0 mt-0.5" />
                     <span>
-                      Harangi Reservoir Road,<br />
-                      Chikkathur Village,<br />
-                      Kushalnagar, Karnataka 571232,<br />
-                      India.
+                      {RESORT_CONTACT_INFO.addressLines[0]}<br />
+                      {RESORT_CONTACT_INFO.addressLines[1]}<br />
+                      {RESORT_CONTACT_INFO.addressLines[2]}<br />
+                      {RESORT_CONTACT_INFO.addressLines[3]}
                     </span>
                   </div>
                 </div>
@@ -542,16 +482,16 @@ export default function Home({}: HomeProps) {
 
                 <div className="space-y-4">
                   <span className="text-[9px] font-sub font-semibold tracking-widest text-[#e2d7c5] uppercase block">
-                    TIMING REGIME
+                    {HOME_PAGE_CONTENT.location.timingLabel}
                   </span>
                   <div className="grid grid-cols-2 gap-4 text-xs font-mono">
                     <div>
                       <span className="text-white/40 block">CHECK-IN</span>
-                      <span className="text-white font-semibold text-sm">12:00 PM</span>
+                      <span className="text-white font-semibold text-sm">{RESORT_CONTACT_INFO.checkIn}</span>
                     </div>
                     <div>
                       <span className="text-white/40 block">CHECK-OUT</span>
-                      <span className="text-white font-semibold text-sm">11:00 AM</span>
+                      <span className="text-white font-semibold text-sm">{RESORT_CONTACT_INFO.checkOut}</span>
                     </div>
                   </div>
                 </div>
@@ -560,18 +500,18 @@ export default function Home({}: HomeProps) {
               {/* Booking Actions */}
               <div className="flex flex-col sm:flex-row gap-4 pt-4">
                 <a
-                  href="https://maps.app.goo.gl/4BtwEt1ggcWm6x5v9"
+                  href={RESORT_CONTACT_INFO.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex-1 py-3.5 px-8 bg-[#6b5b4b] hover:bg-[#85725f] text-white text-[11px] font-sub font-semibold tracking-[0.18em] uppercase rounded-full shadow-md transition-all duration-300 ease-out flex items-center justify-center gap-2 text-center"
                 >
-                  Get Directions
+                  {HOME_PAGE_CONTENT.location.directionsLabel}
                 </a>
                 <a
-                  href="tel:+919902960484"
+                  href={RESORT_CONTACT_INFO.phoneHref}
                   className="flex-1 py-3.5 px-8 border border-white/15 hover:bg-white/5 text-white text-[11px] font-sub font-semibold tracking-[0.18em] uppercase rounded-full shadow-md transition-all duration-300 ease-out flex items-center justify-center gap-2 text-center"
                 >
-                  Call Resort
+                  {HOME_PAGE_CONTENT.location.callLabel}
                 </a>
               </div>
 
