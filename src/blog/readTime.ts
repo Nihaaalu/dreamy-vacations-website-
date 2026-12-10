@@ -175,7 +175,7 @@ export function calculateArticleWordCount(post: BlogPost | BlogPostInput, slug?:
 
 export function calculateReadTimeMinutes(post: BlogPost | BlogPostInput, slug?: string): number {
   const words = calculateArticleWordCount(post, slug);
-  return Math.max(1, Math.round(words / READING_WORDS_PER_MINUTE));
+  return Math.max(1, Math.ceil(words / READING_WORDS_PER_MINUTE));
 }
 
 export function getArticleReadTime(post: BlogPost | BlogPostInput, slug?: string): string {
