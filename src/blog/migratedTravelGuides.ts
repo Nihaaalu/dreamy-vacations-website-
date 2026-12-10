@@ -31,8 +31,8 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPostInput> = {
     heroCaption:
       'Spend Day 1 exploring Kushalnagar and Bylakuppe on gentle eastern roads, then head west into Madikeri’s hills and waterfalls fresh on Day 2.',
     publishedDate: '2026-07-15',
-    updatedDate: '2026-12-08',
-    lastVerifiedDate: '2026-12-08',
+    updatedDate: '2026-12-10',
+    lastVerifiedDate: '2026-12-10',
     featuredRank: 2,
     canonicalSlug: 'coorg-trip-plan-2-days',
     canonicalPath: '/travel-guide/coorg-trip-plan-2-days',
@@ -354,6 +354,9 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPostInput> = {
             to: '/travel-guide/best-place-to-stay-in-coorg',
           },
           { label: 'Kushalnagar vs Madikeri Comparison', to: '/blog/kushalnagar-vs-madikeri' },
+          { label: 'Family Rooms in Kushalnagar', to: '/rooms/families' },
+          { label: 'Rooms for Couples', to: '/rooms/couples' },
+          { label: 'Group Booking & Retreats', to: '/group-booking' },
         ],
       },
     ],
@@ -385,10 +388,12 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPostInput> = {
     ],
     stayRecommendation: {
       heading: 'A Practical 2-Day Base at Dreamy Vacations, Kushalnagar',
-      text: 'Located at Harangi Reservoir Road, Chikkathur Village, Kushalnagar (~6 km from Namdroling Monastery and ~30 km along NH 275 from Madikeri), Dreamy Vacations offers rooms for couples, multi-bed family rooms, and group stays alongside an outdoor swimming pool, rain dance area, indoor games, campfire (where available), Wi-Fi, and on-site parking.',
+      text: 'Located at Harangi Reservoir Road, Chikkathur Village, Kushalnagar (~6 km from Namdroling Monastery and ~30 km along NH 275 from Madikeri), Dreamy Vacations offers [rooms for couples](/rooms/couples), multi-bed [family rooms](/rooms/families), and [group stays](/group-booking) alongside an outdoor swimming pool, rain dance area, indoor games, campfire (where available), Wi-Fi, and on-site parking. For directions or date availability, visit our [contact page](/contact).',
       links: [
         { label: 'View Family Rooms', to: '/rooms/families' },
-        { label: 'Explore All Accommodation', to: '/rooms' },
+        { label: 'Rooms for Couples', to: '/rooms/couples' },
+        { label: 'Group Booking', to: '/group-booking' },
+        { label: 'Contact & Directions', to: '/contact' },
         { label: 'Custom Trip Planner', to: '/trip-planner' },
       ],
     },
@@ -445,8 +450,8 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPostInput> = {
     heroCaption:
       'Three days in Coorg lets you separate Eastern Coorg river sights, Bylakuppe culture and relaxed leisure, and Madikeri’s highlands into three balanced, timed days.',
     publishedDate: '2026-07-15',
-    updatedDate: '2026-12-08',
-    lastVerifiedDate: '2026-12-08',
+    updatedDate: '2026-12-10',
+    lastVerifiedDate: '2026-12-10',
     featuredRank: 8,
     canonicalSlug: 'coorg-trip-plan-3-days',
     canonicalPath: '/travel-guide/coorg-trip-plan-3-days',
@@ -750,11 +755,12 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPostInput> = {
     ],
     stayRecommendation: {
       heading: 'A Comfortable Single Base for 3-Day Trips in Kushalnagar',
-      text: 'At Dreamy Vacations (Harangi Reservoir Road, Chikkathur Village, Kushalnagar), multi-bed rooms like Superior Deluxe Double (4 adults) and Triple Room (6 adults) pair naturally with outdoor pool afternoons, indoor games, gated parking, and short 10–25 minute drives on Day 1 and Day 2.',
+      text: 'At Dreamy Vacations (Harangi Reservoir Road, Chikkathur Village, Kushalnagar), [couple rooms](/rooms/couples), multi-bed [family rooms](/rooms/families) (4–6 adults), and [group stays](/group-booking) pair naturally with outdoor pool afternoons, indoor games, gated parking, and short 10–25 minute drives on Day 1 and Day 2. Reach our desk anytime via our [contact page](/contact).',
       links: [
         { label: 'Family Rooms in Coorg', to: '/rooms/families' },
-        { label: 'Superior Deluxe Double', to: '/rooms/superior-deluxe-double' },
-        { label: 'Triple Room for Groups', to: '/rooms/triple-room' },
+        { label: 'Rooms for Couples', to: '/rooms/couples' },
+        { label: 'Group Booking & Reunions', to: '/group-booking' },
+        { label: 'Contact & Directions', to: '/contact' },
       ],
     },
     conclusion:

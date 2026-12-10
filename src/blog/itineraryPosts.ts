@@ -19,8 +19,8 @@ export const ITINERARY_POSTS: Record<string, BlogPostInput> = {
     heroCaption:
       'With only one day in Coorg, focusing strictly on Kushalnagar and Bylakuppe replaces uphill traffic with four close-knit stops and a realistic return drive.',
     publishedDate: '2026-08-20',
-    updatedDate: '2026-12-08',
-    lastVerifiedDate: '2026-12-08',
+    updatedDate: '2026-12-10',
+    lastVerifiedDate: '2026-12-10',
     sources: [
       { label: 'Namdroling Monastery Official Website', url: 'https://namdroling.net/' },
       { label: 'Karnataka Tourism — Kodagu', url: 'https://karnatakatourism.org/' },
@@ -238,10 +238,13 @@ export const ITINERARY_POSTS: Record<string, BlogPostInput> = {
     ],
     stayRecommendation: {
       heading: 'Turning Your Day Trip Into an Overnight Stay?',
-      text: 'If you decide to stay one night in Kushalnagar so you can add Madikeri’s waterfalls fresh the next morning, Dreamy Vacations at Harangi Reservoir Road, Chikkathur Village sits minutes off NH 275 with family rooms, couple rooms, and gated parking.',
+      text: 'If you decide to stay one night in Kushalnagar so you can add Madikeri’s waterfalls fresh the next morning, Dreamy Vacations at Harangi Reservoir Road, Chikkathur Village sits minutes off NH 275 with [family rooms](/rooms/families), [couple rooms](/rooms/couples), [group stays](/group-booking), and gated parking. See our [contact page](/contact) for driving directions.',
       links: [
         { label: 'Where to Stay in Coorg & Kushalnagar', to: '/travel-guide/best-place-to-stay-in-coorg' },
-        { label: 'View Room Categories', to: '/rooms' },
+        { label: 'Family Rooms', to: '/rooms/families' },
+        { label: 'Rooms for Couples', to: '/rooms/couples' },
+        { label: 'Group Booking', to: '/group-booking' },
+        { label: 'Contact & Directions', to: '/contact' },
       ],
     },
     conclusion:

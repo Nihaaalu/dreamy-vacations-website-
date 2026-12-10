@@ -256,6 +256,13 @@ const DreamyBaseFinale = memo(function DreamyBaseFinale({
               </Link>
 
               <Link
+                to="/contact"
+                className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-lg border border-[#d6cab6] bg-[#F7F5EE] hover:border-[#6b5b4b] text-xs sm:text-sm font-medium text-[#111111] hover:text-[#6b5b4b] transition-colors"
+              >
+                <span>Contact &amp; Directions</span>
+              </Link>
+
+              <Link
                 to="/trip-planner"
                 className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-lg border border-[#d6cab6] hover:border-[#6b5b4b] text-xs sm:text-sm font-medium text-[#3b332c] hover:text-[#111111] transition-colors"
               >

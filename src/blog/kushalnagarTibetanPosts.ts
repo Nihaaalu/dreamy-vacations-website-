@@ -572,8 +572,8 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPostInput> = {
     heroAlt: 'Shaded bamboo groves and paved pathways inside Kaveri Nisargadhama river island in Kushalnagar',
     heroCaption: 'Kaveri Nisargadhama sits barely 4 km from Kushalnagar town along the gentle eastern edge of Kodagu.',
     publishedDate: '2026-07-15',
-    updatedDate: '2026-12-08',
-    lastVerifiedDate: '2026-12-08',
+    updatedDate: '2026-12-10',
+    lastVerifiedDate: '2026-12-10',
     featuredRank: 5,
     visitorInfo: {
       heading: 'Kushalnagar Sightseeing Quick Summary',
@@ -755,11 +755,13 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPostInput> = {
     ],
     stayRecommendation: {
       heading: 'Use Kushalnagar as Your Single-Base Gateway',
-      text: 'Positioned at Harangi Reservoir Road, Chikkathur Village just off Kushalnagar’s main routes, Dreamy Vacations puts every eastern Coorg highlight within a 10–25 minute drive while leaving Madikeri’s highlands open for a relaxed day excursion.',
+      text: 'Positioned at Harangi Reservoir Road, Chikkathur Village just off Kushalnagar’s main routes, Dreamy Vacations offers [family rooms](/rooms/families), [couple rooms](/rooms/couples), and [group stays](/group-booking) within a 10–25 minute drive of every eastern Coorg highlight while leaving Madikeri’s highlands open for a relaxed day excursion. See directions on our [contact page](/contact).',
       links: [
         { label: 'Where to Stay in Coorg & Kushalnagar', to: '/travel-guide/best-place-to-stay-in-coorg' },
-        { label: 'Browse Resort Rooms', to: '/rooms' },
-        { label: 'Check Availability', to: '/booking' }
+        { label: 'Family Rooms', to: '/rooms/families' },
+        { label: 'Rooms for Couples', to: '/rooms/couples' },
+        { label: 'Group Booking', to: '/group-booking' },
+        { label: 'Contact & Directions', to: '/contact' }
       ]
     },
     conclusion: 'Treating Kushalnagar as a destination in its own right—rather than a fuel stop—gives families cleaner roads, richer cultural variety, and half the driving fatigue of a typical weekend trip. Ready to add Madikeri’s waterfalls? Pair this loop with our [2-day Coorg itinerary](/travel-guide/coorg-trip-plan-2-days) or [3-day Coorg itinerary](/travel-guide/coorg-trip-plan-3-days).',

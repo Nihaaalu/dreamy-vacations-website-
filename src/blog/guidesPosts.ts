@@ -12,8 +12,8 @@ export const GUIDES_POSTS: Record<string, BlogPostInput> = {
     heroAlt: 'Panoramic green ridges of Mandalpatti rising above morning valley mist in Coorg',
     heroCaption: 'Coorg blends misty hills around Madikeri with gentle river plateaus and Tibetan monasteries around Kushalnagar.',
     publishedDate: '2026-07-15',
-    updatedDate: '2026-12-08',
-    lastVerifiedDate: '2026-12-08',
+    updatedDate: '2026-12-10',
+    lastVerifiedDate: '2026-12-10',
     featuredRank: 6,
     discoverPoints: [
       'How Eastern Coorg (Kushalnagar) and Western Coorg (Madikeri) differ in elevation, roads, and travel pace.',
@@ -218,9 +218,12 @@ export const GUIDES_POSTS: Record<string, BlogPostInput> = {
     ],
     stayRecommendation: {
       heading: 'A Peaceful Single Base in Kushalnagar',
-      text: 'Dreamy Vacations in Chikkathur Village gives families and small groups spacious air-conditioned rooms, an outdoor swimming pool, rain dance area, indoor games, and evening campfires along flat eastern Coorg roads.',
+      text: 'Dreamy Vacations in Chikkathur Village gives families, couples, and travel groups comfortable [family rooms](/rooms/families), [couple rooms](/rooms/couples), and [group stays](/group-booking) with an outdoor swimming pool, rain dance area, indoor games, and evening campfires along flat eastern Coorg roads. View directions or enquire via our [contact page](/contact).',
       links: [
-        { label: 'View Rooms & Suites', to: '/rooms' },
+        { label: 'Family Rooms in Coorg', to: '/rooms/families' },
+        { label: 'Rooms for Couples', to: '/rooms/couples' },
+        { label: 'Group Booking', to: '/group-booking' },
+        { label: 'Contact & Directions', to: '/contact' },
         { label: 'Launch Trip Planner', to: '/trip-planner' }
       ]
     },
@@ -262,8 +265,8 @@ export const GUIDES_POSTS: Record<string, BlogPostInput> = {
     heroAlt: 'Misty morning gardens and arched pavilion at Raja’s Seat viewpoint in Madikeri, Coorg',
     heroCaption: 'Morning mist settles over Raja’s Seat in Madikeri while eastern Kushalnagar often enjoys gentler rain and brighter sunshine.',
     publishedDate: '2026-08-05',
-    updatedDate: '2026-12-05',
-    lastVerifiedDate: '2026-12-05',
+    updatedDate: '2026-12-10',
+    lastVerifiedDate: '2026-12-10',
     featuredRank: 3,
     discoverPoints: [
       'A clear month-by-month Coorg weather, rainfall, and sightseeing chart.',
@@ -419,10 +422,12 @@ export const GUIDES_POSTS: Record<string, BlogPostInput> = {
     ],
     stayRecommendation: {
       heading: 'Year-Round Comfort in Eastern Coorg',
-      text: 'Located in Chikkathur Village near Kushalnagar, Dreamy Vacations pairs warm dry-season poolside afternoons and musical rain dance with steady eastern road access during monsoon months.',
+      text: 'Located in Chikkathur Village near Kushalnagar, Dreamy Vacations pairs warm dry-season poolside afternoons and musical rain dance with steady eastern road access during monsoon months—with [family rooms](/rooms/families), [couple rooms](/rooms/couples), and [group stays](/group-booking). Check seasonal availability via our [contact page](/contact).',
       links: [
-        { label: 'View All Accommodation Categories', to: '/rooms' },
-        { label: 'Family Rooms in Coorg', to: '/rooms/families' }
+        { label: 'Family Rooms in Coorg', to: '/rooms/families' },
+        { label: 'Rooms for Couples', to: '/rooms/couples' },
+        { label: 'Group Booking', to: '/group-booking' },
+        { label: 'Contact & Directions', to: '/contact' }
       ]
     },
     conclusion: 'Let your priorities pick your Coorg season: October to February maximizes clear views and easy family pacing, March to May delivers coffee blooms and quiet poolside escapes, and June to September showcases Western Ghats waterfalls at full strength.',

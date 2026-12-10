@@ -408,7 +408,7 @@ function buildBlogIndexHtml(gtmBlock: string, assetTags: string): string {
     const cardsHtml = items
       .map(
         (p) => `<article class="bg-[#121212] border border-white/10 rounded-xl p-5 space-y-2">
-              <span class="text-[10px] font-mono text-[#e2d7c5]">${escapeHtml(p.readTime)}</span>
+              <span class="text-[10px] font-mono text-[#e2d7c5]">${escapeHtml(p.category)} • ${escapeHtml(p.readTime)}</span>
               <h3 class="text-lg font-display text-white">
                 <a href="${escapeHtml(p.path)}" class="hover:text-[#e2d7c5]">${escapeHtml(p.title)}</a>
               </h3>
@@ -847,11 +847,24 @@ function buildBlogPostHtml(
         </section>`
     : '';
 
+  const baseStayLinks = post.stayRecommendation?.links || [];
+  const defaultStayLinks = [
+    { label: 'Family Rooms', to: '/rooms/families' },
+    { label: 'Couple Rooms', to: '/rooms/couples' },
+    { label: 'Group Booking', to: '/rooms/group-booking' },
+    { label: 'Contact & Directions', to: '/contact' },
+  ];
+  const mergedStayLinks = [...baseStayLinks];
+  for (const fallbackLink of defaultStayLinks) {
+    if (!mergedStayLinks.some((l) => l.to === fallbackLink.to)) {
+      mergedStayLinks.push(fallbackLink);
+    }
+  }
   const stayHtml = post.stayRecommendation
-    ? `<section class="space-y-3">
+    ? `<section id="dreamy-vacations-accommodation" class="space-y-3">
           <h2>${escapeHtml(post.stayRecommendation.heading)}</h2>
           <p>${renderInlineLinksHtml(post.stayRecommendation.text, escapeHtml)}</p>
-          <ul>${post.stayRecommendation.links
+          <ul>${mergedStayLinks
             .map((l) => `<li><a href="${escapeHtml(l.to)}">${escapeHtml(l.label)}</a></li>`)
             .join('')}</ul>
         </section>`
