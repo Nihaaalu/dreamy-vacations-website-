@@ -33,8 +33,8 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPostInput> = {
     heroCaption:
       'Morning mist drifting across Kodagu’s forested ridges—part of a landscape that spans quiet eastern monasteries, Cauvery river islands, reservoirs, and misty hilltop viewpoints.',
     publishedDate: '2026-11-20',
-    updatedDate: '2026-12-08',
-    lastVerifiedDate: '2026-12-08',
+    updatedDate: '2026-12-10',
+    lastVerifiedDate: '2026-12-10',
     featuredRank: 1,
     sources: [
       { label: 'Namdroling Monastery Official Website', url: 'https://namdroling.net/' },

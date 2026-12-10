@@ -58,7 +58,6 @@ export const MIGRATED_BLOG_REDIRECTS: Record<string, string> = {
   'coorg-trip-plan-2-days': '/travel-guide/coorg-trip-plan-2-days',
   '2-day-coorg-itinerary': '/travel-guide/coorg-trip-plan-2-days',
   'coorg-weekend-trip': '/travel-guide/coorg-trip-plan-2-days',
-  '3-day-coorg-itinerary': '/travel-guide/coorg-trip-plan-3-days',
   'coorg-trip-plan-3-days': '/travel-guide/coorg-trip-plan-3-days',
   'where-to-stay-in-coorg': '/travel-guide/best-place-to-stay-in-coorg',
   'best-place-to-stay-in-coorg': '/travel-guide/best-place-to-stay-in-coorg',

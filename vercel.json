@@ -93,11 +93,6 @@
       "statusCode": 301
     },
     {
-      "source": "/blog/3-day-coorg-itinerary",
-      "destination": "/travel-guide/coorg-trip-plan-3-days",
-      "statusCode": 301
-    },
-    {
       "source": "/blog/coorg-trip-plan-3-days",
       "destination": "/travel-guide/coorg-trip-plan-3-days",
       "statusCode": 301

@@ -96,10 +96,6 @@ function AppContent() {
               element={<Navigate to="/travel-guide/coorg-trip-plan-2-days" replace />}
             />
             <Route
-              path="/blog/3-day-coorg-itinerary"
-              element={<Navigate to="/travel-guide/coorg-trip-plan-3-days" replace />}
-            />
-            <Route
               path="/blog/coorg-trip-plan-3-days"
               element={<Navigate to="/travel-guide/coorg-trip-plan-3-days" replace />}
             />

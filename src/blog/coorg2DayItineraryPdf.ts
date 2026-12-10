@@ -24,11 +24,10 @@ export const COORG_2_DAY_SUMMARY: ItinerarySummaryDay[] = [
     items: [
       { time: '6:30 AM', title: 'Depart for Mandalpatti (4x4 Jeep Safari)' },
       { time: '11:15 AM', title: 'Abbey Falls' },
-      { time: '1:00 PM', title: 'Kodava lunch & Madikeri Fort (~1:00–3:30 PM)' },
-      { time: '3:30 PM', title: 'Coffee, spice shopping & town break (~3:30–4:50 PM)' },
-      { time: '5:00 PM', title: 'Omkareshwara Temple (evening session; open ~6:30 AM–12 PM & 5–8 PM)' },
-      { time: '5:35 PM', title: 'Raja’s Seat sunset garden (~1 km away)' },
-      { time: '6:30 PM', title: 'Return to Kushalnagar (~45–55 mins)' },
+      { time: '1:00 PM – 3:30 PM', title: 'Kodava lunch and Madikeri Fort' },
+      { time: '3:30 PM – 4:50 PM', title: 'Coffee break, local shopping or Raja’s Tomb' },
+      { time: '5:00 PM – 5:30 PM', title: 'Omkareshwara Temple (subject to locally confirmed opening hours)' },
+      { time: '5:35 PM onwards', title: 'Raja’s Seat sunset and return to Kushalnagar (~45–55 mins)' },
     ],
   },
 ];
@@ -80,23 +79,23 @@ const PDF_DAY_2_STOPS: PdfScheduleStop[] = [
   },
   {
     time: '1:00 PM',
-    place: 'Kodava Lunch (1:00-2:15 PM), Madikeri Fort (2:15-3:30 PM) & Town Break (3:30-4:50 PM)',
-    meta: 'Central Madikeri (within ~2 km radius) | Fort museum closed Mon/holidays | Unhurried lunch, Fort courtyard & coffee/spice break while Omkareshwara Temple is closed midday',
+    place: 'Kodava Lunch & Madikeri Fort (1:00-3:30 PM)',
+    meta: 'Central Madikeri (within ~2 km radius) | Traditional Kodava meal (~1:00-2:15 PM) & 17th-century Fort complex (~2:15-3:30 PM; museum closed Mon/holidays)',
+  },
+  {
+    time: '3:30 PM',
+    place: "Coffee Break, Local Shopping or Raja's Tomb (3:30-4:50 PM)",
+    meta: "Central Madikeri | Filter coffee, local spice/coffee shopping, or Raja's Tomb (Gaddige, ~1.5 km) during Omkareshwara Temple's midday closure",
   },
   {
     time: '5:00 PM',
-    place: 'Omkareshwara Temple (Evening Opening: 5:00-5:30 PM)',
-    meta: 'Central Madikeri (~1 km from Fort) | Open approx. 6:30 AM-12:00 PM & 5:00-8:00 PM (closed midday; confirm locally) | Free entry | Modest attire | ~30 mins',
+    place: 'Omkareshwara Temple (5:00-5:30 PM)',
+    meta: 'Central Madikeri (~1 km from Fort) | Approx. 6:30 AM-12:00 PM & 5:00-8:00 PM (subject to locally confirmed opening hours) | Free entry | Modest attire',
   },
   {
     time: '5:35 PM',
-    place: "Raja's Seat Sunset Garden",
-    meta: '~1 km from Omkareshwara Temple | Approx. 5:30 AM - 7:30 PM | Confirm entry fee locally | Suggested visit: ~45-55 mins for sunset (5:35-6:30 PM)',
-  },
-  {
-    time: '6:30 PM',
-    place: 'Return to Kushalnagar',
-    meta: '~30 km (~45-55 mins drive east along NH 275 back to Kushalnagar, arriving ~7:15-7:30 PM)',
+    place: "Raja's Seat & Return to Kushalnagar (5:35 PM onwards)",
+    meta: '~1 km from temple | Sunset views at Raja\'s Seat (approx. 5:30 AM - 7:30 PM; confirm fee locally), then return ~30 km east along NH 275 (~45-55 mins)',
   },
 ];
 
@@ -138,7 +137,7 @@ const PDF_PRACTICAL_TIPS = [
   },
   {
     heading: 'Omkareshwara Temple & Return Journey',
-    body: "Omkareshwara Temple is open approx. 6:30 AM-12:00 PM and 5:00-8:00 PM (closing midday; confirm locally), so visit right at 5:00 PM (~30 mins) and step over to nearby Raja's Seat (~1 km away) at 5:35 PM for sunset. Around 6:30 PM, take NH 275 east (~30 km / ~45-55 mins back to Kushalnagar for dinner and rest), or continue eastbound toward Mysuru and Bengaluru.",
+    body: "After Kodava lunch and Madikeri Fort (1:00-3:30 PM), pause for a coffee break, local shopping, or Raja's Tomb (3:30-4:50 PM) during the temple's midday closure. Visit Omkareshwara Temple from 5:00-5:30 PM (subject to locally confirmed opening hours), then continue ~1 km to Raja's Seat from 5:35 PM onwards for sunset before driving ~30 km (~45-55 mins) east along NH 275 back to Kushalnagar.",
   },
 ];
 

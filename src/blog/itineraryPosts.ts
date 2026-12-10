@@ -270,6 +270,211 @@ export const ITINERARY_POSTS: Record<string, BlogPostInput> = {
     structuredType: 'Article',
   },
 
+  '3-day-coorg-itinerary': {
+    title: 'Relaxed 3-Day Coorg Itinerary for Families & Leisure Travellers',
+    seoTitle: 'Relaxed 3-Day Coorg Itinerary: Family & Leisure Travel Plan',
+    metaDesc:
+      'Unwind with a slow-paced 3-day Coorg family and leisure itinerary featuring gentle mornings, shaded Kushalnagar walks, resort pool afternoons, and easy Madikeri views.',
+    primaryKeyword: 'relaxed 3 day Coorg family itinerary',
+    secondaryKeywords: [
+      '3 day Coorg itinerary for families',
+      'slow paced Coorg 3 day trip',
+      'Coorg leisure itinerary with kids and seniors',
+      '3 days in Coorg without rushing',
+    ],
+    category: 'Itineraries',
+    heroImg: '/images/Act/swim.jpeg',
+    heroAlt:
+      'Illuminated outdoor swimming pool with cascading water spout, stone deck, and tropical palms at Dreamy Vacations in Kushalnagar',
+    heroCaption:
+      'A leisure-first 3-day Coorg stay balances calm morning sightseeing around Kushalnagar with unhurried poolside afternoons and zero hotel-hopping.',
+    publishedDate: '2026-08-18',
+    updatedDate: '2026-12-10',
+    lastVerifiedDate: '2026-12-10',
+    featuredRank: 9,
+    sources: [
+      { label: 'Namdroling Monastery Official Website', url: 'https://namdroling.net/' },
+      { label: 'Karnataka Tourism — Kodagu', url: 'https://karnatakatourism.org/' },
+      { label: 'Kodagu District Official Portal', url: 'https://kodagu.nic.in/' },
+    ],
+    discoverPoints: [
+      'How a slow-paced family and leisure 3-day itinerary differs from an early-start timed sightseeing sprint.',
+      'Unhurried daily rhythm with late 9:00 AM starts, shaded paved walks, and built-in midday resort downtime.',
+      'Gentle Eastern Coorg highlights (Bylakuppe, Nisargadhama, Harangi) paired with a stress-free Madikeri scenic outing that skips rough 4x4 jeep tracks.',
+      'Practical tips for travelling comfortably with young kids, grandparents, and multi-generational family groups.',
+    ],
+    quickSummary: {
+      heading: 'Relaxed 3-Day Coorg Pace at a Glance',
+      subtitle: 'Designed for families, seniors, and slow travellers—no 6:00 AM alarms or back-to-back rushes.',
+      items: [
+        {
+          label: 'Day 1 · Calm Arrival & Bylakuppe Culture',
+          value: 'Check in first, freshen up, take a peaceful walk at Namdroling Monastery, enjoy a warm Tibetan meal, and relax back at your stay.',
+        },
+        {
+          label: 'Day 2 · Shaded Bamboo Groves, Pool Leisure & Harangi Fountain',
+          value: 'Unhurried breakfast, flat shaded paths at Cauvery Nisargadhama, midday swimming pool & indoor games, and evening gardens at Harangi Dam.',
+        },
+        {
+          label: 'Day 3 · Gentle Madikeri Outing (No Rough 4x4 Track)',
+          value: 'Comfortable 9:00 AM drive west to Omkareshwara Temple (before noon), Madikeri Fort courtyard, Kodava lunch, Abbey Falls or coffee shopping, and Raja’s Seat views.',
+        },
+        {
+          label: 'Want exact hour-by-hour timetables?',
+          value: 'See our detailed timed 3-day Coorg trip plan (with Mandalpatti 4x4 & full road schedules) at /travel-guide/coorg-trip-plan-3-days.',
+        },
+      ],
+    },
+    intro: [
+      'Not every three-day Coorg holiday needs 6:00 AM wake-up calls, bumpy off-road jeep climbs, or five attractions squeezed before dinner. If you are travelling with young children, older parents, or simply want a restorative break where afternoons beside the pool matter as much as sightseeing, this relaxed 3-day Coorg itinerary is built around unhurried mornings, flat eastern roads, and generous downtime.',
+      'If instead you want an early-start, hour-by-hour driving timetable covering Dubare’s morning session, Chiklihole Reservoir, and Mandalpatti Peak, follow our [detailed timed 3-day Coorg trip plan](/travel-guide/coorg-trip-plan-3-days). Below, every stop is chosen for easy walking, minimal travel fatigue, and comfortable single-base stays near Kushalnagar.',
+    ],
+    sections: [
+      {
+        id: 'slow-pace-vs-timed-route',
+        heading: 'How This Relaxed Family Plan Differs From a Timed Sightseeing Schedule',
+        paragraphs: [
+          'The biggest difference between a tiring weekend and a memorable family holiday in Kodagu is how many stops you schedule per day and how long you leave for meals, naps, and rest. Keeping two or three calm highlights per day lets kids and seniors enjoy every stop without feeling herded back into the car.',
+        ],
+        table: {
+          caption: 'Choosing Between Our Relaxed Family Itinerary and Our Timed Travel-Guide Route',
+          headers: ['Planning Factor', 'This Relaxed Family & Leisure Plan (/blog/3-day-coorg-itinerary)', 'Timed Route & Practical Schedule (/travel-guide/coorg-trip-plan-3-days)'],
+          rows: [
+            ['Morning Start Time', 'Unhurried 9:00 AM – 9:30 AM departures after breakfast', 'Early 6:30 AM – 8:30 AM starts for Dubare & Mandalpatti'],
+            ['Daily Sightseeing Pace', '2 to 3 gentle stops per day with built-in midday breaks', '4 to 5 timed stops per day with drive-time windows'],
+            ['Midday Leisure Time', '2 to 3 hours daily for swimming pool, indoor games & rest', 'Short lunch & coffee breaks between consecutive stops'],
+            ['Mandalpatti 4x4 Track', 'Intentionally skipped for comfort with kids & seniors', 'Included early morning via licensed local 4x4 jeep'],
+            ['Best Suited For', 'Multi-generational families, toddlers, seniors & leisure stays', 'Active travellers & road-trippers wanting maximum coverage'],
+          ],
+        },
+        links: [
+          { label: 'Need Exact Timetables? Open Our Timed 3-Day Coorg Trip Plan', to: '/travel-guide/coorg-trip-plan-3-days' },
+          { label: 'Coorg Family Trip Planning Guide', to: '/blog/coorg-family-trip' },
+        ],
+      },
+      {
+        id: 'day-1-easy-arrival-bylakuppe',
+        regionLabel: 'Day 01 · Arrival & Tibetan Culture',
+        heading: 'Day 1: Settle In First, Bylakuppe Monasteries & Unhurried Tibetan Dining',
+        paragraphs: [
+          'Skip sightseeing on the highway drive in. Arrive smoothly off NH 275 into Kushalnagar, unpack your bags once at your stay, let children stretch out on level grounds, and take a slow afternoon outing into the [Bylakuppe Tibetan Settlement](/blog/bylakuppe-tibetan-settlement-guide) just ~6 km (~12–15 minutes) away.',
+          'Walk at an easy pace through the flat, marble-paved courtyards of [Namdroling Monastery (Golden Temple)](/blog/namdroling-monastery-golden-temple-guide) (approx. 7:00 AM – 7:00 PM; free entry—confirm locally), sit quietly inside the main hall to admire the towering gilded statues, and browse nearby craft lanes before sharing mild veg or meat momos, steamed tingmo, and warm thukpa from our [Tibetan food in Bylakuppe guide](/blog/tibetan-food-in-bylakuppe). Return to your stay before dusk for an unhurried dinner or courtyard campfire (weather permitting).',
+        ],
+        image: {
+          src: '/images/gallery/unnamed%20(1).webp',
+          alt: 'Blue cottage entrance veranda with wooden chairs and blooming bougainvillea at Dreamy Vacations in Kushalnagar',
+          caption: 'Checking into a quiet Kushalnagar cottage base first sets a calm rhythm for the whole 3-day family break.',
+        },
+        links: [
+          { label: 'Namdroling Monastery (Golden Temple) Guide', to: '/blog/namdroling-monastery-golden-temple-guide' },
+          { label: 'Tibetan Food in Bylakuppe (Family-Friendly Picks)', to: '/blog/tibetan-food-in-bylakuppe' },
+        ],
+      },
+      {
+        id: 'day-2-bamboo-shade-pool-harangi',
+        regionLabel: 'Day 02 · Shaded Nature & Resort Leisure',
+        heading: 'Day 2: Cauvery Nisargadhama, Midday Pool & Indoor Games, Evening Harangi Gardens',
+        paragraphs: [
+          'Start Day 2 after a relaxed breakfast with a short ~4 km (~8–10 minute) drive to [Cauvery Nisargadhama](/blog/nisargadhama-guide) (approx. 9:00 AM – 5:00 PM; approx. ₹60 weekdays / ₹80 weekends—confirm locally). Once across the short pedestrian hanging bridge, the island opens into cool, flat bamboo pathways and a spotted-deer park that children and grandparents can enjoy comfortably without steep climbs.',
+          'Head back to Kushalnagar for lunch and keep the warm afternoon completely unscheduled back at your stay—swim in the outdoor pool, enjoy a lively rain dance session with family, play carrom or board games indoors, or let toddlers nap. Around 5:15 PM, drive ~9 km (~15–20 minutes) to [Harangi Dam & Tree Park](/blog/harangi-dam-guide) (approx. 9:00 AM – 7:30 PM; approx. ₹30/person—confirm locally) for broad level embankment walks, kids’ garden lawns, and the approx. 7:00 PM – 7:30 PM evening musical fountain.',
+        ],
+        bullets: [
+          'Optional Elephant Encounter: Families with older kids who still want to see elephants without an early 8:30 AM rush can check the gentle riverbank viewpoint at Harangi Elephant Camp or the approximate 4:00 PM – 5:30 PM evening session at [Dubare Elephant Camp](/blog/dubare-elephant-camp-guide).',
+          'Why Skip Chiklihole With Toddlers or Seniors: Chiklihole Reservoir has no food stalls or public restrooms on site, so Harangi Dam’s paved gardens and amenities are far easier for multi-generation groups.',
+        ],
+        image: {
+          src: '/images/places/nisa.jpeg',
+          alt: 'Shaded bamboo trails inside Kaveri Nisargadhama river island near Kushalnagar',
+          caption: 'Tall bamboo canopies at Cauvery Nisargadhama keep late-morning family walks naturally cool and level.',
+        },
+        links: [
+          { label: 'Cauvery Nisargadhama Visitor Guide', to: '/blog/nisargadhama-guide' },
+          { label: 'Harangi Dam & Musical Fountain Guide', to: '/blog/harangi-dam-guide' },
+          { label: 'Coorg with Kids: Practical Family Tips', to: '/blog/coorg-with-kids' },
+        ],
+      },
+      {
+        id: 'day-3-gentle-madikeri-outing',
+        regionLabel: 'Day 03 · Scenic Madikeri Without the Rush',
+        heading: 'Day 3: Easy Madikeri Heritage, Coffee Shopping & Valley Views',
+        paragraphs: [
+          'Dedicate your third day to a relaxed half-day or unhurried full-day loop up to Madikeri (~30 km / ~45–55 minutes west along NH 275) while leaving bumpy 4x4 jeep tracks like Mandalpatti off the list. Depart comfortably around 9:00 AM so you reach central Madikeri around 10:00 AM.',
+          'Because you skipped Mandalpatti, you can visit [Omkareshwara Temple](/blog/madikeri-fort-and-omkareshwara-temple-guide) cleanly during its calm morning window before its midday closure (generally open approx. 6:30 AM – 12:00 PM & 5:00 PM – 8:00 PM, subject to locally confirmed opening hours; free entry), stroll the nearby [Madikeri Fort](/blog/madikeri-fort-and-omkareshwara-temple-guide) courtyard, and pause for a leisurely Kodava lunch in town.',
+          'In the afternoon, choose according to your family’s energy: active walkers can include [Abbey Falls](/blog/abbey-falls-guide) (~8 km away; approx. 150–200 paved steps down and up), while families with toddlers or elderly travellers can linger over filter coffee, pick up freshly ground Coorg coffee and cardamom, and take in sweeping green valley panoramas along the paved pathways of [Raja’s Seat](/blog/rajas-seat-madikeri-guide) before heading smoothly back to Kushalnagar.',
+        ],
+        links: [
+          { label: 'Madikeri Fort & Omkareshwara Temple Guide', to: '/blog/madikeri-fort-and-omkareshwara-temple-guide' },
+          { label: 'Raja’s Seat Madikeri Viewpoint Guide', to: '/blog/rajas-seat-madikeri-guide' },
+          { label: 'Abbey Falls Practical Walking Notes', to: '/blog/abbey-falls-guide' },
+        ],
+      },
+      {
+        id: 'family-comfort-and-stay-base',
+        heading: 'Making a Leisure 3-Day Stay Effortless for Every Age Group',
+        paragraphs: [
+          'Staying in one calm base near Kushalnagar removes the biggest friction point of a short family holiday: packing suitcases mid-trip. Wide plateau roads reduce curved-road motion sickness for children and older travellers, while keeping Bylakuppe, Nisargadhama, and Harangi within 10 to 20 minutes means anyone who tires early can return to their room quickly.',
+        ],
+        bullets: [
+          'Pick Multi-Bed Rooms Over Extra Floor Mattresses: Compare spacious [family rooms](/rooms/families) (2-double-bed and 3-double-bed layouts), quiet [couple rooms](/rooms/couples) for parents or grandparents, and adjoining [group stays](/group-booking) for reunions.',
+          'Plan Flexible Departure Days: If Sunday is your return drive to Bengaluru or Mysuru, move the gentle Madikeri outing to Day 2 so Sunday morning stays calm around Bylakuppe or the pool before joining NH 275 eastbound.',
+          'Keep Light Layers & Water Handy: Carry light jackets for Madikeri’s cooler afternoon breeze, grip footwear for paved walkways, and drinking water in the car.',
+        ],
+        links: [
+          { label: 'Compare Areas: Where to Stay in Coorg', to: '/travel-guide/best-place-to-stay-in-coorg' },
+          { label: 'Explore Family Rooms in Kushalnagar', to: '/rooms/families' },
+          { label: 'View Rooms for Couples', to: '/rooms/couples' },
+          { label: 'Group Booking & Reunions', to: '/group-booking' },
+          { label: 'Contact & Driving Directions', to: '/contact' },
+        ],
+      },
+    ],
+    highlights: [
+      { label: 'Daily Rhythm', value: 'Relaxed 9:00 AM starts · 2–3 calm stops per day · Midday pool & rest' },
+      { label: 'Best For', value: 'Families with children, senior citizens, couples & unhurried groups' },
+      { label: 'Walking Comfort', value: 'Prioritises flat paved courtyards & skips bumpy Mandalpatti 4x4 jeeps' },
+      { label: 'Want Full Timetables?', value: 'Pair with /travel-guide/coorg-trip-plan-3-days for timed schedules' },
+    ],
+    relatedSlugs: [
+      'coorg-trip-plan-3-days',
+      'coorg-family-trip',
+      'coorg-with-kids',
+      'best-place-to-stay-in-coorg',
+      'coorg-trip-plan-2-days',
+      'places-to-visit-in-coorg',
+    ],
+    stayRecommendation: {
+      heading: 'Unwind at Dreamy Vacations in Chikkathur, Kushalnagar',
+      text: 'Built around relaxed family and group comfort along Harangi Reservoir Road, Chikkathur Village, Kushalnagar, Dreamy Vacations pairs [multi-bed family rooms](/rooms/families), [couple rooms](/rooms/couples), and [group stays](/group-booking) with an outdoor swimming pool, rain dance area, indoor games, Wi-Fi, and level gated parking. Reach our desk anytime via our [contact page](/contact).',
+      links: [
+        { label: 'Family Rooms in Coorg', to: '/rooms/families' },
+        { label: 'Rooms for Couples', to: '/rooms/couples' },
+        { label: 'Group Booking', to: '/group-booking' },
+        { label: 'Contact & Directions', to: '/contact' },
+      ],
+    },
+    conclusion:
+      'Slowing down to two or three comfortable stops a day lets everyone—from toddlers to grandparents—enjoy Coorg’s Tibetan courtyards, bamboo trails, and misty valley views without exhaustion. If your group prefers an early-start timed itinerary covering Mandalpatti Peak and both reservoirs, see our [3-day Coorg trip plan](/travel-guide/coorg-trip-plan-3-days).',
+    faqs: [
+      {
+        q: 'How is this relaxed 3-day Coorg itinerary different from the timed 3-day travel guide?',
+        a: 'This guide is paced for families, seniors, and leisure travellers—featuring 9:00 AM mornings, midday swimming pool and rest windows, flat walkways, and no bumpy Mandalpatti 4x4 track. Our [3-day Coorg trip plan](/travel-guide/coorg-trip-plan-3-days) is a structured, hour-by-hour timed route with road distances, opening hours, Dubare’s morning session, Chiklihole Reservoir, and Mandalpatti Peak.',
+      },
+      {
+        q: 'Is this 3-day Coorg plan suitable for toddlers and elderly parents?',
+        a: 'Yes. It focuses on level, accessible attractions such as Namdroling Monastery, Harangi Dam gardens, Cauvery Nisargadhama’s shaded trails, Madikeri Fort courtyard, Omkareshwara Temple, and Raja’s Seat while keeping daily drives short from one Kushalnagar base.',
+      },
+      {
+        q: 'Should we visit Omkareshwara Temple in the morning or evening on Day 3?',
+        a: 'Because this relaxed Day 3 skips Mandalpatti’s early jeep climb, reaching Madikeri around 10:00 AM lets you visit Omkareshwara Temple comfortably during its morning session before midday closure (generally approx. 6:30 AM – 12:00 PM & 5:00 PM – 8:00 PM, subject to locally confirmed opening hours). If you arrive later, plan your visit at 5:00 PM before Raja’s Seat.',
+      },
+      {
+        q: 'Can we still add Dubare Elephant Camp or Abbey Falls on a relaxed 3-day family trip?',
+        a: 'Yes. Add Dubare’s afternoon session (approx. 4:00 PM – 5:30 PM—confirm locally) on Day 2 if your family is comfortable with the river crossing, or include Abbey Falls on Day 3 afternoon if everyone is happy walking roughly 150–200 paved steps down and back up.',
+      },
+    ],
+    structuredType: 'BlogPosting',
+  },
+
   '4-day-coorg-itinerary': {
     title: '4-Day Coorg Itinerary: Kushalnagar, Madikeri, Talacauvery & South Coorg',
     seoTitle: '4-Day Coorg Itinerary: Kushalnagar, Madikeri & Talacauvery',

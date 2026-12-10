@@ -119,7 +119,7 @@
   <!-- Category 1: Complete Travel Guides -->
   <url>
     <loc>https://www.dreamyvacations.in/blog/places-to-visit-in-coorg</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.95</priority>
   </url>
@@ -178,6 +178,12 @@
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.dreamyvacations.in/blog/3-day-coorg-itinerary</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.dreamyvacations.in/blog/4-day-coorg-itinerary</loc>
