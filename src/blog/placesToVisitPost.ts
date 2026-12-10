@@ -36,6 +36,7 @@ export const PLACES_TO_VISIT_POST: Record<string, BlogPostInput> = {
     updatedDate: '2026-12-10',
     lastVerifiedDate: '2026-12-10',
     featuredRank: 1,
+    canonicalSlug: 'places-to-visit-in-coorg',
     sources: [
       { label: 'Namdroling Monastery Official Website', url: 'https://namdroling.net/' },
       { label: 'Karnataka Tourism — Kodagu', url: 'https://karnatakatourism.org/' },

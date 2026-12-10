@@ -27,7 +27,8 @@ export const COORG_2_DAY_SUMMARY: ItinerarySummaryDay[] = [
       { time: '1:00 PM – 3:30 PM', title: 'Kodava lunch and Madikeri Fort' },
       { time: '3:30 PM – 4:50 PM', title: 'Coffee break, local shopping or Raja’s Tomb' },
       { time: '5:00 PM – 5:30 PM', title: 'Omkareshwara Temple (subject to locally confirmed opening hours)' },
-      { time: '5:35 PM onwards', title: 'Raja’s Seat sunset and return to Kushalnagar (~45–55 mins)' },
+      { time: '5:35 PM – 6:30 PM', title: 'Raja’s Seat sunset visit' },
+      { time: '6:30 PM', title: 'Leave Madikeri (~45–55 mins drive; arrive Kushalnagar approx. 7:15–7:25 PM)' },
     ],
   },
 ];
@@ -42,12 +43,12 @@ const PDF_DAY_1_STOPS: PdfScheduleStop[] = [
   {
     time: '8:30 AM',
     place: 'Dubare Elephant Camp (Optional Morning Session)',
-    meta: '~14 km from Kushalnagar (~20-25 mins) | Morning: 9:00-11:00 AM (Evening: 4:00-5:30 PM) | Suggested visit: ~1.5-2.5 hrs | Entry: Approx. Rs. 170 (Weekdays) / Rs. 275 (Weekends) - confirm locally',
+    meta: '~14 km from Kushalnagar (~20-25 mins) | Morning: Approx. 9:00-11:00 AM (Evening: Approx. 4:00-5:30 PM) | Suggested visit: ~1.5-2.5 hrs | Entry: Approx. Rs. 170 (Weekdays) / Rs. 275 (Weekends) - confirm locally',
   },
   {
     time: '11:00 AM',
     place: 'Namdroling Monastery (Golden Temple)',
-    meta: '~18 km from Dubare / ~6 km from Kushalnagar (~12-15 mins) | Open: 7:00 AM - 7:00 PM | Entry: Free',
+    meta: '~18 km from Dubare / ~6 km from Kushalnagar (~12-15 mins) | Open: Approx. 7:00 AM - 7:00 PM | Entry: Free',
   },
   {
     time: '12:45 PM',
@@ -94,8 +95,8 @@ const PDF_DAY_2_STOPS: PdfScheduleStop[] = [
   },
   {
     time: '5:35 PM',
-    place: "Raja's Seat & Return to Kushalnagar (5:35 PM onwards)",
-    meta: '~1 km from temple | Sunset views at Raja\'s Seat (approx. 5:30 AM - 7:30 PM; confirm fee locally), then return ~30 km east along NH 275 (~45-55 mins)',
+    place: "Raja's Seat (5:35-6:30 PM) & 6:30 PM Return to Kushalnagar",
+    meta: "~1 km from temple | Raja's Seat (approx. 5:30 AM - 7:30 PM; confirm fee locally) | Leave Madikeri ~6:30 PM (~30 km / 45-55 mins via NH 275; arrive Kushalnagar approx. 7:15-7:25 PM)",
   },
 ];
 
@@ -125,7 +126,7 @@ const PDF_ROUTE_STEPS = [
 const PDF_PRACTICAL_TIPS = [
   {
     heading: "Dubare's Morning Session",
-    body: 'Reach the riverbank by 8:30 AM to cross before boat queues build for the 9:00-11:00 AM elephant session. Arriving later (10:30-11:30 AM)? Visit Golden Temple & Nisargadhama first and catch the 4:00-5:30 PM evening session instead. Heavy June-August rain can suspend river ferries.',
+    body: 'Reach the riverbank by 8:30 AM to cross before boat queues build for the approx. 9:00-11:00 AM elephant session. Arriving later (10:30-11:30 AM)? Visit Golden Temple & Nisargadhama first and catch the approx. 4:00-5:30 PM evening session instead. Heavy June-August rain can suspend river ferries.',
   },
   {
     heading: "Mandalpatti's Local 4x4 Jeep Rule",
@@ -137,7 +138,7 @@ const PDF_PRACTICAL_TIPS = [
   },
   {
     heading: 'Omkareshwara Temple & Return Journey',
-    body: "After Kodava lunch and Madikeri Fort (1:00-3:30 PM), pause for a coffee break, local shopping, or Raja's Tomb (3:30-4:50 PM) during the temple's midday closure. Visit Omkareshwara Temple from 5:00-5:30 PM (subject to locally confirmed opening hours), then continue ~1 km to Raja's Seat from 5:35 PM onwards for sunset before driving ~30 km (~45-55 mins) east along NH 275 back to Kushalnagar.",
+    body: "After Kodava lunch and Madikeri Fort (1:00-3:30 PM), pause for a coffee break, local shopping, or Raja's Tomb (3:30-4:50 PM) during the temple's midday closure. Visit Omkareshwara Temple from 5:00-5:30 PM (subject to locally confirmed opening hours), visit Raja's Seat from 5:35-6:30 PM, then leave Madikeri around 6:30 PM (~30 km / 45-55 mins east via NH 275) to reach Kushalnagar at approximately 7:15-7:25 PM.",
   },
 ];
 
