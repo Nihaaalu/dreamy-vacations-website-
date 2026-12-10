@@ -58,7 +58,7 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPostInput> = {
         },
         {
           label: 'Day 2 · Madikeri Hills',
-          value: 'Mandalpatti 4x4 Jeep Safari, Abbey Falls, Kodava lunch & Madikeri Fort (1:00–3:30 PM), coffee break, local shopping or Raja’s Tomb (3:30–4:50 PM), Omkareshwara Temple (5:00–5:30 PM, subject to locally confirmed opening hours), Raja’s Seat sunset visit (5:35 PM – 6:30 PM), depart Madikeri for Kushalnagar at 6:30 PM (~45–55 mins drive), with expected arrival in Kushalnagar at 7:15 PM – 7:30 PM.',
+          value: 'Mandalpatti Peak 4x4 Jeep Drive (6:30 AM–10:30 AM), Abbey Falls (11:15 AM–12:45 PM), Kodava Lunch & Madikeri Fort (1:00 PM–3:30 PM), coffee break, local shopping or Raja’s Tomb (3:30 PM–4:50 PM), Omkareshwara Temple (5:00 PM–5:30 PM, subject to locally confirmed opening hours), Raja’s Seat sunset visit (5:35 PM–6:30 PM), depart Madikeri for Kushalnagar at 6:30 PM (~45–55 mins drive), expected arrival in Kushalnagar at 7:15 PM–7:30 PM.',
         },
         {
           label: 'Recommended stay strategy',
@@ -120,7 +120,7 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPostInput> = {
             ],
             [
               'Day 2 · 6:30 AM – 10:30 AM',
-              'Mandalpatti Peak (via licensed local 4x4 jeep)',
+              'Mandalpatti Peak 4x4 Jeep Drive (licensed local 4x4)',
               '~30 km to Madikeri (~45–55 mins) + ~18–20 km to checkpost',
               'Daylight hours · Jeep fare + forest ticket on-site · ~2.5–3.5 hrs incl. climb',
             ],
@@ -296,7 +296,7 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPostInput> = {
         bullets: [
           'Friday Evening: Leave Bengaluru (see [Coorg from Bangalore](/blog/coorg-from-bangalore)) or Mysuru early afternoon, arrive smoothly along NH 275 in Kushalnagar before late night without dark hill driving, check in once, and unwind by a campfire (weather permitting).',
           'Saturday Morning–Evening (Day 1): [Dubare Elephant Camp](/blog/dubare-elephant-camp-guide) (reach by 8:30 AM for approx. 9:00 AM – 11:00 AM session; approx. ₹170 weekdays, ₹275 weekends—confirm locally), [Namdroling Monastery](/blog/namdroling-monastery-golden-temple-guide) (11:00 AM; approx. 7:00 AM – 7:00 PM, Free) & Bylakuppe lunch, [Cauvery Nisargadhama](/blog/nisargadhama-guide) (2:15 PM – 3:45 PM; approx. ₹60/₹80—confirm locally), and either [Chiklihole Dam](/blog/chiklihole-guide) (4:00 PM – 5:00 PM, Free) or [Harangi Dam](/blog/harangi-dam-guide) & musical fountain (5:15 PM – 7:30 PM; approx. ₹30; fountain ~7:00 PM – 7:30 PM—confirm locally).',
-          'Sunday Morning–Evening (Day 2): Early 6:30 AM drive to [Mandalpatti Peak](/blog/mandalpatti-guide) (4x4 jeep), 11:15 AM [Abbey Falls](/blog/abbey-falls-guide), 1:00 PM–3:30 PM Kodava lunch & [Madikeri Fort](/blog/madikeri-fort-and-omkareshwara-temple-guide), 3:30 PM–4:50 PM coffee break, local shopping or Raja’s Tomb, 5:00 PM–5:30 PM Omkareshwara Temple (subject to locally confirmed opening hours), and 5:35 PM – 6:30 PM [Raja’s Seat](/blog/rajas-seat-madikeri-guide) sunset visit; at 6:30 PM depart Madikeri for Kushalnagar (~45–55 mins east via NH 275), with expected arrival in Kushalnagar around 7:15 PM – 7:30 PM (or continue eastbound toward Mysuru or Bengaluru).',
+          'Sunday Morning–Evening (Day 2): 6:30 AM–10:30 AM [Mandalpatti Peak](/blog/mandalpatti-guide) 4x4 Jeep Drive, 11:15 AM–12:45 PM [Abbey Falls](/blog/abbey-falls-guide), 1:00 PM–3:30 PM Kodava Lunch & [Madikeri Fort](/blog/madikeri-fort-and-omkareshwara-temple-guide), 3:30 PM–4:50 PM coffee break, local shopping or Raja’s Tomb, 5:00 PM–5:30 PM Omkareshwara Temple (subject to locally confirmed opening hours), 5:35 PM–6:30 PM [Raja’s Seat](/blog/rajas-seat-madikeri-guide) sunset visit; 6:30 PM depart Madikeri for Kushalnagar (~45–55 mins east via NH 275), 7:15 PM–7:30 PM expected arrival in Kushalnagar (or continue eastbound toward Mysuru or Bengaluru).',
         ],
         links: [
           { label: '1-Day Coorg Itinerary', to: '/blog/1-day-coorg-itinerary' },

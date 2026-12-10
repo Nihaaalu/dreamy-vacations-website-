@@ -22,9 +22,9 @@ export const COORG_2_DAY_SUMMARY: ItinerarySummaryDay[] = [
   {
     dayHeading: 'DAY 2 – Madikeri & Western Highlands',
     items: [
-      { time: '6:30 AM', title: 'Depart for Mandalpatti (4x4 Jeep Safari)' },
-      { time: '11:15 AM', title: 'Abbey Falls' },
-      { time: '1:00 PM – 3:30 PM', title: 'Kodava lunch and Madikeri Fort' },
+      { time: '6:30 AM – 10:30 AM', title: 'Mandalpatti Peak 4x4 Jeep Drive' },
+      { time: '11:15 AM – 12:45 PM', title: 'Abbey Falls' },
+      { time: '1:00 PM – 3:30 PM', title: 'Kodava Lunch and Madikeri Fort' },
       { time: '3:30 PM – 4:50 PM', title: 'Coffee break, local shopping or Raja’s Tomb' },
       { time: '5:00 PM – 5:30 PM', title: 'Omkareshwara Temple (subject to locally confirmed opening hours)' },
       { time: '5:35 PM – 6:30 PM', title: 'Raja’s Seat sunset visit' },
@@ -71,12 +71,12 @@ const PDF_DAY_1_STOPS: PdfScheduleStop[] = [
 const PDF_DAY_2_STOPS: PdfScheduleStop[] = [
   {
     time: '6:30 AM',
-    place: 'Depart for Mandalpatti Peak (4x4 Jeep Safari)',
+    place: 'Mandalpatti Peak 4x4 Jeep Drive (6:30-10:30 AM)',
     meta: '~30 km Kushalnagar to Madikeri (~45-55 mins via NH 275) + ~18-20 km to forest checkpost | Licensed 4x4 jeep fare + forest ticket on-site | ~2.5-3.5 hrs incl. climb',
   },
   {
     time: '11:15 AM',
-    place: 'Abbey Falls',
+    place: 'Abbey Falls (11:15 AM-12:45 PM)',
     meta: '~8 km from Madikeri (~20 mins) | Approx. 9:00 AM - 5:00 PM | Confirm entry fee locally | ~150-200 paved steps | Suggested visit: 45-75 mins',
   },
   {

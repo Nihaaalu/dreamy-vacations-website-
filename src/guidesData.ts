@@ -141,23 +141,23 @@ export const GUIDES_DATA: Record<string, GuideData> = {
           },
           {
             order: 5,
-            time: '05:00 PM',
-            title: 'Raja’s Seat',
+            time: '5:35 PM – 6:30 PM',
+            title: 'Raja’s Seat Sunset Visit',
             desc: 'Time your visit to enjoy the famous evening sunset. Gaze out over the sweeping valleys and emerald hills as they are slowly swallowed by the evening mist, casting magnificent golden rays across the Western Ghats.',
             icon: '🌅'
           },
           {
             order: 6,
-            time: '06:15 PM',
-            title: 'Return Drive to Dreamy Vacations',
-            desc: 'Head back from the high hills. Staying in Kushalnagar avoids the need to change hotels while still allowing visitors to enjoy Coorg\'s hill attractions comfortably.',
+            time: '6:30 PM',
+            title: 'Depart Madikeri for Kushalnagar',
+            desc: 'Head back from the high hills (~45–55 minutes east along NH 275). Staying in Kushalnagar avoids the need to change hotels while still allowing visitors to enjoy Coorg\'s hill attractions comfortably.',
             icon: '🚗'
           },
           {
             order: 7,
-            time: '08:00 PM',
-            title: 'Dinner & Relax at Dreamy Vacations',
-            desc: 'Return to the absolute comfort of Dreamy Vacations in Kushalnagar. Unwind after an amazing day, rest, and relax by the poolside with a delicious multi-cuisine dinner.',
+            time: '7:15 PM – 7:30 PM',
+            title: 'Expected Arrival in Kushalnagar & Dinner',
+            desc: 'Arrive back at Dreamy Vacations in Kushalnagar around 7:15 PM – 7:30 PM. Unwind after an amazing day, rest, and relax by the poolside with a delicious multi-cuisine dinner.',
             icon: '🏡'
           }
         ]
