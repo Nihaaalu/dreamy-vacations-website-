@@ -96,8 +96,8 @@ const PDF_DAY_2_STOPS: PdfScheduleStop[] = [
   },
   {
     time: '5:35 PM',
-    place: "Raja's Seat (5:35-6:30 PM) & Depart Madikeri (6:30 PM)",
-    meta: "~1 km from temple | Raja's Seat (approx. 5:30 AM - 7:30 PM; confirm fee locally) | 6:30 PM: Depart Madikeri for Kushalnagar (~30 km / 45-55 mins via NH 275) | 7:15-7:30 PM: Expected arrival in Kushalnagar",
+    place: "Raja's Seat Visit (5:35-6:30 PM) & Depart Madikeri (6:30 PM)",
+    meta: "~1 km from temple | Raja's Seat (approx. 5:30 AM - 7:30 PM; confirm fee locally) | 6:30 PM: Depart Madikeri (~30 km / 45-55 mins via NH 275) | 7:15 PM - 7:30 PM: Expected arrival in Kushalnagar",
   },
 ];
 
@@ -139,7 +139,7 @@ const PDF_PRACTICAL_TIPS = [
   },
   {
     heading: 'Omkareshwara Temple & Return Journey',
-    body: "After Kodava lunch and Madikeri Fort (1:00-3:30 PM), pause for a coffee break, local shopping, or Raja's Tomb (3:30-4:50 PM) during the temple's midday closure. Visit Omkareshwara Temple from 5:00-5:30 PM (subject to locally confirmed opening hours), visit Raja's Seat from 5:35-6:30 PM, and depart Madikeri for Kushalnagar at 6:30 PM (~30 km / 45-55 mins east via NH 275) with expected arrival in Kushalnagar around 7:15-7:30 PM.",
+    body: "After Kodava lunch and Madikeri Fort (1:00-3:30 PM), pause for a coffee break, local shopping, or Raja's Tomb (3:30-4:50 PM) during the temple's midday closure. Visit Omkareshwara Temple from 5:00-5:30 PM (subject to locally confirmed opening hours), visit Raja's Seat from 5:35 PM-6:30 PM, and depart Madikeri at 6:30 PM (~30 km / 45-55 mins east via NH 275) with expected arrival in Kushalnagar at 7:15 PM-7:30 PM.",
   },
 ];
 

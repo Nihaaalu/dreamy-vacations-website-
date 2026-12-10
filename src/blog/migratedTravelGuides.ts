@@ -273,7 +273,7 @@ export const MIGRATED_TRAVEL_GUIDES: Record<string, BlogPostInput> = {
             ],
           },
           {
-            heading: '5:35 PM – 6:30 PM: Raja’s Seat Sunset & 6:30 PM Return to Kushalnagar',
+            heading: '5:35 PM – 6:30 PM: Raja’s Seat Visit, 6:30 PM Departure from Madikeri & 7:15 PM – 7:30 PM Arrival in Kushalnagar',
             paragraphs: [
               'Head just ~1 km from Omkareshwara Temple to [Raja’s Seat](/blog/rajas-seat-madikeri-guide) (approx. 5:30 AM – 7:30 PM; confirm entry fee locally), a cliffside terraced garden overlooking rolling green slopes and cloud banks, for a 5:35 PM – 6:30 PM sunset visit. At 6:30 PM, depart Madikeri for Kushalnagar along NH 275 (~30 km / approximately 45–55 minutes), with expected arrival in Kushalnagar between 7:15 PM – 7:30 PM for dinner and rest—or continue eastbound if heading straight back toward Mysuru or Bengaluru.',
             ],
