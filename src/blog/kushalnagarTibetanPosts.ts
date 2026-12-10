@@ -419,9 +419,9 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPostInput> = {
         { label: 'Vegetarian Options', value: 'Widely available — veg & paneer momos, thukpa, thenthuk & tingmo' },
         { label: 'Shopping Focus', value: 'Hand-knotted carpets, singing bowls, incense & prayer flags' },
         { label: 'Distance from Kushalnagar', value: 'Approx. 6–7 km (about 12–15 mins from Dreamy Vacations)' },
-        { label: 'Nearby Monastery Hours', value: 'Namdroling open 7:00 AM – 7:00 PM (Free entry)' }
+        { label: 'Nearby Monastery Hours', value: 'Namdroling open approx. 7:00 AM – 7:00 PM (Free entry; confirm locally)' }
       ],
-      note: 'Settlement dining vs. temple timings: Namdroling Monastery maintains 7:00 AM – 7:00 PM visiting hours, while nearby Tibetan restaurants and cooperative shops along Camp 1 and the monastery approach road operate independently through daytime and early evening meal hours.',
+      note: 'Settlement dining vs. temple timings: Namdroling Monastery maintains approx. 7:00 AM – 7:00 PM visiting hours (confirm locally), while nearby Tibetan restaurants and cooperative shops along Camp 1 and the monastery approach road operate independently through daytime and early evening meal hours.',
       directions: {
         label: 'Get Directions to Bylakuppe Eateries',
         mapsQuery: 'The Tibet Kitchen, Bylakuppe, Karnataka'
@@ -506,7 +506,8 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPostInput> = {
           { label: 'Planning the Temple Before Lunch? Read Our Namdroling Monastery Guide', to: '/blog/namdroling-monastery-golden-temple-guide' },
           { label: 'Explore the Wider Bylakuppe Tibetan Settlement Story & Etiquette', to: '/blog/bylakuppe-tibetan-settlement-guide' },
           { label: 'Continue Your Loop: Places Near Golden Temple', to: '/blog/places-near-golden-temple' },
-          { label: 'All Kushalnagar Tourist Places', to: '/blog/kushalnagar-tourist-places' },
+          { label: '1-Day Coorg Itinerary (Eastern Loop)', to: '/blog/1-day-coorg-itinerary' },
+          { label: '2-Day Coorg Trip Plan (East + Madikeri)', to: '/travel-guide/coorg-trip-plan-2-days' },
           { label: 'Where to Stay Near Bylakuppe & Kushalnagar', to: '/travel-guide/best-place-to-stay-in-coorg' }
         ]
       }
@@ -521,7 +522,8 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPostInput> = {
       'namdroling-monastery-golden-temple-guide',
       'bylakuppe-tibetan-settlement-guide',
       'places-near-golden-temple',
-      'kushalnagar-tourist-places'
+      '1-day-coorg-itinerary',
+      'coorg-trip-plan-2-days'
     ],
     stayRecommendation: {
       heading: 'Dine in Bylakuppe, Unwind Minutes Away in Kushalnagar',
@@ -857,15 +859,17 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPostInput> = {
           'June – September (Monsoon): Watching foaming spillway releases at Harangi and Chiklihole between rain breaks, paired with hot bowls of Tibetan thukpa and cosy indoor games.'
         ],
         links: [
+          { label: '2-Day Coorg Trip Plan (With Printable PDF)', to: '/travel-guide/coorg-trip-plan-2-days' },
+          { label: '3-Day Coorg Itinerary (Relaxed Pacing)', to: '/travel-guide/coorg-trip-plan-3-days' },
           { label: 'Best Places to Visit in Coorg', to: '/blog/places-to-visit-in-coorg' },
           { label: 'Best Place to Stay in Coorg & Kushalnagar', to: '/travel-guide/best-place-to-stay-in-coorg' }
         ]
       }
     ],
     highlights: [
-      { label: 'Top Cultural Stop', value: 'Namdroling Monastery (7:00 AM – 7:00 PM, Free) & craft arcades' },
-      { label: 'Evening Attraction', value: 'Harangi Dam (open till 7:30 PM; musical fountain 7:00 PM – 7:30 PM)' },
-      { label: 'Quiet Afternoon Stop', value: 'Chiklihole Reservoir (9:00 AM – 5:00 PM, Free)' }
+      { label: 'Top Cultural Stop', value: 'Namdroling Monastery (approx. 7:00 AM – 7:00 PM, Free)' },
+      { label: 'Evening Attraction', value: 'Harangi Dam (approx. till 7:30 PM; fountain ~7:00 – 7:30 PM)' },
+      { label: 'Quiet Afternoon Stop', value: 'Chiklihole Reservoir (approx. 9:00 AM – 5:00 PM, Free)' }
     ],
     relatedSlugs: [
       'kushalnagar-tourist-places',
@@ -887,7 +891,7 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPostInput> = {
     faqs: [
       {
         q: 'What can you do in Kushalnagar in the evening?',
-        a: 'Harangi Dam remains open until 7:30 PM (₹30/person) with a musical fountain from 7:00 PM – 7:30 PM, and Namdroling Monastery stays open until 7:00 PM (Free). Afterward, evenings in Kushalnagar revolve around relaxed Tibetan or Kodava dinners, local coffee shopping in town, or resort campfires and family games.'
+        a: 'Harangi Dam generally remains open until approx. 7:30 PM (approx. ₹30/person; confirm locally) with a musical fountain around 7:00 PM – 7:30 PM (weather permitting), and Namdroling Monastery typically stays open until approx. 7:00 PM (Free). Afterward, evenings in Kushalnagar revolve around relaxed Tibetan or Kodava dinners, local coffee shopping in town, or resort campfires and family games.'
       },
       {
         q: 'Is Kushalnagar good for birdwatching or nature photography?',
@@ -1253,8 +1257,8 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPostInput> = {
         links: [
           { label: 'Chiklihole Reservoir Guide (~7 km away)', to: '/blog/chiklihole-guide' },
           { label: 'Cauvery Nisargadhama Guide (~12 km away)', to: '/blog/nisargadhama-guide' },
-          { label: 'All Kushalnagar Tourist Places', to: '/blog/kushalnagar-tourist-places' },
-          { label: 'Best Places to Visit in Coorg', to: '/blog/places-to-visit-in-coorg' },
+          { label: '1-Day Coorg Itinerary (Eastern Loop)', to: '/blog/1-day-coorg-itinerary' },
+          { label: '2-Day Coorg Trip Plan (Dubare on Day 1)', to: '/travel-guide/coorg-trip-plan-2-days' },
           { label: 'Where to Stay in Coorg & Kushalnagar', to: '/travel-guide/best-place-to-stay-in-coorg' }
         ]
       }
@@ -1420,8 +1424,8 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPostInput> = {
         links: [
           { label: 'Namdroling Monastery (Golden Temple) Guide', to: '/blog/namdroling-monastery-golden-temple-guide' },
           { label: 'Dubare Elephant Camp Guide', to: '/blog/dubare-elephant-camp-guide' },
-          { label: 'All Kushalnagar Tourist Places', to: '/blog/kushalnagar-tourist-places' },
-          { label: 'Best Places to Visit in Coorg', to: '/blog/places-to-visit-in-coorg' },
+          { label: '1-Day Coorg Itinerary (Eastern Loop)', to: '/blog/1-day-coorg-itinerary' },
+          { label: '2-Day Coorg Trip Plan (With Printable PDF)', to: '/travel-guide/coorg-trip-plan-2-days' },
           { label: 'Where to Stay in Coorg & Kushalnagar', to: '/travel-guide/best-place-to-stay-in-coorg' }
         ]
       }
@@ -1436,7 +1440,7 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPostInput> = {
       'kushalnagar-tourist-places',
       'places-near-golden-temple',
       'dubare-elephant-camp-guide',
-      'harangi-dam-guide',
+      'coorg-trip-plan-2-days',
       'coorg-with-kids'
     ],
     stayRecommendation: {
@@ -1583,8 +1587,8 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPostInput> = {
         links: [
           { label: 'Cauvery Nisargadhama Guide (~10 km away)', to: '/blog/nisargadhama-guide' },
           { label: 'Chiklihole Reservoir Guide', to: '/blog/chiklihole-guide' },
-          { label: 'All Kushalnagar Tourist Places', to: '/blog/kushalnagar-tourist-places' },
-          { label: 'Best Places to Visit in Coorg', to: '/blog/places-to-visit-in-coorg' },
+          { label: '1-Day Coorg Itinerary (Ends at Harangi)', to: '/blog/1-day-coorg-itinerary' },
+          { label: '2-Day Coorg Trip Plan (With Printable PDF)', to: '/travel-guide/coorg-trip-plan-2-days' },
           { label: 'Where to Stay in Coorg & Kushalnagar', to: '/travel-guide/best-place-to-stay-in-coorg' }
         ]
       }
@@ -1599,8 +1603,8 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPostInput> = {
       'kushalnagar-tourist-places',
       'chiklihole-guide',
       'nisargadhama-guide',
-      'bylakuppe-tibetan-settlement-guide',
-      'best-time-to-visit-coorg'
+      '1-day-coorg-itinerary',
+      'coorg-trip-plan-2-days'
     ],
     stayRecommendation: {
       heading: 'Stay 15–20 Minutes from Harangi Dam',
@@ -1749,23 +1753,23 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPostInput> = {
         links: [
           { label: 'Dubare Elephant Camp Guide (~7 km away)', to: '/blog/dubare-elephant-camp-guide' },
           { label: 'Harangi Dam & Musical Fountain Guide', to: '/blog/harangi-dam-guide' },
-          { label: 'All Kushalnagar Tourist Places', to: '/blog/kushalnagar-tourist-places' },
-          { label: 'Best Places to Visit in Coorg', to: '/blog/places-to-visit-in-coorg' },
+          { label: '1-Day Coorg Itinerary (Eastern Loop)', to: '/blog/1-day-coorg-itinerary' },
+          { label: '3-Day Coorg Itinerary (Includes Chiklihole)', to: '/travel-guide/coorg-trip-plan-3-days' },
           { label: 'Where to Stay in Coorg & Kushalnagar', to: '/travel-guide/best-place-to-stay-in-coorg' }
         ]
       }
     ],
     highlights: [
-      { label: 'Visiting Hours', value: '9:00 AM – 5:00 PM daily' },
+      { label: 'Visiting Hours', value: 'Approx. 9:00 AM – 5:00 PM daily (confirm locally)' },
       { label: 'Entry Fee', value: 'Free' },
       { label: 'Distance from Kushalnagar', value: 'Approx. 14–16 km (~20–25 mins drive)' },
-      { label: 'Best Time of Day', value: '3:00 PM – 4:45 PM (depart before 5:00 PM closing)' }
+      { label: 'Best Time of Day', value: '3:00 PM – 4:45 PM (depart before approx. 5:00 PM closing)' }
     ],
     relatedSlugs: [
       'dubare-elephant-camp-guide',
       'kushalnagar-tourist-places',
       'harangi-dam-guide',
-      'things-to-do-in-kushalnagar',
+      'coorg-trip-plan-3-days',
       'coorg-couple-trip'
     ],
     stayRecommendation: {
@@ -1781,7 +1785,7 @@ export const KUSHALNAGAR_TIBETAN_POSTS: Record<string, BlogPostInput> = {
     faqs: [
       {
         q: 'What are Chiklihole Reservoir timings and entry fee?',
-        a: 'Chiklihole Reservoir is open daily from 9:00 AM to 5:00 PM, and visitor entry is free.'
+        a: 'Chiklihole Reservoir is typically open daily from approx. 9:00 AM to 5:00 PM (confirm local gate hours), and visitor entry is free.'
       },
       {
         q: 'Can you see water overflowing at Chiklihole in summer?',

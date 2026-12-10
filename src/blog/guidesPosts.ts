@@ -1024,21 +1024,21 @@ export const GUIDES_POSTS: Record<string, BlogPostInput> = {
   },
 
   'coorg-trip-planner': {
-    title: 'Coorg Trip Planner Framework: How to Sequence 1 to 4 Days Without Backtracking',
-    seoTitle: 'Coorg Trip Planner: How to Plan a Backtrack-Free Itinerary',
-    metaDesc: 'Follow our step-by-step Coorg trip planner for 1 to 4 days: region clustering, morning anchors, closing times, base tips and a free PDF builder.',
-    primaryKeyword: 'Coorg trip plan',
-    secondaryKeywords: ['Coorg trip planner', 'how to plan a trip to Coorg', 'Coorg itinerary planning tips'],
+    title: 'Coorg Trip Planning Framework: How to Sequence 1 to 4 Days Without Backtracking',
+    seoTitle: 'Coorg Trip Planning Framework: Route Rules & Sequencing',
+    metaDesc: 'Learn how to plan a Coorg trip across 1 to 4 days: region clustering, morning anchors, closing-hour rules, base strategy, and links to our interactive builder.',
+    primaryKeyword: 'how to plan a trip to Coorg',
+    secondaryKeywords: ['Coorg trip planning framework', 'Coorg route sequencing tips', 'how to plan a Coorg itinerary'],
     category: 'Complete Travel Guides',
     heroImg: '/images/places/dubare.jpeg',
     heroAlt: 'Visitors observing elephants by the river at Dubare Elephant Camp in eastern Coorg',
     heroCaption: 'Morning-sensitive spots like Dubare Elephant Camp and Mandalpatti determine how the rest of your daily route should flow.',
     publishedDate: '2026-07-15',
-    updatedDate: '2026-12-05',
-    lastVerifiedDate: '2026-12-05',
+    updatedDate: '2026-12-10',
+    lastVerifiedDate: '2026-12-10',
     intro: [
-      'A reliable Coorg trip plan isn’t built by cramming ten pins onto one map—it starts by respecting morning-only wildlife windows, elevation changes between Kushalnagar and Madikeri, and realistic rest periods.',
-      'Follow this structured planning framework to pick the right trip length, anchor fixed timings, and export a printable schedule using our interactive Trip Planner tool.'
+      'A reliable Coorg trip plan isn’t built by cramming ten pins onto one map—it starts by understanding how morning-only wildlife windows, elevation changes between Kushalnagar and Madikeri, and realistic rest periods fit together. This guide explains the underlying planning methodology so you can sequence 1 to 4 days cleanly without backtracking.',
+      'Looking to generate a custom date-by-date schedule right away? Jump directly to our [Interactive Coorg Trip Planner tool](/trip-planner) to build and export a printable PDF for your travel dates and group size, or read through the step-by-step planning framework below first.'
     ],
     sections: [
       {
@@ -1068,11 +1068,11 @@ export const GUIDES_POSTS: Record<string, BlogPostInput> = {
         id: 'five-step-planning-method',
         heading: '2. Five Rules for a Backtrack-Free Schedule',
         bullets: [
-          'Anchor Time-Sensitive Sessions First: Dubare Elephant Camp sessions (9:00–11:00 AM & 4:00–5:30 PM) and Mandalpatti sunrise/mist views (6:00–10:30 AM) belong at the start of separate mornings.',
-          'Keep One Accommodation Base for 1–3 Nights: Packing mid-holiday burns 3+ hours. Kushalnagar sits flat by the highway entry while keeping Madikeri 45 minutes west.',
-          'Respect Closing Hours: Visit Cauvery Nisargadhama and Chiklihole Reservoir within 9:00 AM – 5:00 PM, Namdroling Monastery within 7:00 AM – 7:00 PM, and save Harangi Dam (9:00 AM – 7:30 PM) for its 7:00 PM – 7:30 PM musical fountain.',
+          'Anchor Time-Sensitive Sessions First: [Dubare Elephant Camp](/blog/dubare-elephant-camp-guide) sessions (approx. 9:00–11:00 AM & 4:00–5:30 PM) and [Mandalpatti](/blog/mandalpatti-guide) morning views (approx. 6:30–10:30 AM) belong at the start of separate mornings—confirm seasonal access locally.',
+          'Keep One Accommodation Base for 1–3 Nights: Packing mid-holiday burns 3+ hours. Kushalnagar sits flat by the highway entry while keeping Madikeri ~45–55 minutes west—compare areas in our [Where to Stay in Coorg guide](/travel-guide/best-place-to-stay-in-coorg).',
+          'Respect Closing Hours: Visit [Cauvery Nisargadhama](/blog/nisargadhama-guide) and [Chiklihole Reservoir](/blog/chiklihole-guide) within approx. 9:00 AM – 5:00 PM, [Namdroling Monastery](/blog/namdroling-monastery-golden-temple-guide) within approx. 7:00 AM – 7:00 PM, and save [Harangi Dam](/blog/harangi-dam-guide) (approx. 9:00 AM – 7:30 PM) for its approx. 7:00 PM – 7:30 PM musical fountain (confirm locally).',
           'Build Midday Shade & Pool Buffers: Between 12:30 PM and 3:00 PM, pair lunch with shaded Nisargadhama trails or resort rest rather than exposed viewpoints.',
-          'Adjust for Monsoon Reality: Between June and August, verify local river levels at Dubare and jeep access at Mandalpatti before locking schedules.'
+          'Adjust for Monsoon Reality: Between June and August, confirm local river levels at Dubare and jeep access at Mandalpatti before locking schedules.'
         ]
       },
       {

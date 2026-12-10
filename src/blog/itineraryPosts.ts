@@ -321,19 +321,19 @@ export const ITINERARY_POSTS: Record<string, BlogPostInput> = {
           {
             heading: 'Days 1 & 2: Eastern Coorg Gateway (Kushalnagar & Bylakuppe)',
             paragraphs: [
-              'Spend Day 1 at Dubare Elephant Camp (14 km from Kushalnagar; 9:00 AM – 11:00 AM or 4:00 PM – 5:30 PM; ₹170 weekdays / ₹275 weekends), Cauvery Nisargadhama (4 km; 9:00 AM – 5:00 PM; ₹60 / ₹80), and quiet Chiklihole Dam before 5:00 PM (14–16 km; Free). Dedicate Day 2 to Namdroling Monastery (6 km; 7:00 AM – 7:00 PM; Free), Bylakuppe Tibetan food and craft markets, relaxed poolside downtime, optional Harangi Elephant Camp (₹80/person), and Harangi Dam (9 km; ₹30/person) for the 7:00 PM – 7:30 PM musical fountain.',
+              'Spend Day 1 at [Dubare Elephant Camp](/blog/dubare-elephant-camp-guide) (~14 km from Kushalnagar; approx. 9:00–11:00 AM or 4:00–5:30 PM; approx. ₹170 weekdays / ₹275 weekends), [Cauvery Nisargadhama](/blog/nisargadhama-guide) (~4 km; approx. 9:00 AM – 5:00 PM; approx. ₹60 / ₹80), and quiet [Chiklihole Reservoir](/blog/chiklihole-guide) before ~5:00 PM (~14–16 km; Free). Dedicate Day 2 to [Namdroling Monastery (Golden Temple)](/blog/namdroling-monastery-golden-temple-guide) (~6 km; approx. 7:00 AM – 7:00 PM; Free), [Bylakuppe Tibetan food and craft markets](/blog/tibetan-food-in-bylakuppe), relaxed poolside downtime, optional Harangi Elephant Camp (approx. ₹80/person), and [Harangi Dam](/blog/harangi-dam-guide) (~9 km; approx. ₹30/person) for the approx. 7:00 PM – 7:30 PM musical fountain (confirm all timings and fees locally).',
             ],
           },
           {
             heading: 'Day 3: Madikeri Adventure (Mandalpatti, Abbey Falls & Heritage)',
             paragraphs: [
-              'Start early at 6:30 AM for Mandalpatti Peak by registered 4x4 jeep, descend for coffee-estate walks down to Abbey Falls (~8 km from Madikeri), take a Kodava lunch break, visit 17th-century Madikeri Fort and 1820 Omkareshwara Temple, and finish with golden hour at Raja’s Seat.',
+              'Start early around 6:30 AM for [Mandalpatti Peak](/blog/mandalpatti-guide) by registered 4x4 jeep, descend for coffee-estate walks down to [Abbey Falls](/blog/abbey-falls-guide) (~8 km from Madikeri), take a Kodava lunch break, visit 17th-century [Madikeri Fort and 1820 Omkareshwara Temple](/blog/madikeri-fort-and-omkareshwara-temple-guide) (note Omkareshwara’s approx. 12:00 PM – 5:00 PM midday break), and finish with golden hour at [Raja’s Seat](/blog/rajas-seat-madikeri-guide).',
             ],
           },
           {
             heading: 'Day 4: Bhagamandala, Talacauvery & Estate Drives (or South Coorg)',
             paragraphs: [
-              'Dedicate Day 4 morning to driving southwest past Madikeri to Bhagamandala (~36 km from Madikeri / ~66 km from Kushalnagar) for the Triveni Sangam confluence and Sri Bhagandeshwara Temple, then climb 8 km up Brahmagiri Hill to Talacauvery (Free temple entry). Alternatively, wildlife lovers with pre-booked Karnataka Forest Department safari slots can dedicate Day 4 south to Nagarhole Tiger Reserve and Iruppu Falls.',
+              'Dedicate Day 4 morning to driving southwest past Madikeri to [Bhagamandala and Talacauvery](/blog/talacauvery-and-bhagamandala-travel-guide) (~36 km from Madikeri / ~66 km from Kushalnagar to the Triveni Sangam confluence and Sri Bhagandeshwara Temple, then 8 km up Brahmagiri Hill to Talacauvery; free temple entry), returning along scenic [Coorg coffee-estate country roads](/blog/coffee-estates-and-scenic-drives-coorg). Alternatively, wildlife lovers with pre-booked Karnataka Forest Department safari slots can dedicate Day 4 south to Nagarhole Tiger Reserve and Iruppu Falls.',
             ],
           },
         ],
@@ -390,6 +390,7 @@ export const ITINERARY_POSTS: Record<string, BlogPostInput> = {
       links: [
         { label: 'Explore Rooms & Capacities', to: '/rooms' },
         { label: 'Enquire for Dates', to: '/booking' },
+        { label: 'Contact Our Desk', to: '/contact' },
       ],
     },
     conclusion:
@@ -452,14 +453,14 @@ export const ITINERARY_POSTS: Record<string, BlogPostInput> = {
           'Knowing which stops have flat paved courtyards versus steep stairs or rough 4x4 trails prevents unpleasant surprises once you arrive with elderly parents.',
         ],
         table: {
-          caption: 'Walking Effort & Accessibility Across Top Coorg Family Stops',
-          headers: ['Attraction', 'Walking / Access Reality', 'Senior & Stroller Suitability', 'Timings & Entry Fee'],
+          caption: 'Walking Effort & Accessibility Across Top Coorg Family Stops (Approx. Timings & Fees — Confirm Locally)',
+          headers: ['Attraction', 'Walking / Access Reality', 'Senior & Stroller Suitability', 'Approx. Timings & Entry Fee'],
           rows: [
-            ['Namdroling Monastery (Golden Temple)', 'Wide level marble & paved courtyards', 'Excellent — minimal stairs', '7:00 AM – 7:00 PM · Free'],
-            ['Cauvery Nisargadhama', 'Short swaying bridge + flat bamboo trails', 'Very Good — shaded & level inside', '9:00 AM – 5:00 PM · ₹60 / ₹80'],
-            ['Harangi Dam & Tree Park', 'Broad paved embankment & garden benches', 'Excellent — evening fountain 7:00 PM', '9:00 AM – 7:30 PM · ₹30'],
+            ['Namdroling Monastery (Golden Temple)', 'Wide level marble & paved courtyards', 'Excellent — minimal stairs', 'Approx. 7:00 AM – 7:00 PM · Free'],
+            ['Cauvery Nisargadhama', 'Short swaying bridge + flat bamboo trails', 'Very Good — shaded & level inside', 'Approx. 9:00 AM – 5:00 PM · Approx. ₹60 / ₹80'],
+            ['Harangi Dam & Tree Park', 'Broad paved embankment & garden benches', 'Excellent — evening fountain ~7:00 PM', 'Approx. 9:00 AM – 7:30 PM · Approx. ₹30'],
             ['Raja’s Seat & Omkareshwara Temple', 'Paved summit garden & flat temple yard', 'Very Good — easy evening pairing', 'Approx. 5:30 AM–7:30 PM / Temple hrs'],
-            ['Abbey Falls', '~150–200 concrete steps down & back up', 'Moderate — pause at mid-way benches', 'Approx. 9:00 AM – 5:00 PM'],
+            ['Abbey Falls', '~150–200 concrete steps down & back up', 'Moderate — pause at mid-way benches', 'Approx. 9:00 AM – 5:00 PM · Nominal fee'],
             ['Mandalpatti Peak', 'Steep, bumpy 4x4 rocky jeep track', 'Skip for seniors with back/knee pain & infants', 'Daylight hours · Jeep fare'],
           ],
         },
@@ -469,7 +470,7 @@ export const ITINERARY_POSTS: Record<string, BlogPostInput> = {
         heading: '2. Why Eastern Coorg (Kushalnagar) Minimizes Family Travel Fatigue',
         paragraphs: [
           'Arriving along NH 275 from Bengaluru or Mysuru brings your car straight into Kushalnagar on broad, gentle plateau roads—avoiding curved mountain climbs when kids and elders are already tired from highway transit.',
-          'Once checked in, four of Coorg’s easiest family attractions—Cauvery Nisargadhama (~4 km), Namdroling Monastery (~6 km), Harangi Dam (~9 km), and Dubare Elephant Camp (~14 km)—sit within 10 to 25 minutes, letting you return to the resort easily for midday rest or hot home-style meals.',
+          'Once checked in, four of Coorg’s easiest family attractions—[Cauvery Nisargadhama](/blog/nisargadhama-guide) (~4 km), [Namdroling Monastery (Golden Temple)](/blog/namdroling-monastery-golden-temple-guide) (~6 km), [Harangi Dam & Tree Park](/blog/harangi-dam-guide) (~9 km), and [Dubare Elephant Camp](/blog/dubare-elephant-camp-guide) (~14 km)—sit within roughly 10 to 25 minutes, letting you return to the resort easily for midday rest or hot home-style meals.',
         ],
         links: [
           { label: 'Kushalnagar Tourist Places Guide', to: '/blog/kushalnagar-tourist-places' },
@@ -480,7 +481,7 @@ export const ITINERARY_POSTS: Record<string, BlogPostInput> = {
         id: 'handling-madikeri-with-family',
         heading: '3. Handling Madikeri Viewpoints Gently Without Overpacking',
         paragraphs: [
-          'On your Madikeri day (~30 km west of Kushalnagar), skip bumpy Mandalpatti 4x4 jeeps if elders have spinal discomfort or infants are along. Instead, start calmly around 8:30 AM with Omkareshwara Temple and Madikeri Fort, enjoy a traditional Kodava lunch, let energetic family members walk down Abbey Falls’ ~150–200 steps while others rest in the shaded upper garden area, and reunite at Raja’s Seat for sunset.',
+          'On your Madikeri day (~30 km west of Kushalnagar), skip bumpy [Mandalpatti](/blog/mandalpatti-guide) 4x4 jeeps if elders have spinal discomfort or infants are along. Instead, start calmly around 8:30 AM with [Omkareshwara Temple and Madikeri Fort](/blog/madikeri-fort-and-omkareshwara-temple-guide), enjoy a traditional Kodava lunch, let energetic family members walk down [Abbey Falls](/blog/abbey-falls-guide)’ ~150–200 steps while others rest in the shaded upper garden area, and reunite at [Raja’s Seat](/blog/rajas-seat-madikeri-guide) for sunset.',
         ],
         links: [
           { label: '2-Day Coorg Trip Plan', to: '/travel-guide/coorg-trip-plan-2-days' },
@@ -492,12 +493,13 @@ export const ITINERARY_POSTS: Record<string, BlogPostInput> = {
         id: 'multi-bed-family-rooms',
         heading: '4. Choosing Multi-Bed Rooms & Shared Evening Facilities',
         bullets: [
-          'Avoid Squeezing Floor Mattresses: Look for actual multi-bed layouts such as Dreamy Vacations’ Superior Deluxe Double (2 double beds, up to 4 adults) or Triple Room (3 double beds, up to 6 adults).',
+          'Avoid Squeezing Floor Mattresses: Look for actual multi-bed layouts such as Dreamy Vacations’ Superior Deluxe Double (2 double beds, up to 4 adults) or Triple Room (3 double beds, up to 6 adults), or enquire for [extended family group stays](/group-booking).',
           'Check 24/7 Hot Water & Quiet Grounds: Cool Kodagu mornings make reliable geyser hot water and calm, traffic-free village walkways essential for grandparents.',
           'Keep Shared Entertainment On-Site: A filtered outdoor swimming pool, indoor carrom/chess/table tennis, rain dance, and evening campfires keep three generations engaged together after sightseeing.',
         ],
         links: [
           { label: 'Explore Family Rooms in Coorg', to: '/rooms/families' },
+          { label: 'Group & Extended Family Stays', to: '/group-booking' },
           { label: 'Where to Stay in Coorg & Kushalnagar', to: '/travel-guide/best-place-to-stay-in-coorg' },
         ],
       },
@@ -520,8 +522,8 @@ export const ITINERARY_POSTS: Record<string, BlogPostInput> = {
       text: 'Dreamy Vacations in quiet Chikkathur Village near Kushalnagar offers Standard Family Rooms, private-balcony Deluxe Family Rooms, Superior Deluxe Double rooms (2 double beds, 4 adults), and Triple Rooms (3 double beds, 6 adults), with pool, rain dance, indoor games, Wi-Fi, 24/7 hot water, and gated parking.',
       links: [
         { label: 'View Family Rooms in Coorg', to: '/rooms/families' },
-        { label: 'Superior Deluxe Double', to: '/rooms/superior-deluxe-double' },
-        { label: 'Triple Room (6 Adults)', to: '/rooms/triple-room' },
+        { label: 'Group Booking & Reunions', to: '/group-booking' },
+        { label: 'Contact Our Desk', to: '/contact' },
       ],
     },
     conclusion:
@@ -581,16 +583,17 @@ export const ITINERARY_POSTS: Record<string, BlogPostInput> = {
         id: 'kid-favorite-stops',
         heading: '1. Five Hands-On Stops Children Love Around Kushalnagar & Madikeri',
         bullets: [
-          'Dubare Elephant Camp (9:00–11:00 AM or 4:00–5:30 PM · ₹170 wkday / ₹275 wkend): Watching mahouts scrub elephants by the Cauvery riverbank is usually the #1 memory of the whole trip for school-age kids.',
-          'Cauvery Nisargadhama (9:00 AM – 5:00 PM · ₹60 / ₹80): Walking across the swaying hanging bridge, spotting deer and rabbits, and exploring shaded bamboo trails without midday heat.',
-          'Harangi Dam, Tree Park & Musical Fountain (9:00 AM – 7:30 PM · ₹30): Open play swings in the Tree Park followed by the illuminated 7:00 PM – 7:30 PM musical fountain show.',
-          'Bylakuppe Golden Temple & Momos (7:00 AM – 7:00 PM · Free): Spinning courtyard prayer wheels clockwise, admiring the towering 60-ft golden statues, and trying mild vegetable momos and sweet tea.',
-          'Raja’s Seat Toy Train & Gardens (Madikeri): Level flower gardens and a gentle miniature toy train ride at dusk.',
+          '[Dubare Elephant Camp](/blog/dubare-elephant-camp-guide) (approx. 9:00–11:00 AM or 4:00–5:30 PM · approx. ₹170 wkday / ₹275 wkend; confirm locally): Watching mahouts scrub elephants by the Cauvery riverbank is usually the #1 memory of the whole trip for school-age kids.',
+          '[Cauvery Nisargadhama](/blog/nisargadhama-guide) (approx. 9:00 AM – 5:00 PM · approx. ₹60 / ₹80; confirm locally): Walking across the swaying hanging bridge, spotting deer and rabbits, and exploring shaded bamboo trails without midday heat.',
+          '[Harangi Dam, Tree Park & Musical Fountain](/blog/harangi-dam-guide) (approx. 9:00 AM – 7:30 PM · approx. ₹30; confirm locally): Open play swings in the Tree Park followed by the illuminated approx. 7:00 PM – 7:30 PM musical fountain show (weather permitting).',
+          '[Bylakuppe Golden Temple](/blog/namdroling-monastery-golden-temple-guide) & [Tibetan Momos](/blog/tibetan-food-in-bylakuppe) (approx. 7:00 AM – 7:00 PM · Free): Spinning courtyard prayer wheels clockwise, admiring the towering ~60-ft golden statues, and trying mild vegetable momos and sweet tea.',
+          '[Raja’s Seat Toy Train & Gardens](/blog/rajas-seat-madikeri-guide) (Madikeri): Level flower gardens and a gentle miniature toy train ride at dusk.',
         ],
         links: [
           { label: 'Dubare Elephant Camp Timings & Crossing Guide', to: '/blog/dubare-elephant-camp-guide' },
           { label: 'Cauvery Nisargadhama Visitor Guide', to: '/blog/nisargadhama-guide' },
           { label: 'Harangi Dam & Musical Fountain Guide', to: '/blog/harangi-dam-guide' },
+          { label: 'Namdroling Monastery (Golden Temple) Guide', to: '/blog/namdroling-monastery-golden-temple-guide' },
         ],
       },
       {
@@ -627,9 +630,9 @@ export const ITINERARY_POSTS: Record<string, BlogPostInput> = {
       },
     ],
     highlights: [
-      { label: 'Top Kid Morning', value: 'Dubare Elephant Camp (9:00–11:00 AM)' },
+      { label: 'Top Kid Morning', value: 'Dubare Elephant Camp (approx. 9:00–11:00 AM)' },
       { label: 'Top Afternoon Energy Outlet', value: 'Nisargadhama deer park + Resort swimming pool & rain dance' },
-      { label: 'Top Evening Highlight', value: 'Harangi Dam Musical Fountain (7:00–7:30 PM)' },
+      { label: 'Top Evening Highlight', value: 'Harangi Dam Musical Fountain (approx. 7:00–7:30 PM)' },
       { label: 'Parent Golden Rule', value: 'Max 2–3 stops/day + midday return to resort' },
     ],
     relatedSlugs: [
@@ -645,6 +648,7 @@ export const ITINERARY_POSTS: Record<string, BlogPostInput> = {
       links: [
         { label: 'View Family Rooms in Coorg', to: '/rooms/families' },
         { label: 'Where to Stay in Coorg & Kushalnagar', to: '/travel-guide/best-place-to-stay-in-coorg' },
+        { label: 'Contact Our Desk', to: '/contact' },
       ],
     },
     conclusion:
@@ -704,11 +708,11 @@ export const ITINERARY_POSTS: Record<string, BlogPostInput> = {
         id: 'quiet-scenic-spots',
         heading: '1. Five Calm, Uncrowded Experiences for Couples',
         bullets: [
-          'Chiklihole Reservoir Late Afternoon (3:15 PM – 4:45 PM · Free): Open 9:00 AM – 5:00 PM with zero shops or loudspeakers—golden light over the semicircular spillway and forest reflections before closing.',
-          'Early Morning Namdroling Courtyard & Tibetan Tea (8:00 AM – 9:30 AM · Free): Step inside ahead of highway tour buses for peaceful prayer halls followed by steaming butter tea and momos along Bylakuppe’s quiet lanes.',
-          'Secondary Coffee Estate Drives: Cruise slowly along shaded Robusta and Arabica backroads linking Kushalnagar, Nanjarayapatna, Siddapur, and Suntikoppa—especially fragrant during March–April coffee blossoms.',
-          'Raja’s Seat at Sunrise (6:00 AM – 7:30 AM): While weekend sunsets draw crowds, sunrise over the Madikeri valley mist feels astonishingly quiet and atmospheric.',
-          'Harangi Dam Evening & Musical Fountain (5:45 PM – 7:30 PM · ₹30/person): Walk the breezy reservoir embankment at dusk and finish with the 7:00 PM – 7:30 PM fountain.',
+          '[Chiklihole Reservoir](/blog/chiklihole-guide) Late Afternoon (approx. 3:15 PM – 4:45 PM · Free): Open approx. 9:00 AM – 5:00 PM (confirm locally) with zero shops or loudspeakers—golden light over the semicircular spillway and forest reflections before closing.',
+          'Early Morning [Namdroling Monastery](/blog/namdroling-monastery-golden-temple-guide) & [Tibetan Tea](/blog/tibetan-food-in-bylakuppe) (approx. 8:00 AM – 9:30 AM · Free): Step inside ahead of highway tour buses for peaceful prayer halls followed by steaming butter tea and momos along Bylakuppe’s quiet lanes.',
+          'Secondary [Coffee Estate Drives](/blog/coffee-estates-and-scenic-drives-coorg): Cruise slowly along shaded Robusta and Arabica backroads linking Kushalnagar, Nanjarayapatna, Siddapur, and Suntikoppa—especially fragrant during March–April coffee blossoms.',
+          '[Raja’s Seat](/blog/rajas-seat-madikeri-guide) at Sunrise (approx. 6:00 AM – 7:30 AM): While weekend sunsets draw crowds, sunrise over the Madikeri valley mist feels astonishingly quiet and atmospheric.',
+          '[Harangi Dam](/blog/harangi-dam-guide) Evening & Musical Fountain (approx. 5:45 PM – 7:30 PM · approx. ₹30/person; confirm locally): Walk the breezy reservoir embankment at dusk and finish with the approx. 7:00 PM – 7:30 PM fountain (weather permitting).',
         ],
         links: [
           { label: 'Chiklihole Reservoir Guide', to: '/blog/chiklihole-guide' },
@@ -720,8 +724,8 @@ export const ITINERARY_POSTS: Record<string, BlogPostInput> = {
         id: 'relaxed-2-day-couple-pacing',
         heading: '2. Sample Unhurried 2-Day Couple Flow',
         paragraphs: [
-          'Day 1 (Eastern Calm): Sleep in slightly or start at Namdroling Monastery by 8:30 AM, enjoy a slow Tibetan lunch at The Tibet Kitchen in Bylakuppe, unwind by the pool or private balcony during warm afternoon hours, and drive to Chiklihole Reservoir at 3:30 PM before returning for a quiet evening dinner.',
-          'Day 2 (Highland Mist): Head west to Madikeri for morning coffee-gorge walks at Abbey Falls (or early 4x4 Mandalpatti clouds if you enjoy adventure), a leisurely Kodava lunch in Madikeri, Omkareshwara Temple’s tranquil fish tank, and Raja’s Seat golden hour before driving 45 minutes back down.',
+          'Day 1 (Eastern Calm): Sleep in slightly or start at [Namdroling Monastery](/blog/namdroling-monastery-golden-temple-guide) by 8:30 AM, enjoy a slow [Tibetan lunch](/blog/tibetan-food-in-bylakuppe) at The Tibet Kitchen in Bylakuppe, unwind by the pool or private balcony during warm afternoon hours, and drive to [Chiklihole Reservoir](/blog/chiklihole-guide) around 3:30 PM before returning for a quiet evening dinner.',
+          'Day 2 (Highland Mist): Head west to Madikeri for morning coffee-gorge walks at [Abbey Falls](/blog/abbey-falls-guide) (or early 4x4 [Mandalpatti](/blog/mandalpatti-guide) clouds if you enjoy adventure), a leisurely Kodava lunch in Madikeri, [Omkareshwara Temple](/blog/madikeri-fort-and-omkareshwara-temple-guide)’s tranquil fish tank (reopens around 5:00 PM), and [Raja’s Seat](/blog/rajas-seat-madikeri-guide) golden hour before driving ~45–55 minutes back down.',
         ],
         links: [
           { label: '2-Day Coorg Trip Plan (Full Route)', to: '/travel-guide/coorg-trip-plan-2-days' },
@@ -754,8 +758,8 @@ export const ITINERARY_POSTS: Record<string, BlogPostInput> = {
       },
     ],
     highlights: [
-      { label: 'Quietest Scenic Escape', value: 'Chiklihole Reservoir (9:00 AM – 5:00 PM, Free)' },
-      { label: 'Best Mist Moment', value: 'Raja’s Seat at sunrise (6:00–7:30 AM) or clear sunset' },
+      { label: 'Quietest Scenic Escape', value: 'Chiklihole Reservoir (approx. 9:00 AM – 5:00 PM, Free)' },
+      { label: 'Best Mist Moment', value: 'Raja’s Seat at sunrise (approx. 6:00–7:30 AM) or clear sunset' },
       { label: 'Top Couple Room', value: 'Deluxe Family Room (420 sq.ft. with private pool/garden balcony)' },
       { label: 'Best Months', value: 'October–February (crisp) or March–April (coffee blossoms)' },
     ],
@@ -772,7 +776,7 @@ export const ITINERARY_POSTS: Record<string, BlogPostInput> = {
       links: [
         { label: 'View Deluxe Family Room', to: '/rooms/deluxe-family-room' },
         { label: 'Explore Rooms for Couples', to: '/rooms/couples' },
-        { label: 'Enquire on WhatsApp', to: '/booking' },
+        { label: 'Contact Our Desk', to: '/contact' },
       ],
     },
     conclusion:

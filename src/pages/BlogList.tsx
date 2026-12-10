@@ -52,12 +52,22 @@ function BlogCardPhoto({
   );
 }
 
+function toCategoryAnchorId(category: string): string {
+  return `cat-${category.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
+}
+
 export default function BlogList() {
   const location = useLocation();
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>(() => {
     const incoming = (location.state as { category?: string } | null)?.category;
-    return incoming && (BLOG_CATEGORIES as readonly string[]).includes(incoming) ? incoming : 'All';
+    if (incoming && (BLOG_CATEGORIES as readonly string[]).includes(incoming)) return incoming;
+    const hashId = location.hash?.replace(/^#/, '');
+    if (hashId) {
+      const matched = BLOG_CATEGORIES.find((cat) => toCategoryAnchorId(cat) === hashId);
+      if (matched) return matched;
+    }
+    return 'All';
   });
 
   useEffect(() => {
@@ -67,6 +77,14 @@ export default function BlogList() {
       setSearchTerm('');
     }
   }, [location.state]);
+
+  const jumpToCategory = (category: string) => {
+    setSearchTerm('');
+    setSelectedCategory(category);
+    window.requestAnimationFrame(() => {
+      document.getElementById('blog-articles-grid')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  };
 
   const categories = ['All', ...BLOG_CATEGORIES];
 
@@ -222,10 +240,50 @@ export default function BlogList() {
         </div>
       </header>
 
+      {/* Compact Top Category Jump Links */}
+      <nav
+        aria-label="Jump to blog category"
+        className="bg-[#EEF2EC] border-b border-[#D3DDD0]"
+      >
+        <div className="max-w-6xl mx-auto px-4 sm:px-8 py-3 flex items-center gap-2 overflow-x-auto">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#2E4A36] shrink-0 pr-1">
+            Jump to:
+          </span>
+          {categories.map((cat) => {
+            const active = selectedCategory === cat;
+            return (
+              <a
+                key={`jump-${cat}`}
+                href={cat === 'All' ? '#blog-articles-grid' : `#${toCategoryAnchorId(cat)}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  jumpToCategory(cat);
+                }}
+                aria-current={active ? 'true' : undefined}
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 border transition-colors ${
+                  active
+                    ? 'bg-[#1A3C2B] text-[#FAF8F3] border-[#1A3C2B]'
+                    : 'bg-[#FCFBF7] text-[#1D231F] border-[#C8D4C5] hover:border-[#1A3C2B] hover:text-[#1A3C2B]'
+                }`}
+              >
+                <span>{cat === 'All' ? 'All Guides' : cat}</span>
+                <span
+                  className={`text-[11px] font-mono tabular-nums ${
+                    active ? 'text-[#C7D6C4]' : 'text-[#5A655D]'
+                  }`}
+                >
+                  {categoryCounts[cat] ?? 0}
+                </span>
+              </a>
+            );
+          })}
+        </div>
+      </nav>
+
       {/* Resource Directory Strip: Organised by Destination, Itinerary, Attractions & Accommodation */}
       <section
         aria-labelledby="resource-directory-heading"
-        className="max-w-6xl mx-auto px-4 sm:px-8 pt-7 sm:pt-10 pb-2"
+        className="max-w-6xl mx-auto px-4 sm:px-8 pt-7 sm:pt-9 pb-2"
       >
         <div className="sr-only">
           <h2 id="resource-directory-heading">Browse Coorg Resources by Topic</h2>
@@ -233,10 +291,7 @@ export default function BlogList() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           <button
             type="button"
-            onClick={() => {
-              setSearchTerm('');
-              setSelectedCategory('Complete Travel Guides');
-            }}
+            onClick={() => jumpToCategory('Complete Travel Guides')}
             className="text-left rounded-xl border border-[#D3DDD0] bg-[#FCFBF7] hover:border-[#1A3C2B] p-4 transition-colors cursor-pointer space-y-1"
           >
             <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#2E4A36] block">
@@ -251,10 +306,7 @@ export default function BlogList() {
           </button>
           <button
             type="button"
-            onClick={() => {
-              setSearchTerm('');
-              setSelectedCategory('Itineraries');
-            }}
+            onClick={() => jumpToCategory('Itineraries')}
             className="text-left rounded-xl border border-[#D3DDD0] bg-[#FCFBF7] hover:border-[#1A3C2B] p-4 transition-colors cursor-pointer space-y-1"
           >
             <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#2E4A36] block">
@@ -269,10 +321,7 @@ export default function BlogList() {
           </button>
           <button
             type="button"
-            onClick={() => {
-              setSearchTerm('');
-              setSelectedCategory('Places & Attractions');
-            }}
+            onClick={() => jumpToCategory('Places & Attractions')}
             className="text-left rounded-xl border border-[#D3DDD0] bg-[#FCFBF7] hover:border-[#1A3C2B] p-4 transition-colors cursor-pointer space-y-1"
           >
             <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#2E4A36] block">
@@ -287,10 +336,7 @@ export default function BlogList() {
           </button>
           <button
             type="button"
-            onClick={() => {
-              setSearchTerm('');
-              setSelectedCategory('Where to Stay');
-            }}
+            onClick={() => jumpToCategory('Where to Stay')}
             className="text-left rounded-xl border border-[#D3DDD0] bg-[#FCFBF7] hover:border-[#1A3C2B] p-4 transition-colors cursor-pointer space-y-1"
           >
             <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#2E4A36] block">
@@ -309,27 +355,29 @@ export default function BlogList() {
       {/* Featured Pillar Strip when browsing All without search */}
       {selectedCategory === 'All' && !searchTerm.trim() && featuredPosts.length > 0 && (
         <section
-          className="max-w-6xl mx-auto px-4 sm:px-8 pt-8 sm:pt-12 pb-6 sm:pb-10"
+          id="featured-guides"
+          className="max-w-6xl mx-auto px-4 sm:px-8 pt-8 sm:pt-10 pb-6 sm:pb-8"
           aria-labelledby="featured-pillars-heading"
         >
-          <div className="flex flex-wrap items-end justify-between gap-2 border-b border-[#D3DDD0] pb-4 mb-5 sm:mb-6">
-            <div className="space-y-1">
-              <p className="text-xs font-medium tracking-[0.06em] text-[#2E4A36]">
-                Start Here
-              </p>
-              <h2
-                id="featured-pillars-heading"
-                className="text-2xl sm:text-3xl font-display font-semibold text-[#1D231F] tracking-tight leading-snug"
-              >
-                Essential Starting Guides
-              </h2>
+          <div className="rounded-2xl bg-[#EEF2EC]/75 border border-[#C8D4C5] p-5 sm:p-7">
+            <div className="flex flex-wrap items-end justify-between gap-2 border-b border-[#C8D4C5] pb-4 mb-5 sm:mb-6">
+              <div className="space-y-1">
+                <p className="text-xs font-medium tracking-[0.06em] uppercase text-[#2E4A36]">
+                  Featured Starting Points
+                </p>
+                <h2
+                  id="featured-pillars-heading"
+                  className="text-2xl sm:text-3xl font-display font-semibold text-[#1D231F] tracking-tight leading-snug"
+                >
+                  Essential Coorg Planning Guides
+                </h2>
+              </div>
+              <span className="text-xs sm:text-sm text-[#4A554E]">
+                Shown once here and excluded from the full listing below
+              </span>
             </div>
-            <span className="text-xs sm:text-sm text-[#5A655D]">
-              Recommended reading for first-time Coorg planners
-            </span>
-          </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
             {featuredPosts.map((post) => (
               <Link
                 key={post.path}
@@ -361,6 +409,7 @@ export default function BlogList() {
                 </div>
               </Link>
             ))}
+            </div>
           </div>
         </section>
       )}
@@ -519,7 +568,11 @@ export default function BlogList() {
         </aside>
 
         {/* Articles Grid */}
-        <section className="lg:col-span-9 space-y-5 sm:space-y-6 min-w-0" aria-label="Travel Articles">
+        <section
+          id="blog-articles-grid"
+          className="lg:col-span-9 space-y-5 sm:space-y-6 min-w-0 scroll-mt-24"
+          aria-label="Travel Articles"
+        >
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D3DDD0] pb-3.5">
             <span className="text-xs sm:text-sm text-[#4A554E] font-medium tabular-nums">
               {isShowingFeaturedStrip

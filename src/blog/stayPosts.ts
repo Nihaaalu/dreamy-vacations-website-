@@ -92,13 +92,14 @@ export const STAY_POSTS: Record<string, BlogPostInput> = {
         id: 'when-each-makes-sense',
         heading: 'Which Base Makes More Sense for Your Trip?',
         paragraphs: [
-          'Choose Kushalnagar when arriving from Mysuru or Bengaluru for a [2-day Coorg itinerary](/travel-guide/coorg-trip-plan-2-days) or [3-day Coorg itinerary](/travel-guide/coorg-trip-plan-3-days) with family, a partner, or a group—you check in immediately off the highway, explore Dubare, Nisargadhama, Harangi, and Bylakuppe within roughly 10 to 25 minutes, enjoy calm village grounds and poolside afternoons, and take one clean early-morning day excursion up to Madikeri without changing hotels.',
+          'Choose Kushalnagar when arriving from Mysuru or Bengaluru for a [2-day Coorg itinerary](/travel-guide/coorg-trip-plan-2-days) or [3-day Coorg itinerary](/travel-guide/coorg-trip-plan-3-days) with family, a partner, or a group—you check in immediately off the highway, explore Dubare, Nisargadhama, Harangi, and Bylakuppe within roughly 10 to 25 minutes, enjoy calm village grounds and poolside afternoons, and take one clean early-morning day excursion up to Madikeri without changing hotels. Depending on who you are travelling with, you can compare [family multi-bed rooms](/rooms/families), [private-balcony couple rooms](/rooms/couples), or [group rooms and corporate retreats](/group-booking) directly.',
           'Choose Madikeri directly if waking up inside high-altitude ridge mist, walking to Raja’s Seat at sunrise, or spending multiple days exploring western routes toward Talacauvery, Bhagamandala, and Somwarpet sits at the very centre of your itinerary. For room layouts, capacities, and estate comparisons across all four Coorg belts, continue to our full [Where to Stay in Coorg guide](/travel-guide/best-place-to-stay-in-coorg).',
         ],
         links: [
           { label: 'Complete Where to Stay in Coorg & Kushalnagar Resort Guide', to: '/travel-guide/best-place-to-stay-in-coorg' },
-          { label: '2-Day Coorg Trip Plan', to: '/travel-guide/coorg-trip-plan-2-days' },
-          { label: '3-Day Coorg Itinerary', to: '/travel-guide/coorg-trip-plan-3-days' },
+          { label: 'Family Rooms in Kushalnagar', to: '/rooms/families' },
+          { label: 'Rooms for Couples', to: '/rooms/couples' },
+          { label: 'Group Rooms & Retreats', to: '/rooms/group-booking' },
         ],
       },
     ],
@@ -118,9 +119,9 @@ export const STAY_POSTS: Record<string, BlogPostInput> = {
       heading: 'Experience Kushalnagar from Quiet Chikkathur Village',
       text: 'Dreamy Vacations gives families, couples, and groups calm rural surroundings minutes from Kushalnagar landmarks with clean private parking, pool access, and direct highway connectivity to Madikeri.',
       links: [
-        { label: 'Compare All Stay Areas & Rooms', to: '/travel-guide/best-place-to-stay-in-coorg' },
         { label: 'Explore Rooms & Capacities', to: '/rooms' },
-        { label: 'Enquire Directly', to: '/booking' },
+        { label: 'Group Booking & Reunions', to: '/group-booking' },
+        { label: 'Contact Our Desk', to: '/contact' },
       ],
     },
     conclusion:
@@ -150,7 +151,7 @@ export const STAY_POSTS: Record<string, BlogPostInput> = {
     title: 'Smart Budget Planning for Coorg: Transit, Entry Fees & Saving Tips',
     seoTitle: 'Coorg Budget Trip Guide: Free Sights, Fees & Transit Tips',
     metaDesc:
-      'Plan an affordable Coorg trip without cutting comfort: current entry fees, free Kushalnagar sights, KSRTC bus routes, multi-bed rooms & weekday savings.',
+      'Plan an affordable Coorg trip without cutting comfort: approximate entry fees, free Kushalnagar sights, KSRTC bus routes, multi-bed rooms & weekday savings.',
     primaryKeyword: 'Coorg budget trip planning',
     secondaryKeywords: [
       'affordable Coorg trip',
@@ -165,8 +166,8 @@ export const STAY_POSTS: Record<string, BlogPostInput> = {
     heroCaption:
       'Smart routing around Kushalnagar, free eastern landmarks, and shared multi-bed rooms keep a Coorg trip comfortable and economical.',
     publishedDate: '2026-07-15',
-    updatedDate: '2026-12-05',
-    lastVerifiedDate: '2026-12-05',
+    updatedDate: '2026-12-10',
+    lastVerifiedDate: '2026-12-10',
     sources: [
       { label: 'KSRTC Official Bus Portal', url: 'https://ksrtc.in/' },
       { label: 'Namdroling Monastery Official Website', url: 'https://namdroling.net/' },
@@ -174,26 +175,26 @@ export const STAY_POSTS: Record<string, BlogPostInput> = {
     ],
     intro: [
       'Experiencing Coorg comfortably does not require overpaying during holiday rushes or settling for cramped roadside lodges. Because transportation, weekend timing, room layout, and sightseeing order drive most travel spending, a few practical choices keep your overall budget remarkably sensible.',
-      'Below is a realistic breakdown of free and low-cost attractions (with current fees where confirmed), KSRTC transit savings, shared room strategies, and authentic local dining around Kushalnagar and Madikeri.',
+      'Below is a realistic breakdown of free and low-cost attractions (with approximate timings and entry fees subject to local confirmation), KSRTC transit savings, shared room strategies, and authentic local dining around Kushalnagar and Madikeri.',
     ],
     sections: [
       {
         id: 'verified-entry-fees-table',
-        heading: 'Entry Fees & Free Attractions Around Kushalnagar & Coorg',
+        heading: 'Approximate Entry Fees & Free Attractions Around Kushalnagar & Coorg',
         paragraphs: [
-          'Many of Eastern Coorg’s finest cultural and natural landmarks are either completely free or carry modest public gate fees. Knowing typical weekday versus weekend charges helps families budget realistically in advance.',
+          'Many of Eastern Coorg’s finest cultural and natural landmarks are either completely free or carry modest public gate fees. Knowing typical weekday versus weekend charges helps families budget realistically in advance—always confirm current rates at the ticket counter on arrival.',
         ],
         table: {
-          caption: 'Entry Fees & Visiting Hours for Key Coorg Attractions',
-          headers: ['Attraction', 'Visiting Hours', 'Entry Fee', 'Budget Tip'],
+          caption: 'Approximate Entry Fees & Visiting Hours for Key Coorg Attractions (Confirm Locally)',
+          headers: ['Attraction', 'Approx. Visiting Hours', 'Approx. Entry Fee', 'Budget Tip'],
           rows: [
-            ['Namdroling Monastery (Golden Temple)', '7:00 AM – 7:00 PM', 'Free', 'Pair with Bylakuppe local Tibetan lunch'],
-            ['Chiklihole Reservoir', '9:00 AM – 5:00 PM', 'Free', 'Bring your own drinking water; zero stalls'],
-            ['Omkareshwara Temple & Talacauvery', 'Temple hours (midday break at Omkareshwara)', 'Free', 'Modest attire required; no entry ticket'],
-            ['Harangi Dam & Tree Park', '9:00 AM – 7:30 PM', '₹30 / person', 'Includes evening access for 7:00–7:30 PM fountain'],
-            ['Cauvery Nisargadhama', '9:00 AM – 5:00 PM', '₹60 wkdays / ₹80 wkends', 'Visit on a weekday to save & skip queues'],
-            ['Harangi Elephant Camp', 'Evening 4:00–5:30 PM (confirm AM)', '₹80 / person', 'Lower-cost alternative near Harangi Dam'],
-            ['Dubare Elephant Camp', '9:00–11:00 AM & 4:00–5:30 PM', '₹170 wkdays / ₹275 wkends', 'Weekday mornings save ₹105 per person'],
+            ['Namdroling Monastery (Golden Temple)', 'Approx. 7:00 AM – 7:00 PM', 'Free', 'Pair with Bylakuppe local Tibetan lunch'],
+            ['Chiklihole Reservoir', 'Approx. 9:00 AM – 5:00 PM', 'Free', 'Bring your own drinking water; zero stalls'],
+            ['Omkareshwara Temple & Talacauvery', 'Temple hours (midday break ~12–5 PM at Omkareshwara)', 'Free', 'Modest attire required; no entry ticket'],
+            ['Harangi Dam & Tree Park', 'Approx. 9:00 AM – 7:30 PM', 'Approx. ₹30 / person', 'Includes evening access for approx. 7:00–7:30 PM fountain'],
+            ['Cauvery Nisargadhama', 'Approx. 9:00 AM – 5:00 PM', 'Approx. ₹60 wkdays / ₹80 wkends', 'Visit on a weekday to save & skip queues'],
+            ['Harangi Elephant Camp', 'Approx. 4:00–5:30 PM (confirm AM)', 'Approx. ₹80 / person', 'Lower-cost alternative near Harangi Dam'],
+            ['Dubare Elephant Camp', 'Approx. 9:00–11:00 AM & 4:00–5:30 PM', 'Approx. ₹170 wkdays / ₹275 wkends', 'Weekday mornings save approx. ₹105 per person'],
           ],
         },
       },
@@ -214,13 +215,15 @@ export const STAY_POSTS: Record<string, BlogPostInput> = {
         heading: 'Smart Accommodation & Calendar Choices',
         bullets: [
           'Travel Mid-Week or in Shoulder Months: Visiting Monday–Thursday outside major long weekends keeps resort availability flexible, attraction entry fees lower (at Dubare and Nisargadhama), and highway drives clear.',
-          'Share Multi-Bed Family Suites: Families of four or friend groups of six splitting a 2-double-bed Superior Deluxe Double or 3-double-bed Triple Room spend significantly less per head than booking three separate small rooms.',
-          'Enquire Directly With Your Property: Contacting your chosen stay directly via phone or WhatsApp ensures transparent details for your exact room mix, check-in needs, and group dates without hidden third-party markups.',
+          'Share Multi-Bed Family & Group Rooms: Families of four or friend groups of six splitting a 2-double-bed Superior Deluxe Double or 3-double-bed Triple Room (see [family rooms](/rooms/families) and [group room configurations](/rooms/group-booking)) spend significantly less per head than booking three separate small rooms.',
+          'Enquire Directly With Your Property: Contacting your chosen stay directly via our [contact page](/contact) or [group booking desk](/group-booking) ensures transparent details for your exact room mix, check-in needs, and group dates without hidden third-party markups.',
           'Stick to One Base: Avoiding mid-trip hotel transfers cuts extra cab transfers and lets you combine free resort downtime (pool, indoor games) with half-day local loops.',
         ],
         links: [
           { label: 'Where to Stay in Coorg & Kushalnagar Room Guide', to: '/travel-guide/best-place-to-stay-in-coorg' },
           { label: 'Explore Multi-Bed Family Rooms', to: '/rooms/families' },
+          { label: 'Group Rooms & Shared Configurations', to: '/rooms/group-booking' },
+          { label: 'Rooms for Couples', to: '/rooms/couples' },
         ],
       },
       {
@@ -238,7 +241,7 @@ export const STAY_POSTS: Record<string, BlogPostInput> = {
     ],
     highlights: [
       { label: 'Free Entry Highlights', value: 'Namdroling Golden Temple, Chiklihole Dam, Omkareshwara & Talacauvery' },
-      { label: 'Weekday Ticket Savings', value: 'Lower weekday gates at Dubare (₹170 vs ₹275) & Nisargadhama (₹60 vs ₹80)' },
+      { label: 'Weekday Ticket Savings', value: 'Lower weekday gates at Dubare (approx. ₹170 vs ₹275) & Nisargadhama (approx. ₹60 vs ₹80)' },
       { label: 'Transit Saver', value: 'Direct KSRTC buses to Kushalnagar + local autos/1-day cab' },
       { label: 'Group Stay Saver', value: 'Shared 2-double-bed & 3-double-bed family/group rooms' },
     ],
@@ -252,8 +255,9 @@ export const STAY_POSTS: Record<string, BlogPostInput> = {
       heading: 'Multi-Bed Value Stays at Dreamy Vacations, Kushalnagar',
       text: 'Splitting a Superior Deluxe Double (up to 4 adults) or Triple Room (up to 6 adults) at Dreamy Vacations keeps per-person stay costs sensible while including pool access, indoor games, Wi-Fi, and gated parking.',
       links: [
-        { label: 'Compare Room Layouts', to: '/rooms' },
-        { label: 'Check Direct Availability', to: '/booking' },
+        { label: 'Compare All Room Layouts', to: '/rooms' },
+        { label: 'Group Booking & Reunions', to: '/group-booking' },
+        { label: 'Contact Our Desk', to: '/contact' },
       ],
     },
     conclusion:
@@ -261,11 +265,11 @@ export const STAY_POSTS: Record<string, BlogPostInput> = {
     faqs: [
       {
         q: 'Which top Coorg attractions have free entry?',
-        a: 'Namdroling Monastery (Golden Temple) in Bylakuppe, Chiklihole Reservoir, Omkareshwara Temple in Madikeri, and Talacauvery/Bhagamandala temple precincts do not charge general entry tickets.',
+        a: 'Namdroling Monastery (Golden Temple) in Bylakuppe, Chiklihole Reservoir, Omkareshwara Temple in Madikeri, and Talacauvery/Bhagamandala temple precincts do not charge general entry tickets (confirm locally for parking fees).',
       },
       {
         q: 'Are attraction entry fees cheaper on weekdays in Coorg?',
-        a: 'Yes—both Dubare Elephant Camp (₹170 weekdays vs ₹275 weekends) and Cauvery Nisargadhama (₹60 weekdays vs ₹80 weekends) charge lower weekday entry fees.',
+        a: 'Yes—both Dubare Elephant Camp (approx. ₹170 weekdays vs ₹275 weekends) and Cauvery Nisargadhama (approx. ₹60 weekdays vs ₹80 weekends) charge lower weekday entry fees (confirm current rates at the ticket counter).',
       },
       {
         q: 'What is the cheapest way to reach Coorg from Bangalore or Mysore?',

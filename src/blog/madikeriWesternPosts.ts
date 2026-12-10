@@ -269,13 +269,14 @@ export const MADIKERI_WESTERN_POSTS: Record<string, BlogPostInput> = {
           { label: 'Mandalpatti Peak 4x4 Jeep Guide', to: '/blog/mandalpatti-guide' },
           { label: 'Madikeri Fort & Omkareshwara Temple Guide', to: '/blog/madikeri-fort-and-omkareshwara-temple-guide' },
           { label: 'Raja’s Seat Sunset Guide', to: '/blog/rajas-seat-madikeri-guide' },
-          { label: 'Best Places to Visit in Coorg', to: '/blog/places-to-visit-in-coorg' },
+          { label: '2-Day Coorg Trip Plan (Includes Abbey Falls)', to: '/travel-guide/coorg-trip-plan-2-days' },
+          { label: '3-Day Coorg Itinerary (Relaxed Route)', to: '/travel-guide/coorg-trip-plan-3-days' },
           { label: 'Where to Stay in Coorg & Kushalnagar', to: '/travel-guide/best-place-to-stay-in-coorg' },
         ],
       },
     ],
     highlights: [
-      { label: 'Visiting Hours', value: 'Approx. 9:00 AM – 5:00 PM daily' },
+      { label: 'Visiting Hours', value: 'Approx. 9:00 AM – 5:00 PM daily (confirm locally)' },
       { label: 'Access Effort', value: '~150–200 paved steps (downhill in, uphill out)' },
       { label: 'Peak Flow Months', value: 'July to December' },
       { label: 'Distance from Kushalnagar', value: 'Approx. 37 km (~8 km north of Madikeri)' },
@@ -284,7 +285,8 @@ export const MADIKERI_WESTERN_POSTS: Record<string, BlogPostInput> = {
       'mandalpatti-guide',
       'rajas-seat-madikeri-guide',
       'madikeri-fort-and-omkareshwara-temple-guide',
-      'places-to-visit-in-coorg',
+      'coorg-trip-plan-2-days',
+      'coorg-trip-plan-3-days',
     ],
     stayRecommendation: {
       heading: 'Pair Abbey Falls With a Peaceful Kushalnagar Stay Base',
@@ -403,7 +405,8 @@ export const MADIKERI_WESTERN_POSTS: Record<string, BlogPostInput> = {
         links: [
           { label: 'Madikeri Fort & Omkareshwara Temple Guide', to: '/blog/madikeri-fort-and-omkareshwara-temple-guide' },
           { label: 'Abbey Falls Practical Guide', to: '/blog/abbey-falls-guide' },
-          { label: 'Best Places to Visit in Coorg', to: '/blog/places-to-visit-in-coorg' },
+          { label: '2-Day Coorg Trip Plan (Ends at Raja’s Seat)', to: '/travel-guide/coorg-trip-plan-2-days' },
+          { label: '3-Day Coorg Itinerary (Relaxed Pacing)', to: '/travel-guide/coorg-trip-plan-3-days' },
           { label: 'Where to Stay in Coorg & Kushalnagar', to: '/travel-guide/best-place-to-stay-in-coorg' },
         ],
       },
@@ -541,13 +544,14 @@ export const MADIKERI_WESTERN_POSTS: Record<string, BlogPostInput> = {
         links: [
           { label: 'Raja’s Seat Sunset Guide (~1 km away)', to: '/blog/rajas-seat-madikeri-guide' },
           { label: 'Abbey Falls Practical Guide (~8 km away)', to: '/blog/abbey-falls-guide' },
-          { label: 'Best Places to Visit in Coorg', to: '/blog/places-to-visit-in-coorg' },
+          { label: '2-Day Coorg Trip Plan (Timed Around 5 PM Opening)', to: '/travel-guide/coorg-trip-plan-2-days' },
+          { label: '3-Day Coorg Itinerary (East + West Route)', to: '/travel-guide/coorg-trip-plan-3-days' },
           { label: 'Where to Stay in Coorg & Kushalnagar', to: '/travel-guide/best-place-to-stay-in-coorg' },
         ],
       },
     ],
     highlights: [
-      { label: 'Omkareshwara Temple Hours', value: 'Approx. 6:30 AM–12:00 PM & 5:00–8:00 PM · Free' },
+      { label: 'Omkareshwara Temple Hours', value: 'Approx. 6:30 AM–12:00 PM & 5:00–8:00 PM · Free (confirm locally)' },
       { label: 'Omkareshwara Built', value: '1820 CE by Lingarajendra II' },
       { label: 'Madikeri Fort Origin', value: 'Late 17th century (Mudduraja), rebuilt in granite' },
       { label: 'Combined Duration', value: '60 – 90 minutes inside central Madikeri' },
@@ -555,8 +559,8 @@ export const MADIKERI_WESTERN_POSTS: Record<string, BlogPostInput> = {
     relatedSlugs: [
       'rajas-seat-madikeri-guide',
       'abbey-falls-guide',
-      'talacauvery-and-bhagamandala-travel-guide',
-      'places-to-visit-in-coorg',
+      'coorg-trip-plan-2-days',
+      'coorg-trip-plan-3-days',
     ],
     stayRecommendation: {
       heading: 'Explore Madikeri Heritage Easily From Kushalnagar',
@@ -800,8 +804,9 @@ export const MADIKERI_WESTERN_POSTS: Record<string, BlogPostInput> = {
           'Skip flashy highway gift booths with inflated packaging. Instead, visit established roasteries and spice cooperatives in Kushalnagar town, Suntikoppa, or Madikeri where beans are ground fresh to your preferred roast level (pure Arabica/Robusta or classic 80:20 chicory filter blend) alongside whole black peppercorns, green cardamom, cloves, and wild honey.',
         ],
         links: [
+          { label: '3-Day Coorg Itinerary (With Estate Drives)', to: '/travel-guide/coorg-trip-plan-3-days' },
+          { label: '4-Day Coorg Itinerary (Full District Circuit)', to: '/blog/4-day-coorg-itinerary' },
           { label: 'Best Time to Visit Coorg (Month-by-Month)', to: '/blog/best-time-to-visit-coorg' },
-          { label: 'Best Places to Visit in Coorg', to: '/blog/places-to-visit-in-coorg' },
           { label: 'Chiklihole Reservoir Guide', to: '/blog/chiklihole-guide' },
           { label: 'Where to Stay in Coorg & Kushalnagar', to: '/travel-guide/best-place-to-stay-in-coorg' },
         ],
@@ -814,10 +819,10 @@ export const MADIKERI_WESTERN_POSTS: Record<string, BlogPostInput> = {
       { label: 'Best Calm Drive', value: 'Kushalnagar – Nanjarayapatna – Siddapur – Chiklihole' },
     ],
     relatedSlugs: [
-      'complete-coorg-travel-guide',
+      'coorg-trip-plan-3-days',
+      '4-day-coorg-itinerary',
       'best-time-to-visit-coorg',
       'chiklihole-guide',
-      'things-to-do-in-kushalnagar',
     ],
     stayRecommendation: {
       heading: 'Wake Up Near Peaceful Village Coffee Lanes in Chikkathur',

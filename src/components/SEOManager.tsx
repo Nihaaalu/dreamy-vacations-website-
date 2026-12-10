@@ -436,9 +436,9 @@ export default function SEOManager() {
         ];
       }
     } else if (path === '/trip-planner') {
-      title = 'Coorg Trip Planner & Custom Itinerary Builder | Dreamy Vacations';
+      title = 'Interactive Coorg Trip Planner & PDF Itinerary Builder | Dreamy Vacations';
       description =
-        'Build a customized Coorg travel itinerary based on your dates and group size, covering Kushalnagar, Bylakuppe, Dubare, and Madikeri with printable PDF export.';
+        'Use our interactive Coorg Trip Planner tool to generate a custom day-by-day schedule for your dates and group size with shareable link and printable PDF export.';
       ogImage = `${origin}/images/places/dubare.jpeg`;
       schemas = [
         {

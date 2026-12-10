@@ -46,16 +46,16 @@ const WEBSITE_SCHEMA = {
 };
 
 const FLAGSHIP_GLANCE_ROWS = [
-  ['01. Namdroling Monastery (Golden Temple)', 'Eastern Coorg (Bylakuppe)', '~6 km (1.5–2 hrs)', '7:00 AM – 7:00 PM · Entry: Free', 'Tibetan culture, architecture, families & seniors', 'Cauvery Nisargadhama, Harangi Dam, Bylakuppe cafés'],
-  ['02. Cauvery Nisargadhama', 'Eastern Coorg (Kushalnagar)', '~4 km (1–1.5 hrs)', '9:00 AM – 5:00 PM · Entry: ₹60 per person (Weekdays) · ₹80 per person (Weekends)', 'Bamboo groves, hanging bridge, kids & midday shade', 'Golden Temple, Harangi Dam, Dubare Elephant Camp'],
-  ['03. Dubare Elephant Camp', 'Eastern Coorg (Cauvery Belt)', '~14 km (2–2.5 hrs)', 'Morning: 9:00 AM – 11:00 AM · Evening: 4:00 PM – 5:30 PM · Entry: ₹170 per person (Weekdays) · ₹275 per person (Weekends)', 'Scheduled elephant sessions, riverbanks & families', 'Chiklihole Reservoir, Cauvery Nisargadhama, Golden Temple'],
-  ['04. Harangi Dam & Tree Park', 'Eastern Coorg (Hudgur)', '~9 km (1–1.5 hrs)', '9:00 AM – 7:30 PM (Musical fountain: 7:00 PM – 7:30 PM) · Entry: ₹30 per person', 'Reservoir backwaters, monsoon spillways & 7:00–7:30 PM musical fountain', 'Harangi Elephant Camp, Cauvery Nisargadhama, Namdroling Monastery'],
-  ['05. Chiklihole Reservoir', 'Eastern Coorg (Dubare Edge)', '~14–16 km (45–60 mins)', '9:00 AM – 5:00 PM · Entry: Free', 'Quiet semicircular spillway, late-afternoon light & photography', 'Dubare Elephant Camp, Cauvery Nisargadhama'],
-  ['06. Abbey Falls', 'Madikeri & Central Coorg', '~37 km (~8 km from Madikeri · 45–60 mins)', 'Subject to local confirmation', 'Coffee-plantation waterfall & monsoon cascades', 'Omkareshwara Temple, Madikeri Fort, Raja’s Seat'],
-  ['07. Raja’s Seat', 'Madikeri & Western Hills', '~31 km (~1 km from Madikeri · 45–75 mins)', 'Subject to local confirmation', 'Golden-hour valley views, sunrise mist & easy paths', 'Omkareshwara Temple, Madikeri Fort, Abbey Falls'],
-  ['08. Mandalpatti Viewpoint', 'Madikeri & Western Highlands', '~48–50 km (~18–20 km from Madikeri · 2.5–3 hrs)', 'Subject to local confirmation', '360° Pushpagiri mountain ridges & morning cloud seas', 'Abbey Falls (on the return road into Madikeri)'],
-  ['09. Talacauvery & Bhagamandala', 'Southern / Southwestern Coorg', '~74 km (~44 km from Madikeri · 2.5–3 hrs)', 'Subject to local confirmation', 'Sacred Cauvery origin, Triveni Sangama & hill views', 'Bhagamandala Sri Bhagandeshwara Temple & Brahmagiri ridge'],
-  ['10. Omkareshwara Temple, Madikeri', 'Madikeri Town (Central Coorg)', '~31 km (~1 km from Madikeri · 30–45 mins)', 'Subject to local confirmation', '1820 Indo-Islamic & Kodava architecture, quiet Kalyani tank', 'Madikeri Fort, Raja’s Seat, Abbey Falls'],
+  ['01. Namdroling Monastery (Golden Temple)', 'Eastern Coorg (Bylakuppe)', '~6 km (1.5–2 hrs)', 'Approx. 7:00 AM – 7:00 PM · Entry: Free (confirm locally)', 'Tibetan culture, architecture, families & seniors', 'Cauvery Nisargadhama, Harangi Dam, Bylakuppe cafés'],
+  ['02. Cauvery Nisargadhama', 'Eastern Coorg (Kushalnagar)', '~4 km (1–1.5 hrs)', 'Approx. 9:00 AM – 5:00 PM · Approx. ₹60 wkdays / ₹80 wkends (confirm locally)', 'Bamboo groves, hanging bridge, kids & midday shade', 'Golden Temple, Harangi Dam, Dubare Elephant Camp'],
+  ['03. Dubare Elephant Camp', 'Eastern Coorg (Cauvery Belt)', '~14 km (2–2.5 hrs)', 'Approx. 9:00–11:00 AM & 4:00–5:30 PM · Approx. ₹170 wkdays / ₹275 wkends (confirm locally)', 'Scheduled elephant sessions, riverbanks & families', 'Chiklihole Reservoir, Cauvery Nisargadhama, Golden Temple'],
+  ['04. Harangi Dam & Tree Park', 'Eastern Coorg (Hudgur)', '~9 km (1–1.5 hrs)', 'Approx. 9:00 AM – 7:30 PM (Fountain ~7:00–7:30 PM) · Approx. ₹30 (confirm locally)', 'Reservoir backwaters, monsoon spillways & evening musical fountain', 'Harangi Elephant Camp, Cauvery Nisargadhama, Namdroling Monastery'],
+  ['05. Chiklihole Reservoir', 'Eastern Coorg (Dubare Edge)', '~14–16 km (45–60 mins)', 'Approx. 9:00 AM – 5:00 PM · Entry: Free (confirm locally)', 'Quiet semicircular spillway, late-afternoon light & photography', 'Dubare Elephant Camp, Cauvery Nisargadhama'],
+  ['06. Abbey Falls', 'Madikeri & Central Coorg', '~37 km (~8 km from Madikeri · 45–60 mins)', 'Approx. 9:00 AM – 5:00 PM · Nominal gate fee (confirm locally)', 'Coffee-plantation waterfall & monsoon cascades', 'Omkareshwara Temple, Madikeri Fort, Raja’s Seat'],
+  ['07. Raja’s Seat', 'Madikeri & Western Hills', '~31 km (~1 km from Madikeri · 45–75 mins)', 'Approx. 5:30 AM – 7:30 PM · Nominal gate fee (confirm locally)', 'Golden-hour valley views, sunrise mist & easy paths', 'Omkareshwara Temple, Madikeri Fort, Abbey Falls'],
+  ['08. Mandalpatti Viewpoint', 'Madikeri & Western Highlands', '~48–50 km (~18–20 km from Madikeri · 2.5–3 hrs)', 'Daylight hours · Licensed 4x4 jeep & checkpost fee (confirm locally)', '360° Pushpagiri mountain ridges & morning cloud seas', 'Abbey Falls (on the return road into Madikeri)'],
+  ['09. Talacauvery & Bhagamandala', 'Southern / Southwestern Coorg', '~74 km (~44 km from Madikeri · 2.5–3 hrs)', 'Approx. 6:00 AM – 6:30 PM · Free temple entry (confirm locally)', 'Sacred Cauvery origin, Triveni Sangama & hill views', 'Bhagamandala Sri Bhagandeshwara Temple & Brahmagiri ridge'],
+  ['10. Omkareshwara Temple, Madikeri', 'Madikeri Town (Central Coorg)', '~31 km (~1 km from Madikeri · 30–45 mins)', 'Approx. 6:30 AM–12:00 PM & 5:00–8:00 PM · Free (confirm locally)', '1820 Indo-Islamic & Kodava architecture, quiet Kalyani tank', 'Madikeri Fort, Raja’s Seat, Abbey Falls'],
 ];
 
 const PLACE_IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> = {
@@ -392,6 +392,10 @@ function buildBlogIndexHtml(gtmBlock: string, assetTags: string): string {
     )
     .join('\n          ');
 
+  const toCategoryAnchorId = (category: string) =>
+    `cat-${category.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
+
+  const renderedCategories: Array<{ category: string; id: string; count: number }> = [];
   const categorySectionsHtml = BLOG_CATEGORIES.map((category) => {
     const items = postsArray.filter((p) => {
       if (p.category !== category || seenIndexPaths.has(p.path)) return false;
@@ -399,6 +403,8 @@ function buildBlogIndexHtml(gtmBlock: string, assetTags: string): string {
       return true;
     });
     if (items.length === 0) return '';
+    const sectionId = toCategoryAnchorId(category);
+    renderedCategories.push({ category, id: sectionId, count: items.length });
     const cardsHtml = items
       .map(
         (p) => `<article class="bg-[#121212] border border-white/10 rounded-xl p-5 space-y-2">
@@ -411,7 +417,7 @@ function buildBlogIndexHtml(gtmBlock: string, assetTags: string): string {
       )
       .join('\n          ');
 
-    return `<section class="space-y-4">
+    return `<section id="${escapeHtml(sectionId)}" class="space-y-4">
         <h2 class="text-2xl font-display text-[#e2d7c5] border-b border-white/10 pb-2">${escapeHtml(category)}</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
           ${cardsHtml}
@@ -420,6 +426,15 @@ function buildBlogIndexHtml(gtmBlock: string, assetTags: string): string {
   })
     .filter(Boolean)
     .join('\n      ');
+
+  const jumpLinksHtml = [
+    `<a href="#featured-guides" class="px-3 py-1.5 rounded-lg border border-white/15 bg-[#121212] hover:border-[#e2d7c5] text-xs text-white/85">Essential Guides (${pillarPosts.length})</a>`,
+    ...renderedCategories.map(
+      ({ category, id, count }) =>
+        `<a href="#${escapeHtml(id)}" class="px-3 py-1.5 rounded-lg border border-white/15 bg-[#121212] hover:border-[#e2d7c5] text-xs text-white/85">${escapeHtml(category)} (${count})</a>`
+    ),
+    `<a href="/trip-planner" class="px-3 py-1.5 rounded-lg border border-[#e2d7c5]/40 bg-[#121212] hover:border-[#e2d7c5] text-xs text-[#e2d7c5]">Interactive Trip Planner</a>`,
+  ].join('\n            ');
 
   const bodyHtml = `<main class="max-w-5xl mx-auto px-6 py-16 space-y-12">
         <nav aria-label="Breadcrumb">
@@ -432,7 +447,10 @@ function buildBlogIndexHtml(gtmBlock: string, assetTags: string): string {
           <h1 class="text-4xl font-display text-white">Coorg Travel Guides &amp; Trip Planning Resources</h1>
           <p class="text-sm text-white/75 max-w-2xl mx-auto">Browse our complete library organised by destination, itinerary, attractions, and accommodation—covering Eastern Coorg (Kushalnagar &amp; Bylakuppe), Madikeri, seasons, and practical route planning.</p>
         </header>
-        <section class="space-y-4">
+        <nav aria-label="Jump to blog category" class="flex flex-wrap items-center justify-center gap-2">
+            ${jumpLinksHtml}
+        </nav>
+        <section id="featured-guides" class="space-y-4">
           <h2 class="text-2xl font-display text-[#e2d7c5] border-b border-white/10 pb-2">Essential Coorg Planning Guides</h2>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
             ${pillarHtml}
@@ -1545,15 +1563,16 @@ function buildStaticMarketingPages(gtmBlock: string, assetTags: string): Array<{
     },
     {
       route: 'trip-planner',
-      title: 'Coorg Trip Planner & Custom Itinerary Builder | Dreamy Vacations',
+      title: 'Interactive Coorg Trip Planner & PDF Itinerary Builder | Dreamy Vacations',
       description:
-        'Build a customized Coorg travel itinerary based on your dates and group size, covering Kushalnagar, Bylakuppe, Dubare, and Madikeri with printable PDF export.',
+        'Use our interactive Coorg Trip Planner tool to generate a custom day-by-day schedule for your dates and group size with shareable link and printable PDF export.',
       ogImage: `${SITE_ORIGIN}/images/places/dubare.jpeg`,
       h1: 'Interactive Coorg Trip Planner & PDF Itinerary Builder',
       breadcrumbName: 'Trip Planner',
       schemas: [],
       sectionsHtml: `<p class="text-white/75 leading-relaxed">Select your arrival and departure dates, number of adults and children, and generate a day-by-day Coorg itinerary structured around Kushalnagar, Bylakuppe Tibetan Monastery, Dubare Elephant Camp, Harangi Dam, Abbey Falls, Mandalpatti Peak, and Raja's Seat—with shareable link and printable PDF export.</p>
         <ul class="space-y-2 text-sm">
+          <li><a href="/blog/coorg-trip-planner" class="text-[#e2d7c5] underline">Read Our Coorg Trip Planning Framework &amp; Methodology</a></li>
           <li><a href="/travel-guide/coorg-trip-plan-2-days" class="text-[#e2d7c5] underline">Read Our 2-Day Coorg Trip Plan</a></li>
           <li><a href="/travel-guide/coorg-trip-plan-3-days" class="text-[#e2d7c5] underline">Read Our 3-Day Coorg Itinerary</a></li>
           <li><a href="/blog/places-to-visit-in-coorg" class="text-[#e2d7c5] underline">Browse Best Places to Visit in Coorg</a></li>

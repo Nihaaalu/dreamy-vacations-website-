@@ -340,7 +340,7 @@ export async function buildCoorg2DayItineraryPdf() {
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8.2);
   const noteText =
-    'Visiting hours, seasonal sessions, entry fees, and local availability (including Dubare river crossings and Mandalpatti 4x4 jeeps) can change without notice. Listed fees are approximate or locally checked—please confirm locally before visiting.';
+    'Visiting hours, seasonal sessions, entry fees, and local availability (including Dubare river crossings and Mandalpatti 4x4 jeeps) can change without notice. Listed timings and fees are approximate—please confirm locally before visiting.';
   const noteLines = doc.splitTextToSize(noteText, CW - 24) as string[];
   const noteBoxH = 26 + noteLines.length * 10.8 + 8;
 

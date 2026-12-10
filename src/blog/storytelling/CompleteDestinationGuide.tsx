@@ -61,8 +61,8 @@ export const COORG_GLANCE_TABLE: GlanceRow[] = [
     region: 'Eastern Coorg (Bylakuppe)',
     approxDistance: '~6 km',
     approxDuration: '1.5–2 hrs',
-    timings: '7:00 AM – 7:00 PM',
-    entryFee: 'Free',
+    timings: 'Approx. 7:00 AM – 7:00 PM',
+    entryFee: 'Free (confirm locally)',
     bestFor: 'Tibetan culture, architecture, families & seniors',
     nearbyToCombine: 'Cauvery Nisargadhama, Harangi Dam, Bylakuppe cafés',
   },
@@ -73,8 +73,8 @@ export const COORG_GLANCE_TABLE: GlanceRow[] = [
     region: 'Eastern Coorg (Kushalnagar)',
     approxDistance: '~4 km',
     approxDuration: '1–1.5 hrs',
-    timings: '9:00 AM – 5:00 PM',
-    entryFee: '₹60 per person (Weekdays) · ₹80 per person (Weekends)',
+    timings: 'Approx. 9:00 AM – 5:00 PM',
+    entryFee: 'Approx. ₹60 (Weekdays) · ₹80 (Weekends)',
     bestFor: 'Bamboo groves, hanging bridge, kids & midday shade',
     nearbyToCombine: 'Golden Temple, Harangi Dam, Dubare Elephant Camp',
   },
@@ -85,8 +85,8 @@ export const COORG_GLANCE_TABLE: GlanceRow[] = [
     region: 'Eastern Coorg (Cauvery Belt)',
     approxDistance: '~14 km',
     approxDuration: '2–2.5 hrs',
-    timings: 'Morning: 9:00 AM – 11:00 AM · Evening: 4:00 PM – 5:30 PM',
-    entryFee: '₹170 per person (Weekdays) · ₹275 per person (Weekends)',
+    timings: 'Approx. 9:00–11:00 AM & 4:00–5:30 PM',
+    entryFee: 'Approx. ₹170 (Weekdays) · ₹275 (Weekends)',
     bestFor: 'Scheduled elephant sessions, riverbanks & families',
     nearbyToCombine: 'Chiklihole Reservoir, Cauvery Nisargadhama, Golden Temple',
   },
@@ -97,9 +97,9 @@ export const COORG_GLANCE_TABLE: GlanceRow[] = [
     region: 'Eastern Coorg (Hudgur)',
     approxDistance: '~9 km',
     approxDuration: '1–1.5 hrs',
-    timings: '9:00 AM – 7:30 PM (Musical fountain: 7:00 PM – 7:30 PM)',
-    entryFee: '₹30 per person',
-    bestFor: 'Reservoir backwaters, monsoon spillways & 7:00–7:30 PM musical fountain',
+    timings: 'Approx. 9:00 AM – 7:30 PM (Fountain ~7:00–7:30 PM)',
+    entryFee: 'Approx. ₹30 per person',
+    bestFor: 'Reservoir backwaters, monsoon spillways & evening musical fountain',
     nearbyToCombine: 'Harangi Elephant Camp, Cauvery Nisargadhama, Namdroling Monastery',
   },
   {
@@ -109,8 +109,8 @@ export const COORG_GLANCE_TABLE: GlanceRow[] = [
     region: 'Eastern Coorg (Dubare Edge)',
     approxDistance: '~14–16 km',
     approxDuration: '45–60 mins',
-    timings: '9:00 AM – 5:00 PM',
-    entryFee: 'Free',
+    timings: 'Approx. 9:00 AM – 5:00 PM',
+    entryFee: 'Free (confirm locally)',
     bestFor: 'Quiet semicircular spillway, late-afternoon light & photography',
     nearbyToCombine: 'Dubare Elephant Camp, Cauvery Nisargadhama',
   },
@@ -173,7 +173,7 @@ export const COORG_GLANCE_TABLE: GlanceRow[] = [
 const VERIFIED_VISITOR_META: Record<string, VerifiedVisitorMeta> = {
   'namdroling-monastery-golden-temple': {
     visitorInfo: [
-      'Visiting hours are 7:00 AM – 7:00 PM with free entry; level, paved courtyards make this one of the most accessible stops in Coorg for children and senior travellers.',
+      'Visiting hours are approximately 7:00 AM – 7:00 PM with free entry (confirm locally on festival days); level, paved courtyards make this one of the most accessible stops in Coorg for children and senior travellers.',
       'Active monastic complex—maintain quiet respect inside prayer halls and follow posted photography and dress guidelines.',
       'Prayer hall access can pause briefly during monastic rituals; allow unhurried time across the main courtyard and Zangdok Palri Temple.',
     ],
@@ -184,7 +184,7 @@ const VERIFIED_VISITOR_META: Record<string, VerifiedVisitorMeta> = {
   },
   'cauvery-nisargadhama': {
     visitorInfo: [
-      'Open 9:00 AM – 5:00 PM; entry fee is ₹60 per person on weekdays and ₹80 per person on weekends.',
+      'Open approximately 9:00 AM – 5:00 PM; entry fee is approx. ₹60 per person on weekdays and ₹80 per person on weekends (confirm locally).',
       'Entry crosses a pedestrian hanging bridge over the River Cauvery into flat, tree-shaded walking loops ideal during warm midday hours.',
       'River flow increases sharply during heavy monsoon months (July–August); stay behind river safety railings.',
     ],
@@ -195,7 +195,7 @@ const VERIFIED_VISITOR_META: Record<string, VerifiedVisitorMeta> = {
   },
   'dubare-elephant-camp': {
     visitorInfo: [
-      'Operates in two scheduled sessions: Morning (9:00 AM – 11:00 AM) and Evening (4:00 PM – 5:30 PM); entry fee is ₹170 per person on weekdays and ₹275 per person on weekends.',
+      'Operates in two scheduled sessions: Morning (approx. 9:00 AM – 11:00 AM) and Evening (approx. 4:00 PM – 5:30 PM); entry fee is approx. ₹170 per person on weekdays and ₹275 per person on weekends (confirm locally).',
       'River crossing method depends on Cauvery water levels—boats operate when water is high and may pause during heavy July–August floods.',
       'Managed by the Karnataka Forest Department; all visitor interactions and viewing distances are regulated on-site by forest staff.',
     ],
@@ -728,8 +728,8 @@ const CompleteDestinationGuide = memo(function CompleteDestinationGuide({
             </h2>
             <p className="text-sm sm:text-[15.5px] text-[#353E38] leading-[1.72] max-w-[72ch]">
               Compare region, approximate road distance from Kushalnagar, typical visit duration,
-              latest Eastern Coorg timings and entry fees, and sensible nearby pairings to plan
-              each day without unnecessary backtracking.
+              approximate timings and entry fees (all subject to local confirmation), and sensible
+              nearby pairings to plan each day without unnecessary backtracking.
             </p>
           </div>
 
@@ -738,8 +738,9 @@ const CompleteDestinationGuide = memo(function CompleteDestinationGuide({
             <table className="w-full text-left border-collapse text-sm">
               <caption className="sr-only">
                 Comparison of the 10 best places to visit in Coorg by region, approximate distance
-                from Kushalnagar, approximate visit duration, visiting hours and entry fees, best
-                traveller fit, and nearby attractions to combine.
+                from Kushalnagar, approximate visit duration, approximate visiting hours and entry
+                fees (subject to local confirmation), best traveller fit, and nearby attractions to
+                combine.
               </caption>
               <thead>
                 <tr className="border-b border-[#C8D4C5] bg-[#EEF2EC]">
@@ -765,7 +766,7 @@ const CompleteDestinationGuide = memo(function CompleteDestinationGuide({
                     scope="col"
                     className="px-3.5 py-3.5 text-xs font-sub uppercase tracking-wider text-[#1A3C2B] font-semibold"
                   >
-                    Timings &amp; Entry Fee
+                    Approx. Timings &amp; Fee (Confirm Locally)
                   </th>
                   <th
                     scope="col"
