@@ -1,9 +1,6 @@
 import { useState } from 'react';
 import { Calendar, Check, Clock, Download, FileText, Loader2 } from 'lucide-react';
-import {
-  COORG_2_DAY_SUMMARY,
-  downloadCoorg2DayItineraryPdf,
-} from '../blog/coorg2DayItineraryPdf';
+import { COORG_2_DAY_SUMMARY } from '../blog/coorg2DaySummaryData';
 
 export default function Coorg2DaySummaryBlock() {
   const [downloading, setDownloading] = useState(false);
@@ -15,6 +12,7 @@ export default function Coorg2DaySummaryBlock() {
     setDownloading(true);
     setErrorMessage(null);
     try {
+      const { downloadCoorg2DayItineraryPdf } = await import('../blog/coorg2DayItineraryPdf');
       await downloadCoorg2DayItineraryPdf();
       setDownloaded(true);
       window.setTimeout(() => setDownloaded(false), 4000);

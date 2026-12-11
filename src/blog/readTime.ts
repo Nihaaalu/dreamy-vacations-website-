@@ -1,4 +1,4 @@
-import { COORG_2_DAY_SUMMARY } from './coorg2DayItineraryPdf';
+import { COORG_2_DAY_SUMMARY } from './coorg2DaySummaryData';
 import { stripInlineLinks } from './inlineLinksCore';
 import type { BlogPost, BlogPostInput } from './types';
 

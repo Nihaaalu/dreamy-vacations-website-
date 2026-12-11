@@ -1,4 +1,4 @@
-import { motion } from 'motion/react';
+import { useEffect, useRef, useState } from 'react';
 import { Phone } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 import { getWhatsAppEnquiryUrl } from '../lib/whatsapp';
@@ -29,23 +29,73 @@ interface HeroAnimationProps {
 export default function HeroAnimation({}: HeroAnimationProps) {
   const { pathname } = useLocation();
   const whatsappBookingUrl = getWhatsAppEnquiryUrl(pathname);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [videoSrc, setVideoSrc] = useState<string | undefined>(undefined);
+  const [videoReady, setVideoReady] = useState(false);
+
+  // Defer attaching the heavy MP4 video until after first paint so the WebP poster,
+  // fonts, and hero heading render immediately without bandwidth contention.
+  useEffect(() => {
+    let rafId: number | null = null;
+    let timerId: number | null = null;
+
+    rafId = window.requestAnimationFrame(() => {
+      timerId = window.setTimeout(() => {
+        setVideoSrc('/video/dramy.mp4');
+      }, 120);
+    });
+
+    return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      if (timerId !== null) window.clearTimeout(timerId);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!videoSrc || !videoRef.current) return;
+    const videoEl = videoRef.current;
+    videoEl.load();
+    const playPromise = videoEl.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        // Ignore autoplay promise rejections on restrictive browsers; poster remains visible.
+      });
+    }
+  }, [videoSrc]);
 
   return (
-    <div 
-      className="relative w-full h-screen overflow-hidden flex flex-col items-center justify-center text-center font-sans select-none bg-[#0d0d0d]" 
+    <div
+      className="relative w-full h-screen overflow-hidden flex flex-col items-center justify-center text-center font-sans select-none bg-[#0d0d0d]"
       id="hero-animation-container"
     >
-      {/* THE CINEMATIC VIDEO BACKGROUND */}
+      {/* IMMEDIATE HIGH-PRIORITY WEBP HERO POSTER */}
+      <img
+        src="/images/hero/hero-poster.webp"
+        alt=""
+        aria-hidden="true"
+        width={578}
+        height={768}
+        fetchPriority="high"
+        decoding="async"
+        className="absolute inset-0 w-full h-full object-cover object-center z-0"
+        id="hero-bg-poster"
+      />
+
+      {/* THE CINEMATIC VIDEO BACKGROUND (deferred until post-paint, fades in smoothly) */}
       <video
-        src="/video/dramy.mp4"
+        ref={videoRef}
+        src={videoSrc}
         autoPlay
         muted
         playsInline
         loop
-        preload="metadata"
-        poster="/images/rooms/df1/df1.jpeg"
+        preload="none"
+        poster="/images/hero/hero-poster.webp"
+        onCanPlay={() => setVideoReady(true)}
         aria-label="Cinematic video tour of Dreamy Vacations resort grounds, pool, and accommodations in Kushalnagar, Coorg"
-        className="absolute inset-0 w-full h-full object-cover z-0"
+        className={`absolute inset-0 w-full h-full object-cover z-0 transition-opacity duration-700 ease-out ${
+          videoReady ? 'opacity-100' : 'opacity-0'
+        }`}
         style={{
           objectPosition: 'center',
           filter: 'none',
@@ -58,53 +108,39 @@ export default function HeroAnimation({}: HeroAnimationProps) {
       </video>
 
       {/* CINEMATIC OVERLAY */}
-      <div 
+      <div
         className="absolute inset-0 z-10 pointer-events-none"
         id="hero-cinematic-overlay"
         style={{
-          background: 'linear-gradient(180deg, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0.12) 40%, rgba(0,0,0,0.48) 100%)'
+          background: 'linear-gradient(180deg, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0.12) 40%, rgba(0,0,0,0.48) 100%)',
         }}
       />
 
       {/* SUBTLE VIGNETTE OVERLAY */}
-      <div 
+      <div
         className="absolute inset-0 z-12 pointer-events-none"
         id="hero-vignette-overlay"
         style={{
-          background: 'radial-gradient(circle at center, rgba(255,255,255,0.02) 0%, rgba(0,0,0,0.22) 100%)'
+          background: 'radial-gradient(circle at center, rgba(255,255,255,0.02) 0%, rgba(0,0,0,0.22) 100%)',
         }}
       />
 
-      {/* MINI LOGO (Fades in at 0.3s) - Minimalist wordmark at top center */}
+      {/* MINI LOGO - Minimalist wordmark at top center */}
       <div className="absolute top-8 left-0 right-0 z-20 flex justify-center">
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{
-            delay: 0.3,
-            duration: 0.5,
-            ease: 'easeOut'
-          }}
-          className="text-[10px] tracking-[6px] font-sub font-semibold text-white uppercase opacity-90 select-none"
+        <div
+          className="text-[10px] tracking-[6px] font-sub font-semibold text-white/90 uppercase select-none dv-hero-fade-up"
+          style={{ animationDelay: '0.15s' }}
           id="hero-mini-wordmark"
         >
           {HOME_PAGE_CONTENT.hero.miniWordmark}
-        </motion.div>
+        </div>
       </div>
 
       {/* MAIN HERO CONTENT (Vertically centered, shifted slightly lower for premium composition) */}
       <div className="relative z-20 px-6 sm:px-12 max-w-4xl flex flex-col items-center justify-center h-full pt-[8vh]">
-        
-        {/* MAIN HEADING (Fades in at 0.6s) */}
-        <motion.h1 
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{
-            delay: 0.6,
-            duration: 0.5,
-            ease: 'easeOut'
-          }}
-          className="text-[34px] sm:text-[44px] md:text-[60px] font-display font-medium text-white tracking-tight leading-[1.15] mb-0 text-center select-none"
+        {/* MAIN HEADING — immediately visible at opacity: 1 so LCP is never delayed */}
+        <h1
+          className="text-[34px] sm:text-[44px] md:text-[60px] font-display font-medium text-white tracking-tight leading-[1.15] mb-0 text-center select-none dv-hero-title-settle"
           style={{ textShadow: '0 4px 20px rgba(0,0,0,0.35)' }}
           id="hero-title"
         >
@@ -112,50 +148,35 @@ export default function HeroAnimation({}: HeroAnimationProps) {
           <span className="block text-sm sm:text-lg md:text-xl font-sub font-normal text-[#e2d7c5] mt-2 tracking-wide uppercase">
             {HOME_PAGE_CONTENT.hero.titleLine2}
           </span>
-        </motion.h1>
+        </h1>
 
-        {/* TAGLINE (Fades in at 0.9s) */}
-        <motion.span 
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{
-            delay: 0.9,
-            duration: 0.5,
-            ease: 'easeOut'
+        {/* TAGLINE */}
+        <span
+          className="text-[11px] sm:text-[12px] font-sub font-medium text-[#e2d7c5]/75 uppercase text-center block leading-none select-none dv-hero-fade-up"
+          style={{
+            letterSpacing: '0.25em',
+            marginTop: '12px',
+            marginBottom: '32px',
+            animationDelay: '0.25s',
           }}
-          className="text-[11px] sm:text-[12px] font-sub font-medium text-[#e2d7c5] uppercase text-center block leading-none select-none"
-          style={{ letterSpacing: '0.25em', opacity: 0.75, marginTop: '12px', marginBottom: '32px' }}
           id="hero-tagline"
         >
           {HOME_PAGE_CONTENT.hero.tagline}
-        </motion.span>
+        </span>
 
-        {/* DESCRIPTION (Fades in at 1.2s) */}
-        <motion.p
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{
-            delay: 1.2,
-            duration: 0.5,
-            ease: 'easeOut'
-          }}
-          className="text-[15px] text-white/80 w-full max-w-[340px] sm:max-w-md leading-[1.65] font-sans font-light text-center select-none"
-          style={{ marginTop: '12px' }}
+        {/* DESCRIPTION */}
+        <p
+          className="text-[15px] text-white/80 w-full max-w-[340px] sm:max-w-md leading-[1.65] font-sans font-light text-center select-none dv-hero-fade-up"
+          style={{ marginTop: '12px', animationDelay: '0.4s' }}
           id="hero-description"
         >
           {HOME_PAGE_CONTENT.hero.description}
-        </motion.p>
+        </p>
 
-        {/* HERO BOOKING BUTTONS (Fade in at 1.4s) */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{
-            delay: 1.4,
-            duration: 0.5,
-            ease: 'easeOut'
-          }}
-          className="mt-8 sm:mt-12 w-full max-w-[260px] sm:max-w-none flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4"
+        {/* HERO BOOKING BUTTONS */}
+        <div
+          className="mt-8 sm:mt-12 w-full max-w-[260px] sm:max-w-none flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 dv-hero-fade-up"
+          style={{ animationDelay: '0.55s' }}
           id="hero-book-now-container"
         >
           <a
@@ -179,7 +200,7 @@ export default function HeroAnimation({}: HeroAnimationProps) {
             <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>CALL NOW</span>
           </a>
-        </motion.div>
+        </div>
       </div>
     </div>
   );

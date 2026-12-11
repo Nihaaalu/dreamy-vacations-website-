@@ -3,8 +3,13 @@ import { Link } from 'react-router-dom';
 import { ArrowDown, Check, Share2 } from 'lucide-react';
 import type { BlogPost } from '../types';
 
+type HeroPostFields = Pick<
+  BlogPost,
+  'title' | 'heroSubtitle' | 'metaDesc' | 'category' | 'heroImg' | 'heroAlt' | 'readTime'
+>;
+
 interface CoorgEditorialHeroProps {
-  post: BlogPost;
+  post: HeroPostFields;
   copied: boolean;
   onShare: () => void;
   formattedDate: string;

@@ -109,23 +109,35 @@ export default defineConfig(() => {
       sourcemap: false,
       modulePreload: {
         resolveDependencies(_filename, deps) {
-          // Exclude heavy PDF generator vendor chunk from eager modulepreload
-          return deps.filter((dep) => !dep.includes('vendor-pdf'));
+          // Exclude dynamically loaded PDF generator & its optional dependencies from eager modulepreload
+          return deps.filter(
+            (dep) =>
+              !dep.includes('vendor-pdf') &&
+              !dep.includes('jspdf') &&
+              !dep.includes('html2canvas') &&
+              !dep.includes('canvg') &&
+              !dep.includes('purify')
+          );
         },
       },
       rollupOptions: {
         output: {
           manualChunks(id) {
-            if (id.includes('node_modules/jspdf') || id.includes('node_modules/html2canvas')) {
-              return 'vendor-pdf';
+            if (id.includes('vite/preload-helper')) {
+              return 'vendor-react';
             }
-            if (id.includes('node_modules/motion')) {
+            if (id.includes('node_modules/motion') || id.includes('node_modules/framer-motion')) {
               return 'vendor-motion';
             }
             if (id.includes('node_modules/lucide-react')) {
               return 'vendor-lucide';
             }
-            if (id.includes('node_modules/react') || id.includes('node_modules/react-dom') || id.includes('node_modules/react-router-dom')) {
+            if (
+              id.includes('node_modules/react/') ||
+              id.includes('node_modules/react-dom/') ||
+              id.includes('node_modules/react-router') ||
+              id.includes('node_modules/scheduler/')
+            ) {
               return 'vendor-react';
             }
           },

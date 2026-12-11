@@ -7,7 +7,7 @@ import {
 } from 'lucide-react';
 import { encodeTrip, generateItinerary, ItineraryDay } from '../lib/tripHelper';
 import { getWhatsAppEnquiryUrl } from '../lib/whatsapp';
-import { jsPDF } from 'jspdf';
+import type { jsPDF as JsPDFInstance } from 'jspdf';
 
 // Places Data representing the gallery cards with correct filenames & descriptions
 const PLACES_DATA = [
@@ -172,9 +172,10 @@ export default function TripPlanner() {
     preloadAllImages().catch(err => console.error('Image preloading failed', err));
   }, []);
 
-  // PDF Compilation & Download execution
-  const executePDFGeneration = (timeline: ItineraryDay[]) => {
+  // PDF Compilation & Download execution (jsPDF dynamically loaded on demand)
+  const executePDFGeneration = async (timeline: ItineraryDay[]) => {
     try {
+      const { jsPDF } = await import('jspdf');
       const doc = new jsPDF({
         orientation: 'portrait',
         unit: 'pt',
@@ -194,7 +195,7 @@ export default function TripPlanner() {
       };
 
       // Helper to draw auto-scaling text to prevent clipping
-      const drawSleekText = (pdfDoc: jsPDF, text: string, x: number, y: number, maxWidth: number, baseFontSize: number, isBold: boolean = false) => {
+      const drawSleekText = (pdfDoc: JsPDFInstance, text: string, x: number, y: number, maxWidth: number, baseFontSize: number, isBold: boolean = false) => {
         pdfDoc.setFont('helvetica', isBold ? 'bold' : 'normal');
         let fontSize = baseFontSize;
         pdfDoc.setFontSize(fontSize);
@@ -651,17 +652,19 @@ export default function TripPlanner() {
           setGeneratingStep('Structuring premium Places Visual Gallery (Page 2)...');
           setTimeout(() => {
             setGeneratingStep('Compiling ultra-light vector PDF structure (under 200 KB)...');
-            setTimeout(() => {
-              executePDFGeneration(timeline);
-              setIsGenerating(false);
-              setIsSuccess(true);
-              setGeneratingStep('');
-
-              // Smooth scroll down to success block
-              setTimeout(() => {
-                const el = document.getElementById('planner-success-section');
-                if (el) el.scrollIntoView({ behavior: 'smooth' });
-              }, 150);
+            setTimeout(async () => {
+              try {
+                await executePDFGeneration(timeline);
+                setIsSuccess(true);
+                // Smooth scroll down to success block
+                setTimeout(() => {
+                  const el = document.getElementById('planner-success-section');
+                  if (el) el.scrollIntoView({ behavior: 'smooth' });
+                }, 150);
+              } finally {
+                setIsGenerating(false);
+                setGeneratingStep('');
+              }
             }, 800);
           }, 1000);
         }, 1000);

@@ -1,11 +1,13 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import {
-  BLOG_POSTS,
-  CANONICAL_BLOG_POSTS,
-  MIGRATED_TRAVEL_GUIDES,
+  CANONICAL_BLOG_METADATA,
+  MIGRATED_TRAVEL_GUIDE_METADATA,
   resolveCanonicalBlogSlug,
-} from '../blogData';
+  type BlogPostMetadata,
+} from '../blog/blogMetadata';
+import { loadBlogPostByRoute } from '../blog/loadBlogPost';
+import type { BlogPost } from '../blog/types';
 import { decodeTrip } from '../lib/tripHelper';
 import { ROOMS } from '../data';
 import { stripInlineLinks } from '../blog/inlineLinksCore';
@@ -49,10 +51,113 @@ function updateOrCreateCanonical(url: string) {
   link.setAttribute('href', url);
 }
 
+function applyJsonLdGraph(schemas: Record<string, unknown>[]) {
+  const existingScript = document.getElementById('dynamic-seo-jsonld');
+  if (existingScript) {
+    existingScript.remove();
+  }
+  document
+    .querySelectorAll('script[type="application/ld+json"]:not(#dynamic-seo-jsonld)')
+    .forEach((node) => node.remove());
+
+  if (schemas.length > 0) {
+    const script = document.createElement('script');
+    script.id = 'dynamic-seo-jsonld';
+    script.type = 'application/ld+json';
+    script.innerHTML = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': schemas,
+    });
+    document.head.appendChild(script);
+  }
+}
+
+function buildExtendedPostSchemas(
+  post: BlogPost,
+  canonical: string,
+  ogImage: string,
+  origin: string,
+  isFlagshipPlacesPage: boolean
+): Record<string, unknown>[] {
+  const extra: Record<string, unknown>[] = [];
+
+  if (post.attractionSchema) {
+    extra.push({
+      '@type': 'TouristAttraction',
+      '@id': `${canonical}#attraction`,
+      name: post.attractionSchema.name,
+      description: post.attractionSchema.description,
+      image: ogImage,
+      url: canonical,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: post.attractionSchema.addressLocality,
+        addressRegion: 'Karnataka',
+        addressCountry: 'IN',
+      },
+      ...(post.attractionSchema.openingHours
+        ? { openingHours: post.attractionSchema.openingHours }
+        : {}),
+      ...(typeof post.attractionSchema.isAccessibleForFree === 'boolean'
+        ? { isAccessibleForFree: post.attractionSchema.isAccessibleForFree }
+        : {}),
+    });
+  }
+
+  if (isFlagshipPlacesPage) {
+    const orderedAttractions = post.sections.flatMap((sec) => sec.attractions || []);
+    if (orderedAttractions.length > 0) {
+      extra.push({
+        '@type': 'ItemList',
+        '@id': `${canonical}#destinations-list`,
+        name: '10 Best Places to Visit in Coorg',
+        description:
+          'Geographical guide to the 10 top tourist attractions across Eastern Coorg (Kushalnagar), Madikeri, and Western Coorg.',
+        itemListOrder: 'https://schema.org/ItemListOrderAscending',
+        numberOfItems: orderedAttractions.length,
+        itemListElement: orderedAttractions.map((attr, idx) => {
+          const attrImage = attr.image?.src
+            ? toAbsoluteEncodedImageUrl(origin, attr.image.src)
+            : undefined;
+          return {
+            '@type': 'ListItem',
+            position: attr.number ?? idx + 1,
+            item: {
+              '@type': 'TouristAttraction',
+              name: attr.name,
+              description: attr.tagline,
+              url: `${canonical}#${attr.id}`,
+              ...(attrImage ? { image: attrImage } : {}),
+            },
+          };
+        }),
+      });
+    }
+  }
+
+  if (post.faqs && post.faqs.length > 0) {
+    extra.push({
+      '@type': 'FAQPage',
+      '@id': `${canonical}#faq`,
+      mainEntity: post.faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: stripInlineLinks(faq.a),
+        },
+      })),
+    });
+  }
+
+  return extra;
+}
+
 export default function SEOManager() {
   const location = useLocation();
 
   useEffect(() => {
+    let cancelled = false;
     const origin = getProductionOrigin();
     const path = location.pathname;
     const cleanPath = path === '/' ? '' : path.replace(/\/$/, '');
@@ -74,6 +179,10 @@ export default function SEOManager() {
     } | null = null;
     let isFlagshipPlacesPage = false;
     let schemas: Record<string, unknown>[] = [];
+    let asyncArticleTarget: {
+      routePrefix: '/blog' | '/travel-guide';
+      slug: string;
+    } | null = null;
 
     const organizationSchema = {
       '@type': 'Organization',
@@ -134,6 +243,97 @@ export default function SEOManager() {
         { '@type': 'LocationFeatureSpecification', name: 'Free Wi-Fi', value: true },
         { '@type': 'LocationFeatureSpecification', name: 'Free On-site Parking', value: true },
       ],
+    };
+
+    const buildBaseArticleSchemas = (
+      postMeta: BlogPostMetadata,
+      resolvedCanonical: string,
+      resolvedOgImage: string,
+      flagship: boolean
+    ) => {
+      const articleSchema = flagship
+        ? {
+            '@type': 'BlogPosting',
+            '@id': `${resolvedCanonical}#article`,
+            headline: postMeta.title,
+            alternativeHeadline: postMeta.heroSubtitle,
+            description: postMeta.metaDesc,
+            image: {
+              '@type': 'ImageObject',
+              url: resolvedOgImage,
+              width: 1440,
+              height: 960,
+              caption: postMeta.heroAlt || postMeta.title,
+            },
+            datePublished: `${postMeta.publishedDate}T08:00:00+05:30`,
+            dateModified: `${postMeta.updatedDate}T09:00:00+05:30`,
+            inLanguage: 'en-IN',
+            isAccessibleForFree: true,
+            articleSection: postMeta.category,
+            keywords: [postMeta.primaryKeyword, ...postMeta.secondaryKeywords].join(', '),
+            about: {
+              '@type': 'Place',
+              name: 'Coorg (Kodagu), Karnataka, India',
+            },
+            author: {
+              '@type': 'Organization',
+              '@id': `${origin}/#editorial-team`,
+              name: 'Dreamy Vacations Travel Team',
+              url: `${origin}/about`,
+            },
+            publisher: {
+              '@id': `${origin}/#organization`,
+            },
+            mainEntityOfPage: {
+              '@type': 'WebPage',
+              '@id': resolvedCanonical,
+            },
+          }
+        : {
+            '@type': postMeta.structuredType === 'Article' ? 'Article' : 'BlogPosting',
+            '@id': `${resolvedCanonical}#article`,
+            headline: postMeta.title,
+            description: postMeta.metaDesc,
+            image: [resolvedOgImage],
+            datePublished: `${postMeta.publishedDate}T08:00:00+05:30`,
+            dateModified: `${postMeta.updatedDate}T09:00:00+05:30`,
+            inLanguage: 'en-IN',
+            articleSection: postMeta.category,
+            keywords: [postMeta.primaryKeyword, ...postMeta.secondaryKeywords].join(', '),
+            author: {
+              '@type': 'Organization',
+              '@id': `${origin}/#editorial-team`,
+              name: 'Dreamy Vacations Travel Team',
+              url: `${origin}/about`,
+            },
+            publisher: {
+              '@id': `${origin}/#organization`,
+            },
+            mainEntityOfPage: {
+              '@type': 'WebPage',
+              '@id': resolvedCanonical,
+            },
+          };
+
+      const breadcrumbs = {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+          { '@type': 'ListItem', position: 2, name: postMeta.category, item: `${origin}/blog` },
+          { '@type': 'ListItem', position: 3, name: postMeta.title, item: resolvedCanonical },
+        ],
+      };
+
+      const base: Record<string, unknown>[] = [
+        organizationSchema,
+        websiteSchema,
+        articleSchema,
+        breadcrumbs,
+      ];
+      if (postMeta.isAccommodationGuide) {
+        base.push(lodgingBusinessSchema);
+      }
+      return base;
     };
 
     // Route-specific configurations
@@ -314,109 +514,25 @@ export default function SEOManager() {
       ];
     } else if (path.startsWith('/travel-guide/')) {
       const guideSlug = path.split('/travel-guide/')[1]?.replace(/\/$/, '') || '';
-      const migratedPost =
-        guideSlug && MIGRATED_TRAVEL_GUIDES[guideSlug]
-          ? MIGRATED_TRAVEL_GUIDES[guideSlug]
+      const migratedMeta =
+        guideSlug && MIGRATED_TRAVEL_GUIDE_METADATA[guideSlug]
+          ? MIGRATED_TRAVEL_GUIDE_METADATA[guideSlug]
           : null;
 
-      if (migratedPost) {
-        canonical = `${origin}${migratedPost.canonicalPath || `/travel-guide/${guideSlug}`}`;
-        title = migratedPost.seoTitle;
-        description = migratedPost.metaDesc;
-        ogImage = toAbsoluteEncodedImageUrl(origin, migratedPost.heroImg);
-        ogImageAlt = migratedPost.heroAlt || migratedPost.title;
+      if (migratedMeta) {
+        canonical = `${origin}${migratedMeta.canonicalPath || `/travel-guide/${guideSlug}`}`;
+        title = migratedMeta.seoTitle;
+        description = migratedMeta.metaDesc;
+        ogImage = toAbsoluteEncodedImageUrl(origin, migratedMeta.heroImg);
+        ogImageAlt = migratedMeta.heroAlt || migratedMeta.title;
         ogType = 'article';
         articleMeta = {
-          publishedTime: `${migratedPost.publishedDate}T08:00:00+05:30`,
-          modifiedTime: `${migratedPost.updatedDate}T09:00:00+05:30`,
-          section: migratedPost.category,
+          publishedTime: `${migratedMeta.publishedDate}T08:00:00+05:30`,
+          modifiedTime: `${migratedMeta.updatedDate}T09:00:00+05:30`,
+          section: migratedMeta.category,
         };
-
-        const articleSchema = {
-          '@type': migratedPost.structuredType === 'Article' ? 'Article' : 'BlogPosting',
-          '@id': `${canonical}#article`,
-          headline: migratedPost.title,
-          description: migratedPost.metaDesc,
-          image: [ogImage],
-          datePublished: `${migratedPost.publishedDate}T08:00:00+05:30`,
-          dateModified: `${migratedPost.updatedDate}T09:00:00+05:30`,
-          inLanguage: 'en-IN',
-          articleSection: migratedPost.category,
-          keywords: [migratedPost.primaryKeyword, ...migratedPost.secondaryKeywords].join(', '),
-          author: {
-            '@type': 'Organization',
-            '@id': `${origin}/#editorial-team`,
-            name: 'Dreamy Vacations Travel Team',
-            url: `${origin}/about`,
-          },
-          publisher: {
-            '@id': `${origin}/#organization`,
-          },
-          mainEntityOfPage: {
-            '@type': 'WebPage',
-            '@id': canonical,
-          },
-        };
-
-        const breadcrumbs = {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
-            { '@type': 'ListItem', position: 2, name: migratedPost.category, item: `${origin}/blog` },
-            { '@type': 'ListItem', position: 3, name: migratedPost.title, item: canonical },
-          ],
-        };
-
-        const migratedSchemas: Record<string, unknown>[] = [
-          organizationSchema,
-          websiteSchema,
-          articleSchema,
-          breadcrumbs,
-        ];
-
-        if (migratedPost.isAccommodationGuide) {
-          migratedSchemas.push(lodgingBusinessSchema);
-        }
-
-        if (migratedPost.attractionSchema) {
-          migratedSchemas.push({
-            '@type': 'TouristAttraction',
-            '@id': `${canonical}#attraction`,
-            name: migratedPost.attractionSchema.name,
-            description: migratedPost.attractionSchema.description,
-            image: ogImage,
-            url: canonical,
-            address: {
-              '@type': 'PostalAddress',
-              addressLocality: migratedPost.attractionSchema.addressLocality,
-              addressRegion: 'Karnataka',
-              addressCountry: 'IN',
-            },
-            ...(migratedPost.attractionSchema.openingHours
-              ? { openingHours: migratedPost.attractionSchema.openingHours }
-              : {}),
-            ...(typeof migratedPost.attractionSchema.isAccessibleForFree === 'boolean'
-              ? { isAccessibleForFree: migratedPost.attractionSchema.isAccessibleForFree }
-              : {}),
-          });
-        }
-
-        if (migratedPost.faqs && migratedPost.faqs.length > 0) {
-          migratedSchemas.push({
-            '@type': 'FAQPage',
-            '@id': `${canonical}#faq`,
-            mainEntity: migratedPost.faqs.map((faq) => ({
-              '@type': 'Question',
-              name: faq.q,
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: stripInlineLinks(faq.a),
-              },
-            })),
-          });
-        }
-
-        schemas = migratedSchemas;
+        schemas = buildBaseArticleSchemas(migratedMeta, canonical, ogImage, false);
+        asyncArticleTarget = { routePrefix: '/travel-guide', slug: guideSlug };
       } else {
         canonical = `${origin}/blog`;
         title = 'Coorg Travel Guides & Resources | Dreamy Vacations';
@@ -479,22 +595,23 @@ export default function SEOManager() {
     } else if (path.startsWith('/blog/')) {
       const slug = path.split('/blog/')[1]?.replace(/\/$/, '');
       const resolvedSlug = resolveCanonicalBlogSlug(slug);
-      const post = (slug && BLOG_POSTS[slug]) || CANONICAL_BLOG_POSTS[resolvedSlug];
+      const postMeta =
+        (slug && CANONICAL_BLOG_METADATA[slug]) || CANONICAL_BLOG_METADATA[resolvedSlug];
 
-      if (post) {
-        const canonicalSlug = post.canonicalSlug || resolvedSlug;
+      if (postMeta) {
+        const canonicalSlug = postMeta.canonicalSlug || resolvedSlug;
         isFlagshipPlacesPage = canonicalSlug === 'places-to-visit-in-coorg';
         canonical = `${origin}/blog/${canonicalSlug}`;
-        title = post.seoTitle;
-        description = post.metaDesc;
-        ogImage = toAbsoluteEncodedImageUrl(origin, post.heroImg);
-        ogImageAlt = post.heroAlt || post.title;
+        title = postMeta.seoTitle;
+        description = postMeta.metaDesc;
+        ogImage = toAbsoluteEncodedImageUrl(origin, postMeta.heroImg);
+        ogImageAlt = postMeta.heroAlt || postMeta.title;
         ogType = 'article';
 
         articleMeta = {
-          publishedTime: `${post.publishedDate}T08:00:00+05:30`,
-          modifiedTime: `${post.updatedDate}T09:00:00+05:30`,
-          section: post.category,
+          publishedTime: `${postMeta.publishedDate}T08:00:00+05:30`,
+          modifiedTime: `${postMeta.updatedDate}T09:00:00+05:30`,
+          section: postMeta.category,
           ...(isFlagshipPlacesPage
             ? {
                 imageWidth: '1440',
@@ -503,162 +620,8 @@ export default function SEOManager() {
             : {}),
         };
 
-        const articleSchema = isFlagshipPlacesPage
-          ? {
-              '@type': 'BlogPosting',
-              '@id': `${canonical}#article`,
-              headline: post.title,
-              alternativeHeadline: post.heroSubtitle,
-              description: post.metaDesc,
-              image: {
-                '@type': 'ImageObject',
-                url: ogImage,
-                width: 1440,
-                height: 960,
-                caption: post.heroAlt || post.title,
-              },
-              datePublished: `${post.publishedDate}T08:00:00+05:30`,
-              dateModified: `${post.updatedDate}T09:00:00+05:30`,
-              inLanguage: 'en-IN',
-              isAccessibleForFree: true,
-              articleSection: post.category,
-              keywords: [post.primaryKeyword, ...post.secondaryKeywords].join(', '),
-              about: {
-                '@type': 'Place',
-                name: 'Coorg (Kodagu), Karnataka, India',
-              },
-              author: {
-                '@type': 'Organization',
-                '@id': `${origin}/#editorial-team`,
-                name: 'Dreamy Vacations Travel Team',
-                url: `${origin}/about`,
-              },
-              publisher: {
-                '@id': `${origin}/#organization`,
-              },
-              mainEntityOfPage: {
-                '@type': 'WebPage',
-                '@id': canonical,
-              },
-            }
-          : {
-              '@type': post.structuredType === 'Article' ? 'Article' : 'BlogPosting',
-              '@id': `${canonical}#article`,
-              headline: post.title,
-              description: post.metaDesc,
-              image: [ogImage],
-              datePublished: `${post.publishedDate}T08:00:00+05:30`,
-              dateModified: `${post.updatedDate}T09:00:00+05:30`,
-              inLanguage: 'en-IN',
-              articleSection: post.category,
-              keywords: [post.primaryKeyword, ...post.secondaryKeywords].join(', '),
-              author: {
-                '@type': 'Organization',
-                '@id': `${origin}/#editorial-team`,
-                name: 'Dreamy Vacations Travel Team',
-                url: `${origin}/about`,
-              },
-              publisher: {
-                '@id': `${origin}/#organization`,
-              },
-              mainEntityOfPage: {
-                '@type': 'WebPage',
-                '@id': canonical,
-              },
-            };
-
-        const breadcrumbs = {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
-            { '@type': 'ListItem', position: 2, name: post.category, item: `${origin}/blog` },
-            { '@type': 'ListItem', position: 3, name: post.title, item: canonical },
-          ],
-        };
-
-        const postSchemas: Record<string, unknown>[] = [
-          organizationSchema,
-          websiteSchema,
-          articleSchema,
-          breadcrumbs,
-        ];
-
-        if (post.isAccommodationGuide) {
-          postSchemas.push(lodgingBusinessSchema);
-        }
-
-        if (post.attractionSchema) {
-          postSchemas.push({
-            '@type': 'TouristAttraction',
-            '@id': `${canonical}#attraction`,
-            name: post.attractionSchema.name,
-            description: post.attractionSchema.description,
-            image: ogImage,
-            url: canonical,
-            address: {
-              '@type': 'PostalAddress',
-              addressLocality: post.attractionSchema.addressLocality,
-              addressRegion: 'Karnataka',
-              addressCountry: 'IN',
-            },
-            ...(post.attractionSchema.openingHours
-              ? { openingHours: post.attractionSchema.openingHours }
-              : {}),
-            ...(typeof post.attractionSchema.isAccessibleForFree === 'boolean'
-              ? { isAccessibleForFree: post.attractionSchema.isAccessibleForFree }
-              : {}),
-          });
-        }
-
-        // ItemList structured data for the 10 destinations on the flagship Coorg guide
-        if (isFlagshipPlacesPage) {
-          const orderedAttractions = post.sections.flatMap((sec) => sec.attractions || []);
-          if (orderedAttractions.length > 0) {
-            postSchemas.push({
-              '@type': 'ItemList',
-              '@id': `${canonical}#destinations-list`,
-              name: '10 Best Places to Visit in Coorg',
-              description:
-                'Geographical guide to the 10 top tourist attractions across Eastern Coorg (Kushalnagar), Madikeri, and Western Coorg.',
-              itemListOrder: 'https://schema.org/ItemListOrderAscending',
-              numberOfItems: orderedAttractions.length,
-              itemListElement: orderedAttractions.map((attr, idx) => {
-                const attrImage = attr.image?.src
-                  ? toAbsoluteEncodedImageUrl(origin, attr.image.src)
-                  : undefined;
-                return {
-                  '@type': 'ListItem',
-                  position: attr.number ?? idx + 1,
-                  item: {
-                    '@type': 'TouristAttraction',
-                    name: attr.name,
-                    description: attr.tagline,
-                    url: `${canonical}#${attr.id}`,
-                    ...(attrImage ? { image: attrImage } : {}),
-                  },
-                };
-              }),
-            });
-          }
-        }
-
-        // Valid FAQPage schema strictly matching the visible FAQ section
-        if (post.faqs && post.faqs.length > 0) {
-          postSchemas.push({
-            '@type': 'FAQPage',
-            '@id': `${canonical}#faq`,
-            mainEntity: post.faqs.map((faq) => ({
-              '@type': 'Question',
-              name: faq.q,
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: stripInlineLinks(faq.a),
-              },
-            })),
-          });
-        }
-
-        schemas = postSchemas;
+        schemas = buildBaseArticleSchemas(postMeta, canonical, ogImage, isFlagshipPlacesPage);
+        asyncArticleTarget = { routePrefix: '/blog', slug: canonicalSlug };
       }
     } else if (path.startsWith('/trip/')) {
       const code = path.split('/trip/')[1];
@@ -717,26 +680,42 @@ export default function SEOManager() {
     updateOrCreateMeta('name', 'twitter:image', ogImage);
     updateOrCreateMeta('name', 'twitter:image:alt', ogImageAlt);
 
-    // Apply Structured Data (JSON-LD) — remove any prerendered JSON-LD to avoid duplicate schemas
-    const existingScript = document.getElementById('dynamic-seo-jsonld');
-    if (existingScript) {
-      existingScript.remove();
-    }
-    document
-      .querySelectorAll('script[type="application/ld+json"]:not(#dynamic-seo-jsonld)')
-      .forEach((node) => node.remove());
+    if (asyncArticleTarget) {
+      // Preserve prerendered JSON-LD if it already matches this canonical URL while loading extended schemas
+      const existingScript = document.getElementById('dynamic-seo-jsonld');
+      const existingMatchesCanonical = Boolean(
+        existingScript?.textContent && existingScript.textContent.includes(`${canonical}#article`)
+      );
+      if (!existingMatchesCanonical) {
+        applyJsonLdGraph(schemas);
+      }
 
-    if (schemas.length > 0) {
-      const script = document.createElement('script');
-      script.id = 'dynamic-seo-jsonld';
-      script.type = 'application/ld+json';
-      script.innerHTML = JSON.stringify({
-        '@context': 'https://schema.org',
-        '@graph': schemas,
-      });
-      document.head.appendChild(script);
+      loadBlogPostByRoute(asyncArticleTarget.routePrefix, asyncArticleTarget.slug)
+        .then((fullPost) => {
+          if (cancelled || !fullPost) return;
+          const extended = buildExtendedPostSchemas(
+            fullPost,
+            canonical,
+            ogImage,
+            origin,
+            isFlagshipPlacesPage
+          );
+          applyJsonLdGraph([...schemas, ...extended]);
+        })
+        .catch(() => {
+          if (!cancelled && !existingMatchesCanonical) {
+            applyJsonLdGraph(schemas);
+          }
+        });
+    } else {
+      applyJsonLdGraph(schemas);
     }
+
+    return () => {
+      cancelled = true;
+    };
   }, [location]);
 
   return null;
 }
+

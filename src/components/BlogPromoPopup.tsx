@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, X } from 'lucide-react';
 
 const SESSION_STORAGE_KEY = 'dv_blog_promo_shown_v1';
@@ -130,76 +129,71 @@ export default function BlogPromoPopup() {
     setIsVisible(false);
   };
 
+  if (!isVisible || !isEligibleRoute) {
+    return null;
+  }
+
   return (
-    <AnimatePresence>
-      {isVisible && isEligibleRoute && (
-        <motion.aside
-          key="blog-promo-popup"
-          role="dialog"
-          aria-modal="false"
-          aria-labelledby="blog-promo-heading"
-          aria-describedby="blog-promo-message"
-          initial={{ opacity: 0, y: 18, scale: 0.98 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 12, scale: 0.98 }}
-          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-x-3 sm:inset-x-auto sm:right-6 mx-auto sm:mx-0 z-[35] w-auto max-w-[348px] sm:w-[344px] rounded-2xl bg-[#111111]/[0.97] text-[#e2d7c5] border border-[#6b5b4b]/60 shadow-[0_18px_48px_rgba(0,0,0,0.52)] overflow-hidden pointer-events-auto"
-          style={{
-            bottom: 'calc(max(0.75rem, env(safe-area-inset-bottom)) + 3.6rem)',
-          }}
-          id="blog-promo-popup"
+    <aside
+      role="dialog"
+      aria-modal="false"
+      aria-labelledby="blog-promo-heading"
+      aria-describedby="blog-promo-message"
+      className="dv-popup-in fixed inset-x-3 sm:inset-x-auto sm:right-6 mx-auto sm:mx-0 z-[35] w-auto max-w-[348px] sm:w-[344px] rounded-2xl bg-[#111111]/[0.97] text-[#e2d7c5] border border-[#6b5b4b]/60 shadow-[0_18px_48px_rgba(0,0,0,0.52)] overflow-hidden pointer-events-auto"
+      style={{
+        bottom: 'calc(max(0.75rem, env(safe-area-inset-bottom)) + 3.6rem)',
+      }}
+      id="blog-promo-popup"
+    >
+      {/* Subtle warm brown brand accent strip */}
+      <div className="h-[3px] w-full bg-gradient-to-r from-[#6b5b4b] via-[#b8a188] to-[#6b5b4b]" />
+
+      <div className="relative px-5 pt-4 pb-5">
+        {/* Visible Close (×) Button */}
+        <button
+          type="button"
+          onClick={handleClose}
+          aria-label="Close promotional popup"
+          className="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-[#1d1916] hover:bg-[#6b5b4b] text-[#e2d7c5] hover:text-white border border-[#6b5b4b]/50 inline-flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e2d7c5]"
+          id="blog-promo-close-btn"
         >
-          {/* Subtle warm brown brand accent strip */}
-          <div className="h-[3px] w-full bg-gradient-to-r from-[#6b5b4b] via-[#b8a188] to-[#6b5b4b]" />
+          <X className="w-4 h-4" aria-hidden="true" />
+        </button>
 
-          <div className="relative px-5 pt-4 pb-5">
-            {/* Visible Close (×) Button */}
-            <button
-              type="button"
-              onClick={handleClose}
-              aria-label="Close promotional popup"
-              className="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-[#1d1916] hover:bg-[#6b5b4b] text-[#e2d7c5] hover:text-white border border-[#6b5b4b]/50 inline-flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e2d7c5]"
-              id="blog-promo-close-btn"
-            >
-              <X className="w-4 h-4" aria-hidden="true" />
-            </button>
+        <div className="pr-9 space-y-2">
+          <p className="text-[10px] font-sub font-semibold uppercase tracking-[0.22em] text-[#b8a188]">
+            Dreamy Vacations · Kushalnagar
+          </p>
 
-            <div className="pr-9 space-y-2">
-              <p className="text-[10px] font-sub font-semibold uppercase tracking-[0.22em] text-[#b8a188]">
-                Dreamy Vacations · Kushalnagar
-              </p>
+          <h2
+            id="blog-promo-heading"
+            className="font-display text-[22px] sm:text-[23px] font-semibold text-[#e2d7c5] leading-[1.2] tracking-tight"
+          >
+            Planning a Trip to Coorg?
+          </h2>
 
-              <h2
-                id="blog-promo-heading"
-                className="font-display text-[22px] sm:text-[23px] font-semibold text-[#e2d7c5] leading-[1.2] tracking-tight"
-              >
-                Planning a Trip to Coorg?
-              </h2>
+          <p
+            id="blog-promo-message"
+            className="text-[13px] sm:text-[13.5px] leading-[1.58] text-[#e2d7c5]/82 font-light"
+          >
+            {promoMessage}
+          </p>
+        </div>
 
-              <p
-                id="blog-promo-message"
-                className="text-[13px] sm:text-[13.5px] leading-[1.58] text-[#e2d7c5]/82 font-light"
-              >
-                {promoMessage}
-              </p>
-            </div>
-
-            <div className="mt-4 pt-3.5 border-t border-[#6b5b4b]/30">
-              <a
-                href="https://www.dreamyvacations.in/"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={handleClose}
-                className="w-full min-h-[42px] px-4 py-2.5 rounded-xl bg-[#e2d7c5] hover:bg-[#6b5b4b] text-[#0d0d0d] hover:text-white border border-[#e2d7c5]/30 font-sub font-semibold text-[11.5px] uppercase tracking-[0.14em] inline-flex items-center justify-center gap-2 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e2d7c5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#111111]"
-                id="blog-promo-cta-btn"
-              >
-                <span>Explore Dreamy Vacations</span>
-                <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-        </motion.aside>
-      )}
-    </AnimatePresence>
+        <div className="mt-4 pt-3.5 border-t border-[#6b5b4b]/30">
+          <a
+            href="https://www.dreamyvacations.in/"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={handleClose}
+            className="w-full min-h-[42px] px-4 py-2.5 rounded-xl bg-[#e2d7c5] hover:bg-[#6b5b4b] text-[#0d0d0d] hover:text-white border border-[#e2d7c5]/30 font-sub font-semibold text-[11.5px] uppercase tracking-[0.14em] inline-flex items-center justify-center gap-2 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e2d7c5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#111111]"
+            id="blog-promo-cta-btn"
+          >
+            <span>Explore Dreamy Vacations</span>
+            <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </aside>
   );
 }

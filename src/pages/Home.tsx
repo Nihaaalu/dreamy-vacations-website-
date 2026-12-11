@@ -1,6 +1,5 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'motion/react';
 import { 
   Waves, Sparkles, Gamepad2, Users, Home as HomeIcon, 
   Car, ChevronRight, MapPin, ArrowRight,
@@ -36,7 +35,16 @@ interface HomeProps {
 
 export default function Home({}: HomeProps) {
   const [activeGalleryIndex, setActiveGalleryIndex] = useState<number | null>(null);
-  
+
+  useEffect(() => {
+    if (activeGalleryIndex === null) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setActiveGalleryIndex(null);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [activeGalleryIndex]);
+
   const reviewsRef = useRef<HTMLDivElement>(null);
 
   const galleryImages = GALLERY_ITEMS;
@@ -543,48 +551,41 @@ export default function Home({}: HomeProps) {
       </section>
 
       {/* FULLSCREEN LIGHTBOX FOR GALLERY IMAGES */}
-      <AnimatePresence>
-        {activeGalleryIndex !== null && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/99 z-50 flex flex-col items-center justify-center p-4"
-            id="lightbox-container"
-          >
-            {/* Close touch area */}
-            <div className="absolute inset-0 cursor-zoom-out" onClick={() => setActiveGalleryIndex(null)} />
+      {activeGalleryIndex !== null && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Resort view ${activeGalleryIndex + 1}`}
+          className="fixed inset-0 bg-black/99 z-50 flex flex-col items-center justify-center p-4 dv-fade-in"
+          id="lightbox-container"
+        >
+          {/* Close touch area */}
+          <div className="absolute inset-0 cursor-zoom-out" onClick={() => setActiveGalleryIndex(null)} />
 
-            <div className="relative max-w-5xl max-h-[85vh] w-full h-full flex flex-col justify-center z-10 p-2">
-              
-              {/* Close Button */}
-              <button
-                onClick={() => setActiveGalleryIndex(null)}
-                className="absolute -top-12 right-2 p-2 text-white/80 hover:text-white text-xs font-sub tracking-widest uppercase flex items-center gap-1 cursor-pointer"
-                id="btn-lightbox-close"
-              >
-                Close [X]
-              </button>
+          <div className="relative max-w-5xl max-h-[85vh] w-full h-full flex flex-col justify-center z-10 p-2">
+            {/* Close Button */}
+            <button
+              onClick={() => setActiveGalleryIndex(null)}
+              className="absolute -top-12 right-2 p-2 text-white/80 hover:text-white text-xs font-sub tracking-widest uppercase flex items-center gap-1 cursor-pointer"
+              id="btn-lightbox-close"
+            >
+              Close [X]
+            </button>
 
-              <motion.img
-                key={activeGalleryIndex}
-                src={galleryImages[activeGalleryIndex].src}
-                alt={`Resort view ${activeGalleryIndex + 1}`}
-                referrerPolicy="no-referrer"
-                className="max-w-full max-h-full object-contain rounded-lg shadow-2xl mx-auto"
-                initial={{ scale: 0.99 }}
-                animate={{ scale: 1 }}
-                transition={{ duration: 0.25 }}
-              />
+            <img
+              key={activeGalleryIndex}
+              src={galleryImages[activeGalleryIndex].src}
+              alt={`Resort view ${activeGalleryIndex + 1}`}
+              referrerPolicy="no-referrer"
+              className="max-w-full max-h-full object-contain rounded-lg shadow-2xl mx-auto dv-lightbox-img-in"
+            />
 
-              <div className="text-center mt-4 text-white/40 text-xs font-mono">
-                Image {activeGalleryIndex + 1} of {galleryImages.length}
-              </div>
-
+            <div className="text-center mt-4 text-white/40 text-xs font-mono">
+              Image {activeGalleryIndex + 1} of {galleryImages.length}
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+        </div>
+      )}
 
     </div>
   );

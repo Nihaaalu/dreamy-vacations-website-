@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Compass, Search, ArrowRight, Clock, BookOpen, MapPin, X } from 'lucide-react';
-import { ALL_CANONICAL_GUIDES, BLOG_CATEGORIES } from '../blogData';
+import { ALL_CANONICAL_GUIDE_METADATA, BLOG_CATEGORIES } from '../blog/blogMetadata';
 
 function getPlacesWebpSrcSet(src: string): string | undefined {
   const match = src.match(/^(\/images\/places\/[^.]+)\.(jpeg|png)$/i);
@@ -90,7 +90,7 @@ export default function BlogList() {
 
   const postsArray = useMemo(
     () =>
-      ALL_CANONICAL_GUIDES.map(({ key, path, data }) => ({ slug: key, path, ...data })).sort(
+      ALL_CANONICAL_GUIDE_METADATA.map(({ key, path, data }) => ({ slug: key, path, ...data })).sort(
         (a, b) => (a.featuredRank ?? 999) - (b.featuredRank ?? 999)
       ),
     []

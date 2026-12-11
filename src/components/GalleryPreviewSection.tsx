@@ -1,5 +1,5 @@
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { resolveGalleryPhoto, handleRoomImageError } from '../data';
 import { HOME_PAGE_CONTENT } from '../sitePagesContent';
@@ -7,16 +7,33 @@ import { HOME_PAGE_CONTENT } from '../sitePagesContent';
 const FEATURE_GALLERY_IMAGE = resolveGalleryPhoto('WhatsApp Image 2026-11-24 at 10.13.05 PM.jpeg');
 
 export default function GalleryPreviewSection() {
-  const prefersReducedMotion = useReducedMotion();
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [isVisible, setIsVisible] = useState(() => {
+    if (typeof window === 'undefined') return true;
+    return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+  });
 
-  const revealProps = prefersReducedMotion
-    ? {}
-    : {
-        initial: { opacity: 0, y: 18 },
-        whileInView: { opacity: 1, y: 0 },
-        viewport: { once: true, amount: 0.2 },
-        transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] as const },
-      };
+  useEffect(() => {
+    if (isVisible) return;
+    const node = containerRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') {
+      setIsVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 }
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [isVisible]);
 
   return (
     <section
@@ -30,9 +47,11 @@ export default function GalleryPreviewSection() {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_65%_at_28%_48%,rgba(107,91,75,0.16),transparent_72%)]"
       />
 
-      <motion.div
-        {...revealProps}
-        className="w-full max-w-7xl mx-auto relative z-10"
+      <div
+        ref={containerRef}
+        className={`w-full max-w-7xl mx-auto relative z-10 transition-all duration-500 ease-out ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+        }`}
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
           {/* LEFT / TOP: Clickable Editorial Visual Frame linking to /gallery */}
@@ -118,7 +137,7 @@ export default function GalleryPreviewSection() {
             </div>
           </div>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'motion/react';
 import { Menu, X, ArrowRight } from 'lucide-react';
 import Logo from './Logo';
 import { getWhatsAppEnquiryUrl } from '../lib/whatsapp';
@@ -23,7 +22,7 @@ export default function Navbar({}: NavbarProps) {
         setIsScrolled(false);
       }
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -41,15 +40,12 @@ export default function Navbar({}: NavbarProps) {
   ];
 
   // Dynamic background opacity based on scroll state
-  const backgroundColor = isScrolled 
-    ? 'rgba(13, 13, 13, 0.95)' 
+  const backgroundColor = isScrolled
+    ? 'rgba(13, 13, 13, 0.95)'
     : 'rgba(13, 13, 13, 0.85)';
 
   return (
-    <motion.header 
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.5 }}
+    <header
       className="fixed top-0 inset-x-0 z-40 font-sans border-b border-white/5 transition-colors duration-300"
       style={{
         background: backgroundColor,
@@ -60,14 +56,14 @@ export default function Navbar({}: NavbarProps) {
       id="main-navbar"
     >
       {/* Outer row wrapper with exact height specifications (80px desktop, 72px mobile) */}
-      <div 
+      <div
         className="max-w-7xl mx-auto px-5 md:px-8 lg:px-12 flex items-center justify-between h-[72px] md:h-[80px]"
         id="navbar-inner-container"
       >
-        
+
         {/* LOGO AREA */}
-        <Link 
-          to="/" 
+        <Link
+          to="/"
           className="flex items-center justify-center"
           id="logo-brand-link"
         >
@@ -87,13 +83,12 @@ export default function Navbar({}: NavbarProps) {
                 id={`nav-link-${item.name.toLowerCase()}`}
               >
                 {item.name}
-                {isActive && (
-                  <motion.div
-                    layoutId="activeNavIndicator"
-                    className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#e2d7c5] rounded-full"
-                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                  />
-                )}
+                <span
+                  aria-hidden="true"
+                  className={`absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#e2d7c5] rounded-full origin-center transition-all duration-300 ease-out ${
+                    isActive ? 'opacity-100 scale-x-100' : 'opacity-0 scale-x-0'
+                  }`}
+                />
               </Link>
             );
           })}
@@ -125,12 +120,15 @@ export default function Navbar({}: NavbarProps) {
           >
             Book <ArrowRight className="w-3 h-3 flex-shrink-0" aria-hidden="true" />
           </a>
-          
+
           <button
+            type="button"
             onClick={() => setIsMobileOpen(prev => !prev)}
-            className="p-2 rounded-lg hover:bg-white/5 transition-colors"
+            className="p-2 rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
             style={{ color: '#ffffff' }}
             aria-label="Toggle Menu"
+            aria-expanded={isMobileOpen}
+            aria-controls="mobile-drawer"
             id="btn-nav-toggle-mobile"
           >
             {isMobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -139,41 +137,41 @@ export default function Navbar({}: NavbarProps) {
 
       </div>
 
-      {/* MOBILE NAV DRAWER */}
-      <AnimatePresence>
-        {isMobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25 }}
-            className="md:hidden w-full bg-[#0d0d0d] border-t border-white/5 overflow-hidden shadow-xl"
-            id="mobile-drawer"
-          >
-            <div className="px-6 pt-3 pb-8 space-y-2 flex flex-col">
-              {navItems.map((item) => {
-                const isActive = location.pathname === item.path;
-                return (
-                  <Link
-                    key={item.name}
-                    to={item.path}
-                    className={`px-4 py-3.5 rounded-xl text-xs font-sub font-semibold tracking-[0.18em] uppercase flex items-center justify-between ${
-                      isActive 
-                        ? 'bg-white/[0.08] text-white' 
-                        : 'text-white/70 hover:bg-white/5 hover:text-white'
-                    }`}
-                    style={{ transition: 'all 250ms ease' }}
-                    id={`nav-link-mobile-${item.name.toLowerCase()}`}
-                  >
-                    <span>{item.name}</span>
-                    <ArrowRight className="w-4 h-4 transition-transform text-[#e2d7c5]" />
-                  </Link>
-                );
-              })}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.header>
+      {/* MOBILE NAV DRAWER (Lightweight CSS grid-row transition) */}
+      <div
+        id="mobile-drawer"
+        aria-hidden={!isMobileOpen}
+        className={`md:hidden grid transition-[grid-template-rows,opacity] duration-250 ease-out w-full bg-[#0d0d0d] overflow-hidden shadow-xl ${
+          isMobileOpen
+            ? 'grid-rows-[1fr] opacity-100 border-t border-white/5'
+            : 'grid-rows-[0fr] opacity-0 pointer-events-none border-t border-transparent'
+        }`}
+      >
+        <div className="overflow-hidden">
+          <div className="px-6 pt-3 pb-8 space-y-2 flex flex-col">
+            {navItems.map((item) => {
+              const isActive = location.pathname === item.path;
+              return (
+                <Link
+                  key={item.name}
+                  to={item.path}
+                  tabIndex={isMobileOpen ? 0 : -1}
+                  className={`px-4 py-3.5 rounded-xl text-xs font-sub font-semibold tracking-[0.18em] uppercase flex items-center justify-between transition-all duration-250 ${
+                    isActive
+                      ? 'bg-white/[0.08] text-white'
+                      : 'text-white/70 hover:bg-white/5 hover:text-white'
+                  }`}
+                  id={`nav-link-mobile-${item.name.toLowerCase()}`}
+                >
+                  <span>{item.name}</span>
+                  <ArrowRight className="w-4 h-4 transition-transform text-[#e2d7c5]" />
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </header>
   );
 }
+

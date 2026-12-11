@@ -10,7 +10,8 @@ import {
 } from '../blogData';
 import { GUIDES_DATA, type GuideData } from '../guidesData';
 import type { BlogPost } from './types';
-import { COORG_2_DAY_SUMMARY } from './coorg2DayItineraryPdf';
+import { COORG_2_DAY_SUMMARY } from './coorg2DaySummaryData';
+import { ALL_CANONICAL_GUIDE_METADATA } from './blogMetadata';
 import { getWhatsAppEnquiryUrl } from '../lib/whatsapp';
 import { renderInlineLinksHtml, stripInlineLinks } from './inlineLinksCore';
 import {
@@ -250,11 +251,47 @@ function extractHeadParts(distHtml: string): { gtmBlock: string; assetTags: stri
   const gtmBlock = gtmMatch
     ? gtmMatch[0]
     : `<!-- Google Tag Manager -->
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5QVCGLMJ"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
+      (function () {
+        var gtmId = 'GTM-5QVCGLMJ';
+        function loadGtm() {
+          if (window.__dvGtmLoaded || document.querySelector('script[src*="googletagmanager.com/gtm.js?id=' + gtmId + '"]')) {
+            window.__dvGtmLoaded = true;
+            return;
+          }
+          window.__dvGtmLoaded = true;
+          window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtm.js?id=' + gtmId;
+          document.head.appendChild(s);
+        }
+        var interactionEvents = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+        function onInteraction() {
+          for (var i = 0; i < interactionEvents.length; i++) {
+            window.removeEventListener(interactionEvents[i], onInteraction);
+          }
+          loadGtm();
+        }
+        for (var i = 0; i < interactionEvents.length; i++) {
+          window.addEventListener(interactionEvents[i], onInteraction, { once: true, passive: true });
+        }
+        function scheduleIdleLoad() {
+          if ('requestIdleCallback' in window) {
+            window.requestIdleCallback(loadGtm, { timeout: 2500 });
+          } else {
+            window.setTimeout(loadGtm, 1500);
+          }
+        }
+        if (document.readyState === 'complete') {
+          scheduleIdleLoad();
+        } else {
+          window.addEventListener('load', scheduleIdleLoad, { once: true });
+        }
+      })();
     </script>
     <!-- End Google Tag Manager -->`;
 
@@ -269,7 +306,10 @@ function extractHeadParts(distHtml: string): { gtmBlock: string; assetTags: stri
 function renderSiteHeader(): string {
   return `<header class="py-4 px-6 border-b border-white/10 flex justify-between items-center" role="banner">
         <a href="/" aria-label="Dreamy Vacations Resort Homepage">
-          <img src="/images/logo/logo.png" alt="Dreamy Vacations Resort Logo" width="160" height="42" class="h-9 w-auto object-contain" />
+          <picture>
+            <source srcset="/images/logo/logo.webp" type="image/webp" />
+            <img src="/images/logo/logo.png" alt="Dreamy Vacations Resort Logo" width="280" height="159" class="h-9 w-auto object-contain" />
+          </picture>
         </a>
         <nav aria-label="Main Navigation" class="flex flex-wrap gap-4 text-xs font-medium uppercase tracking-wider text-[#e2d7c5]">
           <a href="/rooms" class="hover:text-white">Rooms</a>
@@ -360,6 +400,7 @@ function renderHtmlDocument(opts: PageShellOptions): string {
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <link rel="canonical" href="${escapeHtml(opts.canonical)}" />
     <link rel="icon" type="image/png" href="/images/logo/logo.png" />
+    <link rel="preload" as="font" href="/fonts/cormorant-garamond-latin.woff2" type="font/woff2" crossorigin />
     <meta property="og:type" content="${ogType}" />
     <meta property="og:site_name" content="Dreamy Vacations" />
     <meta property="og:locale" content="en_IN" />
@@ -1998,6 +2039,29 @@ export function prerenderBlogPlugin(): Plugin {
       const distIndexPath = path.join(distDir, 'index.html');
       if (!fs.existsSync(distIndexPath)) {
         return;
+      }
+
+      // Verify exact metadata & reading-time parity between lightweight client manifest and full build-time articles
+      if (ALL_CANONICAL_GUIDE_METADATA.length !== ALL_CANONICAL_GUIDES.length) {
+        throw new Error(
+          `[prerender] Blog metadata count mismatch: manifest has ${ALL_CANONICAL_GUIDE_METADATA.length}, full data has ${ALL_CANONICAL_GUIDES.length}.`
+        );
+      }
+      const metaByPath = new Map(ALL_CANONICAL_GUIDE_METADATA.map((entry) => [entry.path, entry]));
+      for (const entry of ALL_CANONICAL_GUIDES) {
+        const meta = metaByPath.get(entry.path);
+        if (!meta) {
+          throw new Error(`[prerender] Missing blogMetadata manifest entry for ${entry.path}`);
+        }
+        if (
+          meta.data.title !== entry.data.title ||
+          meta.data.metaDesc !== entry.data.metaDesc ||
+          meta.data.readTime !== entry.data.readTime
+        ) {
+          throw new Error(
+            `[prerender] Blog metadata drift detected for ${entry.path} (readTime: "${meta.data.readTime}" vs "${entry.data.readTime}")`
+          );
+        }
       }
 
       const distHtml = fs.readFileSync(distIndexPath, 'utf-8');
