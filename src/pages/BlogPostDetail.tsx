@@ -32,6 +32,7 @@ import PhotoLightbox, { type LightboxImageItem } from '../blog/storytelling/Phot
 import Coorg2DaySummaryBlock from '../components/Coorg2DaySummaryBlock';
 import { getWhatsAppEnquiryUrl } from '../lib/whatsapp';
 import { renderInlineLinksReact } from '../blog/inlineLinks';
+import { BLOG_HERO_SIZES, getResponsiveImageSpec } from '../lib/responsiveImages';
 
 function formatEditorialDate(isoDate: string): string {
   const parsed = new Date(`${isoDate}T00:00:00`);
@@ -98,14 +99,20 @@ function ResponsivePlaceImage({
   sizes: string;
   className: string;
 }) {
-  const placesMatch = src.match(/^\/images\/places\/([^/.]+)\.(jpeg|png)$/i);
+  const spec = getResponsiveImageSpec(src, {
+    sizes,
+    minWidth: 480,
+    maxWidth: 960,
+    fallbackWidth: width,
+    fallbackHeight: height,
+  });
   const focalPos = getPhotoFocalPosition(src);
   const imgEl = (
     <img
-      src={src}
+      src={spec.fallbackSrc}
       alt={alt}
-      width={width}
-      height={height}
+      width={spec.width}
+      height={spec.height}
       loading="lazy"
       decoding="async"
       referrerPolicy="no-referrer"
@@ -113,15 +120,10 @@ function ResponsivePlaceImage({
     />
   );
 
-  if (!placesMatch) return imgEl;
-  const base = placesMatch[1];
+  if (!spec.webpSrcSet) return imgEl;
   return (
     <picture className="block w-full h-full">
-      <source
-        type="image/webp"
-        srcSet={`/images/places/${base}-480.webp 480w, /images/places/${base}.webp 960w`}
-        sizes={sizes}
-      />
+      <source type="image/webp" srcSet={spec.webpSrcSet} sizes={spec.sizes} />
       {imgEl}
     </picture>
   );
@@ -673,7 +675,7 @@ export default function BlogPostDetail({ travelGuideSlug }: BlogPostDetailProps 
                     alt={post.heroAlt}
                     width={1200}
                     height={750}
-                    sizes="(max-width: 1023px) 92vw, 480px"
+                    sizes={BLOG_HERO_SIZES}
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#122219]/60 via-transparent to-transparent" />

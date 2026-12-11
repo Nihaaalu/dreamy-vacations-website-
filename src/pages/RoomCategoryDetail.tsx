@@ -45,7 +45,13 @@ function buildCategoryPhotos(
   });
 
   return combined.map((item, idx) => ({
-    src: item.src,
+    src: item.mainSrc,
+    thumbSrc: item.thumbSrc,
+    mainSrc: item.mainSrc,
+    mainSrcSet: item.mainSrcSet,
+    fullSrc: item.fullSrc,
+    width: item.width,
+    height: item.height,
     alt: `${categoryLabel} at Dreamy Vacations Coorg — Photo ${idx + 1}`,
     caption: `${categoryLabel} · Photo ${idx + 1}`,
     orientation: item.orientation,
@@ -56,6 +62,12 @@ export type CategorySlug = 'couples' | 'families' | 'group-booking';
 
 interface GalleryPhotoItem {
   src: string;
+  thumbSrc: string;
+  mainSrc: string;
+  mainSrcSet?: string;
+  fullSrc: string;
+  width: number;
+  height: number;
   alt: string;
   caption: string;
   orientation: 'portrait' | 'landscape';
@@ -270,10 +282,12 @@ export default function RoomCategoryDetail({ category }: RoomCategoryDetailProps
   const config = CATEGORY_DATA[category];
   const whatsappEnquireUrl = getWhatsAppEnquiryUrl(pathname || `/rooms/${category}`);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [hasSwitched, setHasSwitched] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   useEffect(() => {
     setActiveIndex(0);
+    setHasSwitched(false);
     setLightboxIndex(null);
   }, [category]);
 
@@ -302,10 +316,12 @@ export default function RoomCategoryDetail({ category }: RoomCategoryDetailProps
   const isCurrentPortrait = currentPhoto.orientation === 'portrait';
 
   const handlePrev = () => {
+    setHasSwitched(true);
     setActiveIndex((prev) => (prev === 0 ? config.photos.length - 1 : prev - 1));
   };
 
   const handleNext = () => {
+    setHasSwitched(true);
     setActiveIndex((prev) => (prev === config.photos.length - 1 ? 0 : prev + 1));
   };
 
@@ -376,19 +392,36 @@ export default function RoomCategoryDetail({ category }: RoomCategoryDetailProps
                   aria-label={`Open ${currentPhoto.caption} in fullscreen`}
                 >
                   <AnimatePresence mode="wait">
-                    <motion.img
+                    <motion.div
                       key={currentPhoto.src}
-                      src={currentPhoto.src}
-                      alt={currentPhoto.alt}
-                      decoding="async"
-                      referrerPolicy="no-referrer"
-                      onError={handleRoomImageError}
-                      className="w-full h-full object-cover select-none"
-                      initial={{ opacity: 0 }}
+                      className="w-full h-full"
+                      initial={hasSwitched ? { opacity: 0 } : false}
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
                       transition={{ duration: 0.25 }}
-                    />
+                    >
+                      <picture>
+                        {currentPhoto.mainSrcSet && (
+                          <source
+                            type="image/webp"
+                            srcSet={currentPhoto.mainSrcSet}
+                            sizes="(max-width: 1023px) 92vw, 740px"
+                          />
+                        )}
+                        <img
+                          src={currentPhoto.mainSrc}
+                          alt={currentPhoto.alt}
+                          width={currentPhoto.width}
+                          height={currentPhoto.height}
+                          loading="eager"
+                          fetchPriority="high"
+                          decoding="async"
+                          referrerPolicy="no-referrer"
+                          onError={handleRoomImageError}
+                          className="w-full h-full object-cover select-none"
+                        />
+                      </picture>
+                    </motion.div>
                   </AnimatePresence>
                 </button>
 
@@ -437,7 +470,10 @@ export default function RoomCategoryDetail({ category }: RoomCategoryDetailProps
                     <button
                       key={photo.caption + idx}
                       type="button"
-                      onClick={() => setActiveIndex(idx)}
+                      onClick={() => {
+                        setHasSwitched(true);
+                        setActiveIndex(idx);
+                      }}
                       className={`group rounded-xl overflow-hidden border transition-all cursor-pointer text-left ${
                         isActive
                           ? 'border-[#e2d7c5] ring-1 ring-[#e2d7c5]/40 opacity-100'
@@ -447,8 +483,10 @@ export default function RoomCategoryDetail({ category }: RoomCategoryDetailProps
                     >
                       <div className="aspect-[4/3] w-full bg-zinc-950 overflow-hidden">
                         <img
-                          src={photo.src}
+                          src={photo.thumbSrc}
                           alt={photo.caption}
+                          width={160}
+                          height={120}
                           loading="lazy"
                           decoding="async"
                           referrerPolicy="no-referrer"
@@ -768,7 +806,7 @@ export default function RoomCategoryDetail({ category }: RoomCategoryDetailProps
               <div className="max-w-5xl max-h-[78vh] w-full h-full flex items-center justify-center p-2">
                 <motion.img
                   key={lightboxIndex}
-                  src={config.photos[lightboxIndex]?.src}
+                  src={config.photos[lightboxIndex]?.fullSrc || config.photos[lightboxIndex]?.src}
                   alt={config.photos[lightboxIndex]?.alt}
                   referrerPolicy="no-referrer"
                   onError={handleRoomImageError}

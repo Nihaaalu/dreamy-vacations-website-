@@ -132,7 +132,7 @@ export default function Home({}: HomeProps) {
             className="grid grid-cols-1 md:grid-cols-3 gap-8"
             id="rooms-carousel"
           >
-            {accommodationCategories.map((category, idx) => (
+            {accommodationCategories.map((category) => (
               <article
                 key={category.id}
                 className="bg-[#121212] rounded-2xl overflow-hidden border border-white/10 flex flex-col justify-between transition-all duration-300 hover:shadow-[0_12px_32px_rgba(0,0,0,0.4)] hover:border-[#6b5b4b]/50"
@@ -144,17 +144,26 @@ export default function Home({}: HomeProps) {
                   className="relative aspect-[4/3] w-full overflow-hidden bg-zinc-950 flex-shrink-0 block group"
                   aria-label={`Explore ${category.title}`}
                 >
-                  <img
-                    src={category.coverImage}
-                    alt={category.coverAlt}
-                    width={480}
-                    height={360}
-                    loading={idx === 0 ? "eager" : "lazy"}
-                    decoding="async"
-                    referrerPolicy="no-referrer"
-                    onError={handleRoomImageError}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
+                  <picture>
+                    {category.coverSrcSet && (
+                      <source
+                        type="image/webp"
+                        srcSet={category.coverSrcSet}
+                        sizes="(max-width: 767px) 92vw, 400px"
+                      />
+                    )}
+                    <img
+                      src={category.coverImage}
+                      alt={category.coverAlt}
+                      width={category.coverWidth}
+                      height={category.coverHeight}
+                      loading="lazy"
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                      onError={handleRoomImageError}
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </picture>
                   <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent pointer-events-none" />
                 </Link>
 
@@ -269,17 +278,26 @@ export default function Home({}: HomeProps) {
                 id={`gallery-slide-${index}`}
               >
                 <div className="w-full h-full overflow-hidden">
-                  <img
-                    src={img.src}
-                    alt={HOME_PAGE_CONTENT.gallery.previewAlts[index] || `Dreamy Vacations resort photo ${index + 1} in Kushalnagar, Coorg`}
-                    width={400}
-                    height={300}
-                    loading="lazy"
-                    decoding="async"
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-102"
-                    style={{ filter: 'saturate(0.85) contrast(1.05) brightness(0.97) sepia(0.04)' }}
-                  />
+                  <picture>
+                    {img.srcSet && (
+                      <source
+                        type="image/webp"
+                        srcSet={img.srcSet}
+                        sizes="(max-width: 767px) 92vw, 400px"
+                      />
+                    )}
+                    <img
+                      src={img.thumbSrc || img.src}
+                      alt={HOME_PAGE_CONTENT.gallery.previewAlts[index] || `Dreamy Vacations resort photo ${index + 1} in Kushalnagar, Coorg`}
+                      width={img.width || 480}
+                      height={img.height || 360}
+                      loading="lazy"
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-102"
+                      style={{ filter: 'saturate(0.85) contrast(1.05) brightness(0.97) sepia(0.04)' }}
+                    />
+                  </picture>
                 </div>
                 {/* Minimal Elegant Overlay */}
                 <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
@@ -574,7 +592,7 @@ export default function Home({}: HomeProps) {
 
             <img
               key={activeGalleryIndex}
-              src={galleryImages[activeGalleryIndex].src}
+              src={galleryImages[activeGalleryIndex].fullSrc || galleryImages[activeGalleryIndex].src}
               alt={`Resort view ${activeGalleryIndex + 1}`}
               referrerPolicy="no-referrer"
               className="max-w-full max-h-full object-contain rounded-lg shadow-2xl mx-auto dv-lightbox-img-in"

@@ -2,11 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Compass, Search, ArrowRight, Clock, BookOpen, MapPin, X } from 'lucide-react';
 import { ALL_CANONICAL_GUIDE_METADATA, BLOG_CATEGORIES } from '../blog/blogMetadata';
-
-function getPlacesWebpSrcSet(src: string): string | undefined {
-  const match = src.match(/^(\/images\/places\/[^.]+)\.(jpeg|png)$/i);
-  return match ? `${match[1]}-480.webp 480w, ${match[1]}.webp 960w` : undefined;
-}
+import { BLOG_HERO_SIZES, getResponsiveImageSpec } from '../lib/responsiveImages';
 
 function getCardImagePosition(src: string): string {
   if (src === '/images/places/gold.jpeg') return 'object-[50%_26%]';
@@ -32,17 +28,23 @@ function BlogCardPhoto({
   sizes: string;
   eager?: boolean;
 }) {
-  const webpSrcSet = getPlacesWebpSrcSet(src);
+  const spec = getResponsiveImageSpec(src, {
+    sizes,
+    minWidth: 480,
+    maxWidth: 640,
+    fallbackWidth: width,
+    fallbackHeight: height,
+  });
   const posClass = getCardImagePosition(src);
 
   return (
     <picture className="block w-full h-full">
-      {webpSrcSet && <source type="image/webp" srcSet={webpSrcSet} sizes={sizes} />}
+      {spec.webpSrcSet && <source type="image/webp" srcSet={spec.webpSrcSet} sizes={spec.sizes} />}
       <img
-        src={src}
+        src={spec.fallbackSrc}
         alt={alt}
-        width={width}
-        height={height}
+        width={spec.width}
+        height={spec.height}
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"
         referrerPolicy="no-referrer"
@@ -146,24 +148,33 @@ export default function BlogList() {
     >
       {/* Clean Photographic Coorg Travel Guide Hero (Matching places-to-visit-in-coorg) */}
       <header className="relative w-full bg-[#162B20] overflow-hidden flex flex-col justify-between">
-        <picture className="absolute inset-0 block w-full h-full">
-          <source
-            type="image/webp"
-            srcSet="/images/places/md-480.webp 480w, /images/places/md.webp 960w"
-            sizes="100vw"
-          />
-          <img
-            src="/images/places/md.jpeg"
-            alt="Misty green mountain ridges and forests of Coorg in the Western Ghats"
-            width={1440}
-            height={960}
-            loading="eager"
-            decoding="async"
-            fetchPriority="high"
-            referrerPolicy="no-referrer"
-            className="w-full h-full object-cover object-center"
-          />
-        </picture>
+        {(() => {
+          const heroSpec = getResponsiveImageSpec('/images/places/md.jpeg', {
+            sizes: BLOG_HERO_SIZES,
+            minWidth: 480,
+            maxWidth: 960,
+            fallbackWidth: 1440,
+            fallbackHeight: 960,
+          });
+          return (
+            <picture className="absolute inset-0 block w-full h-full">
+              {heroSpec.webpSrcSet && (
+                <source type="image/webp" srcSet={heroSpec.webpSrcSet} sizes={heroSpec.sizes} />
+              )}
+              <img
+                src={heroSpec.fallbackSrc}
+                alt="Misty green mountain ridges and forests of Coorg in the Western Ghats"
+                width={heroSpec.width}
+                height={heroSpec.height}
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover object-center"
+              />
+            </picture>
+          );
+        })()}
 
         {/* Darker, Consistent Mobile Overlay for High-Contrast Legibility */}
         <div
@@ -391,7 +402,6 @@ export default function BlogList() {
                     width={480}
                     height={300}
                     sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 270px"
-                    eager
                   />
                 </div>
                 <div className="p-4 sm:p-5 flex-grow flex flex-col justify-between space-y-2.5">

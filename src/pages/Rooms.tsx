@@ -15,10 +15,32 @@ import { coupleRoomImages, familyRoomImages } from 'virtual:public-room-images';
 import { getWhatsAppEnquiryUrl } from '../lib/whatsapp';
 import { ROOMS_PAGE_CONTENT, RESORT_CONTACT_INFO } from '../sitePagesContent';
 
-const ROOMS_OVERVIEW_THUMBNAILS: Record<'couples' | 'families' | 'group-booking', string> = {
-  couples: coupleRoomImages[0]?.src ?? '',
-  families: familyRoomImages[0]?.src ?? '',
-  'group-booking': familyRoomImages[0]?.src ?? '',
+interface RoomsOverviewThumb {
+  src: string;
+  srcSet?: string;
+  width: number;
+  height: number;
+}
+
+const ROOMS_OVERVIEW_THUMBNAILS: Record<'couples' | 'families' | 'group-booking', RoomsOverviewThumb> = {
+  couples: {
+    src: coupleRoomImages[0]?.cardSrc ?? coupleRoomImages[0]?.src ?? '',
+    srcSet: coupleRoomImages[0]?.cardSrcSet,
+    width: coupleRoomImages[0]?.width ?? 480,
+    height: coupleRoomImages[0]?.height ?? 360,
+  },
+  families: {
+    src: familyRoomImages[0]?.cardSrc ?? familyRoomImages[0]?.src ?? '',
+    srcSet: familyRoomImages[0]?.cardSrcSet,
+    width: familyRoomImages[0]?.width ?? 480,
+    height: familyRoomImages[0]?.height ?? 360,
+  },
+  'group-booking': {
+    src: familyRoomImages[0]?.cardSrc ?? familyRoomImages[0]?.src ?? '',
+    srcSet: familyRoomImages[0]?.cardSrcSet,
+    width: familyRoomImages[0]?.width ?? 480,
+    height: familyRoomImages[0]?.height ?? 360,
+  },
 };
 
 const GOOGLE_MAPS_URL = RESORT_CONTACT_INFO.googleMapsUrl;
@@ -58,11 +80,13 @@ export default function Rooms({}: RoomsProps) {
           className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-9"
           id="rooms-feed"
         >
-          {ACCOMMODATION_CATEGORIES.map((card, index) => (
+          {ACCOMMODATION_CATEGORIES.map((card, index) => {
+            const thumb = ROOMS_OVERVIEW_THUMBNAILS[card.id];
+            return (
             <motion.article
               key={card.id}
               id={`room-category-card-${card.id}`}
-              initial={{ opacity: 0, y: 24 }}
+              initial={index === 0 ? false : { opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.45, delay: index * 0.08 }}
@@ -74,17 +98,27 @@ export default function Rooms({}: RoomsProps) {
                 className="relative aspect-[4/3] w-full overflow-hidden bg-zinc-950 group block flex-shrink-0"
                 aria-label={`Explore ${card.title}`}
               >
-                <img
-                  src={ROOMS_OVERVIEW_THUMBNAILS[card.id]}
-                  alt={card.coverAlt}
-                  width={480}
-                  height={360}
-                  loading={index === 0 ? 'eager' : 'lazy'}
-                  decoding="async"
-                  referrerPolicy="no-referrer"
-                  onError={handleRoomImageError}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
-                />
+                <picture>
+                  {thumb.srcSet && (
+                    <source
+                      type="image/webp"
+                      srcSet={thumb.srcSet}
+                      sizes="(max-width: 767px) 92vw, 380px"
+                    />
+                  )}
+                  <img
+                    src={thumb.src}
+                    alt={card.coverAlt}
+                    width={thumb.width}
+                    height={thumb.height}
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    fetchPriority={index === 0 ? 'high' : undefined}
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    onError={handleRoomImageError}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                  />
+                </picture>
                 <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent pointer-events-none" />
               </Link>
 
@@ -113,7 +147,8 @@ export default function Rooms({}: RoomsProps) {
                 </Link>
               </div>
             </motion.article>
-          ))}
+            );
+          })}
         </div>
 
         {/* WHY CHOOSE A STAY NEAR KUSHALNAGAR, COORG? */}

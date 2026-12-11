@@ -2,31 +2,61 @@ import { useState, useEffect, type SyntheticEvent } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ChevronLeft, ChevronRight, Maximize2, X, Image as ImageIcon } from 'lucide-react';
 import { ROOM_FALLBACK_IMAGE, handleRoomImageError } from '../data';
+import type { OptimizedPhotoAsset } from '../types';
 
 interface DynamicRoomGalleryProps {
   roomId: string;
   roomName: string;
   localImages: string[];
+  galleryImages?: OptimizedPhotoAsset[];
 }
 
-export default function DynamicRoomGallery({ roomId, roomName, localImages }: DynamicRoomGalleryProps) {
-  const safeInitial = localImages.length > 0 ? localImages : [ROOM_FALLBACK_IMAGE];
-  const [images, setImages] = useState<string[]>(safeInitial);
+function normalizeAssets(
+  localImages: string[],
+  galleryImages?: OptimizedPhotoAsset[]
+): OptimizedPhotoAsset[] {
+  if (galleryImages && galleryImages.length > 0) {
+    return galleryImages;
+  }
+  const sourceList = localImages.length > 0 ? localImages : [ROOM_FALLBACK_IMAGE];
+  return sourceList.map((src) => ({
+    src,
+    thumbSrc: src,
+    mainSrc: src,
+    fullSrc: src,
+    width: 800,
+    height: 500,
+  }));
+}
+
+export default function DynamicRoomGallery({
+  roomId,
+  roomName,
+  localImages,
+  galleryImages,
+}: DynamicRoomGalleryProps) {
+  const [images, setImages] = useState<OptimizedPhotoAsset[]>(() =>
+    normalizeAssets(localImages, galleryImages)
+  );
 
   const [activeIndex, setActiveIndex] = useState(0);
+  const [hasSwitched, setHasSwitched] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   useEffect(() => {
-    setImages(localImages.length > 0 ? localImages : [ROOM_FALLBACK_IMAGE]);
+    setImages(normalizeAssets(localImages, galleryImages));
     setActiveIndex(0);
+    setHasSwitched(false);
     setLightboxIndex(null);
-  }, [roomId, localImages]);
+  }, [roomId, localImages, galleryImages]);
 
   const handlePrev = () => {
+    setHasSwitched(true);
     setActiveIndex(prev => (prev === 0 ? images.length - 1 : prev - 1));
   };
 
   const handleNext = () => {
+    setHasSwitched(true);
     setActiveIndex(prev => (prev === images.length - 1 ? 0 : prev + 1));
   };
 
@@ -36,14 +66,22 @@ export default function DynamicRoomGallery({ roomId, roomName, localImages }: Dy
     imgEl.dataset.fallbackApplied = 'true';
     imgEl.src = ROOM_FALLBACK_IMAGE;
     setImages(prev => {
-      if (prev[index] === ROOM_FALLBACK_IMAGE) return prev;
+      if (prev[index]?.mainSrc === ROOM_FALLBACK_IMAGE) return prev;
       const updated = [...prev];
-      updated[index] = ROOM_FALLBACK_IMAGE;
+      updated[index] = {
+        src: ROOM_FALLBACK_IMAGE,
+        thumbSrc: ROOM_FALLBACK_IMAGE,
+        mainSrc: ROOM_FALLBACK_IMAGE,
+        fullSrc: ROOM_FALLBACK_IMAGE,
+        width: 800,
+        height: 500,
+      };
       return updated;
     });
   };
 
   if (images.length === 0) return null;
+  const activePhoto = images[activeIndex] || images[0];
 
   return (
     <div className="w-full flex flex-col gap-4 font-sans" id={`room-gallery-${roomId}`}>
@@ -54,21 +92,36 @@ export default function DynamicRoomGallery({ roomId, roomName, localImages }: Dy
         {/* Dynamic Image Slideshow Container */}
         <div className="absolute inset-0 flex items-center justify-center">
           <AnimatePresence mode="wait">
-            <motion.img
+            <motion.div
               key={activeIndex}
-              src={images[activeIndex]}
-              alt={`${roomName} - View ${activeIndex + 1}`}
-              width={800}
-              height={500}
-              decoding="async"
-              referrerPolicy="no-referrer"
-              onError={(e) => handleImageError(activeIndex, e)}
-              className="main-gallery-image w-full h-full object-cover select-none"
-              initial={{ opacity: 0 }}
+              className="w-full h-full"
+              initial={hasSwitched ? { opacity: 0 } : false}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.25, ease: 'easeInOut' }}
-            />
+            >
+              <picture>
+                {activePhoto.mainSrcSet && (
+                  <source
+                    type="image/webp"
+                    srcSet={activePhoto.mainSrcSet}
+                    sizes="(max-width: 1023px) 92vw, 740px"
+                  />
+                )}
+                <img
+                  src={activePhoto.mainSrc}
+                  alt={`${roomName} - View ${activeIndex + 1}`}
+                  width={activePhoto.width}
+                  height={activePhoto.height}
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  onError={(e) => handleImageError(activeIndex, e)}
+                  className="main-gallery-image w-full h-full object-cover select-none"
+                />
+              </picture>
+            </motion.div>
           </AnimatePresence>
         </div>
 
@@ -156,7 +209,10 @@ export default function DynamicRoomGallery({ roomId, roomName, localImages }: Dy
           {images.map((img, idx) => (
             <button
               key={idx}
-              onClick={() => setActiveIndex(idx)}
+              onClick={() => {
+                setHasSwitched(true);
+                setActiveIndex(idx);
+              }}
               className={`room-thumbnail relative flex-shrink-0 w-20 md:w-24 aspect-[16/10] cursor-pointer focus:outline-none hover:opacity-100 ${activeIndex === idx ? 'active' : ''}`}
               style={{
                 borderRadius: '12px',
@@ -169,7 +225,7 @@ export default function DynamicRoomGallery({ roomId, roomName, localImages }: Dy
               }}
             >
               <img 
-                src={img} 
+                src={img.thumbSrc} 
                 alt={`${roomName} Thumbnail ${idx + 1}`} 
                 width={96}
                 height={60}
@@ -223,7 +279,7 @@ export default function DynamicRoomGallery({ roomId, roomName, localImages }: Dy
               <div className="max-w-5xl max-h-[75vh] w-full h-full flex items-center justify-center p-2">
                 <motion.img
                   key={lightboxIndex}
-                  src={images[lightboxIndex]}
+                  src={images[lightboxIndex]?.fullSrc || images[lightboxIndex]?.mainSrc}
                   alt={`${roomName} - Expanded`}
                   referrerPolicy="no-referrer"
                   onError={handleRoomImageError}

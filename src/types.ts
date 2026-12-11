@@ -1,3 +1,13 @@
+export interface OptimizedPhotoAsset {
+  src: string;
+  thumbSrc: string;
+  mainSrc: string;
+  mainSrcSet?: string;
+  fullSrc: string;
+  width: number;
+  height: number;
+}
+
 export interface RoomType {
   id: string;
   name: string;
@@ -9,6 +19,7 @@ export interface RoomType {
   longDescription: string;
   amenities: string[];
   images: string[];
+  galleryImages?: OptimizedPhotoAsset[];
 }
 
 export interface BookingDetails {
@@ -33,5 +44,10 @@ export interface Facility {
 
 export interface GalleryItem {
   src: string;
+  thumbSrc?: string;
+  srcSet?: string;
+  fullSrc?: string;
+  width?: number;
+  height?: number;
   category?: string;
 }

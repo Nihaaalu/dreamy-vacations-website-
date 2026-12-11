@@ -6,6 +6,7 @@ import {
   Calendar, Check, HelpCircle, Star, Sparkles, ChevronRight, X,
   Waves, UtensilsCrossed, Home, Car, Coffee, Sun, TreePine, Leaf, Mountain, Users, Baby
 } from 'lucide-react';
+import { getResponsiveImageSpec, BLOG_HERO_SIZES, BLOG_CARD_SIZES } from '../lib/responsiveImages';
 
 function getIconComponent(emoji: string) {
   switch (emoji) {
@@ -544,12 +545,35 @@ export default function TravelGuide() {
       {/* 1. HERO HEADER */}
       <section className="relative h-[55vh] md:h-[75vh] w-full flex items-center justify-center overflow-hidden" id="guide-hero">
         <div className="absolute inset-0">
-          <img 
-            src={guide.heroImg} 
-            alt={guide.title}
-            className="w-full h-full object-cover opacity-35 scale-100"
-            referrerPolicy="no-referrer"
-          />
+          {(() => {
+            const heroSpec = getResponsiveImageSpec(guide.heroImg, {
+              sizes: BLOG_HERO_SIZES,
+              minWidth: 480,
+              maxWidth: 960,
+            });
+            return (
+              <picture>
+                {heroSpec.webpSrcSet && (
+                  <source
+                    type="image/webp"
+                    srcSet={heroSpec.webpSrcSet}
+                    sizes={heroSpec.sizes}
+                  />
+                )}
+                <img
+                  src={heroSpec.fallbackSrc}
+                  alt={guide.title}
+                  width={heroSpec.width}
+                  height={heroSpec.height}
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
+                  className="w-full h-full object-cover opacity-35 scale-100"
+                  referrerPolicy="no-referrer"
+                />
+              </picture>
+            );
+          })()}
           <div className="absolute inset-0 bg-gradient-to-t from-[#0d0d0d] via-[#0d0d0d]/40 to-transparent" />
         </div>
 
@@ -796,16 +820,36 @@ export default function TravelGuide() {
 
                   {/* Immersive landscape photo with subtle zoom hover */}
                   <div className="h-48 sm:h-56 w-full overflow-hidden relative">
-                    <img 
-                      src={att.img} 
-                      alt={att.alt}
-                      width={600}
-                      height={224}
-                      decoding="async"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out opacity-80"
-                      referrerPolicy="no-referrer"
-                      loading="lazy"
-                    />
+                    {(() => {
+                      const attSpec = getResponsiveImageSpec(att.img, {
+                        sizes: BLOG_CARD_SIZES,
+                        minWidth: 480,
+                        maxWidth: 640,
+                        fallbackWidth: 600,
+                        fallbackHeight: 224,
+                      });
+                      return (
+                        <picture>
+                          {attSpec.webpSrcSet && (
+                            <source
+                              type="image/webp"
+                              srcSet={attSpec.webpSrcSet}
+                              sizes={attSpec.sizes}
+                            />
+                          )}
+                          <img
+                            src={attSpec.fallbackSrc}
+                            alt={att.alt}
+                            width={attSpec.width}
+                            height={attSpec.height}
+                            decoding="async"
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out opacity-80"
+                            referrerPolicy="no-referrer"
+                            loading="lazy"
+                          />
+                        </picture>
+                      );
+                    })()}
                     <div className="absolute inset-0 bg-gradient-to-t from-[#121212] to-transparent" />
                   </div>
 

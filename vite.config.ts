@@ -4,6 +4,11 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig, type Plugin} from 'vite';
 import {prerenderBlogPlugin} from './src/blog/prerenderPlugin';
+import {
+  getBestWebpVariant,
+  getOptimizedEntry,
+  getResponsiveWebpSrcSet,
+} from './src/lib/responsiveImages';
 
 const IMAGE_EXTENSIONS = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif']);
 
@@ -58,11 +63,35 @@ function readPublicImageFolder(folderName: string) {
     )
   ).sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
 
-  return uniqueFiles.map((filename) => ({
-    filename,
-    src: `/images/${encodeURIComponent(folderName)}/${encodeURIComponent(filename)}`,
-    orientation: detectImageOrientation(path.join(dirPath, filename)),
-  }));
+  return uniqueFiles.map((filename) => {
+    const src = `/images/${encodeURIComponent(folderName)}/${encodeURIComponent(filename)}`;
+    const manifestEntry = getOptimizedEntry(src);
+    const thumbVariant = getBestWebpVariant(src, 320);
+    const cardVariant = getBestWebpVariant(src, 640);
+    const mainVariant = getBestWebpVariant(src, 960);
+    const fullVariant = getBestWebpVariant(src, 1280);
+    const width = manifestEntry?.width ?? 1200;
+    const height = manifestEntry?.height ?? 900;
+    const orientation: 'portrait' | 'landscape' = manifestEntry
+      ? height > width
+        ? 'portrait'
+        : 'landscape'
+      : detectImageOrientation(path.join(dirPath, filename));
+
+    return {
+      filename,
+      src,
+      thumbSrc: thumbVariant?.src ?? src,
+      cardSrc: cardVariant?.src ?? src,
+      cardSrcSet: getResponsiveWebpSrcSet(src, {minWidth: 480, maxWidth: 640}),
+      mainSrc: mainVariant?.src ?? src,
+      mainSrcSet: getResponsiveWebpSrcSet(src, {minWidth: 480, maxWidth: 960}),
+      fullSrc: fullVariant?.src ?? src,
+      width,
+      height,
+      orientation,
+    };
+  });
 }
 
 function publicRoomImagesPlugin(): Plugin {

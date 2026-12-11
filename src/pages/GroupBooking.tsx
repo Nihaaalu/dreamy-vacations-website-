@@ -1,7 +1,13 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Users, Building, Flame, UtensilsCrossed, Music, ArrowRight, Apple, Check } from 'lucide-react';
-import { handleRoomImageError } from '../data';
+import { handleRoomImageError, resolveRoomPhotoAsset } from '../data';
+
+const GROUP_COLLAGE_ASSETS = [
+  resolveRoomPhotoAsset('604426481.jpg'),
+  resolveRoomPhotoAsset('604426551.jpg'),
+  resolveRoomPhotoAsset('WhatsApp Image 2026-07-14 at 12.07.32 PM (4).jpeg'),
+];
 
 export default function GroupBooking() {
   const [totalGuests, setTotalGuests] = useState<number>(15);
@@ -64,28 +70,7 @@ Please share availability for our group stay.`;
     }
   ];
 
-  const globRoomImages = (import.meta as any).glob('../../images/rooms/**/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP,AVIF}', { eager: true });
-  const globGalleryImages = (import.meta as any).glob('../../images/gallery/**/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP,AVIF}', { eager: true });
-
-  const scannedRoomUrls = Object.keys(globRoomImages).map(key => {
-    const mod = globRoomImages[key] as any;
-    return mod.default || mod;
-  });
-  const scannedGalleryUrls = Object.keys(globGalleryImages).map(key => {
-    const mod = globGalleryImages[key] as any;
-    return mod.default || mod;
-  });
-
-  const allRealImages = [...scannedRoomUrls, ...scannedGalleryUrls];
-  
-  // Choose 3 distinct real images dynamically
-  const groupImages = allRealImages.length >= 3 
-    ? allRealImages.slice(0, 3) 
-    : [
-        '/images/rooms/df1/df1.jpeg',
-        '/images/resort/dreamy-vacations-cottage-porch.webp',
-        '/images/resort/dreamy-vacations-swimming-pool.webp'
-      ];
+  const groupImages = GROUP_COLLAGE_ASSETS;
 
   const isValidationMismatch = totalGuests !== (adults + children);
 
@@ -116,7 +101,27 @@ Please share availability for our group stay.`;
             <div className="grid grid-cols-3 gap-3">
               {groupImages.map((img, idx) => (
                 <div key={idx} className="aspect-square rounded-2xl overflow-hidden bg-zinc-900 shadow-premium">
-                  <img src={img} alt="Dreamy Vacations group stay accommodation in Kushalnagar, Coorg" width={480} height={480} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={handleRoomImageError} className="w-full h-full object-cover transition-transform duration-500 hover:scale-101" />
+                  <picture>
+                    {img.mainSrcSet && (
+                      <source
+                        type="image/webp"
+                        srcSet={img.mainSrcSet}
+                        sizes="(max-width: 1023px) 30vw, 220px"
+                      />
+                    )}
+                    <img
+                      src={img.thumbSrc}
+                      alt="Dreamy Vacations group stay accommodation in Kushalnagar, Coorg"
+                      width={img.width}
+                      height={img.height}
+                      loading={idx === 0 ? 'eager' : 'lazy'}
+                      fetchPriority={idx === 0 ? 'high' : undefined}
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                      onError={handleRoomImageError}
+                      className="w-full h-full object-cover transition-transform duration-500 hover:scale-101"
+                    />
+                  </picture>
                 </div>
               ))}
             </div>

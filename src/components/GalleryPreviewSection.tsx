@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { resolveGalleryPhoto, handleRoomImageError } from '../data';
+import { resolveGalleryPhotoAsset, handleRoomImageError } from '../data';
 import { HOME_PAGE_CONTENT } from '../sitePagesContent';
 
-const FEATURE_GALLERY_IMAGE = resolveGalleryPhoto('WhatsApp Image 2026-11-24 at 10.13.05 PM.jpeg');
+const FEATURE_GALLERY_ASSET = resolveGalleryPhotoAsset('WhatsApp Image 2026-11-24 at 10.13.05 PM.jpeg');
 
 export default function GalleryPreviewSection() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -62,17 +62,26 @@ export default function GalleryPreviewSection() {
               aria-label="Explore Dreamy Vacations photo gallery"
               className="group/img block relative overflow-hidden rounded-t-2xl lg:rounded-[28px] border border-[#e2d7c5]/18 border-b-0 lg:border-b bg-[#121212] shadow-[0_24px_60px_rgba(0,0,0,0.48)] aspect-[4/3] max-h-[300px] sm:max-h-[400px] lg:max-h-none cursor-pointer transition-transform duration-200 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e2d7c5]"
             >
-              <img
-                src={FEATURE_GALLERY_IMAGE}
-                alt={HOME_PAGE_CONTENT.galleryPreview.imageAlt}
-                width={1448}
-                height={1086}
-                loading="lazy"
-                decoding="async"
-                referrerPolicy="no-referrer"
-                onError={handleRoomImageError}
-                className="w-full h-full object-cover object-[50%_45%] transition-transform duration-700 ease-out group-hover/img:scale-[1.025]"
-              />
+              <picture>
+                {FEATURE_GALLERY_ASSET.mainSrcSet && (
+                  <source
+                    type="image/webp"
+                    srcSet={FEATURE_GALLERY_ASSET.mainSrcSet}
+                    sizes="(max-width: 1023px) 92vw, 720px"
+                  />
+                )}
+                <img
+                  src={FEATURE_GALLERY_ASSET.mainSrc}
+                  alt={HOME_PAGE_CONTENT.galleryPreview.imageAlt}
+                  width={FEATURE_GALLERY_ASSET.width}
+                  height={FEATURE_GALLERY_ASSET.height}
+                  loading="lazy"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  onError={handleRoomImageError}
+                  className="w-full h-full object-cover object-[50%_45%] transition-transform duration-700 ease-out group-hover/img:scale-[1.025]"
+                />
+              </picture>
 
               {/* Subtle dark charcoal gradient scrim */}
               <div

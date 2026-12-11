@@ -7,49 +7,41 @@ import {
 } from 'lucide-react';
 import { GALLERY_ITEMS } from '../data';
 import { getWhatsAppEnquiryUrl } from '../lib/whatsapp';
+import { getResponsiveImageSpec } from '../lib/responsiveImages';
 
-const globActivityImages = (import.meta as any).glob(
-  '../../images/Act/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP,AVIF}',
-  { eager: true }
-);
+const ACTIVITY_CARD_SIZES = '(max-width: 767px) 82vw, (max-width: 1023px) 46vw, 290px';
 
-function resolveActivityImage(filename: string, fallbackPath: string): string {
-  const target = `/${filename.toLowerCase()}`;
-  const matched = Object.entries(globActivityImages).find(([key]) =>
-    key.toLowerCase().endsWith(target)
-  );
-  if (matched) {
-    const mod = matched[1] as any;
-    return mod?.default || mod;
-  }
-  return fallbackPath;
+function buildActivityItem(
+  id: string,
+  name: string,
+  manifestKey: string,
+  fallbackPath: string,
+  objectPosition: string
+) {
+  const spec = getResponsiveImageSpec(manifestKey, {
+    sizes: ACTIVITY_CARD_SIZES,
+    minWidth: 480,
+    maxWidth: 640,
+    fallbackWidth: 640,
+    fallbackHeight: 480,
+  });
+  return {
+    id,
+    name,
+    src: spec.defaultWebpSrc || fallbackPath,
+    webpSrcSet: spec.webpSrcSet,
+    sizes: spec.sizes,
+    width: spec.width,
+    height: spec.height,
+    objectPosition,
+  };
 }
 
 const ACTIVITIES_LIST = [
-  {
-    id: 'campfire',
-    name: 'Campfire',
-    src: resolveActivityImage('campf.jpeg', '/images/Act/campf.jpeg'),
-    objectPosition: 'object-[50%_55%]',
-  },
-  {
-    id: 'rain-dance',
-    name: 'Rain Dance',
-    src: resolveActivityImage('RainD.jpeg', '/images/Act/RainD.jpeg'),
-    objectPosition: 'object-[50%_52%]',
-  },
-  {
-    id: 'indoor-games',
-    name: 'Indoor Games',
-    src: resolveActivityImage('indoorG.jpeg', '/images/Act/indoorG.jpeg'),
-    objectPosition: 'object-[50%_55%]',
-  },
-  {
-    id: 'swimming-pool',
-    name: 'Swimming Pool',
-    src: resolveActivityImage('swim.jpeg', '/images/Act/swim.jpeg'),
-    objectPosition: 'object-[50%_55%]',
-  },
+  buildActivityItem('campfire', 'Campfire', 'asset:act/campf.jpeg', '/images/Act/campf.jpeg', 'object-[50%_55%]'),
+  buildActivityItem('rain-dance', 'Rain Dance', 'asset:act/RainD.jpeg', '/images/Act/RainD.jpeg', 'object-[50%_52%]'),
+  buildActivityItem('indoor-games', 'Indoor Games', 'asset:act/indoorG.jpeg', '/images/Act/indoorG.jpeg', 'object-[50%_55%]'),
+  buildActivityItem('swimming-pool', 'Swimming Pool', 'asset:act/swim.jpeg', '/images/Act/swim.jpeg', 'object-[50%_55%]'),
 ] as const;
 
 interface GalleryProps {
@@ -67,7 +59,43 @@ export default function Gallery({}: GalleryProps) {
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
   const [pinchStartDist, setPinchStartDist] = useState<number | null>(null);
   const activitiesCarouselRef = useRef<HTMLDivElement>(null);
+  const masonryGridRef = useRef<HTMLDivElement>(null);
   const [activeActivityIndex, setActiveActivityIndex] = useState<number>(0);
+
+  // Single shared IntersectionObserver for all masonry gallery tiles
+  useEffect(() => {
+    const grid = masonryGridRef.current;
+    if (!grid) return;
+    const cards = Array.from(grid.querySelectorAll<HTMLElement>('[data-gallery-tile]'));
+    if (cards.length === 0) return;
+
+    if (prefersReducedMotion || typeof IntersectionObserver === 'undefined') {
+      cards.forEach((card) => {
+        card.dataset.revealed = 'true';
+      });
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            (entry.target as HTMLElement).dataset.revealed = 'true';
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { rootMargin: '80px 0px', threshold: 0.05 }
+    );
+
+    cards.forEach((card) => {
+      if (card.dataset.revealed !== 'true') {
+        observer.observe(card);
+      }
+    });
+
+    return () => observer.disconnect();
+  }, [activeFilter, prefersReducedMotion]);
 
   const handleActivitiesScroll = () => {
     const container = activitiesCarouselRef.current;
@@ -308,7 +336,7 @@ export default function Gallery({}: GalleryProps) {
             <motion.article
               key={activity.id}
               id={`activity-card-${activity.id}`}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+              initial={prefersReducedMotion || idx === 0 ? false : { opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.1 }}
               transition={{
@@ -319,16 +347,28 @@ export default function Gallery({}: GalleryProps) {
               className="w-[82%] sm:w-[68%] md:w-auto shrink-0 snap-start group bg-[#121212] rounded-2xl overflow-hidden border border-white/10 hover:border-[#e2d7c5]/30 shadow-lg transition-colors duration-300"
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-zinc-950">
-                <img
-                  src={activity.src}
-                  alt={activity.name}
-                  loading="lazy"
-                  decoding="async"
-                  draggable="false"
-                  referrerPolicy="no-referrer"
-                  onContextMenu={(e) => e.preventDefault()}
-                  className={`w-full h-full object-cover ${activity.objectPosition} select-none transition-transform duration-700 ease-out group-hover:scale-105`}
-                />
+                <picture>
+                  {activity.webpSrcSet && (
+                    <source
+                      type="image/webp"
+                      srcSet={activity.webpSrcSet}
+                      sizes={activity.sizes}
+                    />
+                  )}
+                  <img
+                    src={activity.src}
+                    alt={activity.name}
+                    width={activity.width}
+                    height={activity.height}
+                    loading={idx === 0 ? 'eager' : 'lazy'}
+                    fetchPriority={idx === 0 ? 'high' : undefined}
+                    decoding="async"
+                    draggable="false"
+                    referrerPolicy="no-referrer"
+                    onContextMenu={(e) => e.preventDefault()}
+                    className={`w-full h-full object-cover ${activity.objectPosition} select-none transition-transform duration-700 ease-out group-hover:scale-105`}
+                  />
+                </picture>
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#121212]/70 via-transparent to-transparent"
@@ -422,34 +462,42 @@ export default function Gallery({}: GalleryProps) {
           </div>
         ) : (
           <div 
+            ref={masonryGridRef}
             className="mt-12 columns-1 sm:columns-2 md:columns-3 lg:columns-4 gap-6 [column-fill:_balance]"
             id="gallery-masonry-grid"
           >
             {filteredImages.map((item, index) => (
-              <motion.div
+              <div
                 key={item.src + index}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                data-gallery-tile="true"
+                data-revealed={prefersReducedMotion ? 'true' : undefined}
                 onClick={() => openLightbox(index, false)}
-                className="break-inside-avoid mb-6 group cursor-pointer relative overflow-hidden rounded-2xl border border-white/5 bg-[#121212]"
+                className="break-inside-avoid mb-6 group cursor-pointer relative overflow-hidden rounded-2xl border border-white/5 bg-[#121212] opacity-0 translate-y-5 data-[revealed=true]:opacity-100 data-[revealed=true]:translate-y-0 transition-[opacity,transform] duration-500 ease-out"
                 id={`gallery-card-${index}`}
               >
                 {/* Image element with disabled dragging/downloads */}
                 <div className="w-full relative overflow-hidden">
-                  <img
-                    src={item.src}
-                    alt={`Dreamy Vacations Resort visual portfolio ${index + 1}`}
-                    width={400}
-                    height={300}
-                    loading="lazy"
-                    decoding="async"
-                    onContextMenu={(e) => e.preventDefault()}
-                    draggable="false"
-                    referrerPolicy="no-referrer"
-                    className="w-full h-auto object-cover select-none group-hover:scale-103 transition-transform duration-700 ease-out"
-                  />
+                  <picture>
+                    {item.srcSet && (
+                      <source
+                        type="image/webp"
+                        srcSet={item.srcSet}
+                        sizes="(max-width: 639px) 92vw, (max-width: 767px) 46vw, (max-width: 1023px) 30vw, 280px"
+                      />
+                    )}
+                    <img
+                      src={item.thumbSrc || item.src}
+                      alt={`Dreamy Vacations Resort visual portfolio ${index + 1}`}
+                      width={item.width || 480}
+                      height={item.height || 360}
+                      loading="lazy"
+                      decoding="async"
+                      onContextMenu={(e) => e.preventDefault()}
+                      draggable="false"
+                      referrerPolicy="no-referrer"
+                      className="w-full h-auto object-cover select-none group-hover:scale-103 transition-transform duration-700 ease-out"
+                    />
+                  </picture>
                 </div>
 
                 {/* Subtle Image Indicator on Hover */}
@@ -463,7 +511,7 @@ export default function Gallery({}: GalleryProps) {
                 <div className="absolute bottom-3 right-3 text-[9px] font-mono text-white/35 bg-black/60 px-2 py-0.5 rounded-md backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                   {index + 1}
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         )}
@@ -626,7 +674,7 @@ export default function Gallery({}: GalleryProps) {
 
                 <motion.img
                   key={lightboxIndex}
-                  src={filteredImages[lightboxIndex]?.src}
+                  src={filteredImages[lightboxIndex]?.fullSrc || filteredImages[lightboxIndex]?.src}
                   alt={`Dreamy Vacations fullscreen resort view ${lightboxIndex + 1}`}
                   onContextMenu={(e) => e.preventDefault()}
                   draggable="false"
@@ -673,7 +721,7 @@ export default function Gallery({}: GalleryProps) {
             {/* Offscreen / Hidden Images for preloading the adjacent pictures */}
             {prevIndex !== null && filteredImages[prevIndex] && (
               <img 
-                src={filteredImages[prevIndex].src} 
+                src={filteredImages[prevIndex].fullSrc || filteredImages[prevIndex].src} 
                 className="hidden" 
                 aria-hidden="true" 
                 referrerPolicy="no-referrer"
@@ -681,7 +729,7 @@ export default function Gallery({}: GalleryProps) {
             )}
             {nextIndex !== null && filteredImages[nextIndex] && (
               <img 
-                src={filteredImages[nextIndex].src} 
+                src={filteredImages[nextIndex].fullSrc || filteredImages[nextIndex].src} 
                 className="hidden" 
                 aria-hidden="true" 
                 referrerPolicy="no-referrer"

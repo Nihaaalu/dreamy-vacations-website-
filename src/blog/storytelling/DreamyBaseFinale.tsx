@@ -4,6 +4,7 @@ import { ArrowRight, MapPin, Phone, Maximize2, Image as ImageIcon, Compass, Glob
 import type { BlogPost } from '../types';
 import { getWhatsAppEnquiryUrl } from '../../lib/whatsapp';
 import { renderInlineLinksReact } from '../inlineLinks';
+import { getResponsiveImageSpec } from '../../lib/responsiveImages';
 
 export interface FinaleGalleryPhoto {
   src: string;
@@ -100,36 +101,50 @@ const DreamyBaseFinale = memo(function DreamyBaseFinale({
 
             {/* Genuine Dreamy Vacations Resort Photographs */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4">
-              {DREAMY_FINALE_PHOTOS.map((photo) => (
-                <button
-                  key={photo.src}
-                  type="button"
-                  onClick={() => onOpenPhoto(photo.src)}
-                  aria-label={`View full photograph: ${photo.label}`}
-                  className="group relative aspect-[16/10] sm:aspect-[4/3] rounded-xl overflow-hidden border border-[#d6cab6] bg-[#ece4d7] text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6b5b4b]"
-                >
-                  <img
-                    src={photo.src}
-                    alt={photo.alt}
-                    width={640}
-                    height={480}
-                    loading="lazy"
-                    decoding="async"
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#111111]/82 via-transparent to-transparent" />
-                  <div className="absolute bottom-2.5 inset-x-3 flex items-center justify-between gap-2">
-                    <span className="text-xs font-medium text-[#FAF8F3] leading-snug">
-                      {photo.label}
-                    </span>
-                    <Maximize2
-                      className="w-3.5 h-3.5 text-[#e2d7c5] shrink-0"
-                      aria-hidden="true"
-                    />
-                  </div>
-                </button>
-              ))}
+              {DREAMY_FINALE_PHOTOS.map((photo) => {
+                const spec = getResponsiveImageSpec(photo.src, {
+                  sizes: '(max-width: 639px) 92vw, 320px',
+                  minWidth: 480,
+                  maxWidth: 640,
+                  fallbackWidth: 640,
+                  fallbackHeight: 480,
+                });
+                return (
+                  <button
+                    key={photo.src}
+                    type="button"
+                    onClick={() => onOpenPhoto(photo.src)}
+                    aria-label={`View full photograph: ${photo.label}`}
+                    className="group relative aspect-[16/10] sm:aspect-[4/3] rounded-xl overflow-hidden border border-[#d6cab6] bg-[#ece4d7] text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6b5b4b]"
+                  >
+                    <picture className="block w-full h-full">
+                      {spec.webpSrcSet && (
+                        <source type="image/webp" srcSet={spec.webpSrcSet} sizes={spec.sizes} />
+                      )}
+                      <img
+                        src={spec.fallbackSrc}
+                        alt={photo.alt}
+                        width={spec.width}
+                        height={spec.height}
+                        loading="lazy"
+                        decoding="async"
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover"
+                      />
+                    </picture>
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#111111]/82 via-transparent to-transparent" />
+                    <div className="absolute bottom-2.5 inset-x-3 flex items-center justify-between gap-2">
+                      <span className="text-xs font-medium text-[#FAF8F3] leading-snug">
+                        {photo.label}
+                      </span>
+                      <Maximize2
+                        className="w-3.5 h-3.5 text-[#e2d7c5] shrink-0"
+                        aria-hidden="true"
+                      />
+                    </div>
+                  </button>
+                );
+              })}
             </div>
 
             {/* Official Address, Room Options & Direct Contact */}

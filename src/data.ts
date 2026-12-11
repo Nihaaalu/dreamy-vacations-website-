@@ -1,47 +1,66 @@
 import type { SyntheticEvent } from 'react';
-import { RoomType, Facility, GalleryItem } from './types';
+import { RoomType, Facility, GalleryItem, OptimizedPhotoAsset } from './types';
 import { ACCOMMODATION_CATEGORY_ITEMS } from './sitePagesContent';
+import { OPTIMIZED_IMAGES_MANIFEST } from './lib/optimizedImagesManifest';
+import {
+  getBestWebpVariant,
+  getOptimizedEntry,
+  getResponsiveWebpSrcSet,
+} from './lib/responsiveImages';
 
-// Scan all room images and gallery images dynamically from verified project folders
-const globRoomImages = (import.meta as any).glob(
-  '../images/rooms/**/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP,AVIF}',
-  { eager: true }
-);
-const globGalleryImages = (import.meta as any).glob(
-  '../images/gallery/**/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP,AVIF}',
-  { eager: true }
-);
-
-function findAssetUrl(
-  globMap: Record<string, any>,
-  filename: string
-): string | undefined {
-  const target = filename.toLowerCase();
-  const entry = Object.entries(globMap).find(([key]) =>
-    key.toLowerCase().endsWith(`/${target}`)
-  );
-  if (!entry) return undefined;
-  const mod = entry[1];
-  return mod?.default || mod;
-}
+const FALLBACK_KEY = '/images/rooms/df1/df1.jpeg';
 
 export const ROOM_FALLBACK_IMAGE: string =
-  findAssetUrl(globRoomImages, 'df1.jpeg') || '/images/rooms/df1/df1.jpeg';
+  getBestWebpVariant(FALLBACK_KEY, 960)?.src || FALLBACK_KEY;
+
+function buildOptimizedPhoto(manifestKey: string, fallbackUrl: string): OptimizedPhotoAsset {
+  const entry = getOptimizedEntry(manifestKey) || getOptimizedEntry(fallbackUrl);
+  const thumb = getBestWebpVariant(manifestKey, 320)?.src || fallbackUrl;
+  const main = getBestWebpVariant(manifestKey, 960)?.src || fallbackUrl;
+  const full = getBestWebpVariant(manifestKey, 1280)?.src || main;
+  const mainSrcSet = getResponsiveWebpSrcSet(manifestKey, { minWidth: 480, maxWidth: 960 });
+
+  return {
+    src: main,
+    thumbSrc: thumb,
+    mainSrc: main,
+    mainSrcSet,
+    fullSrc: full,
+    width: entry?.width ?? 960,
+    height: entry?.height ?? 640,
+  };
+}
+
+function findManifestKeyByFilename(prefix: 'asset:rooms/' | 'asset:gallery/', filename: string): string | undefined {
+  const target = `${prefix}${filename}`.toLowerCase();
+  return Object.keys(OPTIMIZED_IMAGES_MANIFEST).find((k) => k.toLowerCase() === target);
+}
+
+export function resolveRoomPhotoAsset(filenameOrUrl: string): OptimizedPhotoAsset {
+  if (filenameOrUrl.startsWith('/')) {
+    return buildOptimizedPhoto(filenameOrUrl, filenameOrUrl);
+  }
+  const key =
+    findManifestKeyByFilename('asset:rooms/', filenameOrUrl) ||
+    findManifestKeyByFilename('asset:gallery/', filenameOrUrl) ||
+    FALLBACK_KEY;
+  return buildOptimizedPhoto(key, ROOM_FALLBACK_IMAGE);
+}
 
 export function resolveRoomPhoto(filename: string): string {
-  return (
-    findAssetUrl(globRoomImages, filename) ||
-    findAssetUrl(globGalleryImages, filename) ||
-    ROOM_FALLBACK_IMAGE
-  );
+  return resolveRoomPhotoAsset(filename).mainSrc;
+}
+
+export function resolveGalleryPhotoAsset(filename: string): OptimizedPhotoAsset {
+  const key =
+    findManifestKeyByFilename('asset:gallery/', filename) ||
+    findManifestKeyByFilename('asset:rooms/', filename) ||
+    FALLBACK_KEY;
+  return buildOptimizedPhoto(key, ROOM_FALLBACK_IMAGE);
 }
 
 export function resolveGalleryPhoto(filename: string): string {
-  return (
-    findAssetUrl(globGalleryImages, filename) ||
-    findAssetUrl(globRoomImages, filename) ||
-    ROOM_FALLBACK_IMAGE
-  );
+  return resolveGalleryPhotoAsset(filename).mainSrc;
 }
 
 export function handleRoomImageError(e: SyntheticEvent<HTMLImageElement>): void {
@@ -57,118 +76,119 @@ export interface RoomCategoryCardData {
   homeDescription: string;
   roomsPageIntro: string;
   coverImage: string;
+  coverSrcSet?: string;
+  coverWidth: number;
+  coverHeight: number;
   coverAlt: string;
   route: string;
 }
 
-const CATEGORY_RESOLVED_COVERS: Record<'couples' | 'families' | 'group-booking', string> = {
-  couples: resolveRoomPhoto('df1.jpeg'),
-  families: resolveGalleryPhoto('WhatsApp Image 2026-07-14 at 9.44.27 AM (3).jpeg'),
-  'group-booking': resolveRoomPhoto('WhatsApp Image 2026-07-14 at 12.07.32 PM (4).jpeg'),
+const CATEGORY_COVER_KEYS: Record<'couples' | 'families' | 'group-booking', string> = {
+  couples: 'df1.jpeg',
+  families: '/images/family/f1.jpeg',
+  'group-booking': 'WhatsApp Image 2026-07-14 at 12.07.32 PM (4).jpeg',
 };
 
 export const ACCOMMODATION_CATEGORIES: RoomCategoryCardData[] = ACCOMMODATION_CATEGORY_ITEMS.map(
-  (item) => ({
-    id: item.id,
-    title: item.title,
-    homeDescription: item.homeDescription,
-    roomsPageIntro: item.roomsPageIntro,
-    coverImage: CATEGORY_RESOLVED_COVERS[item.id],
-    coverAlt: item.coverAlt,
-    route: item.route,
-  })
+  (item) => {
+    const rawKey = CATEGORY_COVER_KEYS[item.id];
+    const resolvedKey = rawKey.startsWith('/')
+      ? rawKey
+      : findManifestKeyByFilename('asset:rooms/', rawKey) ||
+        findManifestKeyByFilename('asset:gallery/', rawKey) ||
+        FALLBACK_KEY;
+    const entry = getOptimizedEntry(resolvedKey);
+    const cardVariant = getBestWebpVariant(resolvedKey, 640);
+    return {
+      id: item.id,
+      title: item.title,
+      homeDescription: item.homeDescription,
+      roomsPageIntro: item.roomsPageIntro,
+      coverImage: cardVariant?.src || ROOM_FALLBACK_IMAGE,
+      coverSrcSet: getResponsiveWebpSrcSet(resolvedKey, { minWidth: 480, maxWidth: 640 }),
+      coverWidth: entry?.width ?? item.staticCoverWidth,
+      coverHeight: entry?.height ?? item.staticCoverHeight,
+      coverAlt: item.coverAlt,
+      route: item.route,
+    };
+  }
 );
 
-export function getRoomImages(folderName: string, coverFilename: string): string[] {
-  const possibleFolders = [folderName];
-  if (folderName === 'sf1') possibleFolders.push('standard-family', 'standard-family-room');
-  if (folderName === 'df1') possibleFolders.push('deluxe-family', 'deluxe-family-room');
-  if (folderName === 'sd2') possibleFolders.push('superior-deluxe', 'superior-deluxe-double');
-  if (folderName === 't3') possibleFolders.push('triple', 'triple-room');
+const ALL_DF1_ROOM_FILENAMES = Object.keys(OPTIMIZED_IMAGES_MANIFEST)
+  .filter((k) => k.startsWith('asset:rooms/'))
+  .map((k) => k.slice('asset:rooms/'.length))
+  .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
 
-  const matchingUrls = Object.keys(globRoomImages)
-    .filter(key => {
-      const parts = key.split('/');
-      return possibleFolders.some(folder => {
-        const idx = parts.indexOf(folder);
-        return idx !== -1 && idx === parts.length - 2;
-      });
-    })
-    .map(key => {
-      const mod = globRoomImages[key] as any;
-      return mod.default || mod;
+export function getRoomGalleryAssets(folderName: string, coverFilename: string): OptimizedPhotoAsset[] {
+  if (folderName === 'df1') {
+    const ordered = [...ALL_DF1_ROOM_FILENAMES];
+    const coverLower = coverFilename.toLowerCase();
+    const coverBase = coverLower.split('.')[0];
+    const coverIndex = ordered.findIndex((f) => {
+      const low = f.toLowerCase();
+      return low === coverLower || low.startsWith(coverBase);
     });
-
-  // Fallback to verified existing room & cottage photographs if folder is empty
-  if (matchingUrls.length === 0) {
-    if (folderName === 'sf1') {
-      return [
-        resolveRoomPhoto('604426551.jpg'),
-        resolveRoomPhoto('df1.jpeg'),
-        resolveRoomPhoto('604426481.jpg'),
-        '/images/resort/dreamy-vacations-cottage-porch.webp',
-      ];
+    if (coverIndex > 0) {
+      const [cover] = ordered.splice(coverIndex, 1);
+      ordered.unshift(cover);
     }
-    if (folderName === 'sd2') {
-      return [
-        resolveRoomPhoto('604426481.jpg'),
-        resolveRoomPhoto('df1.jpeg'),
-        resolveRoomPhoto('604426551.jpg'),
-        resolveGalleryPhoto('WhatsApp Image 2026-07-14 at 9.44.27 AM (3).jpeg'),
-        '/images/resort/dreamy-vacations-swimming-pool.webp',
-      ];
-    }
-    if (folderName === 't3') {
-      return [
-        resolveRoomPhoto('WhatsApp Image 2026-07-14 at 12.07.32 PM (4).jpeg'),
-        resolveGalleryPhoto('WhatsApp Image 2026-07-14 at 9.44.27 AM (3).jpeg'),
-        resolveRoomPhoto('df1.jpeg'),
-        resolveRoomPhoto('604426551.jpg'),
-        resolveGalleryPhoto('WhatsApp Image 2026-07-14 at 12.07.22 PM.jpeg'),
-      ];
-    }
-    return [ROOM_FALLBACK_IMAGE];
+    return ordered.map((f) => resolveRoomPhotoAsset(f));
   }
 
-  const sorted = Array.from(new Set(matchingUrls)).sort((a, b) => {
-    return a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' });
-  });
-
-  const coverLower = coverFilename.toLowerCase();
-  const coverBase = coverLower.split('.')[0];
-  const coverIndex = sorted.findIndex(url => {
-    const filename = url.split('/').pop()?.toLowerCase() || '';
-    return filename.includes(coverLower) || filename.startsWith(coverBase);
-  });
-
-  if (coverIndex !== -1) {
-    const [cover] = sorted.splice(coverIndex, 1);
-    return [cover, ...sorted];
+  if (folderName === 'sf1') {
+    return [
+      resolveRoomPhotoAsset('604426551.jpg'),
+      resolveRoomPhotoAsset('df1.jpeg'),
+      resolveRoomPhotoAsset('604426481.jpg'),
+      resolveRoomPhotoAsset('/images/resort/dreamy-vacations-cottage-porch.webp'),
+    ];
   }
 
-  return sorted;
+  if (folderName === 'sd2') {
+    return [
+      resolveRoomPhotoAsset('604426481.jpg'),
+      resolveRoomPhotoAsset('df1.jpeg'),
+      resolveRoomPhotoAsset('604426551.jpg'),
+      resolveRoomPhotoAsset('/images/resort/dreamy-vacations-swimming-pool.webp'),
+    ];
+  }
+
+  if (folderName === 't3') {
+    return [
+      resolveRoomPhotoAsset('WhatsApp Image 2026-07-14 at 12.07.32 PM (4).jpeg'),
+      resolveRoomPhotoAsset('WhatsApp Image 2026-07-14 at 12.07.33 PM (2).jpeg'),
+      resolveRoomPhotoAsset('df1.jpeg'),
+      resolveRoomPhotoAsset('604426551.jpg'),
+    ];
+  }
+
+  return [resolveRoomPhotoAsset(FALLBACK_KEY)];
+}
+
+export function getRoomImages(folderName: string, coverFilename: string): string[] {
+  return getRoomGalleryAssets(folderName, coverFilename).map((a) => a.mainSrc);
 }
 
 export function getGalleryItems(): GalleryItem[] {
-  return Object.keys(globGalleryImages)
-    .sort((a, b) => a.localeCompare(b))
-    .map(key => {
-      const mod = globGalleryImages[key] as any;
-      const src = mod.default || mod;
-      
-      // Determine category from folder name
-      const parts = key.split('/');
-      const galleryIndex = parts.indexOf('gallery');
-      let category = 'all';
-      if (galleryIndex !== -1 && parts.length > galleryIndex + 2) {
-        category = parts[galleryIndex + 1].toLowerCase();
-      }
-      
-      return {
-        src,
-        category
-      };
-    });
+  const galleryKeys = Object.keys(OPTIMIZED_IMAGES_MANIFEST)
+    .filter((k) => k.startsWith('asset:gallery/'))
+    .sort((a, b) => a.localeCompare(b));
+
+  return galleryKeys.map((key) => {
+    const entry = OPTIMIZED_IMAGES_MANIFEST[key];
+    const thumb = getBestWebpVariant(key, 480);
+    const full = getBestWebpVariant(key, 1280);
+    const srcSet = getResponsiveWebpSrcSet(key, { minWidth: 480, maxWidth: 640 });
+    return {
+      src: full?.src || thumb?.src || ROOM_FALLBACK_IMAGE,
+      thumbSrc: thumb?.src || full?.src || ROOM_FALLBACK_IMAGE,
+      srcSet,
+      fullSrc: full?.src || thumb?.src || ROOM_FALLBACK_IMAGE,
+      width: entry.width,
+      height: entry.height,
+      category: 'all',
+    };
+  });
 }
 
 export const FACILITIES: Facility[] = [
@@ -199,6 +219,11 @@ export const FACILITIES: Facility[] = [
   }
 ];
 
+const SF1_ASSETS = getRoomGalleryAssets('sf1', 'sf1.jpeg');
+const DF1_ASSETS = getRoomGalleryAssets('df1', 'df1.jpeg');
+const SD2_ASSETS = getRoomGalleryAssets('sd2', 'sd2.jpeg');
+const T3_ASSETS = getRoomGalleryAssets('t3', 't3.jpeg');
+
 export const ROOMS: RoomType[] = [
   {
     id: 'standard-family-room',
@@ -219,7 +244,8 @@ export const ROOMS: RoomType[] = [
       'Ceiling fan & ventilation',
       'Complementary bottled water'
     ],
-    images: getRoomImages('sf1', 'sf1.jpeg')
+    images: SF1_ASSETS.map((a) => a.mainSrc),
+    galleryImages: SF1_ASSETS,
   },
   {
     id: 'deluxe-family-room',
@@ -241,7 +267,8 @@ export const ROOMS: RoomType[] = [
       'Tea & Coffee maker',
       'In-room seating lounge'
     ],
-    images: getRoomImages('df1', 'df1.jpeg')
+    images: DF1_ASSETS.map((a) => a.mainSrc),
+    galleryImages: DF1_ASSETS,
   },
   {
     id: 'superior-deluxe-double',
@@ -262,7 +289,8 @@ export const ROOMS: RoomType[] = [
       'Flat-screen LED TV',
       'In-room seating couch'
     ],
-    images: getRoomImages('sd2', 'sd2.jpeg')
+    images: SD2_ASSETS.map((a) => a.mainSrc),
+    galleryImages: SD2_ASSETS,
   },
   {
     id: 'triple-room',
@@ -282,7 +310,8 @@ export const ROOMS: RoomType[] = [
       'LED TV',
       'Daily housekeeping'
     ],
-    images: getRoomImages('t3', 't3.jpeg')
+    images: T3_ASSETS.map((a) => a.mainSrc),
+    galleryImages: T3_ASSETS,
   }
 ];
 

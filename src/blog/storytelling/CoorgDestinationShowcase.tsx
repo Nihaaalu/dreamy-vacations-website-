@@ -15,6 +15,7 @@ import {
   Ticket,
 } from 'lucide-react';
 import type { BlogAttraction } from '../types';
+import { getResponsiveImageSpec } from '../../lib/responsiveImages';
 
 export interface GuideDestinationEntry {
   attraction: BlogAttraction;
@@ -26,11 +27,6 @@ interface CoorgDestinationShowcaseProps {
   destinations: GuideDestinationEntry[];
   sources?: { label: string; url: string }[];
   onOpenPhoto: (src: string) => void;
-}
-
-function getPlacesWebpSrcSet(src: string): string | undefined {
-  const match = src.match(/^(\/images\/places\/[^.]+)\.(jpeg|png)$/i);
-  return match ? `${match[1]}-480.webp 480w, ${match[1]}.webp 960w` : undefined;
 }
 
 function getOpeningHoursLines(details: BlogAttraction['details']): string[] {
@@ -259,8 +255,14 @@ const CoorgDestinationShowcase = memo(function CoorgDestinationShowcase({
               const openingHours = getOpeningHoursLines(attraction.details);
               const entryFees = getEntryFeeLines(attraction.details);
               const directionsUrl = getDirectionsUrl(attraction);
-              const webpSrcSet = attraction.image?.src
-                ? getPlacesWebpSrcSet(attraction.image.src)
+              const imgSpec = attraction.image?.src
+                ? getResponsiveImageSpec(attraction.image.src, {
+                    sizes: '(max-width: 767px) 94vw, 480px',
+                    minWidth: 480,
+                    maxWidth: 960,
+                    fallbackWidth: 800,
+                    fallbackHeight: 500,
+                  })
                 : undefined;
               const isDeepForestPlate = idx % 2 === 0;
               const isExpanded = Boolean(expandedCards[attraction.id]);
@@ -272,7 +274,7 @@ const CoorgDestinationShowcase = memo(function CoorgDestinationShowcase({
                   className="scroll-mt-20 md:scroll-mt-24 rounded-2xl border border-[#D3DDD0] bg-[#FCFBF7] overflow-hidden flex flex-col"
                 >
                   {/* Top Media: Consistent 16:9 on mobile, 16:10 on desktop */}
-                  {attraction.image?.src ? (
+                  {attraction.image?.src && imgSpec ? (
                     <button
                       type="button"
                       onClick={() => onOpenPhoto(attraction.image!.src)}
@@ -280,19 +282,19 @@ const CoorgDestinationShowcase = memo(function CoorgDestinationShowcase({
                       className="group relative block aspect-[16/9] md:aspect-[16/10] w-full bg-[#E8EEE6] border-b border-[#D8E2D6] overflow-hidden text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1A3C2B]"
                     >
                       <picture className="block w-full h-full">
-                        {webpSrcSet && (
+                        {imgSpec.webpSrcSet && (
                           <source
                             type="image/webp"
-                            srcSet={webpSrcSet}
-                            sizes="(max-width: 767px) 94vw, 480px"
+                            srcSet={imgSpec.webpSrcSet}
+                            sizes={imgSpec.sizes}
                           />
                         )}
                         <img
-                          src={attraction.image.src}
+                          src={imgSpec.fallbackSrc}
                           alt={attraction.image.alt}
-                          width={800}
-                          height={500}
-                          loading={idx < 2 ? 'eager' : 'lazy'}
+                          width={imgSpec.width}
+                          height={imgSpec.height}
+                          loading="lazy"
                           decoding="async"
                           referrerPolicy="no-referrer"
                           className={`w-full h-full object-cover ${

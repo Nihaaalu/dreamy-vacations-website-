@@ -2,6 +2,7 @@ import { memo } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowDown, Check, Share2 } from 'lucide-react';
 import type { BlogPost } from '../types';
+import { BLOG_HERO_SIZES, getResponsiveImageSpec } from '../../lib/responsiveImages';
 
 type HeroPostFields = Pick<
   BlogPost,
@@ -16,11 +17,6 @@ interface CoorgEditorialHeroProps {
   eyebrow?: string;
   ctaLabel?: string;
   parentCrumb?: { label: string; to: string; state?: unknown };
-}
-
-function getPlacesWebpSrcSet(src: string): string | undefined {
-  const match = src.match(/^(\/images\/places\/[^.]+)\.(jpeg|png)$/i);
-  return match ? `${match[1]}-480.webp 480w, ${match[1]}.webp 960w` : undefined;
 }
 
 function getHeroObjectPosition(src: string): string {
@@ -49,7 +45,13 @@ const CoorgEditorialHero = memo(function CoorgEditorialHero({
   parentCrumb = { label: 'Blog', to: '/blog' },
 }: CoorgEditorialHeroProps) {
   const subtitleText = post.heroSubtitle || post.metaDesc;
-  const webpSrcSet = getPlacesWebpSrcSet(post.heroImg);
+  const heroSpec = getResponsiveImageSpec(post.heroImg, {
+    sizes: BLOG_HERO_SIZES,
+    minWidth: 480,
+    maxWidth: 960,
+    fallbackWidth: 1440,
+    fallbackHeight: 960,
+  });
   const objectPosition = getHeroObjectPosition(post.heroImg);
   const resolvedEyebrow = eyebrow || `Dreamy Vacations Travel Guide · ${post.category}`;
 
@@ -60,18 +62,18 @@ const CoorgEditorialHero = memo(function CoorgEditorialHero({
     >
       {/* Genuine Coorg / Dreamy Vacations Photograph */}
       <picture className="absolute inset-0 block w-full h-full">
-        {webpSrcSet && (
+        {heroSpec.webpSrcSet && (
           <source
             type="image/webp"
-            srcSet={webpSrcSet}
-            sizes="100vw"
+            srcSet={heroSpec.webpSrcSet}
+            sizes={heroSpec.sizes}
           />
         )}
         <img
-          src={post.heroImg}
+          src={heroSpec.fallbackSrc}
           alt={post.heroAlt}
-          width={1440}
-          height={960}
+          width={heroSpec.width}
+          height={heroSpec.height}
           loading="eager"
           decoding="async"
           fetchPriority="high"

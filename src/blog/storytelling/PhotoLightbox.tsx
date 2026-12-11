@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { getResponsiveImageSpec } from '../../lib/responsiveImages';
 
 export interface LightboxImageItem {
   src: string;
@@ -51,6 +52,12 @@ export default function PhotoLightbox({
     return null;
   }
 
+  const currentSpec = getResponsiveImageSpec(current.src, {
+    sizes: '95vw',
+    minWidth: 640,
+    maxWidth: 1280,
+  });
+
   return (
     <div
       key="photo-lightbox"
@@ -99,11 +106,23 @@ export default function PhotoLightbox({
           key={current.src + activeIndex}
           className="w-full flex flex-col items-center space-y-3 dv-lightbox-img-in"
         >
-          <img
-            src={current.src}
-            alt={current.alt}
-            className="max-h-[72vh] w-auto max-w-full rounded-xl object-contain border border-white/10 shadow-2xl"
-          />
+          <picture className="flex justify-center max-w-full">
+            {currentSpec.webpSrcSet && (
+              <source
+                type="image/webp"
+                srcSet={currentSpec.webpSrcSet}
+                sizes={currentSpec.sizes}
+              />
+            )}
+            <img
+              src={currentSpec.fallbackSrc}
+              alt={current.alt}
+              width={currentSpec.width}
+              height={currentSpec.height}
+              decoding="async"
+              className="max-h-[72vh] w-auto max-w-full rounded-xl object-contain border border-white/10 shadow-2xl"
+            />
+          </picture>
           <figcaption className="text-xs sm:text-sm text-white/75 text-center max-w-2xl leading-relaxed font-light px-2">
             {current.caption || current.alt}
           </figcaption>

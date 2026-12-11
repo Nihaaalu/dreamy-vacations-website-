@@ -89,7 +89,8 @@ export default function RoomDetail({}: RoomDetailProps) {
               <DynamicRoomGallery 
                 roomId={room.id} 
                 roomName={room.name} 
-                localImages={room.images} 
+                localImages={room.images}
+                galleryImages={room.galleryImages}
               />
             </div>
 

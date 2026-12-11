@@ -22,6 +22,14 @@ import {
   RESORT_CONTACT_INFO,
   ROOMS_PAGE_CONTENT,
 } from '../sitePagesContent';
+import {
+  BLOG_CARD_SIZES,
+  BLOG_FEATURED_CARD_SIZES,
+  BLOG_HERO_SIZES,
+  BLOG_INLINE_SIZES,
+  getBlogHeroPreloadTagHtml,
+  renderPrerenderPictureHtml,
+} from '../lib/responsiveImages';
 
 const SITE_ORIGIN = 'https://www.dreamyvacations.in';
 const GOOGLE_MAPS_URL = RESORT_CONTACT_INFO.googleMapsUrl;
@@ -432,15 +440,17 @@ function buildHomepageRootHtml(): string {
   const accommodationCardsHtml = ACCOMMODATION_CATEGORY_ITEMS.map(
     (category) => `<article class="bg-[#141414] border border-white/5 rounded-xl overflow-hidden">
               <a href="${escapeHtml(category.route)}" aria-label="Explore ${escapeHtml(category.title)}" class="block">
-                <img
-                  src="${escapeHtml(category.staticCoverImage)}"
-                  alt="${escapeHtml(category.coverAlt)}"
-                  width="${category.staticCoverWidth}"
-                  height="${category.staticCoverHeight}"
-                  loading="lazy"
-                  decoding="async"
-                  class="w-full h-56 object-cover"
-                />
+                ${renderPrerenderPictureHtml({
+                  src: category.staticCoverImage,
+                  alt: category.coverAlt,
+                  sizes: '(max-width: 767px) 92vw, 400px',
+                  minWidth: 480,
+                  maxWidth: 640,
+                  loading: 'lazy',
+                  className: 'w-full h-56 object-cover',
+                  fallbackWidth: category.staticCoverWidth,
+                  fallbackHeight: category.staticCoverHeight,
+                })}
               </a>
               <div class="p-5">
                 <h3 class="font-display text-lg text-white mb-2">
@@ -462,16 +472,18 @@ function buildHomepageRootHtml(): string {
     .join('\n            ');
 
   const galleryHtml = HOME_PAGE_CONTENT.gallery.staticPreviewImages
-    .map(
-      (img) => `<img
-              src="${escapeHtml(img.src)}"
-              alt="${escapeHtml(img.alt)}"
-              width="${img.width}"
-              height="${img.height}"
-              loading="lazy"
-              decoding="async"
-              class="w-full h-72 object-cover rounded-xl"
-            />`
+    .map((img) =>
+      renderPrerenderPictureHtml({
+        src: img.src,
+        alt: img.alt,
+        sizes: '(max-width: 767px) 92vw, 400px',
+        minWidth: 480,
+        maxWidth: 640,
+        loading: 'lazy',
+        className: 'w-full h-72 object-cover rounded-xl',
+        fallbackWidth: img.width,
+        fallbackHeight: img.height,
+      })
     )
     .join('\n            ');
 
@@ -509,7 +521,7 @@ function buildHomepageRootHtml(): string {
   return `<div id="root">
       ${renderSiteHeader()}
       <main id="main-content">
-        <section class="py-20 px-6 text-center max-w-4xl mx-auto" aria-labelledby="hero-title">
+        <section class="min-h-screen flex flex-col items-center justify-center py-20 px-6 text-center max-w-4xl mx-auto" aria-labelledby="hero-title">
           <h1 id="hero-title" class="text-4xl md:text-5xl font-display font-medium text-white mb-4">
             <span class="block">${escapeHtml(HOME_PAGE_CONTENT.hero.titleLine1)}</span>
             <span class="block text-lg md:text-xl font-normal text-[#e2d7c5] mt-2 tracking-wide uppercase">${escapeHtml(HOME_PAGE_CONTENT.hero.titleLine2)}</span>
@@ -531,15 +543,17 @@ function buildHomepageRootHtml(): string {
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div class="lg:col-span-7">
               <a href="${escapeHtml(HOME_PAGE_CONTENT.galleryPreview.ctaTo)}" aria-label="Explore Dreamy Vacations photo gallery" class="block overflow-hidden rounded-2xl border border-white/10">
-                <img
-                  src="${escapeHtml(HOME_PAGE_CONTENT.galleryPreview.staticImage)}"
-                  alt="${escapeHtml(HOME_PAGE_CONTENT.galleryPreview.imageAlt)}"
-                  width="${HOME_PAGE_CONTENT.galleryPreview.staticWidth}"
-                  height="${HOME_PAGE_CONTENT.galleryPreview.staticHeight}"
-                  loading="lazy"
-                  decoding="async"
-                  class="w-full h-auto object-cover"
-                />
+                ${renderPrerenderPictureHtml({
+                  src: HOME_PAGE_CONTENT.galleryPreview.staticImage,
+                  alt: HOME_PAGE_CONTENT.galleryPreview.imageAlt,
+                  sizes: '(max-width: 1023px) 92vw, 720px',
+                  minWidth: 480,
+                  maxWidth: 960,
+                  loading: 'lazy',
+                  className: 'w-full h-auto object-cover',
+                  fallbackWidth: HOME_PAGE_CONTENT.galleryPreview.staticWidth,
+                  fallbackHeight: HOME_PAGE_CONTENT.galleryPreview.staticHeight,
+                })}
               </a>
             </div>
             <div class="lg:col-span-5 space-y-4">
@@ -649,12 +663,22 @@ function buildBlogIndexHtml(gtmBlock: string, assetTags: string): string {
     ],
   };
 
-  const renderBlogCard = (p: (typeof postsArray)[number], eager: boolean): string => {
+  const renderBlogCard = (p: (typeof postsArray)[number], isFeatured: boolean): string => {
     const dims = KNOWN_PUBLIC_IMAGE_DIMENSIONS[p.heroImg] || { width: 480, height: 300 };
     const altText = p.heroAlt || p.title;
     return `<article class="bg-[#121212] border border-white/10 rounded-xl overflow-hidden flex flex-col">
               <a href="${escapeHtml(p.path)}" class="block overflow-hidden">
-                <img src="${escapeHtml(p.heroImg)}" alt="${escapeHtml(altText)}" width="${dims.width}" height="${dims.height}" loading="${eager ? 'eager' : 'lazy'}" decoding="async" class="w-full h-48 object-cover" />
+                ${renderPrerenderPictureHtml({
+                  src: p.heroImg,
+                  alt: altText,
+                  sizes: isFeatured ? BLOG_FEATURED_CARD_SIZES : BLOG_CARD_SIZES,
+                  minWidth: 480,
+                  maxWidth: 640,
+                  loading: 'lazy',
+                  className: 'w-full h-48 object-cover',
+                  fallbackWidth: dims.width,
+                  fallbackHeight: dims.height,
+                })}
               </a>
               <div class="p-5 space-y-2">
                 <span class="text-[10px] font-mono text-[#e2d7c5]">${escapeHtml(p.category)} • ${escapeHtml(p.readTime)}</span>
@@ -710,6 +734,19 @@ function buildBlogIndexHtml(gtmBlock: string, assetTags: string): string {
     `<a href="/trip-planner" class="px-3 py-1.5 rounded-lg border border-[#e2d7c5]/40 bg-[#121212] hover:border-[#e2d7c5] text-xs text-[#e2d7c5]">Interactive Trip Planner</a>`,
   ].join('\n            ');
 
+  const blogHeroPictureHtml = renderPrerenderPictureHtml({
+    src: '/images/places/md.jpeg',
+    alt: 'Misty green mountain ridges and forests of Coorg in the Western Ghats',
+    sizes: BLOG_HERO_SIZES,
+    minWidth: 480,
+    maxWidth: 960,
+    loading: 'eager',
+    fetchPriority: 'high',
+    className: 'w-full max-h-80 object-cover rounded-2xl',
+    fallbackWidth: 1440,
+    fallbackHeight: 960,
+  });
+
   const bodyHtml = `<main class="max-w-5xl mx-auto px-6 py-16 space-y-12">
         <nav aria-label="Breadcrumb">
           <ol class="flex flex-wrap gap-2 text-xs text-white/60">
@@ -718,7 +755,7 @@ function buildBlogIndexHtml(gtmBlock: string, assetTags: string): string {
           </ol>
         </nav>
         <header class="space-y-4 text-center">
-          <img src="/images/places/md.jpeg" alt="Misty green mountain ridges and forests of Coorg in the Western Ghats" width="1440" height="960" loading="eager" decoding="async" class="w-full max-h-80 object-cover rounded-2xl" />
+          ${blogHeroPictureHtml}
           <h1 class="text-4xl font-display text-white">Coorg Travel Guides &amp; Trip Planning Resources</h1>
           <p class="text-sm text-white/75 max-w-2xl mx-auto">Browse our complete library organised by destination, itinerary, attractions, and accommodation—covering Eastern Coorg (Kushalnagar &amp; Bylakuppe), Madikeri, seasons, and practical route planning.</p>
         </header>
@@ -741,6 +778,7 @@ function buildBlogIndexHtml(gtmBlock: string, assetTags: string): string {
     ogImage,
     ogImageAlt: 'Namdroling Monastery Golden Temple in Bylakuppe near Kushalnagar, Coorg',
     ogType: 'website',
+    extraHeadTags: getBlogHeroPreloadTagHtml('/images/places/md.jpeg'),
     schemas: [ORGANIZATION_SCHEMA, WEBSITE_SCHEMA, blogSchema, breadcrumbSchema],
     bodyHtml,
     gtmBlock,
@@ -989,9 +1027,17 @@ function buildBlogPostHtml(
       const attractions = (sec.attractions || [])
         .map((a) => {
           const imgDims = isFlagshipPlacesGuide && a.image ? PLACE_IMAGE_DIMENSIONS[a.image.src] : undefined;
-          const dimAttrs = imgDims ? ` width="${imgDims.width}" height="${imgDims.height}" decoding="async"` : '';
           const imgHtml = a.image
-            ? `<figure><img src="${escapeHtml(a.image.src)}" alt="${escapeHtml(a.image.alt)}"${dimAttrs} loading="lazy" />${
+            ? `<figure>${renderPrerenderPictureHtml({
+                src: a.image.src,
+                alt: a.image.alt,
+                sizes: '(max-width: 767px) 94vw, 480px',
+                minWidth: 480,
+                maxWidth: 960,
+                loading: 'lazy',
+                fallbackWidth: imgDims?.width,
+                fallbackHeight: imgDims?.height,
+              })}${
                 a.image.caption ? `<figcaption>${escapeHtml(a.image.caption)}</figcaption>` : ''
               }</figure>`
             : '';
@@ -1091,7 +1137,16 @@ function buildBlogPostHtml(
         ? `<aside><strong>${escapeHtml(sec.callout.title)}:</strong> ${renderInlineLinksHtml(sec.callout.text, escapeHtml)}</aside>`
         : '';
       const image = sec.image
-        ? `<figure><img src="${escapeHtml(sec.image.src)}" alt="${escapeHtml(sec.image.alt)}" width="960" height="540" loading="lazy" decoding="async" />${
+        ? `<figure>${renderPrerenderPictureHtml({
+            src: sec.image.src,
+            alt: sec.image.alt,
+            sizes: BLOG_INLINE_SIZES,
+            minWidth: 480,
+            maxWidth: 960,
+            loading: 'lazy',
+            fallbackWidth: 960,
+            fallbackHeight: 540,
+          })}${
             sec.image.caption ? `<figcaption>${escapeHtml(sec.image.caption)}</figcaption>` : ''
           }</figure>`
         : '';
@@ -1235,11 +1290,17 @@ function buildBlogPostHtml(
             ${flagshipAttractions
               .map((a) => {
                 const imgDims = a.image ? PLACE_IMAGE_DIMENSIONS[a.image.src] : undefined;
-                const dimAttrs = imgDims
-                  ? ` width="${imgDims.width}" height="${imgDims.height}" decoding="async"`
-                  : '';
                 const imgHtml = a.image
-                  ? `<figure><img src="${escapeHtml(a.image.src)}" alt="${escapeHtml(a.image.alt)}"${dimAttrs} loading="lazy" /></figure>`
+                  ? `<figure>${renderPrerenderPictureHtml({
+                      src: a.image.src,
+                      alt: a.image.alt,
+                      sizes: '(max-width: 767px) 94vw, 480px',
+                      minWidth: 480,
+                      maxWidth: 960,
+                      loading: 'lazy',
+                      fallbackWidth: imgDims?.width,
+                      fallbackHeight: imgDims?.height,
+                    })}</figure>`
                   : '';
                 return `<article id="${escapeHtml(a.id)}" class="space-y-3">
               ${imgHtml}
@@ -1361,9 +1422,17 @@ function buildBlogPostHtml(
             <p><strong>Accommodation &amp; Accuracy Disclosure:</strong> Dreamy Vacations operates an accommodation property at Harangi Reservoir Road, Chikkathur Village, Kushalnagar, Karnataka 571232, India. Attraction timings, entry fees, and road distances are compiled from linked reference sources and local checks; unverified or seasonal details are marked approximate and should be confirmed locally before setting out.</p>
           </section>`;
 
-  const heroImgAttrs = isFlagshipPlacesGuide
-    ? 'width="1440" height="960" fetchpriority="high" decoding="async"'
-    : 'width="1200" height="638" fetchpriority="high" decoding="async"';
+  const heroPictureHtml = renderPrerenderPictureHtml({
+    src: post.heroImg,
+    alt: post.heroAlt,
+    sizes: BLOG_HERO_SIZES,
+    minWidth: 480,
+    maxWidth: 960,
+    loading: 'eager',
+    fetchPriority: 'high',
+    fallbackWidth: isFlagshipPlacesGuide ? 1440 : 1200,
+    fallbackHeight: isFlagshipPlacesGuide ? 960 : 638,
+  });
 
   const bodyHtml = `<main class="max-w-4xl mx-auto px-6 py-14 space-y-8">
         <nav aria-label="Breadcrumb">
@@ -1381,7 +1450,7 @@ function buildBlogPostHtml(
             <p class="text-white/75">${escapeHtml(post.metaDesc)}</p>
           </header>
           <figure>
-            <img src="${escapeHtml(post.heroImg)}" alt="${escapeHtml(post.heroAlt)}" ${heroImgAttrs} />
+            ${heroPictureHtml}
             ${post.heroCaption ? `<figcaption>${escapeHtml(post.heroCaption)}</figcaption>` : ''}
           </figure>
           ${flagshipLeadHtml}
@@ -1407,17 +1476,18 @@ function buildBlogPostHtml(
         </article>
       </main>`;
 
+  const heroPreloadTag = getBlogHeroPreloadTagHtml(post.heroImg);
   const extraHeadTags = isFlagshipPlacesGuide
     ? `<meta property="article:published_time" content="${escapeHtml(post.publishedDate)}T08:00:00+05:30" />
     <meta property="article:modified_time" content="${escapeHtml(post.updatedDate)}T09:00:00+05:30" />
     <meta property="article:section" content="${escapeHtml(post.category)}" />
     <meta property="og:image:width" content="1440" />
     <meta property="og:image:height" content="960" />
-    <link rel="preload" as="image" media="(max-width: 767px)" href="/images/places/md-480.webp" imagesrcset="/images/places/md-480.webp 480w, /images/places/md.webp 960w" imagesizes="100vw" type="image/webp" fetchpriority="high" />
-    <link rel="preload" as="image" media="(min-width: 768px)" href="/images/places/md.webp" imagesrcset="/images/places/md-480.webp 480w, /images/places/md.webp 960w" imagesizes="100vw" type="image/webp" fetchpriority="high" />`
+    ${heroPreloadTag}`
     : `<meta property="article:published_time" content="${escapeHtml(post.publishedDate)}T08:00:00+05:30" />
     <meta property="article:modified_time" content="${escapeHtml(post.updatedDate)}T09:00:00+05:30" />
-    <meta property="article:section" content="${escapeHtml(post.category)}" />`;
+    <meta property="article:section" content="${escapeHtml(post.category)}" />
+    ${heroPreloadTag}`;
 
   return renderHtmlDocument({
     title: fullTitle,
@@ -1469,7 +1539,17 @@ function buildRoomsHubHtml(gtmBlock: string, assetTags: string): string {
     const thumb = categoryThumbs[card.id];
     return `<article class="bg-[#121212] border border-white/10 rounded-xl overflow-hidden flex flex-col">
             <a href="${escapeHtml(card.route)}" aria-label="Explore ${escapeHtml(card.title)}" class="block">
-              <img src="${escapeHtml(thumb.src)}" alt="${escapeHtml(card.coverAlt)}" width="${thumb.width}" height="${thumb.height}" loading="${idx === 0 ? 'eager' : 'lazy'}" decoding="async" class="w-full h-56 object-cover" />
+              ${renderPrerenderPictureHtml({
+                src: thumb.src,
+                alt: card.coverAlt,
+                sizes: '(max-width: 767px) 92vw, 380px',
+                minWidth: 480,
+                maxWidth: 640,
+                loading: idx === 0 ? 'eager' : 'lazy',
+                className: 'w-full h-56 object-cover',
+                fallbackWidth: thumb.width,
+                fallbackHeight: thumb.height,
+              })}
             </a>
             <div class="p-6 space-y-3">
               <h2 class="text-xl font-display text-white"><a href="${escapeHtml(card.route)}">${escapeHtml(card.title)}</a></h2>
