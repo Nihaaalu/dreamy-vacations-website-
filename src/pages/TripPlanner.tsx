@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { useNavigate, Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { encodeTrip, generateItinerary, ItineraryDay } from '../lib/tripHelper';
 import { getWhatsAppEnquiryUrl } from '../lib/whatsapp';
+import { getBestWebpVariant } from '../lib/responsiveImages';
 import type { jsPDF as JsPDFInstance } from 'jspdf';
 
 // Places Data representing the gallery cards with correct filenames & descriptions
@@ -61,17 +62,20 @@ const PLACES_DATA = [
   }
 ];
 
-// Memory cache for preloaded base64 image strings
+// In-memory cache for canvas-encoded JPEG data URLs (populated lazily on PDF generation)
 const imageCache: Record<string, string> = {};
+// Deduplicates concurrent loads for the same attraction image during generation
+const imageInFlight: Record<string, Promise<string | null>> = {};
 
-// Helper to convert relative URLs into clean base64 data strings safely with 16:9 cropping
-const getBase64ImageFromUrl = async (url: string): Promise<string> => {
+// Helper to fetch an image URL and encode a 16:9 cropped JPEG data URL for jsPDF
+const encodeImageToPdfJpeg = async (url: string): Promise<string | null> => {
   try {
     const res = await fetch(url);
+    if (!res.ok) return null;
     const blob = await res.blob();
     const objectUrl = URL.createObjectURL(blob);
-    
-    return new Promise((resolve) => {
+
+    return await new Promise<string | null>((resolve) => {
       const img = new Image();
       img.onload = () => {
         const targetWidth = 800;
@@ -82,14 +86,14 @@ const getBase64ImageFromUrl = async (url: string): Promise<string> => {
         const ctx = canvas.getContext('2d');
         if (!ctx) {
           URL.revokeObjectURL(objectUrl);
-          resolve(url);
+          resolve(null);
           return;
         }
-        
+
         const imgAspect = img.width / img.height;
         const targetAspect = targetWidth / targetHeight;
         let sx = 0, sy = 0, sWidth = img.width, sHeight = img.height;
-        
+
         if (imgAspect > targetAspect) {
           sWidth = img.height * targetAspect;
           sx = (img.width - sWidth) / 2;
@@ -97,40 +101,63 @@ const getBase64ImageFromUrl = async (url: string): Promise<string> => {
           sHeight = img.width / targetAspect;
           sy = (img.height - sHeight) / 2;
         }
-        
+
         ctx.drawImage(img, sx, sy, sWidth, sHeight, 0, 0, targetWidth, targetHeight);
         const b64 = canvas.toDataURL('image/jpeg', 0.85);
         URL.revokeObjectURL(objectUrl);
-        resolve(b64);
+        resolve(b64.startsWith('data:image/jpeg') ? b64 : null);
       };
       img.onerror = () => {
         URL.revokeObjectURL(objectUrl);
-        resolve(url);
+        resolve(null);
       };
       img.src = objectUrl;
     });
   } catch (e) {
     console.warn(`Could not load image ${url}, falling back`, e);
-    return url;
+    return null;
   }
 };
 
-// Background preloader for instant PDF compile actions
-const preloadAllImages = async () => {
-  const urls = PLACES_DATA.map(p => p.imgKey);
-  await Promise.all(
-    urls.map(async (url) => {
-      try {
-        if (!imageCache[url]) {
-          const b64 = await getBase64ImageFromUrl(url);
-          imageCache[url] = b64;
-        }
-      } catch (e) {
-        console.warn(`Could not preload ${url}, PDF will fall back to gold accents gracefully`, e);
+// Loads the Phase 2 optimized WebP variant (with fallback to original JPEG) and caches the encoded PDF JPEG
+const loadPlacePdfImage = async (imgKey: string): Promise<string | null> => {
+  if (imageCache[imgKey]) return imageCache[imgKey];
+  if (imageInFlight[imgKey]) return imageInFlight[imgKey];
+
+  const promise = (async () => {
+    try {
+      const webpVariant = getBestWebpVariant(imgKey, 800);
+      let encoded: string | null = null;
+
+      if (webpVariant?.src) {
+        encoded = await encodeImageToPdfJpeg(webpVariant.src);
       }
-    })
-  );
+      if (!encoded) {
+        encoded = await encodeImageToPdfJpeg(imgKey);
+      }
+
+      if (encoded) {
+        imageCache[imgKey] = encoded;
+      }
+      return encoded;
+    } catch (e) {
+      console.warn(`Could not process ${imgKey}, PDF will fall back to gold accents gracefully`, e);
+      return null;
+    } finally {
+      delete imageInFlight[imgKey];
+    }
+  })();
+
+  imageInFlight[imgKey] = promise;
+  return promise;
 };
+
+// Ensures all 8 gallery images are loaded and encoded into memory only when generating the PDF
+const ensurePdfImagesReady = async (): Promise<void> => {
+  await Promise.all(PLACES_DATA.map((place) => loadPlacePdfImage(place.imgKey)));
+};
+
+const waitMs = (ms: number) => new Promise<void>((resolve) => window.setTimeout(resolve, ms));
 
 export default function TripPlanner() {
   const navigate = useNavigate();
@@ -163,19 +190,26 @@ export default function TripPlanner() {
 
   // Generation status state
   const [isGenerating, setIsGenerating] = useState(false);
+  const [isRedownloading, setIsRedownloading] = useState(false);
   const [generatingStep, setGeneratingStep] = useState('');
   const [isSuccess, setIsSuccess] = useState(false);
   const [lastCode, setLastCode] = useState('');
+  const isMountedRef = useRef(true);
 
-  // Preload gallery images on mount for immediate response times
   useEffect(() => {
-    preloadAllImages().catch(err => console.error('Image preloading failed', err));
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+    };
   }, []);
 
-  // PDF Compilation & Download execution (jsPDF dynamically loaded on demand)
+  // PDF Compilation & Download execution (jsPDF & optimized gallery images loaded on demand)
   const executePDFGeneration = async (timeline: ItineraryDay[]) => {
     try {
-      const { jsPDF } = await import('jspdf');
+      const [{ jsPDF }] = await Promise.all([
+        import('jspdf'),
+        ensurePdfImagesReady(),
+      ]);
       const doc = new jsPDF({
         orientation: 'portrait',
         unit: 'pt',
@@ -621,14 +655,11 @@ export default function TripPlanner() {
     }
   };
 
-  const handleGenerate = (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsGenerating(true);
-
+  const buildTripParams = () => {
     const arrHour = getArrivalHour(arrivalTime);
     const showPref = arrHour >= 13 && arrHour <= 17;
 
-    const params = {
+    return {
       arrivalDate,
       arrivalTime,
       departureDate,
@@ -636,40 +667,78 @@ export default function TripPlanner() {
       adults: Number(adults),
       children: Number(children),
       staying: true, // Strictly assumed stay at Dreamy Vacations as central hub
-      arrivalPreference: showPref ? arrivalPreference : (arrHour > 17 ? 'rest' : undefined)
+      arrivalPreference: showPref ? arrivalPreference : (arrHour > 17 ? 'rest' as const : undefined)
     };
+  };
 
+  const handleGenerate = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (isGenerating) return;
+
+    setIsGenerating(true);
+    setGeneratingStep('Assembling travel days and computing driving maps...');
+
+    const params = buildTripParams();
     const code = encodeTrip(params);
     const timeline = generateItinerary(params);
     setLastCode(code);
 
-    // Staggered interactive progress pipeline for high-end feel
-    setTimeout(() => {
+    // Load jsPDF and optimized gallery images in parallel with the progress steps
+    const assetsReadyPromise = Promise.all([
+      import('jspdf'),
+      ensurePdfImagesReady(),
+    ]).catch((err) => {
+      console.warn('Deferred PDF asset preparation warning:', err);
+    });
+
+    try {
+      await waitMs(1000);
+      if (!isMountedRef.current) return;
       setGeneratingStep('Basing route flows on Dreamy Vacations, Kushalnagar...');
-      setTimeout(() => {
-        setGeneratingStep('Personalizing day-by-day sequence to bypass highland traffic...');
-        setTimeout(() => {
-          setGeneratingStep('Structuring premium Places Visual Gallery (Page 2)...');
-          setTimeout(() => {
-            setGeneratingStep('Compiling ultra-light vector PDF structure (under 200 KB)...');
-            setTimeout(async () => {
-              try {
-                await executePDFGeneration(timeline);
-                setIsSuccess(true);
-                // Smooth scroll down to success block
-                setTimeout(() => {
-                  const el = document.getElementById('planner-success-section');
-                  if (el) el.scrollIntoView({ behavior: 'smooth' });
-                }, 150);
-              } finally {
-                setIsGenerating(false);
-                setGeneratingStep('');
-              }
-            }, 800);
-          }, 1000);
-        }, 1000);
-      }, 1000);
-    }, 1000);
+
+      await waitMs(1000);
+      if (!isMountedRef.current) return;
+      setGeneratingStep('Personalizing day-by-day sequence to bypass highland traffic...');
+
+      await waitMs(1000);
+      if (!isMountedRef.current) return;
+      setGeneratingStep('Structuring premium Places Visual Gallery (Page 2)...');
+      await assetsReadyPromise;
+
+      await waitMs(1000);
+      if (!isMountedRef.current) return;
+      setGeneratingStep('Compiling ultra-light vector PDF structure (under 200 KB)...');
+
+      await waitMs(800);
+      if (!isMountedRef.current) return;
+
+      await executePDFGeneration(timeline);
+      if (!isMountedRef.current) return;
+      setIsSuccess(true);
+
+      window.setTimeout(() => {
+        const el = document.getElementById('planner-success-section');
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 150);
+    } finally {
+      if (isMountedRef.current) {
+        setIsGenerating(false);
+        setGeneratingStep('');
+      }
+    }
+  };
+
+  const handleRedownloadPdf = async () => {
+    if (isGenerating || isRedownloading) return;
+    setIsRedownloading(true);
+    try {
+      const timeline = generateItinerary(buildTripParams());
+      await executePDFGeneration(timeline);
+    } finally {
+      if (isMountedRef.current) {
+        setIsRedownloading(false);
+      }
+    }
   };
 
   const handleShareLink = () => {
@@ -1009,22 +1078,19 @@ export default function TripPlanner() {
                 {/* Primary Action Buttons */}
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
                   <button
-                    onClick={() => {
-                      const timeline = generateItinerary({
-                        arrivalDate,
-                        arrivalTime,
-                        departureDate,
-                        departureTime,
-                        adults,
-                        children,
-                        staying: true
-                      });
-                      executePDFGeneration(timeline);
-                    }}
-                    className="w-full sm:w-auto px-6 py-3.5 bg-white/5 hover:bg-white/10 text-white rounded-xl text-xs font-mono tracking-wider uppercase border border-white/10 transition-colors cursor-pointer"
+                    type="button"
+                    disabled={isGenerating || isRedownloading}
+                    onClick={handleRedownloadPdf}
+                    className="w-full sm:w-auto px-6 py-3.5 bg-white/5 hover:bg-white/10 disabled:opacity-50 text-white rounded-xl text-xs font-mono tracking-wider uppercase border border-white/10 transition-colors cursor-pointer inline-flex items-center justify-center gap-2"
                     id="btn-redownload-pdf"
                   >
-                    Download PDF Again
+                    {isRedownloading ? (
+                      <>
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" /> Preparing PDF...
+                      </>
+                    ) : (
+                      'Download PDF Again'
+                    )}
                   </button>
 
                   <Link

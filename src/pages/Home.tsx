@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import HeroAnimation from '../components/HeroAnimation';
 import GalleryPreviewSection from '../components/GalleryPreviewSection';
+import DeferredGoogleMap from '../components/DeferredGoogleMap';
 import {
   GALLERY_ITEMS,
   ACCOMMODATION_CATEGORIES,
@@ -543,25 +544,15 @@ export default function Home({}: HomeProps) {
 
             </div>
 
-            {/* Embedded Google Map */}
-            <div 
-              className="lg:col-span-7 h-[320px] lg:h-auto border border-white/5 bg-zinc-950 relative"
-              style={{
-                borderRadius: '16px',
-                overflow: 'hidden',
-                boxShadow: '0 10px 30px rgba(0,0,0,0.15)'
-              }}
-              id="home-map-container"
-            >
-              <iframe
-                title="Dreamy Vacations Google Maps Location"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3890.312384724806!2d75.940539!3d12.486260!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTLCsDI5JzEwLjUiTiA3NfKwNTYnMjUuOSJF!5e0!3m2!1sen!2sin!4v1625000000000"
-                className="w-full h-full border-0"
-                allowFullScreen={false}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-            </div>
+            {/* Embedded Google Map (Deferred until approaching viewport) */}
+            <DeferredGoogleMap
+              containerId="home-map-container"
+              containerClassName="lg:col-span-7 h-[320px] lg:h-auto border border-white/5 bg-zinc-950"
+              title="Dreamy Vacations Google Maps Location"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3890.312384724806!2d75.940539!3d12.486260!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTLCsDI5JzEwLjUiTiA3NfKwNTYnMjUuOSJF!5e0!3m2!1sen!2sin!4v1625000000000"
+              directionsUrl={RESORT_CONTACT_INFO.googleMapsUrl}
+              allowFullScreen={false}
+            />
 
           </div>
 

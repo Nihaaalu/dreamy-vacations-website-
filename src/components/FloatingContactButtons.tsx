@@ -55,6 +55,11 @@ export default function FloatingContactButtons() {
       return;
     }
 
+    if (typeof IntersectionObserver === 'undefined') {
+      setHeroScrollState({ pathname, passed: true });
+      return;
+    }
+
     setHeroScrollState({ pathname, passed: false });
 
     let observer: IntersectionObserver | null = null;

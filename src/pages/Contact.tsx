@@ -4,6 +4,7 @@ import { Phone, MapPin, MessageSquare, Compass, Copy, Check, ExternalLink, Spark
 import { useState } from 'react';
 import { getWhatsAppEnquiryUrl } from '../lib/whatsapp';
 import { CONTACT_PAGE_CONTENT, RESORT_CONTACT_INFO } from '../sitePagesContent';
+import DeferredGoogleMap from '../components/DeferredGoogleMap';
 
 const GOOGLE_MAPS_URL = RESORT_CONTACT_INFO.googleMapsUrl;
 
@@ -163,27 +164,15 @@ export default function Contact() {
             </a>
           </div>
 
-          {/* Iframe with exact coordinates */}
-          <div 
-            className="aspect-[16/9] w-full bg-zinc-950 border border-white/5"
-            style={{
-              borderRadius: '16px',
-              overflow: 'hidden',
-              boxShadow: '0 10px 30px rgba(0,0,0,0.15)'
-            }}
-          >
-            <iframe
-              title="Dreamy Vacations Google Map Location"
-              src={`https://maps.google.com/maps?q=12.486260,75.940539&t=&z=15&ie=UTF8&iwloc=&output=embed`}
-              width="100%"
-              height="100%"
-              style={{ border: 0 }}
-              allowFullScreen={true}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              id="google-maps-iframe"
-            />
-          </div>
+          {/* Iframe with exact coordinates (Deferred until approaching viewport) */}
+          <DeferredGoogleMap
+            containerClassName="aspect-[16/9] w-full bg-zinc-950 border border-white/5"
+            iframeId="google-maps-iframe"
+            title="Dreamy Vacations Google Map Location"
+            src="https://maps.google.com/maps?q=12.486260,75.940539&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            directionsUrl={GOOGLE_MAPS_URL}
+            allowFullScreen={true}
+          />
         </motion.div>
 
         {/* HELPFUL PLANNING LINKS */}
