@@ -379,6 +379,8 @@ interface PageShellOptions {
   ogImage: string;
   ogImageAlt?: string;
   ogType?: 'website' | 'article';
+  robotsContent?: string;
+  omitCanonical?: boolean;
   extraHeadTags?: string;
   schemas: Record<string, unknown>[];
   bodyHtml: string;
@@ -389,6 +391,14 @@ interface PageShellOptions {
 function renderHtmlDocument(opts: PageShellOptions): string {
   const ogType = opts.ogType || 'website';
   const ogImageAlt = opts.ogImageAlt || opts.title;
+  const robotsContent =
+    opts.robotsContent || 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+  const canonicalTag = opts.omitCanonical
+    ? ''
+    : `\n    <link rel="canonical" href="${escapeHtml(opts.canonical)}" />`;
+  const ogUrlTag = opts.omitCanonical
+    ? ''
+    : `\n    <meta property="og:url" content="${escapeHtml(opts.canonical)}" />`;
   const jsonLdScript =
     opts.schemas.length > 0
       ? `<script id="dynamic-seo-jsonld" type="application/ld+json">${safeJsonLd({
@@ -405,16 +415,14 @@ function renderHtmlDocument(opts: PageShellOptions): string {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${escapeHtml(opts.title)}</title>
     <meta name="description" content="${escapeHtml(opts.description)}" />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <link rel="canonical" href="${escapeHtml(opts.canonical)}" />
+    <meta name="robots" content="${escapeHtml(robotsContent)}" />${canonicalTag}
     <link rel="icon" type="image/png" href="/images/logo/logo.png" />
     <link rel="preload" as="font" href="/fonts/cormorant-garamond-latin.woff2" type="font/woff2" crossorigin />
     <meta property="og:type" content="${ogType}" />
     <meta property="og:site_name" content="Dreamy Vacations" />
     <meta property="og:locale" content="en_IN" />
     <meta property="og:title" content="${escapeHtml(opts.title)}" />
-    <meta property="og:description" content="${escapeHtml(opts.description)}" />
-    <meta property="og:url" content="${escapeHtml(opts.canonical)}" />
+    <meta property="og:description" content="${escapeHtml(opts.description)}" />${ogUrlTag}
     <meta property="og:image" content="${escapeHtml(opts.ogImage)}" />
     <meta property="og:image:alt" content="${escapeHtml(ogImageAlt)}" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -2054,6 +2062,36 @@ function buildStaticMarketingPages(gtmBlock: string, assetTags: string): Array<{
           <li><a href="/blog/places-to-visit-in-coorg" class="text-[#e2d7c5] underline">Browse Best Places to Visit in Coorg</a></li>
         </ul>`,
     },
+    {
+      route: 'privacy',
+      title: 'Privacy Policy | Dreamy Vacations Kushalnagar, Coorg',
+      description:
+        'Read the Dreamy Vacations Privacy Policy explaining how stay enquiries, Coorg Trip Planner itineraries, and analytics data are handled.',
+      ogImage: `${SITE_ORIGIN}/images/logo/logo.png`,
+      h1: 'Privacy Policy',
+      breadcrumbName: 'Privacy Policy',
+      schemas: [ORGANIZATION_SCHEMA],
+      sectionsHtml: `<p class="text-white/75 leading-relaxed">This Privacy Policy explains how Dreamy Vacations handles information shared when you browse our website, generate a Coorg trip itinerary, or contact our Kushalnagar desk regarding room availability.</p>
+        <section class="space-y-2"><h2 class="text-xl font-display text-[#e2d7c5]">1. Information You Share Voluntarily</h2><p class="text-sm text-white/75 leading-relaxed">Our website does not require account registration or online card payments. When you enquire via WhatsApp, phone, or our stay enquiry form, you voluntarily share details such as your name, dates, guest count, and room preferences.</p></section>
+        <section class="space-y-2"><h2 class="text-xl font-display text-[#e2d7c5]">2. How We Use Your Details</h2><p class="text-sm text-white/75 leading-relaxed">Enquiry details are used solely to check room availability, answer travel questions, and coordinate direct reservations. We do not sell, rent, or trade guest contact information.</p></section>
+        <section class="space-y-2"><h2 class="text-xl font-display text-[#e2d7c5]">3. Contact Our Desk</h2><p class="text-sm text-white/75 leading-relaxed">${escapeHtml(RESORT_CONTACT_INFO.propertyName)}, ${escapeHtml(RESORT_CONTACT_INFO.address)} &middot; <a href="${RESORT_CONTACT_INFO.phoneHref}" class="text-[#e2d7c5] underline">${escapeHtml(RESORT_CONTACT_INFO.phoneDisplay)}</a></p></section>
+        <p class="text-sm"><a href="/terms" class="text-[#e2d7c5] underline">Read Terms of Service</a> | <a href="/contact" class="text-[#e2d7c5] underline">Contact &amp; Directions</a></p>`,
+    },
+    {
+      route: 'terms',
+      title: 'Terms of Service | Dreamy Vacations Kushalnagar, Coorg',
+      description:
+        'Read the Dreamy Vacations Terms of Service covering room enquiries, check-in and check-out guidelines, and Coorg travel guide information.',
+      ogImage: `${SITE_ORIGIN}/images/logo/logo.png`,
+      h1: 'Terms of Service',
+      breadcrumbName: 'Terms of Service',
+      schemas: [ORGANIZATION_SCHEMA],
+      sectionsHtml: `<p class="text-white/75 leading-relaxed">These Terms of Service outline general guidelines for using the Dreamy Vacations website, Coorg travel guides, trip planner, and direct stay enquiry channels.</p>
+        <section class="space-y-2"><h2 class="text-xl font-display text-[#e2d7c5]">1. Stay Enquiries &amp; Confirmation</h2><p class="text-sm text-white/75 leading-relaxed">Submitting a room enquiry through this website, WhatsApp, or phone requests availability information and does not constitute an automatic booking confirmation. Reservations and tariffs are confirmed directly by our Kushalnagar desk.</p></section>
+        <section class="space-y-2"><h2 class="text-xl font-display text-[#e2d7c5]">2. Check-In &amp; Check-Out Guidelines</h2><p class="text-sm text-white/75 leading-relaxed">Standard property timings are check-in from ${escapeHtml(RESORT_CONTACT_INFO.checkIn)} and check-out by ${escapeHtml(RESORT_CONTACT_INFO.checkOut)}. Valid government-issued photo identification is required at check-in.</p></section>
+        <section class="space-y-2"><h2 class="text-xl font-display text-[#e2d7c5]">3. Travel Guides &amp; Sightseeing Information</h2><p class="text-sm text-white/75 leading-relaxed">Road distances, visiting hours, and attraction entry fees listed in our Coorg travel guides are practical estimates and should be confirmed locally prior to visiting.</p></section>
+        <p class="text-sm"><a href="/privacy" class="text-[#e2d7c5] underline">Read Privacy Policy</a> | <a href="/rooms" class="text-[#e2d7c5] underline">Explore Rooms</a></p>`,
+    },
   ];
 
   return pages.map((page) => {
@@ -2108,6 +2146,42 @@ function writeRouteHtml(distDir: string, routePath: string, html: string): void 
   const dirIndexPath = path.join(distDir, cleanRoute, 'index.html');
   fs.mkdirSync(path.dirname(dirIndexPath), { recursive: true });
   fs.writeFileSync(dirIndexPath, html, 'utf-8');
+}
+
+function buildNotFoundHtml(gtmBlock: string, assetTags: string): string {
+  const title = 'Page Not Found (404) | Dreamy Vacations';
+  const description =
+    'The page you requested could not be found on Dreamy Vacations. Explore our rooms, Coorg travel guides, photo gallery, or contact our Kushalnagar desk.';
+  const ogImage = `${SITE_ORIGIN}/images/logo/logo.png`;
+
+  const bodyHtml = `<main id="main-content" class="max-w-3xl mx-auto px-6 py-24 text-center space-y-8">
+        <div class="space-y-4">
+          <p class="text-xs font-mono uppercase tracking-[0.22em] text-[#e2d7c5]">Error 404</p>
+          <h1 class="text-4xl md:text-5xl font-display font-light text-white">Page Not Found</h1>
+          <p class="text-sm md:text-base text-white/70 max-w-xl mx-auto leading-relaxed">The page you requested does not exist or may have moved. Use the links below to continue exploring Dreamy Vacations in Kushalnagar, Coorg.</p>
+        </div>
+        <div class="flex flex-wrap justify-center gap-4 text-xs uppercase tracking-widest font-semibold">
+          <a href="/" class="px-7 py-3 bg-[#6b5b4b] text-white rounded-full hover:bg-[#85725f]">Back to Homepage</a>
+          <a href="/rooms" class="px-7 py-3 bg-white/5 border border-white/15 text-[#e2d7c5] rounded-full hover:bg-white/10">Explore Rooms</a>
+          <a href="/blog" class="px-7 py-3 bg-white/5 border border-white/15 text-white rounded-full hover:bg-white/10">Coorg Travel Guides</a>
+          <a href="/trip-planner" class="px-7 py-3 bg-white/5 border border-white/15 text-white rounded-full hover:bg-white/10">Trip Planner</a>
+          <a href="/contact" class="px-7 py-3 bg-white/5 border border-white/15 text-white rounded-full hover:bg-white/10">Contact Us</a>
+        </div>
+      </main>`;
+
+  return renderHtmlDocument({
+    title,
+    description,
+    canonical: `${SITE_ORIGIN}/404`,
+    ogImage,
+    ogImageAlt: 'Dreamy Vacations Resort in Kushalnagar, Coorg',
+    robotsContent: 'noindex, follow',
+    omitCanonical: true,
+    schemas: [],
+    bodyHtml,
+    gtmBlock,
+    assetTags,
+  });
 }
 
 export function prerenderBlogPlugin(): Plugin {
@@ -2184,10 +2258,13 @@ export function prerenderBlogPlugin(): Plugin {
         writeRouteHtml(distDir, `travel-guide/${slug}`, buildTravelGuideHtml(slug, guide, gtmBlock, assetTags));
       }
 
-      // 4. Core marketing & planning routes
+      // 4. Core marketing, planning, & legal routes
       for (const page of buildStaticMarketingPages(gtmBlock, assetTags)) {
         writeRouteHtml(distDir, page.route, page.html);
       }
+
+      // 5. Branded 404 page served with HTTP 404 by Vercel for all nonexistent URLs
+      fs.writeFileSync(path.join(distDir, '404.html'), buildNotFoundHtml(gtmBlock, assetTags), 'utf-8');
     },
   };
 }

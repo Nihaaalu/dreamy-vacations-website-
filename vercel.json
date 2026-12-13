@@ -91,11 +91,6 @@
       "statusCode": 301
     },
     {
-      "source": "/travel-guide/",
-      "destination": "/blog",
-      "statusCode": 301
-    },
-    {
       "source": "/blog/coorg-trip-plan-2-days",
       "destination": "/travel-guide/coorg-trip-plan-2-days",
       "statusCode": 301
@@ -148,7 +143,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!assets/|fonts/|images/|video/|.*\\..*).*)",
+      "source": "/trip/:id",
       "destination": "/index.html"
     }
   ]

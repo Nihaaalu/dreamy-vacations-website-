@@ -22,6 +22,9 @@ const BlogList = lazy(() => import('./pages/BlogList'));
 const BlogPostDetail = lazy(() => import('./pages/BlogPostDetail'));
 const TripPlanner = lazy(() => import('./pages/TripPlanner'));
 const SharedTrip = lazy(() => import('./pages/SharedTrip'));
+const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
+const TermsOfService = lazy(() => import('./pages/TermsOfService'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 
 // ScrollToTop helper on route updates (complies with smooth Apple style transitions)
 function ScrollToTop() {
@@ -81,7 +84,7 @@ function AppContent() {
               path="/travel-guide/resorts-near-kushalnagar"
               element={<Navigate to="/travel-guide/best-place-to-stay-in-coorg" replace />}
             />
-            <Route path="/travel-guide/*" element={<Navigate to="/blog" replace />} />
+            <Route path="/travel-guide/*" element={<NotFound />} />
             <Route path="/blog" element={<BlogList />} />
             <Route
               path="/blog/coorg-trip-plan-2-days"
@@ -122,9 +125,11 @@ function AppContent() {
             <Route path="/blog/:slug" element={<BlogPostDetail />} />
             <Route path="/trip-planner" element={<TripPlanner />} />
             <Route path="/trip/:id" element={<SharedTrip />} />
+            <Route path="/privacy" element={<PrivacyPolicy />} />
+            <Route path="/terms" element={<TermsOfService />} />
             
-            {/* Catch-all fallback */}
-            <Route path="*" element={<Home />} />
+            {/* Branded 404 fallback for unknown routes */}
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
       </main>

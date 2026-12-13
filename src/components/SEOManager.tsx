@@ -51,6 +51,13 @@ function updateOrCreateCanonical(url: string) {
   link.setAttribute('href', url);
 }
 
+function removeCanonical() {
+  const link = document.querySelector('link[rel="canonical"]');
+  if (link) {
+    link.remove();
+  }
+}
+
 function applyJsonLdGraph(schemas: Record<string, unknown>[]) {
   const existingScript = document.getElementById('dynamic-seo-jsonld');
   if (existingScript) {
@@ -178,6 +185,7 @@ export default function SEOManager() {
       imageHeight?: string;
     } | null = null;
     let isFlagshipPlacesPage = false;
+    let isNotFound = false;
     let schemas: Record<string, unknown>[] = [];
     let asyncArticleTarget: {
       routePrefix: '/blog' | '/travel-guide';
@@ -436,6 +444,8 @@ export default function SEOManager() {
         };
 
         schemas = [roomSchema, breadcrumbs];
+      } else {
+        isNotFound = true;
       }
     } else if (path === '/group-booking') {
       title = 'Group Booking & Corporate Retreats in Coorg | Dreamy Vacations';
@@ -534,22 +544,7 @@ export default function SEOManager() {
         schemas = buildBaseArticleSchemas(migratedMeta, canonical, ogImage, false);
         asyncArticleTarget = { routePrefix: '/travel-guide', slug: guideSlug };
       } else {
-        canonical = `${origin}/blog`;
-        title = 'Coorg Travel Guides & Resources | Dreamy Vacations';
-        description =
-          'Browse Coorg travel guides by destination, itinerary, attractions, and accommodation—covering Kushalnagar, Bylakuppe, Madikeri, and practical trip planning.';
-        ogImage = `${origin}/images/places/gold.jpeg`;
-        schemas = [
-          organizationSchema,
-          websiteSchema,
-          {
-            '@type': 'BreadcrumbList',
-            itemListElement: [
-              { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
-              { '@type': 'ListItem', position: 2, name: 'Blog', item: `${origin}/blog` },
-            ],
-          },
-        ];
+        isNotFound = true;
       }
     } else if (path === '/trip-planner') {
       title = 'Interactive Coorg Trip Planner & PDF Itinerary Builder | Dreamy Vacations';
@@ -594,11 +589,10 @@ export default function SEOManager() {
       schemas = [organizationSchema, websiteSchema, blogListSchema, blogBreadcrumb];
     } else if (path.startsWith('/blog/')) {
       const slug = path.split('/blog/')[1]?.replace(/\/$/, '');
-      const resolvedSlug = resolveCanonicalBlogSlug(slug);
-      const postMeta =
-        (slug && CANONICAL_BLOG_METADATA[slug]) || CANONICAL_BLOG_METADATA[resolvedSlug];
+      const postMeta = slug ? CANONICAL_BLOG_METADATA[slug] : undefined;
 
-      if (postMeta) {
+      if (postMeta && slug) {
+        const resolvedSlug = resolveCanonicalBlogSlug(slug);
         const canonicalSlug = postMeta.canonicalSlug || resolvedSlug;
         isFlagshipPlacesPage = canonicalSlug === 'places-to-visit-in-coorg';
         canonical = `${origin}/blog/${canonicalSlug}`;
@@ -622,6 +616,8 @@ export default function SEOManager() {
 
         schemas = buildBaseArticleSchemas(postMeta, canonical, ogImage, isFlagshipPlacesPage);
         asyncArticleTarget = { routePrefix: '/blog', slug: canonicalSlug };
+      } else {
+        isNotFound = true;
       }
     } else if (path.startsWith('/trip/')) {
       const code = path.split('/trip/')[1];
@@ -629,7 +625,52 @@ export default function SEOManager() {
       if (params) {
         title = `Coorg Trip Itinerary (#${code}) | Dreamy Vacations Planner`;
         description = `Custom Coorg travel itinerary for ${params.adults} Adults and ${params.children} Children, from ${params.arrivalDate} to ${params.departureDate}. Base stay: Dreamy Vacations Kushalnagar.`;
+      } else {
+        isNotFound = true;
       }
+    } else if (path === '/privacy') {
+      canonical = `${origin}/privacy`;
+      title = 'Privacy Policy | Dreamy Vacations Kushalnagar, Coorg';
+      description =
+        'Read the Dreamy Vacations Privacy Policy explaining how stay enquiries, Coorg Trip Planner itineraries, and analytics data are handled.';
+      ogImage = `${origin}/images/logo/logo.png`;
+      schemas = [
+        organizationSchema,
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+            { '@type': 'ListItem', position: 2, name: 'Privacy Policy', item: `${origin}/privacy` },
+          ],
+        },
+      ];
+    } else if (path === '/terms') {
+      canonical = `${origin}/terms`;
+      title = 'Terms of Service | Dreamy Vacations Kushalnagar, Coorg';
+      description =
+        'Read the Dreamy Vacations Terms of Service covering room enquiries, check-in and check-out guidelines, and Coorg travel guide information.';
+      ogImage = `${origin}/images/logo/logo.png`;
+      schemas = [
+        organizationSchema,
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+            { '@type': 'ListItem', position: 2, name: 'Terms of Service', item: `${origin}/terms` },
+          ],
+        },
+      ];
+    } else {
+      isNotFound = true;
+    }
+
+    if (isNotFound) {
+      title = 'Page Not Found (404) | Dreamy Vacations';
+      description =
+        'The page you requested could not be found on Dreamy Vacations. Explore our rooms, Coorg travel guides, photo gallery, or contact our Kushalnagar desk.';
+      schemas = [];
+      articleMeta = null;
+      asyncArticleTarget = null;
     }
 
     // Apply Document Title
@@ -640,15 +681,25 @@ export default function SEOManager() {
     updateOrCreateMeta(
       'name',
       'robots',
-      'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+      isNotFound
+        ? 'noindex, follow'
+        : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
     );
-    updateOrCreateCanonical(canonical);
+    if (isNotFound) {
+      removeCanonical();
+    } else {
+      updateOrCreateCanonical(canonical);
+    }
 
     // Apply OpenGraph Tags
     updateOrCreateMeta('property', 'og:title', title);
     updateOrCreateMeta('property', 'og:description', description);
     updateOrCreateMeta('property', 'og:type', ogType);
-    updateOrCreateMeta('property', 'og:url', canonical);
+    if (isNotFound) {
+      removeMeta('property', 'og:url');
+    } else {
+      updateOrCreateMeta('property', 'og:url', canonical);
+    }
     updateOrCreateMeta('property', 'og:image', ogImage);
     updateOrCreateMeta('property', 'og:image:alt', ogImageAlt);
     updateOrCreateMeta('property', 'og:site_name', 'Dreamy Vacations');

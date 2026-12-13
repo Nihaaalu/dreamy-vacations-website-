@@ -33,6 +33,7 @@ import Coorg2DaySummaryBlock from '../components/Coorg2DaySummaryBlock';
 import { getWhatsAppEnquiryUrl } from '../lib/whatsapp';
 import { renderInlineLinksReact } from '../blog/inlineLinks';
 import { BLOG_HERO_SIZES, getResponsiveImageSpec } from '../lib/responsiveImages';
+import NotFound from './NotFound';
 
 function formatEditorialDate(isoDate: string): string {
   const parsed = new Date(`${isoDate}T00:00:00`);
@@ -165,6 +166,31 @@ interface BlogPostDetailProps {
 
 export default function BlogPostDetail({ travelGuideSlug }: BlogPostDetailProps = {}) {
   const { slug } = useParams<{ slug: string }>();
+
+  const isMigratedTravelGuide = Boolean(
+    travelGuideSlug && MIGRATED_TRAVEL_GUIDE_METADATA[travelGuideSlug]
+  );
+  const hasValidCanonicalBlog = Boolean(slug && CANONICAL_BLOG_METADATA[slug]);
+
+  if (!isMigratedTravelGuide && !hasValidCanonicalBlog) {
+    return <NotFound />;
+  }
+
+  return (
+    <BlogPostDetailContent
+      travelGuideSlug={isMigratedTravelGuide ? travelGuideSlug : undefined}
+      slug={slug}
+    />
+  );
+}
+
+function BlogPostDetailContent({
+  travelGuideSlug,
+  slug,
+}: {
+  travelGuideSlug?: string;
+  slug?: string;
+}) {
   const { pathname } = useLocation();
   const whatsappEnquiryUrl = getWhatsAppEnquiryUrl(pathname);
   const topSentinelRef = useRef<HTMLDivElement>(null);
@@ -183,9 +209,7 @@ export default function BlogPostDetail({ travelGuideSlug }: BlogPostDetailProps 
     : resolveCanonicalBlogSlug(slug);
   const meta = isMigratedTravelGuide
     ? MIGRATED_TRAVEL_GUIDE_METADATA[travelGuideSlug as string]
-    : (slug && CANONICAL_BLOG_METADATA[slug]) ||
-      CANONICAL_BLOG_METADATA[resolvedCanonicalSlug] ||
-      CANONICAL_BLOG_METADATA['complete-coorg-travel-guide'];
+    : CANONICAL_BLOG_METADATA[slug as string];
 
   const [loadedPost, setLoadedPost] = useState<BlogPost | null>(() =>
     getCachedBlogPost(routePrefix, resolvedCanonicalSlug)
